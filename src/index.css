@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+:root {
+  --fenzo-bg: #081A38;
+  --fenzo-royal: #12366A;
+  --fenzo-deep: #0A1020;
+  --fenzo-yellow: #FFD000;
+  --fenzo-gold: #FFEB38;
+  --fenzo-white: #F8FAFC;
+  --fenzo-muted: #A9B6CA;
+  --fenzo-border: rgba(255, 208, 0, 0.18);
+  --fenzo-border-subtle: rgba(169, 182, 202, 0.16);
+}
+
+@layer base {
+  html {
+    background-color: var(--fenzo-bg);
+    color: var(--fenzo-white);
+    font-family: 'Outfit', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  html[dir="rtl"] {
+    font-family: 'IBM Plex Sans Arabic', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    background-color: var(--fenzo-bg);
+    background-image: radial-gradient(circle at 50% 0%, rgba(18, 54, 106, 0.42) 0%, rgba(8, 26, 56, 0) 60%);
+    color: var(--fenzo-white);
+    overflow-x: hidden;
+  }
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@keyframes fenzo-reveal-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fenzo-line-expand {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fenzo-backdrop-enter {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fenzo-ambient-blue {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fenzo-rays-emerge {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 0.55;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes fenzo-logo-emerge {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fenzo-gold-sweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-135%, 0, 0) skewX(-20deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(135%, 0, 0) skewX(-20deg);
+  }
+}
+
+@keyframes fenzo-edge-glow {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  45% {
+    opacity: 0.95;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+}
+
+@keyframes fenzo-loading-track-in {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fenzo-loading-beam {
+  0% {
+    transform: translate3d(-120%, 0, 0);
+  }
+  100% {
+    transform: translate3d(240%, 0, 0);
+  }
+}
+
+@keyframes fenzo-particle-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.7);
+  }
+  30% {
+    opacity: 0.75;
+  }
+  75% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(10px, -34px, 0) scale(1.1);
+  }
+}
+
+.animate-fenzo-reveal {
+  animation: fenzo-reveal-fade 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fenzo-line {
+  animation: fenzo-line-expand 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+/* Cinematic Splash Sequence (0ms -> 2300ms+) */
+.fenzo-splash-backdrop {
+  animation: fenzo-backdrop-enter 400ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
+}
+
+.fenzo-splash-ambient-blue {
+  animation: fenzo-ambient-blue 600ms cubic-bezier(0.22, 1, 0.36, 1) 400ms both;
+}
+
+.fenzo-splash-rays {
+  animation: fenzo-rays-emerge 700ms cubic-bezier(0.22, 1, 0.36, 1) 400ms both;
+}
+
+.fenzo-splash-logo {
+  animation: fenzo-logo-emerge 600ms cubic-bezier(0.16, 1, 0.3, 1) 1000ms both;
+  will-change: transform, opacity;
+}
+
+.fenzo-splash-edge-glow {
+  animation: fenzo-edge-glow 850ms cubic-bezier(0.22, 1, 0.36, 1) 1600ms both;
+  will-change: transform, opacity;
+}
+
+.fenzo-splash-sweep-beam {
+  animation: fenzo-gold-sweep 700ms cubic-bezier(0.25, 0.8, 0.25, 1) 1600ms both;
+  will-change: transform, opacity;
+}
+
+.fenzo-splash-wordmark {
+  animation: fenzo-reveal-fade 550ms cubic-bezier(0.16, 1, 0.3, 1) 1450ms both;
+}
+
+.fenzo-splash-tagline {
+  animation: fenzo-reveal-fade 550ms cubic-bezier(0.16, 1, 0.3, 1) 1700ms both;
+}
+
+.fenzo-splash-loader-track {
+  animation: fenzo-loading-track-in 400ms cubic-bezier(0.16, 1, 0.3, 1) 2000ms both;
+}
+
+.fenzo-splash-loader-beam {
+  animation: fenzo-loading-beam 1.5s cubic-bezier(0.4, 0, 0.2, 1) 2300ms infinite;
+  will-change: transform;
+}
+
+.fenzo-splash-enter-btn {
+  animation: fenzo-reveal-fade 500ms cubic-bezier(0.16, 1, 0.3, 1) 1950ms both;
+}
+
+.fenzo-splash-particle {
+  animation: fenzo-particle-float 4.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.fenzo-logo-mask {
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

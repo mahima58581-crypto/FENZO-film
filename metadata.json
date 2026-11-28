@@ -1,0 +1,6 @@
+{
+  "name": "FENZO",
+  "description": "FENZO — Premium Cinema & Streaming Platform for Movies and TV Series",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

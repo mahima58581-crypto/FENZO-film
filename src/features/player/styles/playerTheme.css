@@ -1,0 +1,33 @@
+.fenzo-player-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(8, 26, 56, 0.88) 0%,
+    rgba(5, 11, 22, 0.94) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 208, 0, 0.22);
+  box-shadow:
+    0 24px 64px -16px rgba(5, 11, 22, 0.95),
+    inset 0 1px 0 rgba(248, 250, 252, 0.08);
+}
+
+.fenzo-player-stage {
+  background-color: #050b16;
+  box-shadow:
+    0 32px 90px -20px rgba(5, 11, 22, 0.96),
+    0 0 0 1px rgba(18, 54, 106, 0.65);
+}
+
+.fenzo-player-center-play {
+  background: linear-gradient(135deg, #ffd000 0%, #ffeb38 100%);
+  box-shadow:
+    0 12px 32px -6px rgba(255, 208, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.fenzo-player-center-play:hover {
+  box-shadow:
+    0 16px 38px -6px rgba(255, 208, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}

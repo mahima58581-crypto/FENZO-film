@@ -1,0 +1,65 @@
+import React from 'react';
+import { motion } from 'motion/react';
+import { ClipFeedCategory, Language } from '../types/streaming';
+import { UI_COPY } from '../i18n/translations';
+
+interface ClipsNavigationProps {
+  activeFeed: ClipFeedCategory;
+  language: Language;
+  onSelectFeed: (feed: ClipFeedCategory) => void;
+}
+
+export const ClipsNavigation: React.FC<ClipsNavigationProps> = ({
+  activeFeed,
+  language,
+  onSelectFeed,
+}) => {
+  const copy = UI_COPY[language].clips;
+
+  const feeds: { id: ClipFeedCategory; label: string }[] = [
+    { id: 'for-you', label: copy.feeds.forYou },
+    { id: 'trending', label: copy.feeds.trending },
+    { id: 'movies', label: copy.feeds.movies },
+    { id: 'series', label: copy.feeds.series },
+    { id: 'new-clips', label: copy.feeds.newClips },
+  ];
+
+  return (
+    <div className="pointer-events-auto mx-auto flex max-w-2xl items-center justify-center">
+      <nav
+        aria-label={copy.pageTitle}
+        className="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar rounded-2xl bg-[#050B16]/78 backdrop-blur-xl px-2 py-1.5 ring-1 ring-[#12366A]/90 shadow-[0_12px_32px_-8px_rgba(5,11,22,0.9)]"
+      >
+        {feeds.map((feed) => {
+          const isActive = activeFeed === feed.id;
+          return (
+            <button
+              key={feed.id}
+              type="button"
+              onClick={() => onSelectFeed(feed.id)}
+              className={`relative min-h-[38px] px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD000] ${
+                isActive ? 'text-[#FFD000]' : 'text-[#A9B6CA] hover:text-[#F8FAFC]'
+              }`}
+            >
+              {isActive && (
+                <motion.span
+                  layoutId="clips-feed-active-bg"
+                  transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute inset-0 rounded-xl bg-[#12366A]/75 ring-1 ring-[#FFD000]/45"
+                />
+              )}
+              <span className="relative z-10">{feed.label}</span>
+              {isActive && (
+                <motion.span
+                  layoutId="clips-feed-active-line"
+                  transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute inset-x-3 bottom-0.5 z-10 h-[2px] rounded-full bg-[#FFD000] shadow-[0_0_8px_rgba(255,208,0,0.8)]"
+                />
+              )}
+            </button>
+          );
+        })}
+      </nav>
+    </div>
+  );
+};
