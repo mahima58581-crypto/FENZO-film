@@ -96,4 +96,8 @@ export const playbackProgressService = {
     delete store[buildRecordKey(movieId, episodeId)];
     writeAllProgress(store);
   },
+
+  clearAll(): void {
+    writeAllProgress({});
+  },
 };

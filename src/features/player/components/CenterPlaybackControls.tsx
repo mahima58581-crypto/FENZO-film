@@ -44,20 +44,20 @@ export const CenterPlaybackControls: React.FC<CenterPlaybackControlsProps> = ({
           type="button"
           onClick={onRewind10}
           aria-label={copy.rewind10}
-          className="group relative flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#081A38]/75 backdrop-blur-md text-[#F8FAFC] ring-1 ring-[#F8FAFC]/15 hover:bg-[#12366A]/85 hover:text-[#FFD000] hover:ring-[#FFD000]/50 hover:scale-105 active:scale-95 transition-all duration-150 cursor-pointer"
+          className="fenzo-btn fenzo-btn-icon fenzo-btn-on-dark group relative h-12 w-12 sm:h-14 sm:w-14"
         >
           <RotateCcw className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
-          <span className="absolute -bottom-5 text-[10px] font-mono-tabular font-semibold text-[#A9B6CA] opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+          <span className="absolute -bottom-5 text-[10px] font-mono-tabular font-semibold text-[#70E000] opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
             -10s
           </span>
         </button>
 
-        {/* Distinctive FENZO Electric Yellow Play / Pause */}
+        {/* Distinctive FENZO Neon Lime & Midnight Navy Play / Pause */}
         <button
           type="button"
           onClick={onTogglePlay}
           aria-label={isPlaying ? copy.pause : copy.play}
-          className="fenzo-player-center-play flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full text-[#081A38] hover:scale-105 active:scale-95 transition-transform duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFEB38] cursor-pointer"
+          className="fenzo-player-center-play flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#70E000] cursor-pointer"
         >
           {isPlaying ? (
             <Pause className="h-7 w-7 sm:h-8 sm:w-8 fill-current" aria-hidden="true" />
@@ -71,10 +71,10 @@ export const CenterPlaybackControls: React.FC<CenterPlaybackControlsProps> = ({
           type="button"
           onClick={onForward10}
           aria-label={copy.forward10}
-          className="group relative flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#081A38]/75 backdrop-blur-md text-[#F8FAFC] ring-1 ring-[#F8FAFC]/15 hover:bg-[#12366A]/85 hover:text-[#FFD000] hover:ring-[#FFD000]/50 hover:scale-105 active:scale-95 transition-all duration-150 cursor-pointer"
+          className="fenzo-btn fenzo-btn-icon fenzo-btn-on-dark group relative h-12 w-12 sm:h-14 sm:w-14"
         >
           <RotateCw className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
-          <span className="absolute -bottom-5 text-[10px] font-mono-tabular font-semibold text-[#A9B6CA] opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+          <span className="absolute -bottom-5 text-[10px] font-mono-tabular font-semibold text-[#70E000] opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
             +10s
           </span>
         </button>

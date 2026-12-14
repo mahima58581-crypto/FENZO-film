@@ -7,6 +7,7 @@ import { DISCOVERY_COPY } from '../data/copy';
 import { MOOD_DEFINITIONS } from '../data/moods';
 import { MoodId, ScoredRecommendation, UserTasteProfile } from '../types';
 import { DiscoveryMovieCard } from './DiscoveryMovieCard';
+import { MagneticButton } from '../../../components/ui/MagneticButton';
 
 interface MoodDiscoverySectionProps {
   language: Language;
@@ -54,29 +55,28 @@ export const MoodDiscoverySection: React.FC<MoodDiscoverySectionProps> = ({
     <section
       id="fenzo-mood-discovery"
       aria-labelledby="mood-discovery-heading"
-      className="py-12 sm:py-16 bg-[#050B16] border-y border-[#12366A]/75 scroll-mt-24"
+      className="py-12 sm:py-16 bg-[#F5F5F7] dark:bg-[#101114] border-y border-[#9D9FA8]/22 dark:border-[#9D9FA8]/20 scroll-mt-24"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#FFD000]">
+            <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#3E414A] dark:text-[#70E000]">
               {copy.kicker}
             </p>
             <h2
               id="mood-discovery-heading"
-              className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-[#F8FAFC]"
-              style={{ textWrap: 'balance' }}
+              className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-[#101114] dark:text-[#F5F5F7]"
             >
               {copy.title}
             </h2>
-            <p className="mt-2 text-xs sm:text-sm text-[#A9B6CA] leading-relaxed">
+            <p className="mt-2 text-xs sm:text-sm text-[#191A1F]/80 dark:text-[#9D9FA8] leading-relaxed">
               {copy.subtitle}
             </p>
           </div>
 
           {/* Refinement Filter Bar */}
           <div
-            className="inline-flex items-center gap-1 rounded-xl bg-[#081A38] p-1 ring-1 ring-[#12366A] self-start md:self-auto"
+            className="inline-flex items-center gap-1 rounded-[6px] bg-[#191A1F] p-1 border border-[#9D9FA8]/30 self-start md:self-auto"
             role="group"
             aria-label="Mood refinement filter"
           >
@@ -87,18 +87,20 @@ export const MoodDiscoverySection: React.FC<MoodDiscoverySectionProps> = ({
                 { id: 'series', label: copy.refineSeries },
               ] as const
             ).map((opt) => (
-              <button
+              <MagneticButton
                 key={opt.id}
+                variant="custom"
+                magneticStrength="subtle"
+                maxOffset={3}
                 type="button"
+                aria-pressed={moodFilter === opt.id}
                 onClick={() => onChangeFilter(opt.id)}
-                className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                  moodFilter === opt.id
-                    ? 'bg-[#FFD000] text-[#081A38]'
-                    : 'text-[#A9B6CA] hover:text-[#F8FAFC]'
+                className={`fenzo-btn fenzo-btn-chip min-h-[38px] px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap ${
+                  moodFilter === opt.id ? 'is-active' : ''
                 }`}
               >
                 {opt.label}
-              </button>
+              </MagneticButton>
             ))}
           </div>
         </div>
@@ -115,10 +117,10 @@ export const MoodDiscoverySection: React.FC<MoodDiscoverySectionProps> = ({
                 whileHover={prefersReducedMotion ? undefined : { y: -2 }}
                 transition={{ duration: 0.18 }}
                 aria-pressed={isSelected}
-                className={`group relative overflow-hidden rounded-2xl aspect-[16/10] sm:aspect-[16/9] text-start cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD000] ${
+                className={`group relative overflow-hidden rounded-2xl aspect-[16/10] sm:aspect-[16/9] text-start cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9D9FA8] ${
                   isSelected
-                    ? 'ring-2 ring-[#FFD000] shadow-[0_16px_36px_-12px_rgba(255,208,0,0.4)]'
-                    : 'ring-1 ring-[#12366A] hover:ring-[#FFD000]/55'
+                    ? 'ring-2 ring-[#70E000] shadow-[0_16px_36px_-12px_rgba(157,159,168,0.45)]'
+                    : 'ring-1 ring-[#9D9FA8]/28 hover:ring-[#9D9FA8]'
                 }`}
               >
                 <MediaImage
@@ -130,19 +132,19 @@ export const MoodDiscoverySection: React.FC<MoodDiscoverySectionProps> = ({
                   aria-hidden="true"
                   className={`absolute inset-0 transition-opacity ${
                     isSelected
-                      ? 'bg-gradient-to-t from-[#050B16] via-[#081A38]/72 to-[#081A38]/25'
-                      : 'bg-gradient-to-t from-[#050B16]/95 via-[#081A38]/75 to-[#050B16]/45'
+                      ? 'bg-gradient-to-t from-[#101114] via-[#191A1F]/72 to-[#3E414A]/28'
+                      : 'bg-gradient-to-t from-[#101114]/95 via-[#191A1F]/72 to-[#101114]/45'
                   }`}
                 />
                 <div className="relative flex h-full flex-col justify-end p-3.5 sm:p-4">
                   <span
                     className={`text-xs sm:text-sm font-bold leading-snug ${
-                      isSelected ? 'text-[#FFD000]' : 'text-[#F8FAFC]'
+                      isSelected ? 'text-[#70E000]' : 'text-[#F5F5F7]'
                     }`}
                   >
                     {tText(mood.title, language)}
                   </span>
-                  <span className="mt-1 text-[11px] text-[#A9B6CA] truncate">
+                  <span className="mt-1 text-[11px] text-[#9D9FA8] truncate">
                     {mood.genres
                       .slice(0, 2)
                       .map((g) => GENRE_LABELS[g][language])
@@ -155,18 +157,20 @@ export const MoodDiscoverySection: React.FC<MoodDiscoverySectionProps> = ({
         </div>
 
         {/* Selected Mood Ranked Results */}
-        <div className="mt-9 pt-7 border-t border-[#12366A]/70">
+        <div className="mt-9 pt-7 border-t border-[#9D9FA8]/22 dark:border-[#9D9FA8]/20">
           <div className="flex flex-wrap items-baseline justify-between gap-2 mb-5">
             <div>
-              <h3 className="text-base sm:text-lg font-bold text-[#F8FAFC]">
+              <h3 className="text-base sm:text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">
                 {copy.resultsForPrefix}{' '}
-                <span className="text-[#FFD000]">{tText(activeMoodDef.title, language)}</span>
+                <span className="text-[#3E414A] dark:text-[#70E000]">
+                  {tText(activeMoodDef.title, language)}
+                </span>
               </h3>
-              <p className="mt-0.5 text-xs text-[#A9B6CA]">
+              <p className="mt-0.5 text-xs text-[#9D9FA8]">
                 {tText(activeMoodDef.subtitle, language)}
               </p>
             </div>
-            <span className="text-xs font-mono-tabular text-[#A9B6CA]">
+            <span className="text-xs font-mono-tabular text-[#9D9FA8]">
               {results.length} {results.length === 1 ? 'title' : 'titles'}
             </span>
           </div>

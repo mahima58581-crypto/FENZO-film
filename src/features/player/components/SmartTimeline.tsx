@@ -128,7 +128,7 @@ export const SmartTimeline: React.FC<SmartTimelineProps> = ({
           if (!isDragging) setHoverState(null);
         }}
         onKeyDown={handleKeyDown}
-        className="group relative flex h-8 w-full touch-none items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD000] rounded-full"
+        className="group relative flex h-8 w-full touch-none items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3E414A] rounded-full"
       >
         {/* Hover Timestamp (& Real Thumbnail Only If Provided) */}
         {hoverState && safeDuration > 0 && (
@@ -137,7 +137,7 @@ export const SmartTimeline: React.FC<SmartTimelineProps> = ({
             style={{ left: `${Math.min(96, Math.max(4, hoverState.percent))}%` }}
           >
             {hoveredThumbnail && (
-              <div className="overflow-hidden rounded-lg border border-[#FFD000]/40 bg-[#050B16] shadow-xl">
+              <div className="overflow-hidden rounded-lg border border-[#9D9FA8]/45 bg-[#101114] shadow-xl">
                 <img
                   src={hoveredThumbnail.imageUrl}
                   alt={formatPlaybackTime(hoverState.timeSeconds)}
@@ -145,38 +145,38 @@ export const SmartTimeline: React.FC<SmartTimelineProps> = ({
                 />
               </div>
             )}
-            <span className="fenzo-player-glass rounded-lg px-2.5 py-1 text-[11px] font-mono-tabular font-semibold text-[#F8FAFC] whitespace-nowrap">
+            <span className="fenzo-player-glass rounded-lg px-2.5 py-1 text-[11px] font-mono-tabular font-semibold text-[#70E000] whitespace-nowrap">
               {formatPlaybackTime(hoverState.timeSeconds)}
             </span>
           </div>
         )}
 
         {/* Track Rail */}
-        <div className="relative h-1.5 group-hover:h-2 transition-all duration-150 w-full overflow-hidden rounded-full bg-[#12366A]/85">
+        <div className="relative h-1.5 group-hover:h-2 transition-all duration-150 w-full overflow-hidden rounded-full bg-[#9D9FA8]/25">
           {/* Buffered Progress */}
           <div
-            className="absolute inset-y-0 left-0 bg-[#A9B6CA]/35 transition-[width] duration-150"
+            className="absolute inset-y-0 left-0 bg-[#F5F5F7]/25 transition-[width] duration-150"
             style={{ width: `${Math.min(100, Math.max(progressPercent, bufferedPercent))}%` }}
           />
 
           {/* Hover Preview Guide */}
           {hoverState && (
             <div
-              className="absolute inset-y-0 left-0 bg-[#F8FAFC]/20"
+              className="absolute inset-y-0 left-0 bg-[#3E414A]/30"
               style={{ width: `${hoverState.percent}%` }}
             />
           )}
 
-          {/* Active Electric Yellow Progress */}
+          {/* Active Electric Noir Progress */}
           <div
-            className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[#FFD000] to-[#FFEB38]"
+            className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[#9D9FA8] to-[#70E000]"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
 
         {/* Scrubber Thumb */}
         <div
-          className={`pointer-events-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 h-3.5 w-3.5 rounded-full bg-[#FFEB38] shadow-[0_0_12px_rgba(255,208,0,0.75)] ring-2 ring-[#081A38] transition-transform duration-150 ${
+          className={`pointer-events-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 h-3.5 w-3.5 rounded-full bg-[#70E000] shadow-[0_0_12px_rgba(112,224,0,0.75)] ring-2 ring-[#101114] transition-transform duration-150 ${
             isDragging ? 'scale-125' : 'scale-0 group-hover:scale-100 group-focus-visible:scale-100'
           }`}
           style={{ left: `${progressPercent}%` }}

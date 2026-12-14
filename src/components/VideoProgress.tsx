@@ -35,8 +35,8 @@ export const VideoProgress: React.FC<VideoProgressProps> = ({
 
   return (
     <div dir="ltr" className="w-full select-none">
-      <div className="mb-1 flex items-center justify-between text-[11px] font-mono-tabular text-[#A9B6CA]">
-        <span className="text-[#F8FAFC]">{formatDuration(currentTime)}</span>
+      <div className="mb-1 flex items-center justify-between text-[11px] font-mono-tabular text-[#92999A]">
+        <span className="font-semibold text-[#F5F7F5]">{formatDuration(currentTime)}</span>
         <span>{formatDuration(safeDuration)}</span>
       </div>
 
@@ -63,19 +63,19 @@ export const VideoProgress: React.FC<VideoProgressProps> = ({
         }}
         className="group relative flex h-5 w-full items-center cursor-pointer focus-visible:outline-none"
       >
-        <div className="relative h-[3px] group-hover:h-[5px] w-full overflow-hidden rounded-full bg-[#12366A]/70 transition-all duration-150">
+        <div className="relative h-[3px] group-hover:h-[5px] w-full overflow-hidden rounded-full bg-[#202426] transition-all duration-150">
           <div
-            className="absolute inset-y-0 left-0 bg-[#A9B6CA]/35 transition-[width] duration-200"
+            className="absolute inset-y-0 left-0 bg-[#92999A]/35 transition-[width] duration-200"
             style={{ width: `${Math.min(100, bufferedPercent)}%` }}
           />
           <div
-            className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[#FFD000] to-[#FFEB38] shadow-[0_0_10px_rgba(255,208,0,0.85)]"
+            className="absolute inset-y-0 left-0 rounded-full bg-[#70E000] shadow-[0_0_10px_rgba(112,224,0,0.6)]"
             style={{ width: `${pct}%` }}
           />
         </div>
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute h-3 w-3 -translate-x-1/2 rounded-full bg-[#FFEB38] shadow-[0_0_8px_rgba(255,208,0,0.95)] opacity-0 group-hover:opacity-100 transition-opacity"
+          className="pointer-events-none absolute h-3 w-3 -translate-x-1/2 rounded-full bg-[#70E000] shadow-[0_0_10px_rgba(112,224,0,0.9)] opacity-0 group-hover:opacity-100 transition-opacity"
           style={{ left: `${pct}%` }}
         />
       </div>

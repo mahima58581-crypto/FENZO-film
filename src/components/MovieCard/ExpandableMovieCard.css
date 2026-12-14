@@ -1,0 +1,441 @@
+/* ==========================================================================
+   FENZO CINEMA CARDS SYSTEM — ZERO CLIPPING, ZERO PILL OVERLOAD, HIGH CRAFT
+   ========================================================================== */
+
+.fenzo-movie-card {
+  --fenzo-card-bg: #181c1e;
+  --fenzo-card-surface: #202426;
+  --fenzo-card-canvas: #0b0d0e;
+  --fenzo-card-accent: #70e000;
+  --fenzo-card-accent-alt: #4fad00;
+  --fenzo-card-text: #f5f7f5;
+  --fenzo-card-muted: #92999a;
+  --fenzo-card-border: rgba(255, 255, 255, 0.11);
+  --fenzo-card-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  z-index: 1;
+  transition: z-index 0s linear 220ms;
+}
+
+.fenzo-movie-card.is-expanded,
+.fenzo-movie-card:focus-within {
+  z-index: 25;
+  transition: z-index 0s linear 0s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fenzo-movie-card:hover {
+    z-index: 25;
+    transition: z-index 0s linear 0s;
+  }
+}
+
+/* Main Card Frame — stays within column width to prevent edge clipping or footer overlap */
+.fenzo-card-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background-color: var(--fenzo-card-canvas);
+  border: 1px solid rgba(16, 17, 20, 0.12);
+  box-shadow: 0 12px 28px -16px rgba(16, 17, 20, 0.28);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  transition:
+    transform 280ms var(--fenzo-card-ease),
+    border-color 220ms ease,
+    box-shadow 280ms var(--fenzo-card-ease);
+}
+
+html.dark .fenzo-card-frame {
+  border-color: var(--fenzo-card-border);
+  box-shadow:
+    0 16px 36px -18px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Poster / Backdrop Image Container */
+.fenzo-card-poster-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--fenzo-card-canvas);
+}
+
+.fenzo-card-poster-media {
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform 520ms var(--fenzo-card-ease);
+  will-change: transform;
+}
+
+/* Subtle Moving Light Sweep Across Poster */
+.fenzo-card-light-sweep {
+  position: absolute;
+  inset-block: -20%;
+  inset-inline-start: -65%;
+  width: 48%;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 0%,
+    rgba(245, 247, 245, 0.14) 48%,
+    rgba(112, 224, 0, 0.11) 56%,
+    transparent 100%
+  );
+  transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  transition:
+    transform 680ms var(--fenzo-card-ease),
+    opacity 200ms ease;
+}
+
+html[dir="rtl"] .fenzo-card-light-sweep {
+  transform: translate3d(120%, 0, 0) skewX(18deg);
+}
+
+/* Resting Subtle Bottom Vignette & Hover Cinematic Scrim */
+.fenzo-card-scrim-base {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    to top,
+    rgba(11, 13, 14, 0.84) 0%,
+    rgba(11, 13, 14, 0.22) 32%,
+    rgba(11, 13, 14, 0.04) 64%,
+    rgba(11, 13, 14, 0.24) 100%
+  );
+  transition: opacity 240ms ease;
+}
+
+.fenzo-card-scrim-expanded {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  background: linear-gradient(
+    to top,
+    rgba(11, 13, 14, 0.98) 0%,
+    rgba(11, 13, 14, 0.93) 48%,
+    rgba(11, 13, 14, 0.72) 78%,
+    rgba(11, 13, 14, 0.34) 100%
+  );
+  transition: opacity 240ms var(--fenzo-card-ease);
+}
+
+/* Luminous #70E000 Top Specular Catchlight */
+.fenzo-card-edge-rim {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  pointer-events: none;
+  z-index: 8;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 4%,
+    rgba(112, 224, 0, 0.9) 50%,
+    transparent 96%
+  );
+  transition: opacity 240ms var(--fenzo-card-ease);
+}
+
+/* Hover / Tap Overlay Content Panel — Strictly Bounded, No Vertical Clipping */
+.fenzo-card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms var(--fenzo-card-ease);
+}
+
+.fenzo-card-top-badge {
+  transition: opacity 180ms ease, transform 200ms ease;
+}
+
+/* Staggered Reveal Items (Compositor-Only Transform + Opacity) */
+.fenzo-card-reveal {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition:
+    opacity 220ms var(--fenzo-card-ease) 0ms,
+    transform 260ms var(--fenzo-card-ease) 0ms;
+}
+
+/* Activation Rules (Mobile/Tablet Tap .is-expanded + Keyboard :focus-within) */
+.fenzo-movie-card.is-expanded .fenzo-card-frame,
+.fenzo-movie-card:focus-within .fenzo-card-frame {
+  transform: translate3d(0, -5px, 0);
+  border-color: rgba(112, 224, 0, 0.62);
+  box-shadow:
+    0 22px 44px -16px rgba(0, 0, 0, 0.85),
+    0 0 24px -10px rgba(112, 224, 0, 0.28);
+}
+
+.fenzo-movie-card.is-expanded .fenzo-card-poster-media,
+.fenzo-movie-card:focus-within .fenzo-card-poster-media {
+  transform: translate3d(0, 0, 0) scale(1.075);
+}
+
+.fenzo-movie-card.is-expanded .fenzo-card-light-sweep,
+.fenzo-movie-card:focus-within .fenzo-card-light-sweep {
+  opacity: 1;
+  transform: translate3d(380%, 0, 0) skewX(-18deg);
+}
+
+html[dir="rtl"] .fenzo-movie-card.is-expanded .fenzo-card-light-sweep,
+html[dir="rtl"] .fenzo-movie-card:focus-within .fenzo-card-light-sweep {
+  transform: translate3d(-380%, 0, 0) skewX(18deg);
+}
+
+.fenzo-movie-card.is-expanded .fenzo-card-scrim-expanded,
+.fenzo-movie-card:focus-within .fenzo-card-scrim-expanded {
+  opacity: 1;
+}
+
+.fenzo-movie-card.is-expanded .fenzo-card-edge-rim,
+.fenzo-movie-card:focus-within .fenzo-card-edge-rim {
+  opacity: 1;
+}
+
+.fenzo-movie-card.is-expanded .fenzo-card-overlay,
+.fenzo-movie-card:focus-within .fenzo-card-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.fenzo-movie-card.is-expanded .fenzo-card-resting-footer,
+.fenzo-movie-card:focus-within .fenzo-card-resting-footer {
+  opacity: 0;
+}
+
+.fenzo-movie-card.is-expanded .fenzo-card-reveal,
+.fenzo-movie-card:focus-within .fenzo-card-reveal {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.fenzo-movie-card.is-expanded .fenzo-card-reveal-1,
+.fenzo-movie-card:focus-within .fenzo-card-reveal-1 {
+  transition-delay: 25ms;
+}
+
+.fenzo-movie-card.is-expanded .fenzo-card-reveal-2,
+.fenzo-movie-card:focus-within .fenzo-card-reveal-2 {
+  transition-delay: 55ms;
+}
+
+.fenzo-movie-card.is-expanded .fenzo-card-reveal-3,
+.fenzo-movie-card:focus-within .fenzo-card-reveal-3 {
+  transition-delay: 85ms;
+}
+
+.fenzo-movie-card.is-expanded .fenzo-card-reveal-4,
+.fenzo-movie-card:focus-within .fenzo-card-reveal-4 {
+  transition-delay: 115ms;
+}
+
+.fenzo-movie-card.is-expanded .fenzo-card-reveal-5,
+.fenzo-movie-card:focus-within .fenzo-card-reveal-5 {
+  transition-delay: 145ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fenzo-movie-card:hover .fenzo-card-frame {
+    transform: translate3d(0, -5px, 0);
+    border-color: rgba(112, 224, 0, 0.62);
+    box-shadow:
+      0 22px 44px -16px rgba(0, 0, 0, 0.85),
+      0 0 24px -10px rgba(112, 224, 0, 0.28);
+  }
+
+  .fenzo-movie-card:hover .fenzo-card-poster-media {
+    transform: translate3d(0, 0, 0) scale(1.075);
+  }
+
+  .fenzo-movie-card:hover .fenzo-card-light-sweep {
+    opacity: 1;
+    transform: translate3d(380%, 0, 0) skewX(-18deg);
+  }
+
+  html[dir="rtl"] .fenzo-movie-card:hover .fenzo-card-light-sweep {
+    transform: translate3d(-380%, 0, 0) skewX(18deg);
+  }
+
+  .fenzo-movie-card:hover .fenzo-card-scrim-expanded {
+    opacity: 1;
+  }
+
+  .fenzo-movie-card:hover .fenzo-card-edge-rim {
+    opacity: 1;
+  }
+
+  .fenzo-movie-card:hover .fenzo-card-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .fenzo-movie-card:hover .fenzo-card-resting-footer {
+    opacity: 0;
+  }
+
+  .fenzo-movie-card:hover .fenzo-card-reveal {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .fenzo-movie-card:hover .fenzo-card-reveal-1 {
+    transition-delay: 25ms;
+  }
+
+  .fenzo-movie-card:hover .fenzo-card-reveal-2 {
+    transition-delay: 55ms;
+  }
+
+  .fenzo-movie-card:hover .fenzo-card-reveal-3 {
+    transition-delay: 85ms;
+  }
+
+  .fenzo-movie-card:hover .fenzo-card-reveal-4 {
+    transition-delay: 115ms;
+  }
+
+  .fenzo-movie-card:hover .fenzo-card-reveal-5 {
+    transition-delay: 145ms;
+  }
+}
+
+/* Primary Watch Action Button (#70E000 + Shine Effect) */
+.fenzo-card-watch-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: #70e000;
+  color: #0b0d0e;
+  border: 1px solid #70e000;
+  font-weight: 800;
+  box-shadow: 0 8px 20px -6px rgba(112, 224, 0, 0.48);
+  transition:
+    transform 180ms var(--fenzo-card-ease),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 200ms var(--fenzo-card-ease);
+}
+
+.fenzo-card-watch-btn::after {
+  content: "";
+  position: absolute;
+  inset-block: -30%;
+  inset-inline-start: -45%;
+  width: 36%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 100%
+  );
+  transform: translate3d(-150%, 0, 0) skewX(-20deg);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform 440ms var(--fenzo-card-ease),
+    opacity 160ms ease;
+}
+
+html[dir="rtl"] .fenzo-card-watch-btn::after {
+  transform: translate3d(150%, 0, 0) skewX(20deg);
+}
+
+.fenzo-card-watch-btn:hover {
+  background-color: #82f30e;
+  border-color: rgba(255, 255, 255, 0.65);
+  transform: translate3d(0, -1px, 0);
+  box-shadow:
+    0 12px 24px -6px rgba(0, 0, 0, 0.72),
+    0 0 22px -4px rgba(112, 224, 0, 0.6);
+}
+
+.fenzo-card-watch-btn:hover::after {
+  opacity: 1;
+  transform: translate3d(420%, 0, 0) skewX(-20deg);
+}
+
+html[dir="rtl"] .fenzo-card-watch-btn:hover::after {
+  transform: translate3d(-420%, 0, 0) skewX(20deg);
+}
+
+.fenzo-card-watch-btn:active {
+  transform: scale(0.97);
+}
+
+/* Secondary Watchlist / Info Action Button */
+.fenzo-card-watchlist-btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: rgba(24, 28, 30, 0.9);
+  color: #f5f7f5;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    transform 180ms var(--fenzo-card-ease),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 200ms ease;
+}
+
+.fenzo-card-watchlist-btn:hover {
+  background-color: rgba(32, 36, 38, 0.98);
+  border-color: rgba(112, 224, 0, 0.55);
+  color: #70e000;
+  transform: translate3d(0, -1px, 0);
+}
+
+.fenzo-card-watchlist-btn.is-saved {
+  background-color: rgba(112, 224, 0, 0.18);
+  color: #70e000;
+  border-color: rgba(112, 224, 0, 0.72);
+  box-shadow: 0 0 16px -6px rgba(112, 224, 0, 0.45);
+}
+
+.fenzo-card-watchlist-btn:active {
+  transform: scale(0.94);
+}
+
+/* Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  .fenzo-movie-card,
+  .fenzo-card-frame,
+  .fenzo-card-poster-media,
+  .fenzo-card-light-sweep,
+  .fenzo-card-scrim-base,
+  .fenzo-card-scrim-expanded,
+  .fenzo-card-edge-rim,
+  .fenzo-card-overlay,
+  .fenzo-card-top-badge,
+  .fenzo-card-resting-footer,
+  .fenzo-card-reveal,
+  .fenzo-card-watch-btn,
+  .fenzo-card-watch-btn::after,
+  .fenzo-card-watchlist-btn {
+    transition: none !important;
+    animation: none !important;
+    transition-delay: 0ms !important;
+  }
+
+  .fenzo-card-light-sweep {
+    display: none;
+  }
+}

@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Pause, Play, Volume2 } from 'lucide-react';
+import { Film, Pause, Play, RotateCcw, Volume2 } from 'lucide-react';
+import { useReducedMotion } from 'motion/react';
 import { FenzoClip, Language } from '../types/streaming';
 import { UI_COPY } from '../i18n/translations';
 
@@ -9,9 +10,14 @@ interface VerticalVideoPlayerProps {
   isActive: boolean;
   isNearActive: boolean;
   isMuted: boolean;
+  parallaxX?: number;
+  parallaxY?: number;
   onUnmuteHintClick: () => void;
   onProgressUpdate: (currentTime: number, duration: number, bufferedPct: number) => void;
   seekToSignal: { seq: number; seconds: number } | null;
+  togglePlaySignal?: number;
+  onPlaybackStateChange?: (isPaused: boolean) => void;
+  onHasVideoStreamChange?: (hasVideoStream: boolean) => void;
 }
 
 export const VerticalVideoPlayer: React.FC<VerticalVideoPlayerProps> = ({
@@ -20,59 +26,99 @@ export const VerticalVideoPlayer: React.FC<VerticalVideoPlayerProps> = ({
   isActive,
   isNearActive,
   isMuted,
+  parallaxX = 0,
+  parallaxY = 0,
   onUnmuteHintClick,
   onProgressUpdate,
   seekToSignal,
+  togglePlaySignal = 0,
+  onPlaybackStateChange,
+  onHasVideoStreamChange,
 }) => {
   const copy = UI_COPY[language].clips;
+  const prefersReducedMotion = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const posterImgRef = useRef<HTMLImageElement | null>(null);
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const gainNodeRef = useRef<GainNode | null>(null);
+  const tapTimerRef = useRef<number | null>(null);
+  const prevToggleSignalRef = useRef(togglePlaySignal);
 
   const [isPausedByUser, setIsPausedByUser] = useState(false);
+  const [isTabHidden, setIsTabHidden] = useState(
+    typeof document !== 'undefined' ? document.hidden : false
+  );
   const [isBuffering, setIsBuffering] = useState(false);
+  const [posterLoaded, setPosterLoaded] = useState(false);
+  const [posterError, setPosterError] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+  const [videoError, setVideoError] = useState(false);
+  const [retrySeq, setRetrySeq] = useState(0);
   const [autoplayMutedFallback, setAutoplayMutedFallback] = useState(false);
   const [tapFeedback, setTapFeedback] = useState<'play' | 'pause' | null>(null);
-  const [useDemoCanvas, setUseDemoCanvas] = useState<boolean>(
-    clip.isDemoContent || !clip.videoUrl
+
+  const hasConfiguredVideo = Boolean(
+    clip.videoUrl && clip.videoUrl.trim().length > 0 && !clip.isDemoContent
   );
+  const hasVideoStream = hasConfiguredVideo && !videoError;
+  const shouldPlay = hasVideoStream && isActive && !isPausedByUser && !isTabHidden;
 
-  const demoTimeRef = useRef(0);
-  const tapTimerRef = useRef<number | null>(null);
+  useEffect(() => {
+    onHasVideoStreamChange?.(hasVideoStream);
+  }, [hasVideoStream, onHasVideoStreamChange]);
 
-  const shouldPlay = isActive && !isPausedByUser;
+  useEffect(() => {
+    onPlaybackStateChange?.(!shouldPlay);
+  }, [shouldPlay, onPlaybackStateChange]);
 
-  // Reset user pause whenever clip leaves active slot so next entry auto-plays cleanly
+  // Pause active playback if browser tab loses visibility
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      setIsTabHidden(document.hidden);
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+  }, []);
+
+  // Reset user pause whenever clip leaves active slot
   useEffect(() => {
     if (!isActive) {
       setIsPausedByUser(false);
       setAutoplayMutedFallback(false);
-      demoTimeRef.current = 0;
       onProgressUpdate(0, clip.durationSeconds, 100);
     }
   }, [isActive, clip.durationSeconds, onProgressUpdate]);
 
-  // Keep demo mode synced with clip configuration
+  // Reset media loading states when clip source changes
   useEffect(() => {
-    setUseDemoCanvas(clip.isDemoContent || !clip.videoUrl);
-  }, [clip.isDemoContent, clip.videoUrl]);
+    setPosterLoaded(false);
+    setPosterError(false);
+    setVideoReady(false);
+    setVideoError(false);
+    setIsBuffering(false);
+  }, [clip.id, clip.isDemoContent, clip.videoUrl]);
 
-  // Handle manual seek from VideoProgress
+  // External Spacebar / button play-pause signal (only applies when video stream exists)
   useEffect(() => {
-    if (!seekToSignal) return;
-    if (!useDemoCanvas && videoRef.current) {
-      videoRef.current.currentTime = seekToSignal.seconds;
-    } else {
-      demoTimeRef.current = Math.min(clip.durationSeconds, Math.max(0, seekToSignal.seconds));
-      onProgressUpdate(demoTimeRef.current, clip.durationSeconds, 100);
-    }
-  }, [seekToSignal, useDemoCanvas, clip.durationSeconds, onProgressUpdate]);
+    if (togglePlaySignal === prevToggleSignalRef.current) return;
+    prevToggleSignalRef.current = togglePlaySignal;
+    if (!isActive || !hasVideoStream) return;
+
+    setIsPausedByUser((prev) => {
+      const next = !prev;
+      setTapFeedback(next ? 'pause' : 'play');
+      if (tapTimerRef.current) window.clearTimeout(tapTimerRef.current);
+      tapTimerRef.current = window.setTimeout(() => setTapFeedback(null), 620);
+      return next;
+    });
+  }, [togglePlaySignal, isActive, hasVideoStream]);
+
+  // Handle manual seek from VideoProgress (real <video> only)
+  useEffect(() => {
+    if (!seekToSignal || !hasVideoStream || !videoRef.current) return;
+    videoRef.current.currentTime = seekToSignal.seconds;
+  }, [seekToSignal, hasVideoStream]);
 
   // Real HTML5 <video> lifecycle, autoplay policy handling & cleanup
   useEffect(() => {
-    if (useDemoCanvas) return;
+    if (!hasConfiguredVideo || videoError) return;
     const video = videoRef.current;
     if (!video) return;
 
@@ -80,10 +126,12 @@ export const VerticalVideoPlayer: React.FC<VerticalVideoPlayerProps> = ({
       video.pause();
       video.removeAttribute('src');
       video.load();
+      setVideoReady(false);
       return;
     }
 
-    if (video.getAttribute('src') !== clip.videoUrl) {
+    if (video.getAttribute('src') !== clip.videoUrl || retrySeq > 0) {
+      setVideoReady(false);
       video.src = clip.videoUrl;
       video.load();
     }
@@ -94,7 +142,6 @@ export const VerticalVideoPlayer: React.FC<VerticalVideoPlayerProps> = ({
       const playPromise = video.play();
       if (playPromise !== undefined) {
         playPromise.catch(() => {
-          // Respect browser autoplay restrictions: retry muted
           video.muted = true;
           setAutoplayMutedFallback(true);
           video.play().catch(() => {
@@ -105,7 +152,7 @@ export const VerticalVideoPlayer: React.FC<VerticalVideoPlayerProps> = ({
     } else {
       video.pause();
     }
-  }, [useDemoCanvas, isNearActive, shouldPlay, isMuted, clip.videoUrl]);
+  }, [hasConfiguredVideo, videoError, isNearActive, shouldPlay, isMuted, clip.videoUrl, retrySeq]);
 
   // Cleanup real video on unmount
   useEffect(() => {
@@ -122,213 +169,102 @@ export const VerticalVideoPlayer: React.FC<VerticalVideoPlayerProps> = ({
     };
   }, []);
 
-  // Load high-resolution poster still for demo reel projection & instant poster fallback
-  useEffect(() => {
-    if (!isNearActive) {
-      posterImgRef.current = null;
-      return;
-    }
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.src = clip.posterImage;
-    img.onload = () => {
-      posterImgRef.current = img;
-    };
-  }, [clip.posterImage, isNearActive]);
-
-  // Subtle ambient Web Audio synth when unmuted on active demo clip (strictly single-instance & cleaned up)
-  useEffect(() => {
-    if (!useDemoCanvas || !shouldPlay || isMuted) {
-      if (gainNodeRef.current && audioCtxRef.current) {
-        try {
-          gainNodeRef.current.gain.setTargetAtTime(0, audioCtxRef.current.currentTime, 0.08);
-        } catch {
-          // Ignore closed audio context
-        }
-      }
-      return;
-    }
-
-    let cancelled = false;
-    try {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      if (!AudioCtx) return;
-
-      if (!audioCtxRef.current) {
-        const ctx = new AudioCtx();
-        const osc1 = ctx.createOscillator();
-        const osc2 = ctx.createOscillator();
-        const filter = ctx.createBiquadFilter();
-        const gain = ctx.createGain();
-
-        osc1.type = 'sine';
-        osc1.frequency.value = 110;
-        osc2.type = 'triangle';
-        osc2.frequency.value = 164.81;
-
-        filter.type = 'lowpass';
-        filter.frequency.value = 320;
-        gain.gain.value = 0;
-
-        osc1.connect(filter);
-        osc2.connect(filter);
-        filter.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc1.start();
-        osc2.start();
-        audioCtxRef.current = ctx;
-        gainNodeRef.current = gain;
-      }
-
-      const ctx = audioCtxRef.current;
-      const gain = gainNodeRef.current;
-      if (!cancelled && ctx && gain) {
-        if (ctx.state === 'suspended') {
-          ctx.resume().catch(() => {});
-        }
-        gain.gain.setTargetAtTime(0.035, ctx.currentTime, 0.25);
-      }
-    } catch {
-      // Ignore Web Audio restriction errors
-    }
-
-    return () => {
-      cancelled = true;
-      if (gainNodeRef.current && audioCtxRef.current) {
-        try {
-          gainNodeRef.current.gain.setTargetAtTime(0, audioCtxRef.current.currentTime, 0.08);
-        } catch {
-          // Ignore
-        }
-      }
-    };
-  }, [useDemoCanvas, shouldPlay, isMuted]);
-
-  useEffect(() => {
-    return () => {
-      if (audioCtxRef.current) {
-        audioCtxRef.current.close().catch(() => {});
-        audioCtxRef.current = null;
-        gainNodeRef.current = null;
-      }
-    };
-  }, []);
-
-  // 60fps Cinema Demo Reel Renderer (active only while visible & mounted)
-  useEffect(() => {
-    if (!useDemoCanvas || !isNearActive) return;
-
-    let rafId = 0;
-    let lastTs = performance.now();
-
-    const drawFrame = (now: number) => {
-      const dt = Math.min(0.1, (now - lastTs) / 1000);
-      lastTs = now;
-
-      if (shouldPlay) {
-        demoTimeRef.current += dt;
-        if (demoTimeRef.current >= clip.durationSeconds) {
-          demoTimeRef.current = 0;
-        }
-        onProgressUpdate(demoTimeRef.current, clip.durationSeconds, 100);
-      }
-
-      const canvas = canvasRef.current;
-      if (canvas) {
-        const ctx = canvas.getContext('2d');
-        if (ctx) {
-          const w = canvas.width;
-          const h = canvas.height;
-          const t = demoTimeRef.current;
-
-          ctx.fillStyle = '#050B16';
-          ctx.fillRect(0, 0, w, h);
-
-          if (posterImgRef.current) {
-            const img = posterImgRef.current;
-            const progressNorm = t / Math.max(1, clip.durationSeconds);
-            const scale = 1.04 + Math.sin(progressNorm * Math.PI * 2) * 0.04;
-            const imgAspect = img.width / img.height;
-            const canvasAspect = w / h;
-
-            let drawW = w * scale;
-            let drawH = h * scale;
-            if (imgAspect > canvasAspect) {
-              drawH = h * scale;
-              drawW = drawH * imgAspect;
-            } else {
-              drawW = w * scale;
-              drawH = drawW / imgAspect;
-            }
-
-            const driftX = Math.sin(t * 0.45) * 14;
-            const driftY = Math.cos(t * 0.35) * 10;
-            ctx.drawImage(img, (w - drawW) / 2 + driftX, (h - drawH) / 2 + driftY, drawW, drawH);
-          }
-
-          // Dynamic navy & subtle golden anamorphic flare sweep
-          const grad = ctx.createRadialGradient(
-            w * (0.5 + Math.sin(t * 0.65) * 0.25),
-            h * (0.34 + Math.cos(t * 0.4) * 0.08),
-            12,
-            w * 0.5,
-            h * 0.5,
-            h * 0.65
-          );
-          grad.addColorStop(0, 'rgba(255, 208, 0, 0.14)');
-          grad.addColorStop(0.45, 'rgba(18, 54, 106, 0.22)');
-          grad.addColorStop(1, 'rgba(5, 11, 22, 0.62)');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, w, h);
-        }
-      }
-
-      if (shouldPlay || demoTimeRef.current === 0) {
-        rafId = requestAnimationFrame(drawFrame);
-      }
-    };
-
-    rafId = requestAnimationFrame(drawFrame);
-    return () => cancelAnimationFrame(rafId);
-  }, [useDemoCanvas, isNearActive, shouldPlay, clip.durationSeconds, onProgressUpdate]);
-
   const handleToggleTap = useCallback(() => {
+    if (!hasVideoStream) return;
     setIsPausedByUser((prev) => {
       const next = !prev;
       setTapFeedback(next ? 'pause' : 'play');
       if (tapTimerRef.current) window.clearTimeout(tapTimerRef.current);
-      tapTimerRef.current = window.setTimeout(() => setTapFeedback(null), 650);
+      tapTimerRef.current = window.setTimeout(() => setTapFeedback(null), 620);
       return next;
     });
-  }, []);
+  }, [hasVideoStream]);
+
+  const handleRetryVideo = useCallback(
+    (e: React.MouseEvent) => {
+      e.stopPropagation();
+      if (!clip.videoUrl) return;
+      setVideoError(false);
+      setIsBuffering(true);
+      setRetrySeq((prev) => prev + 1);
+    },
+    [clip.videoUrl]
+  );
+
+  const showSkeletonOverlay =
+    isNearActive &&
+    ((!posterLoaded && !posterError) || (hasVideoStream && !videoReady && !videoError));
+
+  const parallaxStyle: React.CSSProperties | undefined = prefersReducedMotion
+    ? undefined
+    : {
+        transform: `translate3d(${parallaxX}px, ${parallaxY}px, 0) scale(${isActive ? 1.04 : 1.01})`,
+        transition: 'transform 380ms cubic-bezier(0.16, 1, 0.3, 1)',
+      };
 
   return (
     <div
+      role={hasVideoStream ? 'button' : undefined}
+      tabIndex={hasVideoStream && isActive ? 0 : -1}
+      aria-label={hasVideoStream ? (shouldPlay ? copy.pauseVideo : copy.playVideo) : undefined}
       onClick={handleToggleTap}
-      className="relative h-full w-full overflow-hidden bg-[#050B16] cursor-pointer select-none"
+      onKeyDown={(e) => {
+        if (hasVideoStream && e.key === 'Enter') {
+          e.preventDefault();
+          handleToggleTap();
+        }
+      }}
+      className={`relative h-full w-full overflow-hidden bg-[#111416] select-none focus-visible:outline-none ${
+        hasVideoStream ? 'cursor-pointer' : 'cursor-default'
+      }`}
     >
-      {/* Static high-res poster underneath while video/canvas warms up */}
-      <img
-        src={clip.posterImage}
-        alt=""
-        aria-hidden="true"
-        loading={isNearActive ? 'eager' : 'lazy'}
-        referrerPolicy="no-referrer"
-        className="absolute inset-0 h-full w-full object-cover"
-      />
+      {/* High-Resolution Cinematic Poster */}
+      {!posterError ? (
+        <img
+          src={clip.posterImage}
+          alt={hasVideoStream ? '' : clip.title[language] || clip.title.en}
+          aria-hidden={hasVideoStream ? true : undefined}
+          loading={isNearActive ? 'eager' : 'lazy'}
+          referrerPolicy="no-referrer"
+          onLoad={() => setPosterLoaded(true)}
+          onError={() => setPosterError(true)}
+          style={parallaxStyle}
+          className="absolute inset-0 h-full w-full object-cover will-change-transform"
+        />
+      ) : (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-b from-[#181C1E] via-[#111416] to-[#0B0D0E] text-[#92999A]"
+        >
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-[#202426]">
+            <Film className="h-8 w-8 text-[#70E000]/80" />
+          </div>
+          <span className="text-xs font-medium text-[#92999A]">
+            {clip.title[language] || clip.title.en}
+          </span>
+        </div>
+      )}
 
-      {!useDemoCanvas ? (
+      {/* Real Video Stream (rendered ONLY when an authentic videoUrl exists) */}
+      {hasVideoStream && (
         <video
           ref={videoRef}
-          poster={clip.posterImage}
+          poster={posterError ? undefined : clip.posterImage}
           playsInline
           loop
           muted={isMuted}
           preload={isNearActive ? 'metadata' : 'none'}
+          onLoadStart={() => setIsBuffering(true)}
           onWaiting={() => setIsBuffering(true)}
-          onPlaying={() => setIsBuffering(false)}
-          onCanPlay={() => setIsBuffering(false)}
+          onPlaying={() => {
+            setIsBuffering(false);
+            setVideoReady(true);
+            setVideoError(false);
+          }}
+          onCanPlay={() => {
+            setIsBuffering(false);
+            setVideoReady(true);
+          }}
           onTimeUpdate={(e) => {
             const v = e.currentTarget;
             let bufferedPct = 100;
@@ -339,34 +275,67 @@ export const VerticalVideoPlayer: React.FC<VerticalVideoPlayerProps> = ({
           }}
           onError={() => {
             setIsBuffering(false);
-            setUseDemoCanvas(true);
+            setVideoError(true);
           }}
           className="relative z-[1] h-full w-full object-cover"
         />
-      ) : (
-        <canvas
-          ref={canvasRef}
-          width={540}
-          height={960}
-          className="relative z-[1] h-full w-full object-cover"
-        />
       )}
 
-      {/* Subtle top and bottom contrast scrims for legibility */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-[#050B16]/55 via-transparent via-45% to-[#050B16]/95"
-      />
-
-      {/* Buffering indicator (non-circular horizontal pulse) */}
-      {isBuffering && shouldPlay && (
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[3px] overflow-hidden bg-[#081A38]">
-          <div className="fenzo-splash-loader-beam h-full w-1/2 bg-gradient-to-r from-transparent via-[#FFD000] to-[#FFEB38]" />
+      {/* Cinematic Skeleton Placeholder while poster/video initializes */}
+      {showSkeletonOverlay && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[3] flex flex-col justify-between bg-[#0B0D0E]/92 p-5"
+        >
+          <div className="pt-4 flex items-center gap-2">
+            <div className="fenzo-discover-skeleton h-4 w-24 rounded-md" />
+            <span className="text-[11px] font-medium text-[#92999A]">{copy.loadingClip}</span>
+          </div>
+          <div className="fenzo-discover-skeleton flex-1 my-5 w-full rounded-2xl" />
+          <div className="space-y-2.5 pb-16 md:pb-4">
+            <div className="fenzo-discover-skeleton h-5 w-3/5 rounded-md" />
+            <div className="fenzo-discover-skeleton h-3.5 w-4/5 rounded-md" />
+            <div className="fenzo-discover-skeleton h-3.5 w-2/5 rounded-md" />
+          </div>
         </div>
       )}
 
-      {/* Tap-to-unmute prompt if browser blocked unmuted autoplay */}
-      {autoplayMutedFallback && isMuted && isActive && (
+      {/* Upper Gradient Zone — keeps top editorial line legible without blocking center */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-32 bg-gradient-to-b from-[#0B0D0E]/82 via-[#0B0D0E]/34 to-transparent"
+      />
+
+      {/* Buffering indicator for real video streams */}
+      {hasVideoStream && isBuffering && shouldPlay && (
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[3px] overflow-hidden bg-[#181C1E]">
+          <div className="fenzo-splash-loader-beam h-full w-1/2 bg-gradient-to-r from-transparent via-[#92999A] to-[#70E000]" />
+        </div>
+      )}
+
+      {/* Video Stream Error Banner with Retry */}
+      {videoError && hasConfiguredVideo && isActive && (
+        <div
+          role="status"
+          onClick={(e) => e.stopPropagation()}
+          className="absolute top-14 start-4 end-4 z-20 flex items-center justify-between gap-2 rounded-xl bg-[#181C1E]/92 px-3.5 py-2.5 text-xs text-[#F5F7F5] border border-white/10 backdrop-blur-md"
+        >
+          <span className="truncate text-[#92999A]">{copy.videoError}</span>
+          {clip.videoUrl && (
+            <button
+              type="button"
+              onClick={handleRetryVideo}
+              className="inline-flex items-center gap-1 shrink-0 font-semibold text-[#70E000] hover:underline cursor-pointer"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              <span>{copy.retryVideo}</span>
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* Tap-to-unmute prompt if browser blocked unmuted autoplay on real video */}
+      {hasVideoStream && autoplayMutedFallback && isMuted && isActive && (
         <button
           type="button"
           onClick={(e) => {
@@ -374,20 +343,20 @@ export const VerticalVideoPlayer: React.FC<VerticalVideoPlayerProps> = ({
             setAutoplayMutedFallback(false);
             onUnmuteHintClick();
           }}
-          className="absolute top-4 start-4 z-20 inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full bg-[#050B16]/82 text-xs font-semibold text-[#FFD000] ring-1 ring-[#FFD000]/60 backdrop-blur-md cursor-pointer"
+          className="fenzo-discover-glass absolute top-14 start-4 z-20 inline-flex min-h-[38px] items-center gap-2 rounded-xl px-3.5 py-1.5 text-xs font-semibold text-[#F5F7F5] hover:border-[#70E000]/55 cursor-pointer"
         >
-          <Volume2 className="h-3.5 w-3.5" />
+          <Volume2 className="h-3.5 w-3.5 text-[#70E000]" />
           <span>{copy.tapForSound}</span>
         </button>
       )}
 
-      {/* Paused Center Indicator or Brief Tap Feedback */}
-      {(isPausedByUser || tapFeedback) && (
+      {/* Paused / Play Tap Feedback (real video stream only) */}
+      {hasVideoStream && (isPausedByUser || tapFeedback) && (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center"
         >
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#050B16]/72 text-[#FFD000] ring-1 ring-[#FFD000]/55 backdrop-blur-md shadow-[0_12px_32px_rgba(5,11,22,0.85)] transition-transform duration-200">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#0B0D0E]/82 text-[#70E000] ring-1 ring-[#70E000]/45 backdrop-blur-md shadow-[0_14px_34px_rgba(0,0,0,0.85)] transition-transform duration-200">
             {isPausedByUser || tapFeedback === 'pause' ? (
               <Pause className="h-7 w-7 fill-current" />
             ) : (

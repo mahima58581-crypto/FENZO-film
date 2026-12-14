@@ -1,0 +1,173 @@
+/* ==========================================================================
+   FENZO — CINEMATIC SOUND EXPERIENCE (SOUNDTRACKS)
+   Palette:
+     Primary Green: #70E000
+     Background: #0B0D0E
+     Secondary Background: #111416
+     Surface: #181C1E
+     Elevated Surface: #202426
+     Primary Text: #F5F7F5
+     Secondary Text: #92999A
+   ========================================================================== */
+
+@keyframes fenzo-st-wave-idle {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(0.62);
+    opacity: 0.8;
+  }
+}
+
+@keyframes fenzo-st-wave-live {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+    opacity: 0.72;
+  }
+  25% {
+    transform: scaleY(0.95);
+    opacity: 1;
+  }
+  55% {
+    transform: scaleY(0.45);
+    opacity: 0.85;
+  }
+  80% {
+    transform: scaleY(0.88);
+    opacity: 0.96;
+  }
+}
+
+@keyframes fenzo-st-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes fenzo-st-ambient-pulse {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.82;
+    transform: scale(1.05);
+  }
+}
+
+.fenzo-st-canvas {
+  background-color: #0b0d0e;
+  color: #f5f7f5;
+  background-image:
+    radial-gradient(ellipse 72% 45% at 22% -5%, rgba(112, 224, 0, 0.08), transparent 62%),
+    radial-gradient(ellipse 56% 42% at 88% 8%, rgba(245, 247, 245, 0.03), transparent 65%);
+}
+
+/* Fine acoustic grain texture overlay */
+.fenzo-st-texture {
+  background-image:
+    linear-gradient(to right, rgba(245, 247, 245, 0.024) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 247, 245, 0.024) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.fenzo-st-surface {
+  background: linear-gradient(
+    165deg,
+    rgba(32, 36, 38, 0.88) 0%,
+    rgba(24, 28, 30, 0.94) 48%,
+    rgba(17, 20, 22, 0.98) 100%
+  );
+  border: 1px solid rgba(245, 247, 245, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 247, 245, 0.08),
+    0 24px 60px -24px rgba(0, 0, 0, 0.92);
+}
+
+.fenzo-st-surface-emerald {
+  background:
+    radial-gradient(circle at 18% 0%, rgba(112, 224, 0, 0.09), transparent 54%),
+    linear-gradient(166deg, rgba(32, 36, 38, 0.92) 0%, rgba(24, 28, 30, 0.95) 50%, rgba(17, 20, 22, 0.99) 100%);
+  border: 1px solid rgba(112, 224, 0, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(112, 224, 0, 0.16),
+    0 28px 68px -24px rgba(0, 0, 0, 0.95);
+}
+
+.fenzo-st-input {
+  background: rgba(11, 13, 14, 0.86);
+  border: 1px solid rgba(245, 247, 245, 0.12);
+  color: #f5f7f5;
+  transition:
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms ease;
+}
+
+.fenzo-st-input::placeholder {
+  color: rgba(146, 153, 154, 0.72);
+}
+
+.fenzo-st-input:hover {
+  border-color: rgba(245, 247, 245, 0.24);
+}
+
+.fenzo-st-input:focus {
+  outline: none;
+  background: rgba(17, 20, 22, 0.98);
+  border-color: rgba(112, 224, 0, 0.72);
+  box-shadow: 0 0 0 3px rgba(112, 224, 0, 0.12);
+}
+
+.fenzo-st-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(24, 28, 30, 0.85) 25%,
+    rgba(32, 36, 38, 0.98) 50%,
+    rgba(24, 28, 30, 0.85) 75%
+  );
+  background-size: 200% 100%;
+  animation: fenzo-st-shimmer 1.5s ease-in-out infinite;
+}
+
+.fenzo-st-wave-bar-idle {
+  transform-origin: bottom center;
+  animation: fenzo-st-wave-idle 3.2s ease-in-out infinite;
+}
+
+.fenzo-st-wave-bar-live {
+  transform-origin: bottom center;
+  animation: fenzo-st-wave-live 1.05s ease-in-out infinite;
+}
+
+.fenzo-st-ambient-orb {
+  animation: fenzo-st-ambient-pulse 9s ease-in-out infinite;
+}
+
+.fenzo-st-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 247, 245, 0.12) 22%,
+    rgba(112, 224, 0, 0.55) 50%,
+    rgba(245, 247, 245, 0.12) 78%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fenzo-st-wave-bar-idle,
+  .fenzo-st-wave-bar-live,
+  .fenzo-st-shimmer,
+  .fenzo-st-ambient-orb {
+    animation: none !important;
+  }
+}

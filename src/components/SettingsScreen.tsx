@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, RotateCcw, Trash2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CalendarDays, Check, RotateCcw, Trash2 } from 'lucide-react';
 import {
   AudioLang,
   isRtlLanguage,
@@ -10,20 +10,34 @@ import {
   VideoQuality,
 } from '../types/streaming';
 import { UI_COPY } from '../i18n/translations';
+import { ThemeSwitcher } from '../features/theme/components/ThemeSwitcher';
+import { ResolvedTheme, ThemePreference } from '../features/theme/models/themeModel';
+import { RatingSystemId } from '../features/content-rating/models/contentRatingModel';
+import { MagneticButton } from './ui/MagneticButton';
 
 interface SettingsScreenProps {
   preferences: UserPreferences;
+  themePreference: ThemePreference;
+  resolvedTheme: ResolvedTheme;
+  ratingSystem: RatingSystemId;
+  onChangeThemePreference: (pref: ThemePreference) => void;
+  onChangeRatingSystem: (sys: RatingSystemId) => void;
   onUpdatePreferences: (patch: Partial<UserPreferences>) => void;
   onReplaySplash: () => void;
   onClearHistory: () => void;
+  onOpenReleaseCalendar?: () => void;
   onBack: () => void;
 }
 
 export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   preferences,
+  themePreference,
+  resolvedTheme,
+  onChangeThemePreference,
   onUpdatePreferences,
   onReplaySplash,
   onClearHistory,
+  onOpenReleaseCalendar,
   onBack,
 }) => {
   const language: Language = preferences.language;
@@ -31,6 +45,35 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   const playerCopy = UI_COPY[language].player;
   const isRtl = isRtlLanguage(language);
   const [clearedFeedback, setClearedFeedback] = useState(false);
+
+  const appearanceTitle =
+    language === 'ar'
+      ? 'المظهر'
+      : language === 'fa'
+      ? 'ظاهر برنامه'
+      : 'Appearance';
+  const themeLabel =
+    language === 'ar' ? 'سمة الواجهة' : language === 'fa' ? 'تم و ظاهر' : 'Interface Theme';
+  const themeDesc =
+    language === 'ar'
+      ? 'اختر بين المظهر الداكن أو الفاتح أو مظهر النظام.'
+      : language === 'fa'
+      ? 'بین حالت سیستم، روشن یا تیره انتخاب کنید.'
+      : 'Choose between System, Light, or Dark theme.';
+  const releaseCalendarTitle =
+    language === 'ar'
+      ? 'تقويم الإصدارات'
+      : language === 'fa'
+      ? 'تقویم پخش و اکران'
+      : 'Release Calendar';
+  const releaseCalendarDesc =
+    language === 'ar'
+      ? 'تصفح مواعيد الحلقات القادمة والأفلام الجديدة وجدول التذكيرات.'
+      : language === 'fa'
+      ? 'مشاهده زمان پخش قسمت‌های جدید سریال‌ها، اکران فیلم‌ها و یادآورهای انتشار.'
+      : 'Browse upcoming movie premieres, series episode schedules, and release reminders.';
+  const openCalendarLabel =
+    language === 'ar' ? 'فتح التقويم' : language === 'fa' ? 'مشاهده تقویم' : 'Open Calendar';
 
   const handleClear = () => {
     onClearHistory();
@@ -49,13 +92,15 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       aria-checked={checked}
       aria-label={label}
       onClick={() => onChange(!checked)}
-      className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD000] ${
-        checked ? 'bg-[#FFD000]' : 'bg-[#081A38] ring-1 ring-[#12366A]'
+      className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-[5px] border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9D9FA8] ${
+        checked
+          ? 'bg-[#191A1F] border-[#70E000] shadow-[0_0_14px_-4px_rgba(112,224,0,0.45)]'
+          : 'bg-[#191A1F]/12 dark:bg-[#101114] border-[#9D9FA8]/35'
       }`}
     >
       <span
-        className={`inline-block h-5 w-5 transform rounded-full transition-transform duration-200 ${
-          checked ? 'bg-[#081A38]' : 'bg-[#F8FAFC]'
+        className={`inline-block h-5 w-5 transform rounded-[3px] transition-transform duration-200 ${
+          checked ? 'bg-[#70E000]' : 'bg-[#9D9FA8]'
         } ${
           checked
             ? isRtl
@@ -71,93 +116,137 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
   return (
     <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-10 pt-8 pb-28 md:pb-16">
-      <button
+      <MagneticButton
         type="button"
+        variant="custom"
+        magneticStrength="subtle"
         onClick={onBack}
-        className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-[#0A1020] hover:bg-[#FFD000] text-sm font-medium text-[#F8FAFC] hover:text-[#081A38] ring-1 ring-[#12366A] hover:ring-[#FFEB38] transition-colors cursor-pointer"
+        className="fenzo-btn fenzo-btn-secondary min-h-[44px] px-4 py-2 text-sm"
       >
         {isRtl ? <ArrowRight className="h-4 w-4" /> : <ArrowLeft className="h-4 w-4" />}
         <span>{UI_COPY[language].details.back}</span>
-      </button>
+      </MagneticButton>
 
-      <div className="mt-6 border-b border-[#12366A] pb-6">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F8FAFC]">{copy.title}</h1>
-        <p className="mt-1.5 text-sm text-[#A9B6CA]">{copy.subtitle}</p>
+      <div className="mt-6 border-b border-[#9D9FA8]/25 dark:border-[#9D9FA8]/20 pb-6">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#101114] dark:text-[#F5F5F7]">{copy.title}</h1>
       </div>
 
-      <div className="mt-8 space-y-8">
-        <section className="rounded-3xl bg-[#0A1020] p-5 sm:p-6 ring-1 ring-[#12366A] space-y-4">
-          <h2 className="text-base font-semibold text-[#FFD000]">{copy.languageSection}</h2>
+      <div className="mt-8 space-y-6">
+        <section className="fenzo-surface rounded-3xl p-5 sm:p-6 space-y-5">
+          <div className="flex items-center gap-2.5">
+            <span className="h-5 w-1 rounded-full bg-[#3E414A] dark:bg-[#70E000]" aria-hidden="true" />
+            <h2 className="text-base font-bold text-[#3E414A] dark:text-[#70E000]">{appearanceTitle}</h2>
+          </div>
+
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <p className="text-sm font-medium text-[#F8FAFC]">{copy.interfaceLanguage}</p>
-              <p className="mt-0.5 text-xs text-[#A9B6CA]">{copy.interfaceLanguageDesc}</p>
+              <p className="text-sm font-semibold text-[#101114] dark:text-[#F5F5F7]">{themeLabel}</p>
+              <p className="mt-0.5 text-xs text-[#9D9FA8]">{themeDesc}</p>
             </div>
-            <div className="inline-flex flex-wrap items-center rounded-xl bg-[#081A38] p-1 ring-1 ring-[#12366A] self-start sm:self-auto">
-              <button
+            <ThemeSwitcher
+              language={language}
+              preference={themePreference}
+              resolvedTheme={resolvedTheme}
+              variant="segmented"
+              onChangePreference={onChangeThemePreference}
+            />
+          </div>
+        </section>
+
+        <section className="fenzo-surface rounded-3xl p-5 sm:p-6 space-y-4">
+          <div className="flex items-center gap-2.5">
+            <span className="h-5 w-1 rounded-full bg-[#3E414A] dark:bg-[#70E000]" aria-hidden="true" />
+            <h2 className="text-base font-bold text-[#3E414A] dark:text-[#70E000]">{copy.languageSection}</h2>
+          </div>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p className="text-sm font-semibold text-[#101114] dark:text-[#F5F5F7]">{copy.interfaceLanguage}</p>
+              <p className="mt-0.5 text-xs text-[#9D9FA8]">{copy.interfaceLanguageDesc}</p>
+            </div>
+            <div className="inline-flex flex-wrap items-center gap-1 rounded-[6px] bg-[#191A1F]/8 dark:bg-[#101114] p-1 border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25 self-start sm:self-auto">
+              <MagneticButton
                 type="button"
+                variant="custom"
+                magneticStrength="subtle"
+                maxOffset={3}
+                aria-pressed={preferences.language === 'en'}
                 onClick={() => onUpdatePreferences({ language: 'en' })}
-                className={`min-h-[40px] px-3.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                className={`fenzo-btn fenzo-btn-chip min-h-[40px] px-3.5 text-xs ${
                   preferences.language === 'en'
-                    ? 'bg-[#FFD000] text-[#081A38]'
-                    : 'text-[#A9B6CA] hover:text-[#F8FAFC]'
+                    ? 'is-active'
+                    : 'border-transparent bg-transparent'
                 }`}
               >
                 English (LTR)
-              </button>
-              <button
+              </MagneticButton>
+              <MagneticButton
                 type="button"
+                variant="custom"
+                magneticStrength="subtle"
+                maxOffset={3}
+                aria-pressed={preferences.language === 'ar'}
                 onClick={() => onUpdatePreferences({ language: 'ar' })}
-                className={`min-h-[40px] px-3.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                className={`fenzo-btn fenzo-btn-chip min-h-[40px] px-3.5 text-xs ${
                   preferences.language === 'ar'
-                    ? 'bg-[#FFD000] text-[#081A38]'
-                    : 'text-[#A9B6CA] hover:text-[#F8FAFC]'
+                    ? 'is-active'
+                    : 'border-transparent bg-transparent'
                 }`}
               >
                 العربية (RTL)
-              </button>
-              <button
+              </MagneticButton>
+              <MagneticButton
                 type="button"
+                variant="custom"
+                magneticStrength="subtle"
+                maxOffset={3}
+                aria-pressed={preferences.language === 'fa'}
                 onClick={() => onUpdatePreferences({ language: 'fa' })}
-                className={`min-h-[40px] px-3.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                className={`fenzo-btn fenzo-btn-chip min-h-[40px] px-3.5 text-xs ${
                   preferences.language === 'fa'
-                    ? 'bg-[#FFD000] text-[#081A38]'
-                    : 'text-[#A9B6CA] hover:text-[#F8FAFC]'
+                    ? 'is-active'
+                    : 'border-transparent bg-transparent'
                 }`}
               >
                 فارسی (RTL)
-              </button>
+              </MagneticButton>
             </div>
           </div>
         </section>
 
-        <section className="rounded-3xl bg-[#0A1020] p-5 sm:p-6 ring-1 ring-[#12366A] space-y-5">
-          <h2 className="text-base font-semibold text-[#FFD000]">{copy.playbackSection}</h2>
+        <section className="fenzo-surface rounded-3xl p-5 sm:p-6 space-y-5">
+          <div className="flex items-center gap-2.5">
+            <span className="h-5 w-1 rounded-full bg-[#3E414A] dark:bg-[#70E000]" aria-hidden="true" />
+            <h2 className="text-base font-bold text-[#3E414A] dark:text-[#70E000]">{copy.playbackSection}</h2>
+          </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p className="text-sm font-medium text-[#F8FAFC]">{copy.defaultQuality}</p>
-            <div className="inline-flex rounded-xl bg-[#081A38] p-1 ring-1 ring-[#12366A] self-start sm:self-auto">
+            <p className="text-sm font-medium text-[#101114] dark:text-[#F5F5F7]">{copy.defaultQuality}</p>
+            <div className="inline-flex gap-1 rounded-[6px] bg-[#191A1F]/8 dark:bg-[#101114] p-1 border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25 self-start sm:self-auto">
               {(['4K UHD', '1080p HD', '720p'] as VideoQuality[]).map((q) => (
-                <button
+                <MagneticButton
                   key={q}
                   type="button"
+                  variant="custom"
+                  magneticStrength="subtle"
+                  maxOffset={3}
+                  aria-pressed={preferences.defaultQuality === q}
                   onClick={() => onUpdatePreferences({ defaultQuality: q })}
-                  className={`min-h-[38px] px-3.5 rounded-lg text-xs font-semibold font-mono-tabular transition-colors cursor-pointer ${
+                  className={`fenzo-btn fenzo-btn-chip min-h-[38px] px-3.5 text-xs font-mono-tabular ${
                     preferences.defaultQuality === q
-                      ? 'bg-[#FFD000] text-[#081A38]'
-                      : 'text-[#A9B6CA] hover:text-[#F8FAFC]'
+                      ? 'is-active'
+                      : 'border-transparent bg-transparent'
                   }`}
                 >
                   {q}
-                </button>
+                </MagneticButton>
               ))}
             </div>
           </div>
 
-          <div className="border-t border-[#12366A] pt-4 flex items-center justify-between gap-4">
+          <div className="border-t border-[#9D9FA8]/20 dark:border-[#9D9FA8]/20 pt-4 flex items-center justify-between gap-4">
             <div>
-              <p className="text-sm font-medium text-[#F8FAFC]">{copy.autoplayNext}</p>
-              <p className="mt-0.5 text-xs text-[#A9B6CA]">{copy.autoplayNextDesc}</p>
+              <p className="text-sm font-medium text-[#101114] dark:text-[#F5F5F7]">{copy.autoplayNext}</p>
+              <p className="mt-0.5 text-xs text-[#9D9FA8]">{copy.autoplayNextDesc}</p>
             </div>
             <ToggleSwitch
               checked={preferences.autoplayNext}
@@ -166,33 +255,40 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             />
           </div>
 
-          <div className="border-t border-[#12366A] pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p className="text-sm font-medium text-[#F8FAFC]">{copy.defaultSpeed}</p>
-            <div className="inline-flex rounded-xl bg-[#081A38] p-1 ring-1 ring-[#12366A] self-start sm:self-auto">
+          <div className="border-t border-[#9D9FA8]/20 dark:border-[#9D9FA8]/20 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="text-sm font-medium text-[#101114] dark:text-[#F5F5F7]">{copy.defaultSpeed}</p>
+            <div className="inline-flex gap-1 rounded-[6px] bg-[#191A1F]/8 dark:bg-[#101114] p-1 border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25 self-start sm:self-auto">
               {[1, 1.25, 1.5].map((spd) => (
-                <button
+                <MagneticButton
                   key={spd}
                   type="button"
+                  variant="custom"
+                  magneticStrength="subtle"
+                  maxOffset={3}
+                  aria-pressed={preferences.defaultSpeed === spd}
                   onClick={() => onUpdatePreferences({ defaultSpeed: spd })}
-                  className={`min-h-[38px] px-3.5 rounded-lg text-xs font-semibold font-mono-tabular transition-colors cursor-pointer ${
+                  className={`fenzo-btn fenzo-btn-chip min-h-[38px] px-3.5 text-xs font-mono-tabular ${
                     preferences.defaultSpeed === spd
-                      ? 'bg-[#FFD000] text-[#081A38]'
-                      : 'text-[#A9B6CA] hover:text-[#F8FAFC]'
+                      ? 'is-active'
+                      : 'border-transparent bg-transparent'
                   }`}
                 >
                   {spd}x
-                </button>
+                </MagneticButton>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="rounded-3xl bg-[#0A1020] p-5 sm:p-6 ring-1 ring-[#12366A] space-y-5">
-          <h2 className="text-base font-semibold text-[#FFD000]">{copy.subtitlesAudioSection}</h2>
+        <section className="fenzo-surface rounded-3xl p-5 sm:p-6 space-y-5">
+          <div className="flex items-center gap-2.5">
+            <span className="h-5 w-1 rounded-full bg-[#3E414A] dark:bg-[#70E000]" aria-hidden="true" />
+            <h2 className="text-base font-bold text-[#3E414A] dark:text-[#70E000]">{copy.subtitlesAudioSection}</h2>
+          </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p className="text-sm font-medium text-[#F8FAFC]">{copy.defaultSubtitles}</p>
-            <div className="inline-flex flex-wrap rounded-xl bg-[#081A38] p-1 ring-1 ring-[#12366A] self-start sm:self-auto">
+            <p className="text-sm font-medium text-[#101114] dark:text-[#F5F5F7]">{copy.defaultSubtitles}</p>
+            <div className="inline-flex flex-wrap gap-1 rounded-[6px] bg-[#191A1F]/8 dark:bg-[#101114] p-1 border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25 self-start sm:self-auto">
               {(
                 [
                   { id: 'off', label: playerCopy.off },
@@ -201,25 +297,29 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   { id: 'fr', label: playerCopy.french },
                 ] as { id: SubtitleLang; label: string }[]
               ).map((opt) => (
-                <button
+                <MagneticButton
                   key={opt.id}
                   type="button"
+                  variant="custom"
+                  magneticStrength="subtle"
+                  maxOffset={3}
+                  aria-pressed={preferences.subtitleLang === opt.id}
                   onClick={() => onUpdatePreferences({ subtitleLang: opt.id })}
-                  className={`min-h-[38px] px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`fenzo-btn fenzo-btn-chip min-h-[38px] px-3 text-xs ${
                     preferences.subtitleLang === opt.id
-                      ? 'bg-[#FFD000] text-[#081A38]'
-                      : 'text-[#A9B6CA] hover:text-[#F8FAFC]'
+                      ? 'is-active'
+                      : 'border-transparent bg-transparent'
                   }`}
                 >
                   {opt.label}
-                </button>
+                </MagneticButton>
               ))}
             </div>
           </div>
 
-          <div className="border-t border-[#12366A] pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p className="text-sm font-medium text-[#F8FAFC]">{copy.subtitleSize}</p>
-            <div className="inline-flex rounded-xl bg-[#081A38] p-1 ring-1 ring-[#12366A] self-start sm:self-auto">
+          <div className="border-t border-[#9D9FA8]/20 dark:border-[#9D9FA8]/20 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="text-sm font-medium text-[#101114] dark:text-[#F5F5F7]">{copy.subtitleSize}</p>
+            <div className="inline-flex gap-1 rounded-[6px] bg-[#191A1F]/8 dark:bg-[#101114] p-1 border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25 self-start sm:self-auto">
               {(
                 [
                   { id: 'small', label: copy.small },
@@ -227,25 +327,29 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   { id: 'large', label: copy.large },
                 ] as { id: SubtitleSize; label: string }[]
               ).map((sz) => (
-                <button
+                <MagneticButton
                   key={sz.id}
                   type="button"
+                  variant="custom"
+                  magneticStrength="subtle"
+                  maxOffset={3}
+                  aria-pressed={preferences.subtitleSize === sz.id}
                   onClick={() => onUpdatePreferences({ subtitleSize: sz.id })}
-                  className={`min-h-[38px] px-3.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`fenzo-btn fenzo-btn-chip min-h-[38px] px-3.5 text-xs ${
                     preferences.subtitleSize === sz.id
-                      ? 'bg-[#FFD000] text-[#081A38]'
-                      : 'text-[#A9B6CA] hover:text-[#F8FAFC]'
+                      ? 'is-active'
+                      : 'border-transparent bg-transparent'
                   }`}
                 >
                   {sz.label}
-                </button>
+                </MagneticButton>
               ))}
             </div>
           </div>
 
-          <div className="border-t border-[#12366A] pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p className="text-sm font-medium text-[#F8FAFC]">{copy.preferredAudio}</p>
-            <div className="inline-flex rounded-xl bg-[#081A38] p-1 ring-1 ring-[#12366A] self-start sm:self-auto">
+          <div className="border-t border-[#9D9FA8]/20 dark:border-[#9D9FA8]/20 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="text-sm font-medium text-[#101114] dark:text-[#F5F5F7]">{copy.preferredAudio}</p>
+            <div className="inline-flex gap-1 rounded-[6px] bg-[#191A1F]/8 dark:bg-[#101114] p-1 border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25 self-start sm:self-auto">
               {(
                 [
                   { id: 'en', label: playerCopy.english },
@@ -253,103 +357,117 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   { id: 'orig', label: playerCopy.original },
                 ] as { id: AudioLang; label: string }[]
               ).map((au) => (
-                <button
+                <MagneticButton
                   key={au.id}
                   type="button"
+                  variant="custom"
+                  magneticStrength="subtle"
+                  maxOffset={3}
+                  aria-pressed={preferences.audioLang === au.id}
                   onClick={() => onUpdatePreferences({ audioLang: au.id })}
-                  className={`min-h-[38px] px-3.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`fenzo-btn fenzo-btn-chip min-h-[38px] px-3.5 text-xs ${
                     preferences.audioLang === au.id
-                      ? 'bg-[#FFD000] text-[#081A38]'
-                      : 'text-[#A9B6CA] hover:text-[#F8FAFC]'
+                      ? 'is-active'
+                      : 'border-transparent bg-transparent'
                   }`}
                 >
                   {au.label}
-                </button>
+                </MagneticButton>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="rounded-3xl bg-[#0A1020] p-5 sm:p-6 ring-1 ring-[#12366A] space-y-5">
-          <h2 className="text-base font-semibold text-[#FFD000]">{copy.notificationsSection}</h2>
-
+        <section className="fenzo-surface rounded-3xl p-5 sm:p-6">
           <div className="flex items-center justify-between gap-4">
-            <div>
-              <p className="text-sm font-medium text-[#F8FAFC]">{copy.newReleases}</p>
-              <p className="mt-0.5 text-xs text-[#A9B6CA]">{copy.newReleasesDesc}</p>
+            <div className="flex items-center gap-2.5">
+              <span className="h-5 w-1 rounded-full bg-[#3E414A] dark:bg-[#70E000]" aria-hidden="true" />
+              <h2 className="text-base font-bold text-[#3E414A] dark:text-[#70E000]">{copy.notificationsSection}</h2>
             </div>
             <ToggleSwitch
-              checked={preferences.notifyNewReleases}
-              onChange={(val) => onUpdatePreferences({ notifyNewReleases: val })}
-              label={copy.newReleases}
-            />
-          </div>
-
-          <div className="border-t border-[#12366A] pt-4 flex items-center justify-between gap-4">
-            <div>
-              <p className="text-sm font-medium text-[#F8FAFC]">{copy.continueReminders}</p>
-              <p className="mt-0.5 text-xs text-[#A9B6CA]">{copy.continueRemindersDesc}</p>
-            </div>
-            <ToggleSwitch
-              checked={preferences.notifyContinueWatching}
-              onChange={(val) => onUpdatePreferences({ notifyContinueWatching: val })}
-              label={copy.continueReminders}
-            />
-          </div>
-
-          <div className="border-t border-[#12366A] pt-4 flex items-center justify-between gap-4">
-            <div>
-              <p className="text-sm font-medium text-[#F8FAFC]">{copy.recommendations}</p>
-              <p className="mt-0.5 text-xs text-[#A9B6CA]">{copy.recommendationsDesc}</p>
-            </div>
-            <ToggleSwitch
-              checked={preferences.notifyRecommendations}
-              onChange={(val) => onUpdatePreferences({ notifyRecommendations: val })}
-              label={copy.recommendations}
+              checked={preferences.notifyNewReleases && preferences.notifyContinueWatching && preferences.notifyRecommendations}
+              onChange={(val) =>
+                onUpdatePreferences({
+                  notifyNewReleases: val,
+                  notifyContinueWatching: val,
+                  notifyRecommendations: val,
+                })
+              }
+              label={copy.notificationsSection}
             />
           </div>
         </section>
 
-        <section className="rounded-3xl bg-[#0A1020] p-5 sm:p-6 ring-1 ring-[#12366A] space-y-5">
-          <h2 className="text-base font-semibold text-[#FFD000]">{copy.experienceSection}</h2>
-
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <p className="text-sm font-medium text-[#F8FAFC]">{copy.replaySplash}</p>
-              <p className="mt-0.5 text-xs text-[#A9B6CA]">{copy.replaySplashDesc}</p>
-            </div>
-            <button
-              type="button"
-              onClick={onReplaySplash}
-              className="inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-xl bg-[#12366A] hover:bg-[#FFD000] text-xs font-semibold text-[#F8FAFC] hover:text-[#081A38] ring-1 ring-[#FFD000]/30 transition-colors self-start sm:self-auto cursor-pointer"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span>{copy.replaySplash}</span>
-            </button>
+        <section className="fenzo-surface rounded-3xl p-5 sm:p-6 space-y-5">
+          <div className="flex items-center gap-2.5">
+            <span className="h-5 w-1 rounded-full bg-[#3E414A] dark:bg-[#70E000]" aria-hidden="true" />
+            <h2 className="text-base font-bold text-[#3E414A] dark:text-[#70E000]">{copy.experienceSection}</h2>
           </div>
 
-          <div className="border-t border-[#12366A] pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <p className="text-sm font-medium text-[#F8FAFC]">{copy.clearAllHistory}</p>
-              <p className="mt-0.5 text-xs text-[#A9B6CA]">{copy.clearAllHistoryDesc}</p>
+          {onOpenReleaseCalendar && (
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p className="text-sm font-semibold text-[#101114] dark:text-[#F5F5F7]">{releaseCalendarTitle}</p>
+                <p className="mt-0.5 text-xs text-[#9D9FA8]">{releaseCalendarDesc}</p>
+              </div>
+              <MagneticButton
+                type="button"
+                variant="custom"
+                magneticStrength="medium"
+                onClick={onOpenReleaseCalendar}
+                className="fenzo-btn fenzo-btn-secondary min-h-[42px] px-4 py-2 text-xs self-start sm:self-auto"
+              >
+                <CalendarDays className="h-3.5 w-3.5 text-[#3E414A] dark:text-[#70E000]" />
+                <span>{openCalendarLabel}</span>
+              </MagneticButton>
             </div>
-            <button
+          )}
+
+          <div
+            className={`${
+              onOpenReleaseCalendar ? 'border-t border-[#9D9FA8]/20 dark:border-[#9D9FA8]/20 pt-4 ' : ''
+            }flex flex-col sm:flex-row sm:items-center justify-between gap-4`}
+          >
+            <div>
+              <p className="text-sm font-semibold text-[#101114] dark:text-[#F5F5F7]">{copy.replaySplash}</p>
+              <p className="mt-0.5 text-xs text-[#9D9FA8]">{copy.replaySplashDesc}</p>
+            </div>
+            <MagneticButton
               type="button"
+              variant="custom"
+              magneticStrength="medium"
+              onClick={onReplaySplash}
+              className="fenzo-btn fenzo-btn-secondary min-h-[42px] px-4 py-2 text-xs self-start sm:self-auto"
+            >
+              <RotateCcw className="h-3.5 w-3.5 text-[#3E414A] dark:text-[#70E000]" />
+              <span>{copy.replaySplash}</span>
+            </MagneticButton>
+          </div>
+
+          <div className="border-t border-[#9D9FA8]/20 dark:border-[#9D9FA8]/20 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p className="text-sm font-semibold text-[#101114] dark:text-[#F5F5F7]">{copy.clearAllHistory}</p>
+              <p className="mt-0.5 text-xs text-[#9D9FA8]">{copy.clearAllHistoryDesc}</p>
+            </div>
+            <MagneticButton
+              type="button"
+              variant="custom"
+              magneticStrength="medium"
               onClick={handleClear}
-              className="inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-xl bg-[#12366A] hover:bg-[#FFD000] text-xs font-semibold text-[#F8FAFC] hover:text-[#081A38] ring-1 ring-[#FFD000]/30 transition-colors self-start sm:self-auto cursor-pointer"
+              className="fenzo-btn fenzo-btn-secondary min-h-[42px] px-4 py-2 text-xs self-start sm:self-auto"
             >
               {clearedFeedback ? (
                 <>
-                  <Check className="h-3.5 w-3.5" />
+                  <Check className="h-3.5 w-3.5 text-[#3E414A] dark:text-[#70E000]" />
                   <span>{copy.clearedToast}</span>
                 </>
               ) : (
                 <>
-                  <Trash2 className="h-3.5 w-3.5" />
+                  <Trash2 className="h-3.5 w-3.5 text-[#3E414A] dark:text-[#70E000]" />
                   <span>{copy.clearAllHistory}</span>
                 </>
               )}
-            </button>
+            </MagneticButton>
           </div>
         </section>
       </div>

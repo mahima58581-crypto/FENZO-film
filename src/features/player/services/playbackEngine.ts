@@ -1,18 +1,44 @@
-import { Episode, MediaItem } from '../../../types/streaming';
+import { Episode, MediaItem, OfflinePlaybackBundleRef } from '../../../types/streaming';
 import { resolvePlaybackManifest } from '../data/testVideo.js';
 import { PlaybackManifest, PlayerErrorState } from '../types';
 import { PlayerCopy } from '../data/playerCopy';
 
 /**
  * Resolves the active playback manifest for a session.
- * Future HLS (.m3u8) / DASH (.mpd) streaming engines plug in cleanly at this boundary.
+ * Supports online streams as well as verified offline IndexedDB Blob bundles.
  */
 export function createPlaybackManifest(
   media: MediaItem,
   episode?: Episode,
   isTrailer = false,
-  overrideSourceUrl?: string
+  overrideSourceUrl?: string,
+  offlineBundle?: OfflinePlaybackBundleRef
 ): PlaybackManifest {
+  if (offlineBundle) {
+    return {
+      mediaId: media.id,
+      episodeId: episode?.id,
+      engine: 'html5',
+      sourceUrl: offlineBundle.sourceObjectUrl,
+      mimeType: offlineBundle.mimeType,
+      posterUrl: offlineBundle.posterObjectUrl || episode?.thumbnail || media.backdrop,
+      isTestSource: offlineBundle.isPrototypeTestFile,
+      qualities: [
+        {
+          id: 'offline-saved',
+          label: offlineBundle.qualityLabel,
+          resolution: offlineBundle.resolution,
+          url: offlineBundle.sourceObjectUrl,
+          isAuto: false,
+          available: true,
+        },
+      ],
+      subtitles: offlineBundle.subtitleTracks ?? [],
+      audioTracks: offlineBundle.audioTracks ?? [],
+      thumbnailCues: null,
+    };
+  }
+
   const resolved = resolvePlaybackManifest({
     media,
     episode: episode ?? null,

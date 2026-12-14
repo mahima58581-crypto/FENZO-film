@@ -2,8 +2,41 @@ import React, { useEffect, useState } from 'react';
 
 export const FENZO_LOGO_SRC = '/assets/aistudio/image_31a3ef8f.png';
 
+const GRAPHITE_NOIR_FALLBACK_SVG =
+  'data:image/svg+xml;utf8,' +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+      <defs>
+        <linearGradient id="fgrad" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#F5F5F7"/>
+          <stop offset="52%" stop-color="#9D9FA8"/>
+          <stop offset="100%" stop-color="#191A1F"/>
+        </linearGradient>
+      </defs>
+      <rect x="10" y="10" width="108" height="108" rx="28" fill="#101114" stroke="#9D9FA8" stroke-opacity="0.55" stroke-width="3"/>
+      <path d="M40 32h50l-6 15H56v14h24l-5 14H56v23H40V32z" fill="url(#fgrad)"/>
+      <path d="M40 32h50l-6 15H56" stroke="#70E000" stroke-opacity="0.92" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>`
+  );
+
 let cachedCleanLogoUrl: string | null = null;
 let pendingLogoPromise: Promise<string> | null = null;
+
+function lerpChannel(a: number, b: number, t: number): number {
+  return Math.round(a + (b - a) * Math.max(0, Math.min(1, t)));
+}
+
+function mixRgb(
+  c1: [number, number, number],
+  c2: [number, number, number],
+  t: number
+): [number, number, number] {
+  return [
+    lerpChannel(c1[0], c2[0], t),
+    lerpChannel(c1[1], c2[1], t),
+    lerpChannel(c1[2], c2[2], t),
+  ];
+}
 
 function processLogoTransparency(): Promise<string> {
   if (cachedCleanLogoUrl) return Promise.resolve(cachedCleanLogoUrl);
@@ -11,7 +44,7 @@ function processLogoTransparency(): Promise<string> {
 
   pendingLogoPromise = new Promise<string>((resolve) => {
     if (typeof window === 'undefined' || typeof document === 'undefined') {
-      resolve(FENZO_LOGO_SRC);
+      resolve(GRAPHITE_NOIR_FALLBACK_SVG);
       return;
     }
 
@@ -22,7 +55,7 @@ function processLogoTransparency(): Promise<string> {
         const w = img.naturalWidth;
         const h = img.naturalHeight;
         if (!w || !h) {
-          resolve(FENZO_LOGO_SRC);
+          resolve(GRAPHITE_NOIR_FALLBACK_SVG);
           return;
         }
 
@@ -31,7 +64,7 @@ function processLogoTransparency(): Promise<string> {
         canvas.height = h;
         const ctx = canvas.getContext('2d');
         if (!ctx) {
-          resolve(FENZO_LOGO_SRC);
+          resolve(GRAPHITE_NOIR_FALLBACK_SVG);
           return;
         }
 
@@ -89,7 +122,7 @@ function processLogoTransparency(): Promise<string> {
           }
         }
 
-        // Smooth 1px outer fringe so there is no dark checkerboard halo on navy backgrounds
+        // Smooth 1px outer fringe for clean blending on both light cream and dark ocean surfaces
         for (let y = 1; y < h - 1; y++) {
           for (let x = 1; x < w - 1; x++) {
             const idx = y * w + x;
@@ -107,6 +140,53 @@ function processLogoTransparency(): Promise<string> {
               data[i + 3] = Math.round(data[i + 3] * factor);
             }
           }
+        }
+
+        // Remap logo pixels cleanly into FENZO Graphite & Titanium Carbon palette
+        const CARBON_BLACK: [number, number, number] = [16, 17, 20]; // #101114
+        const GRAPHITE_GRAY: [number, number, number] = [25, 26, 31]; // #191A1F
+        const TITANIUM_STEEL: [number, number, number] = [92, 96, 108]; // #5C606C
+        const NEON_LIME: [number, number, number] = [112, 224, 0]; // #70E000
+        const ASH_SILVER: [number, number, number] = [157, 159, 168]; // #9D9FA8
+        const STUDIO_WHITE: [number, number, number] = [245, 245, 247]; // #F5F5F7
+
+        for (let idx = 0; idx < w * h; idx++) {
+          const i = idx * 4;
+          if (data[i + 3] <= 8) continue;
+
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          const max = Math.max(r, g, b);
+          const min = Math.min(r, g, b);
+          const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+
+          let mapped: [number, number, number];
+          if (max - min < 22 && lum > 0.84) {
+            mapped = STUDIO_WHITE;
+          } else if (r > b + 16) {
+            // Warm metallic bevels -> Titanium Steel -> Neon Lime -> Studio White highlights
+            if (lum < 0.45) {
+              mapped = mixRgb(GRAPHITE_GRAY, TITANIUM_STEEL, lum / 0.45);
+            } else if (lum < 0.78) {
+              mapped = mixRgb(TITANIUM_STEEL, NEON_LIME, (lum - 0.45) / 0.33);
+            } else {
+              mapped = mixRgb(NEON_LIME, STUDIO_WHITE, (lum - 0.78) / 0.22);
+            }
+          } else {
+            // Cool metallic body -> Carbon Black -> Graphite Gray -> Ash Silver -> Studio White
+            if (lum < 0.25) {
+              mapped = mixRgb(CARBON_BLACK, GRAPHITE_GRAY, lum / 0.25);
+            } else if (lum < 0.65) {
+              mapped = mixRgb(GRAPHITE_GRAY, ASH_SILVER, (lum - 0.25) / 0.40);
+            } else {
+              mapped = mixRgb(ASH_SILVER, STUDIO_WHITE, (lum - 0.65) / 0.35);
+            }
+          }
+
+          data[i] = mapped[0];
+          data[i + 1] = mapped[1];
+          data[i + 2] = mapped[2];
         }
 
         let minX = w;
@@ -128,7 +208,7 @@ function processLogoTransparency(): Promise<string> {
         ctx.putImageData(imageData, 0, 0);
 
         if (maxX <= minX || maxY <= minY) {
-          resolve(FENZO_LOGO_SRC);
+          resolve(GRAPHITE_NOIR_FALLBACK_SVG);
           return;
         }
 
@@ -143,7 +223,7 @@ function processLogoTransparency(): Promise<string> {
         cropped.height = sh;
         const cctx = cropped.getContext('2d');
         if (!cctx) {
-          resolve(FENZO_LOGO_SRC);
+          resolve(GRAPHITE_NOIR_FALLBACK_SVG);
           return;
         }
         cctx.drawImage(canvas, sx, sy, sw, sh, 0, 0, sw, sh);
@@ -158,10 +238,10 @@ function processLogoTransparency(): Promise<string> {
 
         resolve(cleanUrl);
       } catch {
-        resolve(FENZO_LOGO_SRC);
+        resolve(GRAPHITE_NOIR_FALLBACK_SVG);
       }
     };
-    img.onerror = () => resolve(FENZO_LOGO_SRC);
+    img.onerror = () => resolve(GRAPHITE_NOIR_FALLBACK_SVG);
     img.src = FENZO_LOGO_SRC;
   });
 
@@ -169,7 +249,9 @@ function processLogoTransparency(): Promise<string> {
 }
 
 export function useCleanFenzoLogo(): string {
-  const [logoSrc, setLogoSrc] = useState<string>(() => cachedCleanLogoUrl || FENZO_LOGO_SRC);
+  const [logoSrc, setLogoSrc] = useState<string>(
+    () => cachedCleanLogoUrl || GRAPHITE_NOIR_FALLBACK_SVG
+  );
 
   useEffect(() => {
     let active = true;
@@ -204,22 +286,22 @@ export const FenzoWordmark: React.FC<FenzoWordmarkProps> = ({
       <div className={`relative inline-flex flex-col items-center justify-center select-none ${className}`}>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-x-14 -inset-y-10 rounded-full bg-[#FFD000]/22 blur-3xl"
+          className="pointer-events-none absolute -inset-x-14 -inset-y-10 rounded-full bg-[#9D9FA8]/16 blur-3xl"
         />
         <img
           src={logoSrc}
           alt="FENZO Logo"
-          className="relative h-24 w-24 sm:h-28 sm:w-28 object-contain contrast-[1.06] saturate-[1.08] drop-shadow-[0_6px_24px_rgba(255,208,0,0.42)] animate-fenzo-reveal"
+          className="relative h-24 w-24 sm:h-28 sm:w-28 object-contain contrast-[1.08] drop-shadow-[0_6px_26px_rgba(16,17,20,0.68)] animate-fenzo-reveal"
         />
         <span
           dir="ltr"
-          className="relative mt-4 text-3xl sm:text-5xl font-bold tracking-[0.28em] ps-[0.28em] text-[#F8FAFC] animate-fenzo-reveal"
+          className="relative mt-4 text-3xl sm:text-5xl font-bold tracking-[0.28em] ps-[0.28em] text-[#F5F5F7] animate-fenzo-reveal"
         >
-          FEN<span className="text-[#FFD000]">ZO</span>
+          FEN<span className="text-[#70E000]">ZO</span>
         </span>
         <span
           aria-hidden="true"
-          className="relative mt-4 h-[2px] w-24 rounded-full bg-gradient-to-r from-[#FFD000] to-[#FFEB38] shadow-[0_0_16px_rgba(255,208,0,0.65)] animate-fenzo-line"
+          className="relative mt-4 h-[2px] w-24 rounded-full bg-gradient-to-r from-[#9D9FA8] via-[#F5F5F7] to-[#70E000] shadow-[0_0_16px_rgba(112,224,0,0.42)] animate-fenzo-line"
         />
       </div>
     );
@@ -244,10 +326,10 @@ export const FenzoWordmark: React.FC<FenzoWordmarkProps> = ({
         <img
           src={logoSrc}
           alt="FENZO"
-          className={`${emblemSize} object-contain select-none`}
+          className={`${emblemSize} object-contain select-none drop-shadow-[0_4px_14px_rgba(16,17,20,0.56)]`}
         />
-        <div className={`h-[2px] ${barWidth} overflow-hidden rounded-full bg-[#081A38] ring-1 ring-[#12366A]/80`}>
-          <div className="fenzo-splash-loader-beam h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-[#FFD000] to-[#FFEB38] shadow-[0_0_10px_rgba(255,208,0,0.85)]" />
+        <div className={`h-[2.5px] ${barWidth} overflow-hidden rounded-full bg-[#191A1F] ring-1 ring-[#9D9FA8]/30`}>
+          <div className="fenzo-splash-loader-beam h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-[#C4C8D0] to-[#70E000] shadow-[0_0_12px_rgba(112,224,0,0.5)]" />
         </div>
       </div>
     );
@@ -265,7 +347,7 @@ export const FenzoWordmark: React.FC<FenzoWordmarkProps> = ({
       <img
         src={logoSrc}
         alt="FENZO"
-        className={`${iconSize} object-contain shrink-0 select-none contrast-[1.06] saturate-[1.08] drop-shadow-[0_2px_12px_rgba(255,208,0,0.34)] ${className}`}
+        className={`${iconSize} object-contain shrink-0 select-none contrast-[1.06] drop-shadow-[0_2px_14px_rgba(16,17,20,0.52)] ${className}`}
       />
     );
   }
@@ -282,10 +364,10 @@ export const FenzoWordmark: React.FC<FenzoWordmarkProps> = ({
       <img
         src={logoSrc}
         alt="FENZO Logo"
-        className={`${iconSize} object-contain shrink-0 contrast-[1.06] saturate-[1.08] drop-shadow-[0_2px_12px_rgba(255,208,0,0.36)]`}
+        className={`${iconSize} object-contain shrink-0 contrast-[1.06] drop-shadow-[0_2px_14px_rgba(16,17,20,0.48)]`}
       />
-      <span dir="ltr" className={`font-bold text-[#F8FAFC] ${textSize}`}>
-        FEN<span className="text-[#FFD000]">ZO</span>
+      <span dir="ltr" className={`font-bold text-[#101114] dark:text-[#F5F5F7] ${textSize}`}>
+        FEN<span className="text-[#4B4F58] dark:text-[#70E000]">ZO</span>
       </span>
     </span>
   );

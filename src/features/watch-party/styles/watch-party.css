@@ -1,0 +1,321 @@
+/* ==========================================================================
+   FENZO — CINEMATIC SOCIAL EXPERIENCE (WATCH PARTY)
+   Palette:
+     Primary Green: #70E000
+     Background: #0B0D0E
+     Secondary Background: #111416
+     Surface: #181C1E
+     Elevated Surface: #202527
+     Primary Text: #F5F7F5
+     Secondary Text: #92999A
+   ========================================================================== */
+
+@keyframes fenzo-wp-reaction-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.65);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(0, -10px, 0) scale(1.12);
+  }
+  75% {
+    opacity: 0.92;
+    transform: translate3d(0, -96px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -144px, 0) scale(0.92);
+  }
+}
+
+@keyframes fenzo-wp-countdown-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+    filter: blur(4px);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1.04);
+    filter: blur(0px);
+  }
+  82% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes fenzo-wp-ring-sweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fenzo-wp-ambient-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04) translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes fenzo-wp-cta-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  38%,
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+@keyframes fenzo-wp-eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* Base cinematic canvas */
+.fenzo-wp-canvas {
+  background-color: #0b0d0e;
+  color: #f5f7f5;
+  background-image:
+    radial-gradient(ellipse 72% 42% at 50% -6%, rgba(112, 224, 0, 0.08), transparent 65%),
+    radial-gradient(ellipse 46% 36% at 88% 12%, rgba(255, 255, 255, 0.03), transparent 70%);
+}
+
+/* Primary elevated obsidian surface */
+.fenzo-wp-panel {
+  position: relative;
+  background: linear-gradient(
+    168deg,
+    rgba(32, 37, 39, 0.86) 0%,
+    rgba(24, 28, 30, 0.94) 42%,
+    rgba(17, 20, 22, 0.98) 100%
+  );
+  border: 1px solid rgba(245, 247, 245, 0.09);
+  border-radius: 16px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 247, 245, 0.09),
+    inset 0 0 0 1px rgba(11, 13, 14, 0.55),
+    0 24px 56px -22px rgba(0, 0, 0, 0.92);
+}
+
+/* Emerald-accented featured obsidian surface */
+.fenzo-wp-panel-gold {
+  position: relative;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(112, 224, 0, 0.08) 0%, transparent 52%),
+    linear-gradient(
+      168deg,
+      rgba(32, 37, 39, 0.9) 0%,
+      rgba(24, 28, 30, 0.95) 48%,
+      rgba(17, 20, 22, 0.99) 100%
+    );
+  border: 1px solid rgba(112, 224, 0, 0.24);
+  border-radius: 18px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    inset 0 1px 0 rgba(112, 224, 0, 0.2),
+    inset 0 0 0 1px rgba(11, 13, 14, 0.65),
+    0 28px 68px -22px rgba(0, 0, 0, 0.95),
+    0 0 42px -24px rgba(112, 224, 0, 0.25);
+}
+
+/* Recessed nested surface */
+.fenzo-wp-well {
+  background: linear-gradient(180deg, rgba(17, 20, 22, 0.92) 0%, rgba(11, 13, 14, 0.96) 100%);
+  border: 1px solid rgba(245, 247, 245, 0.08);
+  border-radius: 14px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* Subtle metallic brushed hairline */
+.fenzo-wp-metallic-line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 247, 245, 0.14) 22%,
+    rgba(112, 224, 0, 0.65) 50%,
+    rgba(245, 247, 245, 0.14) 78%,
+    transparent 100%
+  );
+}
+
+/* Interactive session & media cards */
+.fenzo-wp-card {
+  position: relative;
+  background: linear-gradient(164deg, rgba(32, 37, 39, 0.85) 0%, rgba(24, 28, 30, 0.94) 55%, rgba(17, 20, 22, 0.97) 100%);
+  border: 1px solid rgba(245, 247, 245, 0.08);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(245, 247, 245, 0.07),
+    0 12px 28px -16px rgba(0, 0, 0, 0.85);
+  transition:
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms ease,
+    background-color 220ms ease;
+}
+
+.fenzo-wp-card:hover {
+  border-color: rgba(112, 224, 0, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 247, 245, 0.12),
+    0 18px 38px -14px rgba(0, 0, 0, 0.92),
+    0 0 24px -14px rgba(112, 224, 0, 0.25);
+}
+
+/* Custom sleek input control */
+.fenzo-wp-input {
+  width: 100%;
+  background: rgba(11, 13, 14, 0.88);
+  border: 1px solid rgba(245, 247, 245, 0.12);
+  border-radius: 12px;
+  color: #f5f7f5;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    background-color 200ms ease;
+}
+
+.fenzo-wp-input::placeholder {
+  color: rgba(146, 153, 154, 0.68);
+}
+
+.fenzo-wp-input:hover {
+  border-color: rgba(245, 247, 245, 0.22);
+}
+
+.fenzo-wp-input:focus {
+  outline: none;
+  background: rgba(17, 20, 22, 0.96);
+  border-color: rgba(112, 224, 0, 0.72);
+  box-shadow: 0 0 0 3px rgba(112, 224, 0, 0.12);
+}
+
+/* Primary emerald launch CTA with diagonal light sheen & controlled bloom */
+.fenzo-wp-launch-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #7ef20c 0%, #70e000 52%, #59b800 100%);
+  color: #0b0d0e;
+  border: 1px solid rgba(212, 255, 166, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 16px 36px -12px rgba(112, 224, 0, 0.55),
+    0 0 28px -8px rgba(112, 224, 0, 0.35);
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 200ms ease;
+}
+
+.fenzo-wp-launch-btn::after {
+  content: '';
+  position: absolute;
+  inset-block: -20%;
+  inset-inline-start: 0;
+  width: 34%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: fenzo-wp-cta-sheen 4.8s ease-in-out infinite;
+}
+
+.fenzo-wp-launch-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.58),
+    0 22px 44px -10px rgba(112, 224, 0, 0.68),
+    0 0 38px -6px rgba(112, 224, 0, 0.45);
+}
+
+.fenzo-wp-launch-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.992);
+}
+
+.fenzo-wp-launch-btn:disabled {
+  background: rgba(32, 37, 39, 0.9);
+  color: #92999a;
+  border-color: rgba(245, 247, 245, 0.1);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.fenzo-wp-launch-btn:disabled::after {
+  display: none;
+}
+
+.fenzo-wp-ambient-glow {
+  animation: fenzo-wp-ambient-breathe 8s ease-in-out infinite;
+}
+
+.fenzo-wp-eq-bar {
+  transform-origin: bottom center;
+  animation: fenzo-wp-eq-bar 1.3s ease-in-out infinite;
+}
+
+.fenzo-wp-reaction-float {
+  animation: fenzo-wp-reaction-rise 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.fenzo-wp-countdown-digit {
+  animation: fenzo-wp-countdown-pop 960ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.fenzo-wp-orbital-ring {
+  animation: fenzo-wp-ring-sweep 6.5s linear infinite;
+  will-change: transform;
+}
+
+.fenzo-wp-spoiler-blur {
+  filter: blur(7px);
+  user-select: none;
+  transition: filter 220ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fenzo-wp-reaction-float,
+  .fenzo-wp-countdown-digit,
+  .fenzo-wp-orbital-ring,
+  .fenzo-wp-ambient-glow,
+  .fenzo-wp-eq-bar,
+  .fenzo-wp-launch-btn::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .fenzo-wp-card,
+  .fenzo-wp-launch-btn {
+    transition: none !important;
+    transform: none !important;
+  }
+}

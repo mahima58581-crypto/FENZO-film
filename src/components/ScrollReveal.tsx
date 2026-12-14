@@ -6,6 +6,7 @@ interface ScrollRevealProps {
   id?: string;
   delayMs?: number;
   distance?: 'sm' | 'md';
+  variant?: 'fade-up' | 'scale-in' | 'fade';
 }
 
 export const ScrollReveal: React.FC<ScrollRevealProps> = ({
@@ -14,6 +15,7 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   id,
   delayMs = 0,
   distance = 'md',
+  variant = 'fade-up',
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -48,8 +50,8 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
         }
       },
       {
-        threshold: 0.08,
-        rootMargin: '0px 0px -40px 0px',
+        threshold: 0.06,
+        rootMargin: '0px 0px -36px 0px',
       }
     );
 
@@ -57,17 +59,27 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
     return () => observer.disconnect();
   }, []);
 
-  const hiddenTranslate = distance === 'sm' ? 'translate-y-4' : 'translate-y-6';
+  const hiddenStateClass =
+    variant === 'fade'
+      ? 'opacity-0'
+      : variant === 'scale-in'
+      ? 'opacity-0 scale-[0.97] translate-y-3'
+      : distance === 'sm'
+      ? 'opacity-0 translate-y-4'
+      : 'opacity-0 translate-y-6';
+
+  const visibleStateClass =
+    variant === 'scale-in'
+      ? 'opacity-100 scale-100 translate-y-0'
+      : 'opacity-100 translate-y-0';
 
   return (
     <div
       ref={ref}
       id={id}
       style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
-      className={`transition-[opacity,transform] duration-[650ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
-        isVisible
-          ? 'opacity-100 translate-y-0'
-          : `opacity-0 ${hiddenTranslate} will-change-[opacity,transform]`
+      className={`transition-[opacity,transform] duration-[580ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        isVisible ? visibleStateClass : `${hiddenStateClass} will-change-[opacity,transform]`
       } ${className}`}
     >
       {children}

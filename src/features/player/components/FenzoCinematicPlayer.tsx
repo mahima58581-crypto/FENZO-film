@@ -10,7 +10,6 @@ import { PLAYER_COPY } from '../data/playerCopy';
 import { useAutoHideControls } from '../hooks/useAutoHideControls';
 import { useCinematicPlayer } from '../hooks/useCinematicPlayer';
 import { usePlayerKeyboardShortcuts } from '../hooks/usePlayerKeyboardShortcuts';
-import '../styles/playerTheme.css';
 import { PlayerPopoverType, PlayerSettingsTab } from '../types';
 import { AmbientBackdrop } from './AmbientBackdrop';
 import { CenterPlaybackControls } from './CenterPlaybackControls';
@@ -80,6 +79,7 @@ export const FenzoCinematicPlayer: React.FC<FenzoCinematicPlayerProps> = ({
     onToggleMute: player.toggleMute,
     onToggleFullscreen: () => void player.toggleFullscreen(),
     onToggleTheater: () => void player.toggleTheaterMode(),
+    onToggleSubtitles: player.toggleSubtitles,
     onClosePopover: () => setActivePopover(null),
     onExitFullscreen: () => void player.exitFullscreen(),
     onClosePlayer: handleClose,
@@ -115,7 +115,7 @@ export const FenzoCinematicPlayer: React.FC<FenzoCinematicPlayerProps> = ({
 
   const stageWrapperClass = (() => {
     if (player.playerMode === 'fullscreen') {
-      return 'relative h-full w-full flex flex-col justify-between bg-[#050B16]';
+      return 'relative h-full w-full flex flex-col justify-between bg-[#101114]';
     }
     if (player.playerMode === 'theater') {
       return 'relative w-full max-w-[1680px] aspect-video max-h-[calc(100vh-32px)] rounded-2xl overflow-hidden fenzo-player-stage flex flex-col justify-between';
@@ -130,7 +130,7 @@ export const FenzoCinematicPlayer: React.FC<FenzoCinematicPlayerProps> = ({
       aria-label={tText(session.media.title, language)}
       onMouseMove={revealControls}
       onTouchStart={revealControls}
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#050B16]/98 transition-colors duration-300 select-none ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#101114]/98 transition-colors duration-300 select-none ${
         player.playerMode === 'fullscreen' ? 'p-0' : 'p-2 sm:p-6 lg:p-8'
       }`}
     >
@@ -162,7 +162,7 @@ export const FenzoCinematicPlayer: React.FC<FenzoCinematicPlayerProps> = ({
           playsInline
           preload="metadata"
           crossOrigin="anonymous"
-          className="absolute inset-0 h-full w-full object-contain bg-[#050B16]"
+          className="absolute inset-0 h-full w-full object-contain bg-[#101114]"
         >
           {player.manifest.subtitles
             .filter((t) => t.id !== 'off' && Boolean(t.src))
@@ -183,6 +183,8 @@ export const FenzoCinematicPlayer: React.FC<FenzoCinematicPlayerProps> = ({
           episode={session.episode}
           seasonNumber={session.seasonNumber}
           isTrailer={session.isTrailer}
+          isOfflinePlayback={Boolean(session.offlineBundle)}
+          offlineLicenseExpiresAt={session.offlineBundle?.licenseExpiresAt}
           isTestSource={player.manifest.isTestSource}
           qualityLabel={activeQualityLabel}
           language={language}
@@ -238,10 +240,10 @@ export const FenzoCinematicPlayer: React.FC<FenzoCinematicPlayerProps> = ({
           playbackSpeed={player.playbackSpeed}
           qualities={player.manifest.qualities}
           selectedQualityId={player.selectedQualityId}
-          subtitles={player.manifest.subtitles}
+          subtitles={player.detectedSubtitles}
           selectedSubtitleLang={player.subtitleLang}
           subtitleAppearance={player.subtitleAppearance}
-          audioTracks={player.manifest.audioTracks}
+          audioTracks={player.detectedAudioTracks}
           selectedAudioId={player.selectedAudioId}
           onSelectTab={(tab) => {
             setSettingsTab(tab);
@@ -340,9 +342,9 @@ export const FenzoCinematicPlayer: React.FC<FenzoCinematicPlayerProps> = ({
 
       {/* Standard Mode Subtle Footer Info & Shortcut Strip */}
       {player.playerMode === 'standard' && (
-        <div className="relative z-20 mt-4 hidden md:flex w-full max-w-[1180px] items-center justify-between gap-4 px-2 text-xs text-[#A9B6CA]">
+        <div className="relative z-20 mt-4 hidden md:flex w-full max-w-[1180px] items-center justify-between gap-4 px-2 text-xs text-[#9D9FA8]">
           <div className="flex items-center gap-2 min-w-0 truncate">
-            <span className="font-medium text-[#F8FAFC] truncate">
+            <span className="font-medium text-[#F5F5F7] truncate">
               {tText(session.media.title, language)}
             </span>
             <span aria-hidden="true">·</span>
@@ -354,7 +356,7 @@ export const FenzoCinematicPlayer: React.FC<FenzoCinematicPlayerProps> = ({
           <div className="flex items-center gap-3 shrink-0">
             {copy.shortcuts.map((sc) => (
               <span key={sc.key} className="inline-flex items-center gap-1.5 text-[11px]">
-                <kbd className="rounded bg-[#081A38] px-1.5 py-0.5 font-mono-tabular text-[10px] text-[#FFD000] ring-1 ring-[#12366A]">
+                <kbd className="rounded bg-[#191A1F] px-1.5 py-0.5 font-mono-tabular text-[10px] text-[#70E000] ring-1 ring-[#9D9FA8]/35">
                   {sc.key}
                 </kbd>
                 <span>{sc.label}</span>

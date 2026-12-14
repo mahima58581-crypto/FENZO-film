@@ -86,7 +86,7 @@ export const PlayerBottomBar: React.FC<PlayerBottomBarProps> = ({
   return (
     <div
       onClick={(e) => e.stopPropagation()}
-      className={`relative z-30 bg-gradient-to-t from-[#050B16] via-[#081A38]/85 to-transparent px-3 sm:px-6 pb-3 sm:pb-5 pt-10 transition-opacity duration-200 ${
+      className={`relative z-30 bg-gradient-to-t from-[#101114] via-[#191A1F]/88 to-transparent px-3 sm:px-6 pb-3 sm:pb-5 pt-10 transition-opacity duration-200 ${
         visible ? 'opacity-100' : 'opacity-0 pointer-events-none'
       }`}
     >
@@ -109,7 +109,7 @@ export const PlayerBottomBar: React.FC<PlayerBottomBarProps> = ({
             type="button"
             onClick={onTogglePlay}
             aria-label={isPlaying ? copy.pause : copy.play}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#FFD000] to-[#FFEB38] text-[#081A38] shadow-[0_6px_20px_-4px_rgba(255,208,0,0.45)] hover:brightness-105 active:scale-95 transition-all cursor-pointer"
+            className="fenzo-btn fenzo-btn-play h-11 w-11 !p-0 shrink-0"
           >
             {isPlaying ? (
               <Pause className="h-5 w-5 fill-current" aria-hidden="true" />
@@ -123,7 +123,7 @@ export const PlayerBottomBar: React.FC<PlayerBottomBarProps> = ({
             onClick={onRewind10}
             aria-label={copy.rewind10}
             title={copy.rewind10}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#A9B6CA] hover:text-[#FFD000] hover:bg-[#12366A]/65 transition-colors cursor-pointer"
+            className="fenzo-btn fenzo-btn-icon fenzo-btn-on-dark h-10 w-10 shrink-0"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -133,7 +133,7 @@ export const PlayerBottomBar: React.FC<PlayerBottomBarProps> = ({
             onClick={onForward10}
             aria-label={copy.forward10}
             title={copy.forward10}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#A9B6CA] hover:text-[#FFD000] hover:bg-[#12366A]/65 transition-colors cursor-pointer"
+            className="fenzo-btn fenzo-btn-icon fenzo-btn-on-dark h-10 w-10 shrink-0"
           >
             <RotateCw className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -145,7 +145,7 @@ export const PlayerBottomBar: React.FC<PlayerBottomBarProps> = ({
               onClick={onToggleMute}
               aria-label={isMuted ? copy.unmute : copy.mute}
               title={isMuted ? copy.unmute : copy.mute}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#A9B6CA] hover:text-[#FFD000] hover:bg-[#12366A]/65 transition-colors cursor-pointer"
+              className="fenzo-btn fenzo-btn-icon fenzo-btn-on-dark h-10 w-10 shrink-0"
             >
               <VolumeIcon className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -157,18 +157,18 @@ export const PlayerBottomBar: React.FC<PlayerBottomBarProps> = ({
               value={isMuted ? 0 : volume}
               onChange={(e) => onVolumeChange(Number(e.target.value))}
               aria-label={copy.volume}
-              className="hidden md:block w-20 accent-[#FFD000] cursor-pointer"
+              className="hidden md:block w-20 accent-[#70E000] cursor-pointer"
             />
           </div>
 
           {/* Current / Total Time */}
           <div
             dir="ltr"
-            className="ms-1 sm:ms-2 flex items-center gap-1 text-xs font-mono-tabular text-[#F8FAFC] whitespace-nowrap"
+            className="ms-1 sm:ms-2 flex items-center gap-1 text-xs font-mono-tabular text-[#F5F5F7] whitespace-nowrap"
           >
             <span>{formatPlaybackTime(currentTime)}</span>
-            <span className="text-[#A9B6CA]/60">/</span>
-            <span className="text-[#A9B6CA]">{formatPlaybackTime(duration)}</span>
+            <span className="text-[#9D9FA8]/60">/</span>
+            <span className="text-[#9D9FA8]">{formatPlaybackTime(duration)}</span>
           </div>
         </div>
 
@@ -178,7 +178,7 @@ export const PlayerBottomBar: React.FC<PlayerBottomBarProps> = ({
             <button
               type="button"
               onClick={onNextEpisode}
-              className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-xl bg-[#081A38]/90 hover:bg-[#FFD000] text-xs font-semibold text-[#F8FAFC] hover:text-[#081A38] ring-1 ring-[#12366A] transition-colors whitespace-nowrap cursor-pointer"
+              className="fenzo-btn fenzo-btn-primary min-h-[40px] px-3 text-xs whitespace-nowrap"
             >
               <SkipForward className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="hidden lg:inline">{copy.nextEpisode}</span>
@@ -191,10 +191,8 @@ export const PlayerBottomBar: React.FC<PlayerBottomBarProps> = ({
             onClick={() => onOpenPopoverTab('subtitles', 'subtitles')}
             aria-label={copy.subtitles}
             title={copy.subtitles}
-            className={`hidden sm:flex h-10 px-2.5 items-center gap-1.5 rounded-xl text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
-              activePopover === 'subtitles' || subtitleLang !== 'off'
-                ? 'bg-[#12366A] text-[#FFD000] ring-1 ring-[#FFD000]/50'
-                : 'text-[#A9B6CA] hover:text-[#F8FAFC] hover:bg-[#12366A]/65'
+            className={`hidden sm:inline-flex fenzo-btn fenzo-btn-icon fenzo-btn-on-dark h-10 w-10 ${
+              activePopover === 'subtitles' || subtitleLang !== 'off' ? 'fenzo-btn-icon-gold' : ''
             }`}
           >
             <Captions className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -206,10 +204,8 @@ export const PlayerBottomBar: React.FC<PlayerBottomBarProps> = ({
             onClick={() => onOpenPopoverTab('quality', 'quality')}
             aria-label={copy.quality}
             title={copy.quality}
-            className={`hidden md:flex h-10 px-2.5 items-center gap-1.5 rounded-xl text-xs font-mono-tabular font-medium transition-colors whitespace-nowrap cursor-pointer ${
-              activePopover === 'quality'
-                ? 'bg-[#FFD000] text-[#081A38] font-bold'
-                : 'text-[#A9B6CA] hover:text-[#F8FAFC] hover:bg-[#12366A]/65'
+            className={`hidden md:inline-flex fenzo-btn fenzo-btn-chip fenzo-btn-on-dark min-h-[38px] px-2.5 text-xs font-mono-tabular whitespace-nowrap ${
+              activePopover === 'quality' ? 'is-active' : ''
             }`}
           >
             <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -222,10 +218,8 @@ export const PlayerBottomBar: React.FC<PlayerBottomBarProps> = ({
             onClick={() => onOpenPopoverTab('settings', 'speed')}
             aria-label={copy.speed}
             title={copy.speed}
-            className={`flex h-10 px-2.5 items-center gap-1 rounded-xl text-xs font-mono-tabular font-medium transition-colors whitespace-nowrap cursor-pointer ${
-              activePopover === 'settings'
-                ? 'bg-[#FFD000] text-[#081A38] font-bold'
-                : 'text-[#A9B6CA] hover:text-[#FFD000] hover:bg-[#12366A]/65'
+            className={`fenzo-btn fenzo-btn-chip fenzo-btn-on-dark min-h-[38px] px-2.5 text-xs font-mono-tabular whitespace-nowrap ${
+              activePopover === 'settings' ? 'is-active' : ''
             }`}
           >
             <Gauge className="h-3.5 w-3.5 shrink-0 hidden sm:block" aria-hidden="true" />
@@ -238,10 +232,8 @@ export const PlayerBottomBar: React.FC<PlayerBottomBarProps> = ({
             onClick={onToggleTheater}
             aria-label={playerMode === 'theater' ? copy.exitTheaterMode : copy.theaterMode}
             title={playerMode === 'theater' ? copy.exitTheaterMode : copy.theaterMode}
-            className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors cursor-pointer ${
-              playerMode === 'theater'
-                ? 'bg-[#12366A] text-[#FFD000] ring-1 ring-[#FFD000]/50'
-                : 'text-[#A9B6CA] hover:text-[#FFD000] hover:bg-[#12366A]/65'
+            className={`fenzo-btn fenzo-btn-icon fenzo-btn-on-dark h-10 w-10 ${
+              playerMode === 'theater' ? 'fenzo-btn-icon-gold' : ''
             }`}
           >
             <RectangleHorizontal className="h-4 w-4" aria-hidden="true" />
@@ -253,7 +245,7 @@ export const PlayerBottomBar: React.FC<PlayerBottomBarProps> = ({
             onClick={onToggleFullscreen}
             aria-label={playerMode === 'fullscreen' ? copy.exitFullscreen : copy.fullscreen}
             title={playerMode === 'fullscreen' ? copy.exitFullscreen : copy.fullscreen}
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-[#A9B6CA] hover:text-[#FFD000] hover:bg-[#12366A]/65 transition-colors cursor-pointer"
+            className="fenzo-btn fenzo-btn-icon fenzo-btn-on-dark h-10 w-10"
           >
             {playerMode === 'fullscreen' ? (
               <Minimize className="h-4 w-4" aria-hidden="true" />

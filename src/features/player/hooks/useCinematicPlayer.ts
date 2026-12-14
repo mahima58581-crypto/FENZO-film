@@ -13,6 +13,7 @@ import {
   mapMediaErrorToState,
 } from '../services/playbackEngine';
 import { playbackProgressService } from '../services/playbackProgressService';
+import { useMediaTracks } from '../../media-tracks/hooks/useMediaTracks';
 import {
   PlaybackManifest,
   PlayerErrorState,
@@ -48,8 +49,15 @@ export function useCinematicPlayer({
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const manifest: PlaybackManifest = useMemo(
-    () => createPlaybackManifest(session.media, session.episode, session.isTrailer),
-    [session.media, session.episode, session.isTrailer]
+    () =>
+      createPlaybackManifest(
+        session.media,
+        session.episode,
+        session.isTrailer,
+        undefined,
+        session.offlineBundle
+      ),
+    [session.media, session.episode, session.isTrailer, session.offlineBundle]
   );
 
   const [status, setStatus] = useState<PlayerStatus>('loading');
@@ -66,17 +74,55 @@ export function useCinematicPlayer({
   const [selectedQualityId, setSelectedQualityId] = useState<string>(
     manifest.qualities[0]?.id || 'auto'
   );
-  const [subtitleLang, setSubtitleLang] = useState<SubtitleLang>(preferences.subtitleLang);
-  const [subtitleAppearance, setSubtitleAppearance] = useState<SubtitleAppearance>({
-    size: preferences.subtitleSize,
-    backdropOpacity: 'cinema',
-  });
   const [activeCueText, setActiveCueText] = useState<string>('');
-  const [selectedAudioId, setSelectedAudioId] = useState<string>(
-    manifest.audioTracks[0]?.id || 'orig'
-  );
+  const [subtitleBackdrop, setSubtitleBackdrop] = useState<
+    SubtitleAppearance['backdropOpacity']
+  >('cinema');
   const [playerMode, setPlayerMode] = useState<PlayerMode>('standard');
   const [reloadNonce, setReloadNonce] = useState(0);
+
+  const mediaTracks = useMediaTracks({
+    videoRef,
+    manifestSubtitles: manifest.subtitles,
+    manifestAudio: manifest.audioTracks,
+    initialSubtitleLang: preferences.subtitleLang,
+    initialSubtitleSize: preferences.subtitleSize,
+    initialAudioLang: preferences.audioLang,
+    sourceKey: `${manifest.mediaId}-${manifest.episodeId || 'movie'}-${reloadNonce}`,
+  });
+
+  const subtitleLang = mediaTracks.subtitleLang;
+  const setSubtitleLang = mediaTracks.setSubtitleLang;
+  const selectedAudioId = mediaTracks.selectedAudioId;
+  const setSelectedAudioId = mediaTracks.setSelectedAudioId;
+
+  const subtitleAppearance: SubtitleAppearance = useMemo(
+    () => ({
+      size: mediaTracks.subtitleSize,
+      backdropOpacity: subtitleBackdrop,
+    }),
+    [mediaTracks.subtitleSize, subtitleBackdrop]
+  );
+
+  const setSubtitleAppearance = useCallback(
+    (
+      updater:
+        | Partial<SubtitleAppearance>
+        | ((prev: SubtitleAppearance) => SubtitleAppearance)
+    ) => {
+      const next =
+        typeof updater === 'function'
+          ? updater({ size: mediaTracks.subtitleSize, backdropOpacity: subtitleBackdrop })
+          : { size: mediaTracks.subtitleSize, backdropOpacity: subtitleBackdrop, ...updater };
+      if (next.size !== mediaTracks.subtitleSize) {
+        mediaTracks.setSubtitleSize(next.size);
+      }
+      if (next.backdropOpacity !== subtitleBackdrop) {
+        setSubtitleBackdrop(next.backdropOpacity);
+      }
+    },
+    [mediaTracks, subtitleBackdrop]
+  );
 
   const pendingSeekRef = useRef<number | null>(null);
   const initialAutoplayPendingRef = useRef<boolean>(true);
@@ -611,6 +657,11 @@ export function useCinematicPlayer({
     subtitleAppearance,
     activeCueText,
     selectedAudioId,
+    detectedSubtitles: mediaTracks.detectedSubtitles,
+    detectedAudioTracks: mediaTracks.detectedAudioTracks,
+    availableSubtitleCount: mediaTracks.availableSubtitleCount,
+    availableAudioCount: mediaTracks.availableAudioCount,
+    toggleSubtitles: mediaTracks.toggleSubtitles,
     playerMode,
     nextEpisodeInfo,
     setPlaybackSpeed,

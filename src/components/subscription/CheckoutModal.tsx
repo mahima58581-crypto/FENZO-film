@@ -21,6 +21,7 @@ import { Language, tText, UserAccount } from '../../types/streaming';
 import { UI_COPY } from '../../i18n/translations';
 import { FenzoWordmark } from '../FenzoWordmark';
 import { PaymentSummary } from './PaymentSummary';
+import { MagneticButton } from '../ui/MagneticButton';
 
 interface CheckoutModalProps {
   plan: SubscriptionPlanConfig | null;
@@ -145,7 +146,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="fenzo-checkout-heading"
-        className="fixed inset-0 z-50 flex items-center justify-center bg-[#050B16]/88 backdrop-blur-md p-3 sm:p-5 overflow-y-auto"
+        className="fenzo-modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
         onClick={onClose}
       >
         <motion.div
@@ -154,50 +155,56 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.98 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
           onClick={(e) => e.stopPropagation()}
-          className="relative my-auto w-full max-w-3xl rounded-3xl bg-gradient-to-b from-[#081A38] to-[#050B16] p-5 sm:p-8 ring-1 ring-[#FFD000]/35 shadow-[0_32px_90px_-18px_rgba(5,11,22,0.98)]"
+          className="relative my-auto w-full max-w-3xl rounded-3xl bg-gradient-to-b from-[#191A1F] to-[#101114] p-5 sm:p-8 ring-1 ring-[#9D9FA8]/35 shadow-[0_32px_90px_-18px_rgba(16,17,20,0.98)]"
         >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#9D9FA8]/65 to-transparent"
+          />
           {/* Header */}
-          <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#12366A]">
+          <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#9D9FA8]/20">
             <div>
               <FenzoWordmark variant="mark" size="sm" />
               <h2
                 id="fenzo-checkout-heading"
-                className="mt-3 text-xl sm:text-2xl font-bold text-[#F8FAFC]"
+                className="mt-3 text-xl sm:text-2xl font-bold text-[#F5F5F7]"
               >
                 {checkoutCopy.title}
               </h2>
-              <p className="mt-1 text-xs sm:text-sm text-[#A9B6CA]">{checkoutCopy.subtitle}</p>
+              <p className="mt-1 text-xs sm:text-sm text-[#9D9FA8]">{checkoutCopy.subtitle}</p>
             </div>
 
-            <button
-              type="button"
+            <MagneticButton
+              variant="custom"
+              magneticStrength="subtle"
               onClick={onClose}
               aria-label={checkoutCopy.cancelCta}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#050B16] text-[#A9B6CA] hover:bg-[#FFD000] hover:text-[#081A38] ring-1 ring-[#12366A] transition-colors cursor-pointer"
+              className="fenzo-btn fenzo-btn-icon fenzo-btn-on-dark h-10 w-10 shrink-0"
             >
               <X className="h-4 w-4" />
-            </button>
+            </MagneticButton>
           </div>
 
           {status === 'confirmed' ? (
             <div className="py-8 text-center">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FFD000]/15 ring-1 ring-[#FFD000]/50 text-[#FFD000]">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#3E414A]/20 ring-1 ring-[#9D9FA8]/55 text-[#70E000]">
                 <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
               </div>
-              <h3 className="mt-5 text-xl sm:text-2xl font-bold text-[#F8FAFC]">
+              <h3 className="mt-5 text-xl sm:text-2xl font-bold text-[#F5F5F7]">
                 {checkoutCopy.confirmedTitle}
               </h3>
-              <p className="mt-2 mx-auto max-w-md text-sm text-[#A9B6CA] leading-relaxed">
+              <p className="mt-2 mx-auto max-w-md text-sm text-[#9D9FA8] leading-relaxed">
                 {statusMessage || checkoutCopy.confirmedSubtitle}
               </p>
               <div className="mt-7 flex justify-center">
-                <button
-                  type="button"
+                <MagneticButton
+                  variant="custom"
+                  magneticStrength="strong"
                   onClick={onClose}
-                  className="min-h-[46px] px-7 py-2.5 rounded-xl bg-gradient-to-r from-[#FFD000] to-[#FFEB38] text-sm font-bold text-[#081A38] cursor-pointer"
+                  className="fenzo-btn fenzo-btn-primary min-h-[46px] px-7 py-2.5 text-sm"
                 >
                   {checkoutCopy.doneCta}
-                </button>
+                </MagneticButton>
               </div>
             </div>
           ) : (
@@ -207,7 +214,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <div>
                   <label
                     htmlFor="fenzo-checkout-email"
-                    className="block text-xs font-semibold text-[#F8FAFC]"
+                    className="block text-xs font-semibold text-[#F5F5F7]"
                   >
                     {checkoutCopy.emailLabel}
                   </label>
@@ -218,12 +225,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     value={customerEmail}
                     onChange={(e) => setCustomerEmail(e.target.value)}
                     placeholder={checkoutCopy.emailPlaceholder}
-                    className="mt-2 w-full min-h-[44px] rounded-xl bg-[#050B16] px-4 py-2.5 text-sm text-[#F8FAFC] placeholder-[#A9B6CA]/55 ring-1 ring-[#12366A] focus:outline-none focus:ring-2 focus:ring-[#FFD000]"
+                    className="mt-2 w-full min-h-[44px] rounded-xl bg-[#101114] px-4 py-2.5 text-sm text-[#F5F5F7] placeholder-[#9D9FA8]/55 ring-1 ring-[#9D9FA8]/25 focus:outline-none focus:ring-2 focus:ring-[#9D9FA8]"
                   />
                 </div>
 
                 <div>
-                  <p className="text-xs font-semibold text-[#F8FAFC]">
+                  <p className="text-xs font-semibold text-[#F5F5F7]">
                     {checkoutCopy.paymentMethodLabel}
                   </p>
                   <div className="mt-2 space-y-2.5">
@@ -235,23 +242,23 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                           key={method.id}
                           type="button"
                           onClick={() => setPaymentMethod(method.id)}
-                          className={`w-full flex items-start gap-3 rounded-xl p-3.5 text-start transition-all cursor-pointer ${
+                          className={`w-full flex items-start gap-3 rounded-[10px] p-3.5 text-start transition-all cursor-pointer border ${
                             active
-                              ? 'bg-[#12366A]/75 ring-2 ring-[#FFD000]'
-                              : 'bg-[#050B16]/80 hover:bg-[#12366A]/35 ring-1 ring-[#12366A]'
+                              ? 'bg-[#191A1F] border-[#70E000] shadow-[0_0_20px_-6px_rgba(112,224,0,0.28)]'
+                              : 'bg-[#101114]/90 hover:bg-[#191A1F] border-[#9D9FA8]/25 hover:border-[#9D9FA8]/60'
                           }`}
                         >
                           <Icon
                             className={`mt-0.5 h-4 w-4 shrink-0 ${
-                              active ? 'text-[#FFD000]' : 'text-[#A9B6CA]'
+                              active ? 'text-[#70E000]' : 'text-[#C4C8D0]'
                             }`}
                             aria-hidden="true"
                           />
                           <div className="min-w-0">
-                            <p className="text-xs sm:text-sm font-semibold text-[#F8FAFC]">
+                            <p className="text-xs sm:text-sm font-semibold text-[#F5F5F7]">
                               {method.label}
                             </p>
-                            <p className="mt-0.5 text-[11px] sm:text-xs text-[#A9B6CA] leading-snug">
+                            <p className="mt-0.5 text-[11px] sm:text-xs text-[#9D9FA8] leading-snug">
                               {method.desc}
                             </p>
                           </div>
@@ -265,7 +272,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <div>
                   <label
                     htmlFor="fenzo-checkout-promo"
-                    className="block text-xs font-semibold text-[#F8FAFC]"
+                    className="block text-xs font-semibold text-[#F5F5F7]"
                   >
                     {checkoutCopy.promoLabel}
                   </label>
@@ -279,27 +286,28 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         setPromoChecked(false);
                       }}
                       placeholder={checkoutCopy.promoPlaceholder}
-                      className="flex-1 min-h-[42px] rounded-xl bg-[#050B16] px-3.5 py-2 text-xs sm:text-sm text-[#F8FAFC] placeholder-[#A9B6CA]/55 ring-1 ring-[#12366A] focus:outline-none focus:ring-2 focus:ring-[#FFD000]"
+                      className="flex-1 min-h-[42px] rounded-xl bg-[#101114] px-3.5 py-2 text-xs sm:text-sm text-[#F5F5F7] placeholder-[#9D9FA8]/55 ring-1 ring-[#9D9FA8]/25 focus:outline-none focus:ring-2 focus:ring-[#9D9FA8]"
                     />
-                    <button
-                      type="button"
+                    <MagneticButton
+                      variant="custom"
+                      magneticStrength="subtle"
                       onClick={() => setPromoChecked(Boolean(promoCode.trim()))}
-                      className="min-h-[42px] px-4 rounded-xl bg-[#12366A] hover:bg-[#FFD000] text-xs font-semibold text-[#F8FAFC] hover:text-[#081A38] ring-1 ring-[#FFD000]/30 transition-colors cursor-pointer"
+                      className="fenzo-btn fenzo-btn-secondary fenzo-btn-on-dark min-h-[42px] px-4 text-xs"
                     >
                       {checkoutCopy.promoApply}
-                    </button>
+                    </MagneticButton>
                   </div>
                   {promoChecked && (
-                    <p className="mt-1.5 text-[11px] text-[#FFEB38]">{checkoutCopy.promoNotice}</p>
+                    <p className="mt-1.5 text-[11px] text-[#70E000]">{checkoutCopy.promoNotice}</p>
                   )}
                 </div>
 
-                <label className="flex items-start gap-2.5 text-xs text-[#A9B6CA] cursor-pointer">
+                <label className="flex items-start gap-2.5 text-xs text-[#9D9FA8] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={acceptedTerms}
                     onChange={(e) => setAcceptedTerms(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 rounded border-[#12366A] accent-[#FFD000]"
+                    className="mt-0.5 h-4 w-4 rounded border-[#9D9FA8]/35 accent-[#70E000]"
                   />
                   <span className="leading-relaxed">{checkoutCopy.termsAgree}</span>
                 </label>
@@ -308,9 +316,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 {status === 'error' && statusMessage && (
                   <div
                     role="alert"
-                    className="flex items-start gap-2.5 rounded-xl bg-[#050B16] p-3.5 text-xs text-[#FFEB38] ring-1 ring-[#FFD000]/60"
+                    className="flex items-start gap-2.5 rounded-xl bg-[#101114] p-3.5 text-xs text-[#F5F5F7] ring-1 ring-[#9D9FA8]/65"
                   >
-                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#FFD000]" aria-hidden="true" />
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#70E000]" aria-hidden="true" />
                     <span>{statusMessage}</span>
                   </div>
                 )}
@@ -319,26 +327,27 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 {status === 'provider_required' && statusMessage && (
                   <div
                     role="status"
-                    className="rounded-2xl bg-[#050B16] p-4 ring-1 ring-[#FFD000]/50 space-y-3"
+                    className="rounded-2xl bg-[#101114] p-4 ring-1 ring-[#9D9FA8]/55 space-y-3"
                   >
                     <div className="flex items-start gap-2.5">
-                      <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#FFD000]" aria-hidden="true" />
+                      <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#70E000]" aria-hidden="true" />
                       <div>
-                        <p className="text-xs font-bold text-[#FFD000]">
+                        <p className="text-xs font-bold text-[#70E000]">
                           {checkoutCopy.providerBannerTitle}
                         </p>
-                        <p className="mt-1 text-xs text-[#A9B6CA] leading-relaxed">
+                        <p className="mt-1 text-xs text-[#9D9FA8] leading-relaxed">
                           {statusMessage}
                         </p>
                       </div>
                     </div>
-                    <button
-                      type="button"
+                    <MagneticButton
+                      variant="custom"
+                      magneticStrength="medium"
                       onClick={handleApplyPreview}
-                      className="w-full min-h-[42px] px-4 py-2 rounded-xl bg-[#12366A] hover:bg-[#FFD000] text-xs font-bold text-[#F8FAFC] hover:text-[#081A38] ring-1 ring-[#FFD000]/45 transition-colors cursor-pointer"
+                      className="fenzo-btn fenzo-btn-secondary fenzo-btn-on-dark w-full min-h-[42px] px-4 py-2 text-xs"
                     >
                       {checkoutCopy.previewActivateCta}
-                    </button>
+                    </MagneticButton>
                   </div>
                 )}
               </div>
@@ -348,10 +357,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <PaymentSummary plan={plan} language={language} promoCode={promoCode} />
 
                 <div className="space-y-2.5">
-                  <button
+                  <MagneticButton
                     type="submit"
+                    variant="custom"
+                    magneticStrength="strong"
                     disabled={status === 'processing'}
-                    className="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-xl bg-gradient-to-r from-[#FFD000] via-[#FFEB38] to-[#FFD000] hover:brightness-105 disabled:opacity-65 text-sm font-bold text-[#081A38] shadow-[0_12px_30px_-8px_rgba(255,208,0,0.5)] transition-all cursor-pointer"
+                    className={`fenzo-btn fenzo-btn-primary w-full min-h-[48px] px-5 py-3 text-sm ${
+                      status === 'processing' ? 'is-loading' : ''
+                    }`}
                   >
                     {status === 'processing' && (
                       <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -359,15 +372,16 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     <span>
                       {status === 'processing' ? checkoutCopy.processingCta : checkoutCopy.submitCta}
                     </span>
-                  </button>
+                  </MagneticButton>
 
-                  <button
-                    type="button"
+                  <MagneticButton
+                    variant="custom"
+                    magneticStrength="medium"
                     onClick={onClose}
-                    className="w-full min-h-[44px] px-5 py-2.5 rounded-xl bg-[#050B16] hover:bg-[#12366A]/65 text-xs sm:text-sm font-medium text-[#A9B6CA] hover:text-[#F8FAFC] ring-1 ring-[#12366A] transition-colors cursor-pointer"
+                    className="fenzo-btn fenzo-btn-outline fenzo-btn-on-dark w-full min-h-[44px] px-5 py-2.5 text-xs sm:text-sm"
                   >
                     {checkoutCopy.cancelCta}
-                  </button>
+                  </MagneticButton>
                 </div>
               </div>
             </form>

@@ -6,6 +6,7 @@ import { FenzoWordmark } from '../../../components/FenzoWordmark';
 import { LANGUAGE_LABELS } from '../data/movieMetadata';
 import { DISCOVERY_COPY } from '../data/copy';
 import { DiscoveryPreferences, EnrichedMovie } from '../types';
+import { MagneticButton } from '../../../components/ui/MagneticButton';
 
 const ONBOARDING_GENRES: GenreId[] = [
   'action',
@@ -114,49 +115,52 @@ export const TasteOnboardingModal: React.FC<TasteOnboardingModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="taste-onboarding-heading"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#050B16]/88 backdrop-blur-md p-3 sm:p-5 overflow-y-auto"
+      className="fenzo-modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative my-auto w-full max-w-3xl rounded-3xl bg-gradient-to-b from-[#081A38] to-[#050B16] p-5 sm:p-8 ring-1 ring-[#FFD000]/35 shadow-[0_32px_90px_-18px_rgba(5,11,22,0.98)]"
+        className="fenzo-modal-panel relative my-auto w-full max-w-3xl rounded-3xl p-5 sm:p-8"
       >
-        <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#12366A]">
+        <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#9D9FA8]/22 dark:border-[#9D9FA8]/20">
           <div>
             <div className="flex items-center gap-2.5">
               <FenzoWordmark variant="icon" size="sm" />
-              <span className="text-xs font-semibold tracking-[0.16em] uppercase text-[#FFD000]">
+              <span className="text-xs font-semibold tracking-[0.16em] uppercase text-[#3E414A] dark:text-[#70E000]">
                 {copy.kicker}
               </span>
             </div>
             <h2
               id="taste-onboarding-heading"
-              className="mt-2.5 text-xl sm:text-2xl font-bold text-[#F8FAFC]"
-              style={{ textWrap: 'balance' }}
+              className="mt-2.5 text-xl sm:text-2xl font-bold text-[#101114] dark:text-[#F5F5F7]"
             >
               {copy.title}
             </h2>
-            <p className="mt-1.5 text-xs sm:text-sm text-[#A9B6CA] leading-relaxed">
+            <p className="mt-1.5 text-xs sm:text-sm text-[#191A1F]/80 dark:text-[#9D9FA8] leading-relaxed">
               {copy.subtitle}
             </p>
           </div>
 
-          <button
+          <MagneticButton
             type="button"
+            variant="custom"
+            magneticStrength="subtle"
             onClick={onClose}
             aria-label={copy.skipCta}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#050B16] text-[#A9B6CA] hover:bg-[#FFD000] hover:text-[#081A38] ring-1 ring-[#12366A] transition-colors cursor-pointer"
+            className="fenzo-btn fenzo-btn-icon h-10 w-10 shrink-0"
           >
             <X className="h-4 w-4" />
-          </button>
+          </MagneticButton>
         </div>
 
         <div className="mt-6 space-y-6">
           {/* Favorite Genres */}
           <div>
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-sm font-semibold text-[#F8FAFC]">{copy.stepGenresTitle}</h3>
-              <span className="text-xs text-[#FFD000] font-mono-tabular">
+              <h3 className="text-sm font-semibold text-[#101114] dark:text-[#F5F5F7]">
+                {copy.stepGenresTitle}
+              </h3>
+              <span className="text-xs text-[#3E414A] dark:text-[#70E000] font-mono-tabular font-semibold">
                 {selectedGenres.length} {copy.selectedCountLabel}
               </span>
             </div>
@@ -164,19 +168,21 @@ export const TasteOnboardingModal: React.FC<TasteOnboardingModalProps> = ({
               {ONBOARDING_GENRES.map((genre) => {
                 const active = selectedGenres.includes(genre);
                 return (
-                  <button
+                  <MagneticButton
                     key={genre}
                     type="button"
+                    variant="custom"
+                    magneticStrength="subtle"
+                    maxOffset={3}
+                    aria-pressed={active}
                     onClick={() => toggleGenre(genre)}
-                    className={`flex items-center justify-between gap-2 min-h-[42px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer ${
-                      active
-                        ? 'bg-[#FFD000] text-[#081A38] font-bold shadow-[0_8px_20px_-8px_rgba(255,208,0,0.5)]'
-                        : 'bg-[#050B16]/85 text-[#F8FAFC] hover:bg-[#12366A]/65 ring-1 ring-[#12366A]'
+                    className={`fenzo-btn fenzo-btn-chip !justify-between min-h-[42px] px-3.5 py-2 text-xs sm:text-sm font-medium ${
+                      active ? 'is-active' : ''
                     }`}
                   >
                     <span className="truncate">{GENRE_LABELS[genre][language]}</span>
                     {active && <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
-                  </button>
+                  </MagneticButton>
                 );
               })}
             </div>
@@ -184,25 +190,31 @@ export const TasteOnboardingModal: React.FC<TasteOnboardingModalProps> = ({
 
           {/* Optional Favorite Actors */}
           <div>
-            <h3 className="text-sm font-semibold text-[#F8FAFC]">{copy.stepActorsTitle}</h3>
-            <p className="mt-0.5 text-xs text-[#A9B6CA]">{copy.optionalHint}</p>
+            <h3 className="text-sm font-semibold text-[#101114] dark:text-[#F5F5F7]">
+              {copy.stepActorsTitle}
+            </h3>
+            <p className="mt-0.5 text-xs text-[#9D9FA8]">
+              {copy.optionalHint}
+            </p>
             <div className="mt-3 flex flex-wrap gap-2">
               {actorOptions.map((actor) => {
                 const active = selectedActors.includes(actor.en);
                 return (
-                  <button
+                  <MagneticButton
                     key={actor.en}
                     type="button"
+                    variant="custom"
+                    magneticStrength="subtle"
+                    maxOffset={3}
+                    aria-pressed={active}
                     onClick={() => toggleActor(actor.en)}
-                    className={`inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer ${
-                      active
-                        ? 'bg-[#12366A] text-[#FFD000] ring-2 ring-[#FFD000]'
-                        : 'bg-[#050B16]/85 text-[#A9B6CA] hover:text-[#F8FAFC] hover:bg-[#12366A]/45 ring-1 ring-[#12366A]'
+                    className={`fenzo-btn fenzo-btn-chip min-h-[38px] px-3 py-1.5 text-xs font-medium ${
+                      active ? 'is-active' : ''
                     }`}
                   >
                     <span>{tText(actor, language)}</span>
                     {active && <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
-                  </button>
+                  </MagneticButton>
                 );
               })}
             </div>
@@ -210,7 +222,9 @@ export const TasteOnboardingModal: React.FC<TasteOnboardingModalProps> = ({
 
           {/* Optional Content Languages */}
           <div>
-            <h3 className="text-sm font-semibold text-[#F8FAFC]">{copy.stepLanguagesTitle}</h3>
+            <h3 className="text-sm font-semibold text-[#101114] dark:text-[#F5F5F7]">
+              {copy.stepLanguagesTitle}
+            </h3>
             <div className="mt-3 flex flex-wrap gap-2">
               {languageOptions.map((langKey) => {
                 const active = selectedLanguages.includes(langKey);
@@ -220,19 +234,21 @@ export const TasteOnboardingModal: React.FC<TasteOnboardingModalProps> = ({
                   fa: langKey,
                 };
                 return (
-                  <button
+                  <MagneticButton
                     key={langKey}
                     type="button"
+                    variant="custom"
+                    magneticStrength="subtle"
+                    maxOffset={3}
+                    aria-pressed={active}
                     onClick={() => toggleLanguage(langKey)}
-                    className={`inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer ${
-                      active
-                        ? 'bg-[#12366A] text-[#FFD000] ring-2 ring-[#FFD000]'
-                        : 'bg-[#050B16]/85 text-[#A9B6CA] hover:text-[#F8FAFC] hover:bg-[#12366A]/45 ring-1 ring-[#12366A]'
+                    className={`fenzo-btn fenzo-btn-chip min-h-[38px] px-3.5 py-1.5 text-xs font-medium ${
+                      active ? 'is-active' : ''
                     }`}
                   >
                     <span>{tText(labelObj, language)}</span>
                     {active && <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
-                  </button>
+                  </MagneticButton>
                 );
               })}
             </div>
@@ -240,20 +256,24 @@ export const TasteOnboardingModal: React.FC<TasteOnboardingModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="mt-8 pt-5 border-t border-[#12366A] flex flex-wrap items-center justify-between gap-3">
-          <button
+        <div className="mt-8 pt-5 border-t border-[#9D9FA8]/22 dark:border-[#9D9FA8]/20 flex flex-wrap items-center justify-between gap-3">
+          <MagneticButton
             type="button"
+            variant="custom"
+            magneticStrength="medium"
             onClick={() => {
               onSkip();
               onClose();
             }}
-            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#050B16] hover:bg-[#12366A]/65 text-xs sm:text-sm font-medium text-[#A9B6CA] hover:text-[#F8FAFC] ring-1 ring-[#12366A] transition-colors cursor-pointer"
+            className="fenzo-btn fenzo-btn-secondary min-h-[44px] px-5 py-2.5 text-xs sm:text-sm font-medium"
           >
             {copy.skipCta}
-          </button>
+          </MagneticButton>
 
-          <button
+          <MagneticButton
             type="button"
+            variant="custom"
+            magneticStrength="strong"
             onClick={() => {
               onSave({
                 favoriteGenres: selectedGenres,
@@ -262,11 +282,11 @@ export const TasteOnboardingModal: React.FC<TasteOnboardingModalProps> = ({
               });
               onClose();
             }}
-            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#FFD000] to-[#FFEB38] hover:brightness-105 text-sm font-bold text-[#081A38] shadow-[0_12px_28px_-8px_rgba(255,208,0,0.48)] transition-all cursor-pointer"
+            className="fenzo-btn fenzo-btn-primary min-h-[46px] px-6 py-2.5 text-sm"
           >
             <Sparkles className="h-4 w-4" aria-hidden="true" />
             <span>{copy.saveCta}</span>
-          </button>
+          </MagneticButton>
         </div>
       </div>
     </div>

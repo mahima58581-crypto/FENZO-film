@@ -1,6 +1,10 @@
 import React from 'react';
-import { Language, tText } from '../../../types/streaming';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { isRtlLanguage, Language, tText } from '../../../types/streaming';
+import { MovieCreditMember } from '../models/castModel';
 import { castService } from '../services/castService';
+import { CAST_EXPLORER_COPY } from '../utils/castCopy';
+import { PersonPortrait } from './PersonPortrait';
 
 interface CrewListProps {
   movieId: string;
@@ -9,35 +13,74 @@ interface CrewListProps {
 }
 
 export const CrewList: React.FC<CrewListProps> = ({ movieId, language, onSelectPerson }) => {
-  const crewMembers = castService.getCrewForMovie(movieId);
+  const fullCredits = castService.getMovieFullCredits(movieId);
+  const copy = CAST_EXPLORER_COPY[language].movieDetailCredits;
+  const isRtl = isRtlLanguage(language);
+  const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
-  if (crewMembers.length === 0) return null;
+  const groupedCrew: { categoryLabel: string; members: MovieCreditMember[] }[] = [
+    { categoryLabel: copy.director, members: fullCredits.directors },
+    { categoryLabel: copy.writer, members: fullCredits.writers },
+    { categoryLabel: copy.producer, members: fullCredits.producers },
+    { categoryLabel: copy.composer, members: fullCredits.composers },
+  ].filter((g) => g.members.length > 0);
+
+  if (groupedCrew.length === 0) return null;
 
   return (
-    <div className="mt-8">
-      <h3 className="text-sm font-semibold uppercase tracking-wider text-[#FFD000] mb-4">
-        {language === 'fa' ? 'عوامل تولید و کارگردانی' : language === 'ar' ? 'الطاقم الفني والإخراج' : 'Director & Crew'}
-      </h3>
+    <div className="mt-8 space-y-4">
+      <div className="flex items-center gap-2.5">
+        <span aria-hidden="true" className="h-4 w-1 rounded-full bg-[#3E414A] dark:bg-[#70E000]" />
+        <h3 className="text-sm font-bold uppercase tracking-wider text-[#3E414A] dark:text-[#70E000]">
+          {language === 'fa'
+            ? 'کارگردانی، نویسندگی، تولید و موسیقی'
+            : language === 'ar'
+            ? 'الإخراج والكتابة والإنتاج والموسيقى'
+            : 'Director, Writer, Producer & Composer'}
+        </h3>
+      </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        {crewMembers.map((crew, idx) => (
-          <button
-            key={`${crew.personId}-${idx}`}
-            type="button"
-            onClick={() => onSelectPerson(crew.personId)}
-            className="flex items-center justify-between gap-3 rounded-xl bg-[#081A38]/70 p-3 ring-1 ring-[#12366A] hover:bg-[#12366A]/60 hover:ring-[#FFD000]/50 transition-colors text-start cursor-pointer group"
-          >
-            <div>
-              <h4 className="font-semibold text-xs sm:text-sm text-[#F8FAFC] group-hover:text-[#FFD000] transition-colors">
-                {tText(crew.name, language)}
-              </h4>
-              <p className="mt-0.5 text-[11px] text-[#A9B6CA]">{crew.job}</p>
-            </div>
-            <span className="text-[10px] font-mono-tabular uppercase tracking-wider text-[#A9B6CA]/70">
-              {crew.department}
-            </span>
-          </button>
-        ))}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        {groupedCrew.flatMap((group) =>
+          group.members.map((crew, idx) => {
+            const name = tText(crew.name, language);
+            return (
+              <button
+                key={`${group.categoryLabel}-${crew.personId}-${idx}`}
+                type="button"
+                onClick={() => onSelectPerson(crew.personId)}
+                className="fenzo-surface fenzo-surface-interactive flex items-center justify-between gap-3 rounded-2xl p-3 text-start cursor-pointer group"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="h-12 w-10 shrink-0 overflow-hidden rounded-xl bg-[#191D1F]">
+                    <PersonPortrait
+                      src={crew.profileImage}
+                      alt={name}
+                      nameFallback={name}
+                      showSpotlightLighting={false}
+                      className="h-full w-full"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#70E000]">
+                      {group.categoryLabel}
+                    </span>
+                    <h4 className="mt-0.5 font-bold text-xs sm:text-sm text-[#101114] dark:text-[#F5F7F5] group-hover:text-[#70E000] transition-colors truncate">
+                      {name}
+                    </h4>
+                    <p className="text-[11px] text-[#52555E] dark:text-[#92999A] truncate">
+                      {tText(crew.role, language)}
+                    </p>
+                  </div>
+                </div>
+                <ArrowIcon
+                  className="h-4 w-4 shrink-0 text-[#92999A] group-hover:text-[#70E000] transition-colors"
+                  aria-hidden="true"
+                />
+              </button>
+            );
+          })
+        )}
       </div>
     </div>
   );

@@ -20,33 +20,32 @@ export const PlanComparison: React.FC<PlanComparisonProps> = ({ language, onSele
   return (
     <section
       aria-labelledby="plan-comparison-heading"
-      className="py-14 sm:py-20 bg-[#050B16] border-y border-[#12366A]/70"
+      className="py-14 sm:py-20 bg-[#101114] border-y border-[#9D9FA8]/20"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#FFD000]">
+          <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#70E000]">
             {copy.comparisonKicker}
           </p>
           <h2
             id="plan-comparison-heading"
-            className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-[#F8FAFC]"
-            style={{ textWrap: 'balance' }}
+            className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#F5F5F7]"
           >
             {copy.comparisonTitle}
           </h2>
-          <p className="mt-2.5 text-sm sm:text-base text-[#A9B6CA] leading-relaxed">
+          <p className="mt-2.5 text-sm sm:text-base text-[#9D9FA8] leading-relaxed">
             {copy.comparisonSubtitle}
           </p>
         </div>
 
         {/* Desktop & Tablet Comparison Table */}
-        <div className="mt-9 hidden md:block overflow-hidden rounded-3xl bg-[#081A38]/80 ring-1 ring-[#12366A] shadow-[0_24px_60px_-24px_rgba(5,11,22,0.95)]">
+        <div className="mt-9 hidden md:block overflow-hidden rounded-3xl bg-[#191A1F]/88 ring-1 ring-[#9D9FA8]/20 shadow-[0_24px_60px_-24px_rgba(16,17,20,0.95)]">
           <table className="w-full text-start border-collapse">
             <thead>
-              <tr className="border-b border-[#12366A]">
+              <tr className="border-b border-[#9D9FA8]/20">
                 <th
                   scope="col"
-                  className="py-5 px-6 text-start text-xs font-semibold uppercase tracking-[0.14em] text-[#A9B6CA] w-[34%]"
+                  className="py-5 px-6 text-start text-xs font-semibold uppercase tracking-[0.14em] text-[#9D9FA8] w-[34%]"
                 >
                   {copy.comparisonFeatureHeader}
                 </th>
@@ -57,14 +56,14 @@ export const PlanComparison: React.FC<PlanComparisonProps> = ({ language, onSele
                       key={plan.id}
                       scope="col"
                       className={`py-5 px-6 text-start ${
-                        isAnnual ? 'bg-[#12366A]/45' : ''
+                        isAnnual ? 'bg-[#3E414A]/20' : ''
                       }`}
                     >
                       <div className="flex flex-col gap-1">
-                        <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#FFD000]">
+                        <span className={`text-xs font-semibold uppercase tracking-[0.12em] ${isAnnual ? 'text-[#70E000]' : 'text-[#C4C8D0]'}`}>
                           {tText(plan.title, language)}
                         </span>
-                        <span className="text-lg font-bold text-[#F8FAFC] font-mono-tabular">
+                        <span className="text-lg font-bold text-[#F5F5F7] font-mono-tabular">
                           {formatConfiguredPrice(plan.configuredPrice, plan.currency, language)}
                         </span>
                       </div>
@@ -73,12 +72,12 @@ export const PlanComparison: React.FC<PlanComparisonProps> = ({ language, onSele
                 })}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#12366A]/65">
+            <tbody className="divide-y divide-[#9D9FA8]/16">
               {COMPARISON_FEATURES.map((row) => (
-                <tr key={row.id} className="hover:bg-[#12366A]/20 transition-colors">
+                <tr key={row.id} className="hover:bg-[#3E414A]/12 transition-colors">
                   <th
                     scope="row"
-                    className="py-4 px-6 text-start text-sm font-medium text-[#F8FAFC]"
+                    className="py-4 px-6 text-start text-sm font-medium text-[#F5F5F7]"
                   >
                     {tText(row.label, language)}
                   </th>
@@ -88,12 +87,12 @@ export const PlanComparison: React.FC<PlanComparisonProps> = ({ language, onSele
                     return (
                       <td
                         key={`${row.id}-${plan.id}`}
-                        className={`py-4 px-6 text-sm text-[#A9B6CA] font-mono-tabular ${
-                          isAnnual ? 'bg-[#12366A]/30 text-[#F8FAFC]' : ''
+                        className={`py-4 px-6 text-sm text-[#9D9FA8] font-mono-tabular ${
+                          isAnnual ? 'bg-[#3E414A]/14 text-[#F5F5F7]' : ''
                         }`}
                       >
                         {typeof val === 'boolean' ? (
-                          <span className="inline-flex items-center gap-2 text-[#FFD000] font-sans font-medium">
+                          <span className="inline-flex items-center gap-2 text-[#70E000] font-sans font-medium">
                             <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
                             <span>{copy.includedText}</span>
                           </span>
@@ -112,15 +111,15 @@ export const PlanComparison: React.FC<PlanComparisonProps> = ({ language, onSele
                   return (
                     <td
                       key={`cta-${plan.id}`}
-                      className={`py-5 px-6 ${isAnnual ? 'bg-[#12366A]/30' : ''}`}
+                      className={`py-5 px-6 ${isAnnual ? 'bg-[#3E414A]/14' : ''}`}
                     >
                       <button
                         type="button"
                         onClick={() => onSelectPlan(plan)}
-                        className={`min-h-[42px] px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+                        className={`fenzo-btn min-h-[42px] px-4 py-2 text-xs ${
                           isAnnual
-                            ? 'bg-[#FFD000] hover:bg-[#FFEB38] text-[#081A38]'
-                            : 'bg-[#12366A] hover:bg-[#FFD000] text-[#F8FAFC] hover:text-[#081A38] ring-1 ring-[#FFD000]/30'
+                            ? 'fenzo-btn-primary'
+                            : 'fenzo-btn-secondary fenzo-btn-on-dark'
                         }`}
                       >
                         {copy.selectPlanCta}
@@ -140,13 +139,13 @@ export const PlanComparison: React.FC<PlanComparisonProps> = ({ language, onSele
               key={plan.id}
               className={`rounded-2xl p-5 ring-1 ${
                 plan.tierVariant === 'annual'
-                  ? 'bg-[#12366A]/45 ring-[#FFD000]/75'
-                  : 'bg-[#081A38]/85 ring-[#12366A]'
+                  ? 'bg-[#191A1F] ring-[#70E000]/80'
+                  : 'bg-[#191A1F]/85 ring-[#9D9FA8]/20'
               }`}
             >
-              <div className="flex items-baseline justify-between gap-3 pb-3 border-b border-[#12366A]">
-                <h3 className="text-base font-bold text-[#F8FAFC]">{tText(plan.title, language)}</h3>
-                <span className="text-base font-bold text-[#FFD000] font-mono-tabular">
+              <div className="flex items-baseline justify-between gap-3 pb-3 border-b border-[#9D9FA8]/20">
+                <h3 className="text-base font-bold text-[#F5F5F7]">{tText(plan.title, language)}</h3>
+                <span className={`text-base font-bold font-mono-tabular ${plan.tierVariant === 'annual' ? 'text-[#70E000]' : 'text-[#C4C8D0]'}`}>
                   {formatConfiguredPrice(plan.configuredPrice, plan.currency, language)}
                 </span>
               </div>
@@ -158,10 +157,10 @@ export const PlanComparison: React.FC<PlanComparisonProps> = ({ language, onSele
                       key={`${plan.id}-${row.id}`}
                       className="flex items-center justify-between gap-4 text-xs"
                     >
-                      <dt className="text-[#A9B6CA]">{tText(row.label, language)}</dt>
-                      <dd className="text-[#F8FAFC] font-medium text-end">
+                      <dt className="text-[#9D9FA8]">{tText(row.label, language)}</dt>
+                      <dd className="text-[#F5F5F7] font-medium text-end">
                         {typeof val === 'boolean' ? (
-                          <span className="inline-flex items-center gap-1 text-[#FFD000]">
+                          <span className="inline-flex items-center gap-1 text-[#70E000]">
                             <Check className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>{copy.includedText}</span>
                           </span>

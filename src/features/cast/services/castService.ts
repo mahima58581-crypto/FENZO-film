@@ -1,213 +1,590 @@
 import { CATALOG } from '../../../data/catalog';
-import { LocalizedText } from '../../../types/streaming';
-import { MovieCredit, Person } from '../models/castModel';
+import { LocalizedText, MediaItem } from '../../../types/streaming';
+import { FENZO_SOUNDTRACKS } from '../../soundtracks/data/soundtracksData';
+import {
+  SUPPLEMENTARY_MOVIE_CREW,
+  VERIFIED_PEOPLE_DB,
+  VerifiedPersonRecord,
+} from '../data/peopleDatabase';
+import {
+  CastExplorerSections,
+  FilmographyCredit,
+  MovieCreditMember,
+  MovieFullCredits,
+  Person,
+  PersonDepartment,
+} from '../models/castModel';
 
-// Verified biographical database for real catalog creators and cast members
-const VERIFIED_PEOPLE_INDEX: Record<string, {
-  name: LocalizedText;
-  originalName: string;
-  biography: LocalizedText;
-  profileImage: string;
-  knownForDepartment: string;
-}> = {
-  'denis-villeneuve': {
-    name: {
-      en: 'Denis Villeneuve',
-      ar: 'دينيس فيلنوف',
-      fa: 'دنی ویلنوو',
-    },
-    originalName: 'Denis Villeneuve',
-    biography: {
-      en: 'Acclaimed French-Canadian filmmaker known for monumental sci-fi epics including Dune, Arrival, and Blade Runner 2049.',
-      ar: 'مخرج سينمائي فرنسي كندي بارز اشتهر بأعمال الخيال العلمي الملحمية مثل "كثيب" و"الوصول".',
-      fa: 'فیلمساز برجسته فرانسوی-کانادایی شناخته‌شده برای آثار حماسی علمی‌تخیلی نظیر تل‌ماسه و ورود.',
-    },
-    profileImage: '/images/movies/dune-part-two-backdrop.jpg',
-    knownForDepartment: 'Directing',
-  },
-  'christopher-nolan': {
-    name: {
-      en: 'Christopher Nolan',
-      ar: 'كريستوفر نولان',
-      fa: 'کریستوفر نولان',
-    },
-    originalName: 'Christopher Nolan',
-    biography: {
-      en: 'British-American filmmaker renowned for nonlinear storytelling, practical special effects, and cinematic masterpieces like The Dark Knight and Oppenheimer.',
-      ar: 'مخرج بريطاني أمريكي مشهور بأسلوبه السردي غير الخطي وأعماله السينمائية الضخمة مثل أوبنهايمر.',
-      fa: 'فیلمساز برجسته بریتانیایی-آمریکایی شهرت‌یافته برای داستان‌سرایی غیرخطی و شاهکارهایی چون اپنهایمر و شوالیه تاریکی.',
-    },
-    profileImage: '/images/movies/oppenheimer-backdrop.jpg',
-    knownForDepartment: 'Directing',
-  },
-  'asghar-farhadi': {
-    name: {
-      en: 'Asghar Farhadi',
-      ar: 'أصغر فرهادي',
-      fa: 'اصغر فرهادی',
-    },
-    originalName: 'اصغر فرهادی',
-    biography: {
-      en: 'Award-winning Iranian film director and screenwriter whose works explore complex human ethics and social relationships, winning two Academy Awards for Best Foreign Language Film.',
-      ar: 'مخرج وسيناريست إيراني حائز على جائزتي أوسكار، تُعنى أعماله باستكشاف التعقيدات الأخلاقية والعلاقات الإنسانية.',
-      fa: 'کارگردان و فیلمنامه‌نویس برجسته ایرانی و برنده دو جایزه اسکار، کاوشگر عمیق روابط انسانی و چالش‌های اخلاقی.',
-    },
-    profileImage: '/images/movies/a-separation-backdrop.jpg',
-    knownForDepartment: 'Directing',
-  },
-  'timothee-chalamet': {
-    name: {
-      en: 'Timothée Chalamet',
-      ar: 'تيموثي شالاميه',
-      fa: 'تیموتی شالامی',
-    },
-    originalName: 'Timothée Chalamet',
-    biography: {
-      en: 'Academy Award-nominated actor recognized for his magnetic performances in Dune, Call Me By Your Name, and Little Women.',
-      ar: 'ممثل مرشح لجائزة الأوسكار اشتهر بأدائه المميز في ملحمة "كثيب" وأفلام أخرى.',
-      fa: 'بازیگر نامزد جایزه اسکار شناخته‌شده برای بازی‌های تاثیرگذار در فیلم‌های تل‌ماسه و زنان کوچک.',
-    },
-    profileImage: '/images/movies/dune-part-two-poster.jpg',
-    knownForDepartment: 'Acting',
-  },
-  'payman-maadi': {
-    name: {
-      en: 'Payman Maadi',
-      ar: 'بيمان معادي',
-      fa: 'پیمان معادی',
-    },
-    originalName: 'پیمان معادی',
-    biography: {
-      en: 'Internationally acclaimed Iranian-American actor and filmmaker, celebrated for his intense performances in A Separation and About Elly.',
-      ar: 'ممثل ومخرج إيراني أمريكي ذو صيت عالمي، عُرف بأدائه القوي في فيلمي "فصل" و"عن إلي".',
-      fa: 'بازیگر و فیلمساز برجسته ایرانی-آمریکایی، درخشان در آثار ماندگار سینمای ایران و جهان.',
-    },
-    profileImage: '/images/movies/a-separation-poster.jpg',
-    knownForDepartment: 'Acting',
-  },
-  'leila-hatami': {
-    name: {
-      en: 'Leila Hatami',
-      ar: 'ليلى حاتمي',
-      fa: 'لیلا حاتمی',
-    },
-    originalName: 'لیلا حاتمی',
-    biography: {
-      en: 'Celebrated Iranian actress known globally for her nuanced, deeply moving portrayal in A Separation and numerous international film festivals.',
-      ar: 'ممثلة إيرانية شهيرة عالمياً بأدائها الراقي والمؤثر في فيلم "فصل" والمهرجانات الدولية.',
-      fa: 'بازیگر برجسته ایرانی و چهره شناخته‌شده جهانی با نقش‌آفرینی‌های درخشان و تحسین‌شده در سطح بین‌المللی.',
-    },
-    profileImage: '/images/movies/a-separation-backdrop.jpg',
-    knownForDepartment: 'Acting',
-  },
-};
-
-function generatePersonIdFromName(nameStr: string): string {
+export function generatePersonIdFromName(nameStr: string): string {
   return nameStr
     .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 }
 
-export const castService = {
-  getCastForMovie(movieId: string): { personId: string; name: LocalizedText; role: LocalizedText; profileImage: string; order: number }[] {
-    const movie = CATALOG.find((m) => m.id === movieId);
-    if (!movie || !movie.cast) return [];
+function getMoviePopularity(item: MediaItem): number {
+  const score = Number.parseFloat(item.imdbScore || '7.5') * 10;
+  const boosts =
+    (item.trending ? 8 : 0) +
+    (item.featured ? 7 : 0) +
+    (item.awardWinning ? 6 : 0) +
+    (item.recentlyAdded ? 5 : 0);
+  return Math.round(score + boosts);
+}
 
-    return movie.cast.map((actor, idx) => {
+function computePersonIndex(): Map<string, Person> {
+  const map = new Map<string, Person>();
+
+  const ensurePerson = (
+    personId: string,
+    seed: {
+      name: LocalizedText;
+      department: PersonDepartment;
+      fallbackImage: string;
+      fallbackBackdrop: string;
+      isRecentlyAdded?: boolean;
+      isTrending?: boolean;
+    }
+  ): Person => {
+    const existing = map.get(personId);
+    if (existing) return existing;
+
+    const verified: VerifiedPersonRecord | undefined = VERIFIED_PEOPLE_DB[personId];
+
+    const created: Person = {
+      id: personId,
+      name: verified?.name ?? seed.name,
+      originalName: verified?.originalName ?? seed.name.en,
+      alternateNames: verified?.alternateNames ?? [],
+      biography: verified?.biography ?? null,
+      careerSummary: verified?.careerSummary ?? null,
+      profileImage: verified?.profileImage ?? seed.fallbackImage,
+      heroBackdrop: verified?.heroBackdrop ?? seed.fallbackBackdrop,
+      knownForDepartment: verified?.knownForDepartment ?? seed.department,
+      secondaryDepartments: verified?.secondaryDepartments ?? [],
+      nationality: verified?.nationality ?? null,
+      birthDate: verified?.birthDate ?? null,
+      birthPlace: verified?.birthPlace ?? null,
+      knownForMovieIds: verified?.knownForMovieIds ?? [],
+      awards: verified?.awards ?? [],
+      popularityScore: verified?.popularityScore ?? 74,
+      isFeatured: verified?.isFeatured ?? false,
+      isTrending: verified?.isTrending ?? Boolean(seed.isTrending),
+      isRecentlyAdded: verified?.isRecentlyAdded ?? Boolean(seed.isRecentlyAdded),
+      addedOrder: verified?.addedOrder ?? 60,
+      filmography: [],
+    };
+    map.set(personId, created);
+    return created;
+  };
+
+  // Seed all verified records first
+  for (const [id, record] of Object.entries(VERIFIED_PEOPLE_DB)) {
+    ensurePerson(id, {
+      name: record.name,
+      department: record.knownForDepartment,
+      fallbackImage: record.profileImage,
+      fallbackBackdrop: record.heroBackdrop,
+      isRecentlyAdded: record.isRecentlyAdded,
+      isTrending: record.isTrending,
+    });
+  }
+
+  // Index every movie & series from CATALOG (Cast + Director + Supplementary Crew)
+  for (const movie of CATALOG) {
+    const moviePop = getMoviePopularity(movie);
+
+    // 1. Director(s)
+    if (movie.director?.en) {
+      // Handle co-directors if separated by '&' cleanly, otherwise keep single slug
+      const dirId = generatePersonIdFromName(movie.director.en);
+      const director = ensurePerson(dirId, {
+        name: movie.director,
+        department: 'Directing',
+        fallbackImage: movie.poster,
+        fallbackBackdrop: movie.backdrop,
+        isRecentlyAdded: movie.recentlyAdded,
+        isTrending: movie.trending,
+      });
+
+      const alreadyDir = director.filmography.some(
+        (f) => f.movieId === movie.id && f.department === 'Directing'
+      );
+      if (!alreadyDir) {
+        director.filmography.push({
+          movieId: movie.id,
+          title: movie.title,
+          poster: movie.poster,
+          backdrop: movie.backdrop,
+          year: movie.year,
+          mediaType: movie.type,
+          genres: movie.genres,
+          imdbScore: movie.imdbScore,
+          rating: movie.rating,
+          job: { en: 'Director', ar: 'مخرج', fa: 'کارگردان' },
+          department: 'Directing',
+          creditType: 'crew',
+          popularityScore: moviePop,
+          isKnownFor: director.knownForMovieIds?.includes(movie.id),
+        });
+      }
+    }
+
+    // 2. Cast members
+    for (const actor of movie.cast) {
+      const actorId = generatePersonIdFromName(actor.name.en);
+      const person = ensurePerson(actorId, {
+        name: actor.name,
+        department: 'Acting',
+        fallbackImage: movie.poster,
+        fallbackBackdrop: movie.backdrop,
+        isRecentlyAdded: movie.recentlyAdded,
+        isTrending: movie.trending,
+      });
+
+      const alreadyCast = person.filmography.some(
+        (f) => f.movieId === movie.id && f.department === 'Acting'
+      );
+      if (!alreadyCast) {
+        person.filmography.push({
+          movieId: movie.id,
+          title: movie.title,
+          poster: movie.poster,
+          backdrop: movie.backdrop,
+          year: movie.year,
+          mediaType: movie.type,
+          genres: movie.genres,
+          imdbScore: movie.imdbScore,
+          rating: movie.rating,
+          character: actor.role,
+          department: 'Acting',
+          creditType: 'cast',
+          popularityScore: moviePop,
+          isKnownFor: person.knownForMovieIds?.includes(movie.id),
+        });
+      }
+    }
+
+    // 3. Supplementary Writers, Producers, Composers
+    const extraCrew = SUPPLEMENTARY_MOVIE_CREW[movie.id] ?? [];
+    for (const crew of extraCrew) {
+      const person = ensurePerson(crew.personId, {
+        name: crew.name,
+        department: crew.department,
+        fallbackImage: movie.poster,
+        fallbackBackdrop: movie.backdrop,
+        isRecentlyAdded: movie.recentlyAdded,
+      });
+
+      const alreadyHas = person.filmography.some(
+        (f) => f.movieId === movie.id && f.department === crew.department
+      );
+      if (!alreadyHas) {
+        person.filmography.push({
+          movieId: movie.id,
+          title: movie.title,
+          poster: movie.poster,
+          backdrop: movie.backdrop,
+          year: movie.year,
+          mediaType: movie.type,
+          genres: movie.genres,
+          imdbScore: movie.imdbScore,
+          rating: movie.rating,
+          job: crew.job,
+          department: crew.department,
+          creditType: 'crew',
+          popularityScore: moviePop,
+          isKnownFor: person.knownForMovieIds?.includes(movie.id),
+        });
+      }
+    }
+  }
+
+  // Cross-link Soundtracks composers to their catalog media
+  for (const album of FENZO_SOUNDTRACKS) {
+    const media = CATALOG.find((m) => m.id === album.mediaId);
+    if (!media) continue;
+    const composerId = generatePersonIdFromName(album.composer.en.split('&')[0].trim());
+    if (!composerId) continue;
+
+    const existingComposer = map.get(composerId);
+    if (existingComposer) {
+      const alreadyHas = existingComposer.filmography.some(
+        (f) => f.movieId === media.id && f.department === 'Composing'
+      );
+      if (!alreadyHas) {
+        existingComposer.filmography.push({
+          movieId: media.id,
+          title: media.title,
+          poster: media.poster,
+          backdrop: media.backdrop,
+          year: media.year,
+          mediaType: media.type,
+          genres: media.genres,
+          imdbScore: media.imdbScore,
+          rating: media.rating,
+          job: { en: 'Original Soundtrack Composer', ar: 'مؤلف الموسيقى التصويرية', fa: 'آهنگ‌ساز موسیقی متن' },
+          department: 'Composing',
+          creditType: 'crew',
+          popularityScore: getMoviePopularity(media),
+          isKnownFor: existingComposer.knownForMovieIds?.includes(media.id),
+        });
+      }
+    }
+  }
+
+  // Sort each person's filmography newest-first by default and enrich popularityScore
+  for (const person of map.values()) {
+    person.filmography.sort((a, b) => b.year - a.year || b.popularityScore - a.popularityScore);
+    if (!VERIFIED_PEOPLE_DB[person.id] && person.filmography.length > 0) {
+      person.popularityScore = Math.round(
+        person.filmography.reduce((acc, f) => acc + f.popularityScore, 0) / person.filmography.length
+      );
+    }
+  }
+
+  return map;
+}
+
+const PEOPLE_INDEX = computePersonIndex();
+const ALL_PEOPLE_LIST = Array.from(PEOPLE_INDEX.values());
+
+function getUniqueMovieCount(person: Person): number {
+  return new Set(person.filmography.map((f) => f.movieId)).size;
+}
+
+function getAllDepartmentsForPerson(person: Person): PersonDepartment[] {
+  const set = new Set<PersonDepartment>();
+  if (
+    person.knownForDepartment === 'Acting' ||
+    person.knownForDepartment === 'Directing' ||
+    person.knownForDepartment === 'Writing' ||
+    person.knownForDepartment === 'Producing' ||
+    person.knownForDepartment === 'Composing'
+  ) {
+    set.add(person.knownForDepartment);
+  }
+  person.secondaryDepartments?.forEach((d) => set.add(d));
+  person.filmography.forEach((f) => set.add(f.department));
+  return Array.from(set);
+}
+
+export const castService = {
+  getAllPeople(): Person[] {
+    return [...ALL_PEOPLE_LIST].sort((a, b) => (b.popularityScore ?? 0) - (a.popularityScore ?? 0));
+  },
+
+  getUniqueWorksCount(person: Person): number {
+    return getUniqueMovieCount(person);
+  },
+
+  getPersonDepartments(person: Person): PersonDepartment[] {
+    return getAllDepartmentsForPerson(person);
+  },
+
+  getPersonById(personId: string): Person | null {
+    const clean = decodeURIComponent(personId).trim().toLowerCase();
+    return PEOPLE_INDEX.get(clean) ?? null;
+  },
+
+  getKnownForCredits(person: Person): FilmographyCredit[] {
+    const byMovie = new Map<string, FilmographyCredit>();
+    for (const credit of person.filmography) {
+      if (!byMovie.has(credit.movieId)) {
+        byMovie.set(credit.movieId, credit);
+      }
+    }
+    const unique = Array.from(byMovie.values());
+    const explicit = unique.filter((c) => person.knownForMovieIds?.includes(c.movieId));
+    const rest = unique
+      .filter((c) => !person.knownForMovieIds?.includes(c.movieId))
+      .sort((a, b) => Number.parseFloat(b.imdbScore) - Number.parseFloat(a.imdbScore));
+    return [...explicit, ...rest].slice(0, 4);
+  },
+
+  getLatestAdditionsForPerson(person: Person): FilmographyCredit[] {
+    const seen = new Set<string>();
+    return [...person.filmography]
+      .sort((a, b) => b.year - a.year)
+      .filter((c) => {
+        if (seen.has(c.movieId)) return false;
+        seen.add(c.movieId);
+        return true;
+      })
+      .slice(0, 3);
+  },
+
+  getRelatedPeople(personId: string, limit = 6): Person[] {
+    const target = this.getPersonById(personId);
+    if (!target) return [];
+
+    const targetMovies = new Set(target.filmography.map((f) => f.movieId));
+    const targetGenres = new Set(target.filmography.flatMap((f) => f.genres));
+
+    const scored = ALL_PEOPLE_LIST.filter((p) => p.id !== target.id).map((candidate) => {
+      let score = 0;
+      const candidateMovies = candidate.filmography.map((f) => f.movieId);
+      const sharedMovies = candidateMovies.filter((m) => targetMovies.has(m)).length;
+      score += sharedMovies * 45;
+
+      if (candidate.knownForDepartment === target.knownForDepartment) {
+        score += 14;
+      }
+
+      const sharedGenres = candidate.filmography
+        .flatMap((f) => f.genres)
+        .filter((g) => targetGenres.has(g)).length;
+      score += Math.min(20, sharedGenres * 4);
+
+      if (candidate.nationality?.en && candidate.nationality.en === target.nationality?.en) {
+        score += 8;
+      }
+
+      return { person: candidate, score };
+    });
+
+    return scored
+      .filter((s) => s.score > 0)
+      .sort((a, b) => b.score - a.score || (b.person.popularityScore ?? 0) - (a.person.popularityScore ?? 0))
+      .slice(0, limit)
+      .map((s) => s.person);
+  },
+
+  searchPeople(query: string, departmentFilter: PersonDepartment | 'all' = 'all'): Person[] {
+    const q = query.trim().toLowerCase();
+
+    return ALL_PEOPLE_LIST.filter((person) => {
+      if (departmentFilter !== 'all') {
+        const depts = getAllDepartmentsForPerson(person);
+        if (!depts.includes(departmentFilter)) return false;
+      }
+
+      if (!q) return true;
+
+      const haystack = [
+        person.name.en,
+        person.name.ar,
+        person.name.fa ?? '',
+        person.originalName ?? '',
+        ...(person.alternateNames ?? []),
+        person.nationality?.en ?? '',
+        person.nationality?.fa ?? '',
+        person.nationality?.ar ?? '',
+        ...person.filmography.flatMap((f) => [
+          f.title.en,
+          f.title.ar,
+          f.title.fa ?? '',
+          f.character?.en ?? '',
+          f.character?.fa ?? '',
+          f.job?.en ?? '',
+        ]),
+      ]
+        .join(' ')
+        .toLowerCase();
+
+      return haystack.includes(q);
+    }).sort((a, b) => (b.popularityScore ?? 0) - (a.popularityScore ?? 0));
+  },
+
+  getAutocompleteSuggestions(query: string, limit = 6): Person[] {
+    const q = query.trim();
+    if (!q) return [];
+    return this.searchPeople(q, 'all').slice(0, limit);
+  },
+
+  getExploreSections(context: {
+    watchlist: string[];
+    watchHistoryIds: string[];
+    favoritePersonIds: string[];
+  }): CastExplorerSections {
+    const actors = ALL_PEOPLE_LIST.filter(
+      (p) => p.knownForDepartment === 'Acting' || p.filmography.some((f) => f.department === 'Acting')
+    );
+
+    const featuredActors = [...actors]
+      .filter((p) => p.isFeatured || (p.popularityScore ?? 0) >= 92)
+      .sort((a, b) => (b.popularityScore ?? 0) - (a.popularityScore ?? 0))
+      .slice(0, 8);
+
+    const popularActors = [...actors]
+      .sort((a, b) => (b.popularityScore ?? 0) - (a.popularityScore ?? 0))
+      .slice(0, 10);
+
+    const famousDirectors = ALL_PEOPLE_LIST.filter(
+      (p) => p.knownForDepartment === 'Directing'
+    )
+      .sort((a, b) => (b.popularityScore ?? 0) - (a.popularityScore ?? 0))
+      .slice(0, 10);
+
+    const trendingPeople = ALL_PEOPLE_LIST.filter((p) => p.isTrending)
+      .sort((a, b) => (b.popularityScore ?? 0) - (a.popularityScore ?? 0))
+      .slice(0, 10);
+
+    const recentlyAdded = [...ALL_PEOPLE_LIST]
+      .filter((p) => p.isRecentlyAdded || (p.addedOrder ?? 99) <= 16)
+      .sort((a, b) => (a.addedOrder ?? 99) - (b.addedOrder ?? 99))
+      .slice(0, 10);
+
+    const mostRecognizedArtists = ALL_PEOPLE_LIST.filter((p) => (p.awards?.length ?? 0) > 0)
+      .sort(
+        (a, b) =>
+          (b.awards?.length ?? 0) - (a.awards?.length ?? 0) ||
+          (b.popularityScore ?? 0) - (a.popularityScore ?? 0)
+      )
+      .slice(0, 10);
+
+    // Build personalized Recommended For You based on watchlist + watchHistory + favoritePersonIds
+    const affinityMovies = new Set([...context.watchlist, ...context.watchHistoryIds]);
+    const favoriteGenres = new Set<string>();
+    for (const mId of affinityMovies) {
+      const m = CATALOG.find((c) => c.id === mId);
+      m?.genres.forEach((g) => favoriteGenres.add(g));
+    }
+    for (const favPersonId of context.favoritePersonIds) {
+      const favPerson = this.getPersonById(favPersonId);
+      favPerson?.filmography.forEach((f) => f.genres.forEach((g) => favoriteGenres.add(g)));
+    }
+
+    const recommendedScored = ALL_PEOPLE_LIST.filter(
+      (p) => !context.favoritePersonIds.includes(p.id)
+    ).map((person) => {
+      let score = (person.popularityScore ?? 70) * 0.2;
+      const inUserMovies = person.filmography.filter((f) => affinityMovies.has(f.movieId)).length;
+      score += inUserMovies * 28;
+
+      const genreMatches = person.filmography
+        .flatMap((f) => f.genres)
+        .filter((g) => favoriteGenres.has(g)).length;
+      score += Math.min(24, genreMatches * 4);
+
+      if ((person.awards?.length ?? 0) > 0) score += 8;
+      return { person, score };
+    });
+
+    const recommendedForYou = recommendedScored
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 10)
+      .map((r) => r.person);
+
+    return {
+      featuredActors,
+      popularActors,
+      famousDirectors,
+      trendingPeople,
+      recentlyAdded,
+      mostRecognizedArtists,
+      recommendedForYou,
+    };
+  },
+
+  getMovieFullCredits(movieId: string): MovieFullCredits {
+    const movie = CATALOG.find((m) => m.id === movieId);
+    if (!movie) {
+      return {
+        leadCast: [],
+        supportingCast: [],
+        directors: [],
+        writers: [],
+        producers: [],
+        composers: [],
+      };
+    }
+
+    const castMembers: MovieCreditMember[] = movie.cast.map((actor, idx) => {
       const pId = generatePersonIdFromName(actor.name.en);
-      const verified = VERIFIED_PEOPLE_INDEX[pId];
+      const person = this.getPersonById(pId);
       return {
         personId: pId,
         name: actor.name,
         role: actor.role,
-        profileImage: verified?.profileImage || movie.poster,
+        department: 'Acting',
+        creditType: 'cast',
+        profileImage: person?.profileImage ?? movie.poster,
+        nationality: person?.nationality ?? null,
+        worksCount: person ? getUniqueMovieCount(person) : 1,
         order: idx + 1,
       };
     });
-  },
 
-  getCrewForMovie(movieId: string): { department: string; job: string; name: LocalizedText; personId: string }[] {
-    const movie = CATALOG.find((m) => m.id === movieId);
-    if (!movie) return [];
+    const leadCast = castMembers.slice(0, 2);
+    const supportingCast = castMembers.slice(2);
 
-    const crewList: { department: string; job: string; name: LocalizedText; personId: string }[] = [];
-
-    if (movie.director) {
-      const pId = generatePersonIdFromName(movie.director.en);
-      crewList.push({
-        department: 'Directing',
-        job: 'Director',
+    const directors: MovieCreditMember[] = [];
+    if (movie.director?.en) {
+      const dirId = generatePersonIdFromName(movie.director.en);
+      const dirPerson = this.getPersonById(dirId);
+      directors.push({
+        personId: dirId,
         name: movie.director,
-        personId: pId,
+        role: { en: 'Director', ar: 'مخرج', fa: 'کارگردان' },
+        department: 'Directing',
+        creditType: 'crew',
+        profileImage: dirPerson?.profileImage ?? movie.poster,
+        nationality: dirPerson?.nationality ?? null,
+        worksCount: dirPerson ? getUniqueMovieCount(dirPerson) : 1,
+        order: 1,
       });
     }
 
-    // Add standard supporting verified crew categories based on movie credits where applicable
-    if (movie.id === 'dune-part-two') {
-      crewList.push(
-        { department: 'Writing', job: 'Screenplay', name: { en: 'Jon Spaihts', ar: 'جون سبايتس', fa: 'جان اسپایتس' }, personId: 'jon-spaihts' },
-        { department: 'Composer', job: 'Original Music', name: { en: 'Hans Zimmer', ar: 'هانز زيمر', fa: 'هانس زیمر' }, personId: 'hans-zimmer' }
-      );
-    } else if (movie.id === 'oppenheimer' || movie.id === 'the-dark-knight') {
-      crewList.push(
-        { department: 'Composer', job: 'Original Music', name: { en: 'Ludwig Göransson', ar: 'لودفيغ غورانسون', fa: 'لودویگ گورانسون' }, personId: 'ludwig-goransson' }
-      );
-    } else if (movie.id === 'a-separation' || movie.id === 'about-elly') {
-      crewList.push(
-        { department: 'Writing', job: 'Screenplay & Writer', name: movie.director, personId: generatePersonIdFromName(movie.director.en) }
-      );
-    }
+    const writers: MovieCreditMember[] = [];
+    const producers: MovieCreditMember[] = [];
+    const composers: MovieCreditMember[] = [];
 
-    return crewList;
-  },
+    const extraCrew = SUPPLEMENTARY_MOVIE_CREW[movie.id] ?? [];
+    extraCrew.forEach((crew, idx) => {
+      const person = this.getPersonById(crew.personId);
+      const member: MovieCreditMember = {
+        personId: crew.personId,
+        name: crew.name,
+        role: crew.job,
+        department: crew.department,
+        creditType: 'crew',
+        profileImage: person?.profileImage ?? movie.poster,
+        nationality: person?.nationality ?? null,
+        worksCount: person ? getUniqueMovieCount(person) : 1,
+        order: idx + 1,
+      };
 
-  getPersonById(personId: string): Person | null {
-    const verified = VERIFIED_PEOPLE_INDEX[personId];
-    // Search catalog for any matching actor or director
-    const filmography: Person['filmography'] = [];
-
-    for (const m of CATALOG) {
-      const isDirector = m.director && generatePersonIdFromName(m.director.en) === personId;
-      const matchedCast = m.cast.find((c) => generatePersonIdFromName(c.name.en) === personId);
-
-      if (isDirector) {
-        filmography.push({
-          movieId: m.id,
-          title: m.title,
-          poster: m.poster,
-          year: m.year,
-          job: 'Director',
-          creditType: 'crew',
-        });
-      }
-
-      if (matchedCast) {
-        filmography.push({
-          movieId: m.id,
-          title: m.title,
-          poster: m.poster,
-          year: m.year,
-          character: matchedCast.role.en,
-          creditType: 'cast',
-        });
-      }
-    }
-
-    if (!verified && filmography.length === 0) {
-      return null;
-    }
-
-    const fallbackName = filmography.length > 0 ? { en: personId.replace(/-/g, ' '), ar: personId, fa: personId } : { en: 'Unknown', ar: 'غير معروف', fa: 'ناشناس' };
+      if (crew.department === 'Writing') writers.push(member);
+      else if (crew.department === 'Producing') producers.push(member);
+      else if (crew.department === 'Composing') composers.push(member);
+    });
 
     return {
-      id: personId,
-      name: verified ? verified.name : fallbackName,
-      originalName: verified ? verified.originalName : null,
-      biography: verified ? verified.biography : null,
-      profileImage: verified ? verified.profileImage : (filmography[0]?.poster || null),
-      knownForDepartment: verified ? verified.knownForDepartment : (filmography.some((f) => f.creditType === 'cast') ? 'Acting' : 'Directing'),
-      filmography,
+      leadCast,
+      supportingCast,
+      directors,
+      writers,
+      producers,
+      composers,
     };
+  },
+
+  // Preserved legacy helper signatures for compatibility
+  getCastForMovie(
+    movieId: string
+  ): { personId: string; name: LocalizedText; role: LocalizedText; profileImage: string; order: number }[] {
+    const full = this.getMovieFullCredits(movieId);
+    return [...full.leadCast, ...full.supportingCast].map((c) => ({
+      personId: c.personId,
+      name: c.name,
+      role: c.role,
+      profileImage: c.profileImage || '',
+      order: c.order,
+    }));
+  },
+
+  getCrewForMovie(
+    movieId: string
+  ): { department: string; job: string; name: LocalizedText; personId: string }[] {
+    const full = this.getMovieFullCredits(movieId);
+    return [...full.directors, ...full.writers, ...full.producers, ...full.composers].map((c) => ({
+      department: c.department,
+      job: c.role.en,
+      name: c.name,
+      personId: c.personId,
+    }));
   },
 };

@@ -1,0 +1,726 @@
+/* ==========================================================================
+   FENZO MINIMAL CINEMATIC BUTTON SYSTEM — GRAPHITE NOIR EDITION
+   Clean, compact rectangular geometry (10px–14px radius), Charcoal &
+   Graphite Gray surfaces with crisp Neon Lime & Studio White contrast.
+   ========================================================================== */
+
+:root {
+  --fenzo-btn-midnight: #101114;
+  --fenzo-btn-deep: #191A1F;
+  --fenzo-btn-blue: #3E414A;
+  --fenzo-btn-lime: #70E000;
+  --fenzo-btn-ice: #F5F5F7;
+  --fenzo-btn-slate: #9D9FA8;
+
+  --fenzo-btn-radius: 12px;
+  --fenzo-btn-radius-sm: 10px;
+  --fenzo-btn-radius-lg: 14px;
+
+  --fenzo-btn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fenzo-btn-duration: 300ms;
+}
+
+/* ==========================================================================
+   SHARED ANIMATION KEYFRAMES (MINIMAL LOADING & HERO PROGRESS)
+   ========================================================================== */
+
+@keyframes fenzo-btn-spinner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fenzo-btn-entrance-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fenzo-hero-progress-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fenzo-hero-ring-fill {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.fenzo-hero-progress-fill {
+  animation: fenzo-hero-progress-fill 7.5s linear forwards;
+  will-change: transform;
+}
+
+/* Clean Minimal Hero Slide Control Bar */
+.fenzo-hero-console {
+  position: relative;
+  background: rgba(25, 26, 31, 0.88);
+  border: 1px solid rgba(157, 159, 168, 0.28);
+  border-radius: var(--fenzo-btn-radius);
+  box-shadow: 0 10px 24px -10px rgba(16, 17, 20, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ==========================================================================
+   BASE INTERACTIVE SHELL
+   ========================================================================== */
+
+.fenzo-btn {
+  --fenzo-shine-opacity: 0.24;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border-radius: var(--fenzo-btn-radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    transform var(--fenzo-btn-duration) var(--fenzo-btn-ease),
+    background-color 280ms var(--fenzo-btn-ease),
+    border-color 280ms var(--fenzo-btn-ease),
+    color 240ms var(--fenzo-btn-ease),
+    box-shadow var(--fenzo-btn-duration) var(--fenzo-btn-ease);
+}
+
+/* Subtle Diagonal Light Reflection Pass on Hover */
+.fenzo-btn::after {
+  content: "";
+  position: absolute;
+  inset-block: -35%;
+  inset-inline-start: -45%;
+  width: 34%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 245, 247, var(--fenzo-shine-opacity)) 50%,
+    transparent 100%
+  );
+  transform: translate3d(-150%, 0, 0) skewX(-22deg);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 1;
+  transition:
+    transform 460ms var(--fenzo-btn-ease),
+    opacity 220ms ease;
+}
+
+html[dir="rtl"] .fenzo-btn::after {
+  transform: translate3d(150%, 0, 0) skewX(22deg);
+}
+
+.fenzo-btn > * {
+  position: relative;
+  z-index: 2;
+}
+
+.fenzo-btn svg {
+  flex-shrink: 0;
+  transition:
+    transform var(--fenzo-btn-duration) var(--fenzo-btn-ease),
+    color 240ms var(--fenzo-btn-ease);
+}
+
+/* Hover: Smooth Upward Lift (-3px) + Light Reflection + Icon Shift */
+.fenzo-btn:hover:not(:disabled):not(.is-loading) {
+  transform: translate3d(0, -3px, 0);
+}
+
+.fenzo-btn:hover:not(:disabled):not(.is-loading)::after {
+  opacity: 1;
+  transform: translate3d(440%, 0, 0) skewX(-22deg);
+}
+
+html[dir="rtl"] .fenzo-btn:hover:not(:disabled):not(.is-loading)::after {
+  transform: translate3d(-440%, 0, 0) skewX(22deg);
+}
+
+.fenzo-btn:hover:not(:disabled):not(.is-loading) .fenzo-btn-arrow,
+.fenzo-btn:hover:not(:disabled):not(.is-loading) .fenzo-btn-icon-end {
+  transform: translate3d(3px, 0, 0);
+}
+
+html[dir="rtl"] .fenzo-btn:hover:not(:disabled):not(.is-loading) .fenzo-btn-arrow,
+html[dir="rtl"] .fenzo-btn:hover:not(:disabled):not(.is-loading) .fenzo-btn-icon-end {
+  transform: translate3d(-3px, 0, 0);
+}
+
+.fenzo-btn:hover:not(:disabled):not(.is-loading) .fenzo-btn-icon-lead,
+.fenzo-btn:hover:not(:disabled):not(.is-loading) > svg:first-child:not(.fenzo-btn-arrow) {
+  transform: translate3d(1.5px, 0, 0);
+}
+
+html[dir="rtl"] .fenzo-btn:hover:not(:disabled):not(.is-loading) .fenzo-btn-icon-lead,
+html[dir="rtl"] .fenzo-btn:hover:not(:disabled):not(.is-loading) > svg:first-child:not(.fenzo-btn-arrow) {
+  transform: translate3d(-1.5px, 0, 0);
+}
+
+/* Active: Slight Click Compression */
+.fenzo-btn:active:not(:disabled):not(.is-loading) {
+  transform: translate3d(0, -1px, 0) scale(0.97);
+  transition-duration: 120ms;
+}
+
+/* Focus: Accessible Ring */
+.fenzo-btn:focus-visible {
+  outline: 2px solid var(--fenzo-btn-blue);
+  outline-offset: 2px;
+}
+
+html.dark .fenzo-btn:focus-visible,
+.fenzo-btn-on-dark:focus-visible {
+  outline-color: var(--fenzo-btn-lime);
+}
+
+/* Disabled State */
+.fenzo-btn:disabled,
+.fenzo-btn[aria-disabled="true"] {
+  opacity: 0.42;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none;
+  box-shadow: none;
+}
+
+.fenzo-btn-enter {
+  animation: fenzo-btn-entrance-in 320ms var(--fenzo-btn-ease) backwards;
+  animation-delay: calc(var(--fenzo-btn-stagger, 0) * 45ms);
+}
+
+.fenzo-btn.is-loading {
+  cursor: wait;
+  pointer-events: none;
+}
+
+.fenzo-btn-spinner {
+  width: 1em;
+  height: 1em;
+  border-radius: 6px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: fenzo-btn-spinner-spin 0.72s linear infinite;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   1. PRIMARY BUTTON — ELECTRIC LIME (#70E000) + CARBON INK (#101114)
+   ========================================================================== */
+
+.fenzo-btn-primary,
+.fenzo-btn-play,
+.fenzo-btn-premium,
+.fenzo-infinity {
+  --fenzo-shine-opacity: 0.42;
+
+  border-radius: var(--fenzo-btn-radius);
+  background-color: var(--fenzo-btn-lime);
+  color: var(--fenzo-btn-midnight);
+  border-color: var(--fenzo-btn-lime);
+  font-weight: 700;
+  box-shadow: 0 6px 16px -6px rgba(16, 17, 20, 0.36);
+}
+
+.fenzo-btn-primary svg,
+.fenzo-btn-play svg,
+.fenzo-btn-premium svg,
+.fenzo-infinity svg {
+  color: var(--fenzo-btn-midnight);
+}
+
+.fenzo-btn-primary:hover:not(:disabled):not(.is-loading),
+.fenzo-btn-play:hover:not(:disabled):not(.is-loading),
+.fenzo-btn-premium:hover:not(:disabled):not(.is-loading),
+.fenzo-infinity:hover:not(:disabled):not(.is-loading) {
+  background-color: var(--fenzo-btn-lime);
+  border-color: var(--fenzo-btn-ice);
+  color: var(--fenzo-btn-midnight);
+  box-shadow:
+    0 12px 24px -8px rgba(16, 17, 20, 0.56),
+    0 0 22px -6px rgba(112, 224, 0, 0.42);
+}
+
+.fenzo-btn-primary:focus-visible,
+.fenzo-btn-play:focus-visible,
+.fenzo-btn-premium:focus-visible,
+.fenzo-infinity:focus-visible {
+  outline: 2px solid var(--fenzo-btn-blue);
+  outline-offset: 2px;
+}
+
+html.dark .fenzo-btn-primary:focus-visible,
+html.dark .fenzo-btn-play:focus-visible,
+html.dark .fenzo-btn-premium:focus-visible,
+html.dark .fenzo-infinity:focus-visible {
+  outline: 2px solid var(--fenzo-btn-ice);
+  outline-offset: 2px;
+}
+
+/* Signature Hero Play CTA Sizing */
+.fenzo-infinity {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 50px;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--fenzo-btn-radius-lg);
+  border: 1px solid var(--fenzo-btn-lime);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    transform var(--fenzo-btn-duration) var(--fenzo-btn-ease),
+    background-color 280ms var(--fenzo-btn-ease),
+    border-color 280ms var(--fenzo-btn-ease),
+    box-shadow var(--fenzo-btn-duration) var(--fenzo-btn-ease);
+}
+
+.fenzo-infinity::after {
+  content: "";
+  position: absolute;
+  inset-block: -35%;
+  inset-inline-start: -45%;
+  width: 34%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 245, 247, 0.44) 50%,
+    transparent 100%
+  );
+  transform: translate3d(-150%, 0, 0) skewX(-22deg);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 1;
+  transition:
+    transform 460ms var(--fenzo-btn-ease),
+    opacity 220ms ease;
+}
+
+html[dir="rtl"] .fenzo-infinity::after {
+  transform: translate3d(150%, 0, 0) skewX(22deg);
+}
+
+.fenzo-infinity > * {
+  position: relative;
+  z-index: 2;
+}
+
+.fenzo-infinity:hover:not(:disabled) {
+  transform: translate3d(0, -3px, 0);
+}
+
+.fenzo-infinity:hover:not(:disabled)::after {
+  opacity: 1;
+  transform: translate3d(440%, 0, 0) skewX(-22deg);
+}
+
+html[dir="rtl"] .fenzo-infinity:hover:not(:disabled)::after {
+  transform: translate3d(-440%, 0, 0) skewX(22deg);
+}
+
+.fenzo-infinity:hover:not(:disabled) .fenzo-btn-arrow {
+  transform: translate3d(3px, 0, 0);
+}
+
+html[dir="rtl"] .fenzo-infinity:hover:not(:disabled) .fenzo-btn-arrow {
+  transform: translate3d(-3px, 0, 0);
+}
+
+.fenzo-infinity:active:not(:disabled) {
+  transform: translate3d(0, -1px, 0) scale(0.97);
+  transition-duration: 120ms;
+}
+
+.fenzo-infinity:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   2. SECONDARY BUTTON — GRAPHITE GRAY (#191A1F) + STUDIO WHITE (#F5F5F7)
+   ========================================================================== */
+
+.fenzo-btn-secondary,
+.fenzo-btn-genre {
+  --fenzo-shine-opacity: 0.22;
+
+  border-radius: var(--fenzo-btn-radius);
+  background-color: var(--fenzo-btn-deep);
+  color: var(--fenzo-btn-ice);
+  border-color: rgba(157, 159, 168, 0.30);
+  box-shadow: 0 4px 12px -4px rgba(16, 17, 20, 0.36);
+}
+
+.fenzo-btn-secondary:hover:not(:disabled):not(.is-loading),
+.fenzo-btn-genre:hover:not(:disabled):not(.is-loading) {
+  background-color: #2E3038;
+  border-color: rgba(245, 245, 247, 0.45);
+  color: var(--fenzo-btn-ice);
+  box-shadow:
+    0 12px 24px -8px rgba(16, 17, 20, 0.56),
+    0 0 18px -6px rgba(196, 200, 208, 0.22);
+}
+
+html.dark .fenzo-btn-secondary,
+html.dark .fenzo-btn-genre,
+.fenzo-btn-on-dark.fenzo-btn-secondary,
+.fenzo-btn-on-dark.fenzo-btn-genre {
+  --fenzo-shine-opacity: 0.16;
+
+  background-color: var(--fenzo-btn-deep);
+  color: var(--fenzo-btn-ice);
+  border-color: rgba(157, 159, 168, 0.28);
+  box-shadow: 0 4px 14px -4px rgba(16, 17, 20, 0.52);
+}
+
+html.dark .fenzo-btn-secondary:hover:not(:disabled):not(.is-loading),
+html.dark .fenzo-btn-genre:hover:not(:disabled):not(.is-loading),
+.fenzo-btn-on-dark.fenzo-btn-secondary:hover:not(:disabled):not(.is-loading),
+.fenzo-btn-on-dark.fenzo-btn-genre:hover:not(:disabled):not(.is-loading) {
+  background-color: #2E3038;
+  border-color: rgba(245, 245, 247, 0.45);
+  color: var(--fenzo-btn-ice);
+  box-shadow:
+    0 12px 24px -8px rgba(16, 17, 20, 0.72),
+    0 0 20px -6px rgba(196, 200, 208, 0.20);
+}
+
+/* Explicit Crisp Studio White Surface Option */
+.fenzo-btn-secondary-white {
+  --fenzo-shine-opacity: 0.3;
+
+  background-color: var(--fenzo-btn-ice) !important;
+  color: var(--fenzo-btn-midnight) !important;
+  border-color: var(--fenzo-btn-ice) !important;
+  box-shadow: 0 4px 12px -4px rgba(16, 17, 20, 0.36);
+}
+
+.fenzo-btn-secondary-white:hover:not(:disabled):not(.is-loading) {
+  background-color: var(--fenzo-btn-ice) !important;
+  border-color: var(--fenzo-btn-slate) !important;
+  box-shadow:
+    0 12px 24px -8px rgba(16, 17, 20, 0.52),
+    0 0 18px -6px rgba(196, 200, 208, 0.26);
+}
+
+/* ==========================================================================
+   3. OUTLINE BUTTON — TRANSPARENT + SUBTLE BORDER + STUDIO WHITE TEXT
+   ========================================================================== */
+
+.fenzo-btn-outline {
+  --fenzo-shine-opacity: 0.16;
+
+  border-radius: var(--fenzo-btn-radius);
+  background-color: transparent;
+  color: var(--fenzo-btn-midnight);
+  border-color: rgba(157, 159, 168, 0.52);
+}
+
+.fenzo-btn-outline:hover:not(:disabled):not(.is-loading) {
+  background-color: rgba(62, 65, 74, 0.08);
+  border-color: var(--fenzo-btn-blue);
+  color: var(--fenzo-btn-midnight);
+  box-shadow: 0 10px 20px -10px rgba(16, 17, 20, 0.20);
+}
+
+html.dark .fenzo-btn-outline,
+.fenzo-btn-on-dark.fenzo-btn-outline {
+  --fenzo-shine-opacity: 0.14;
+
+  background-color: transparent;
+  color: var(--fenzo-btn-ice);
+  border-color: rgba(157, 159, 168, 0.38);
+}
+
+html.dark .fenzo-btn-outline:hover:not(:disabled):not(.is-loading),
+.fenzo-btn-on-dark.fenzo-btn-outline:hover:not(:disabled):not(.is-loading) {
+  background-color: rgba(25, 26, 31, 0.80);
+  border-color: rgba(245, 245, 247, 0.52);
+  color: var(--fenzo-btn-ice);
+  box-shadow:
+    0 10px 22px -8px rgba(16, 17, 20, 0.60),
+    0 0 16px -6px rgba(196, 200, 208, 0.20);
+}
+
+.fenzo-btn-outline.is-active,
+.fenzo-btn-outline[aria-pressed="true"] {
+  background-color: var(--fenzo-btn-blue);
+  color: var(--fenzo-btn-ice);
+  border-color: rgba(112, 224, 0, 0.55);
+}
+
+/* ==========================================================================
+   4. GHOST BUTTON — CLEAN TEXT / SUBTLE SURFACE INTERACTION
+   ========================================================================== */
+
+.fenzo-btn-ghost {
+  --fenzo-shine-opacity: 0.14;
+
+  border-radius: var(--fenzo-btn-radius-sm);
+  background-color: transparent;
+  color: var(--fenzo-btn-midnight);
+  border-color: transparent;
+}
+
+.fenzo-btn-ghost:hover:not(:disabled):not(.is-loading) {
+  background-color: rgba(62, 65, 74, 0.08);
+  color: var(--fenzo-btn-midnight);
+  box-shadow: 0 8px 18px -10px rgba(16, 17, 20, 0.16);
+}
+
+html.dark .fenzo-btn-ghost,
+.fenzo-btn-on-dark.fenzo-btn-ghost {
+  color: var(--fenzo-btn-ice);
+}
+
+html.dark .fenzo-btn-ghost:hover:not(:disabled):not(.is-loading),
+.fenzo-btn-on-dark.fenzo-btn-ghost:hover:not(:disabled):not(.is-loading) {
+  background-color: rgba(25, 26, 31, 0.86);
+  color: var(--fenzo-btn-ice);
+  box-shadow:
+    0 8px 18px -10px rgba(16, 17, 20, 0.56),
+    0 0 14px -6px rgba(196, 200, 208, 0.18);
+}
+
+/* ==========================================================================
+   5. ICON BUTTON — COMPACT SQUARE (10px RADIUS)
+   ========================================================================== */
+
+.fenzo-btn-icon {
+  --fenzo-shine-opacity: 0.18;
+
+  border-radius: var(--fenzo-btn-radius-sm);
+  padding: 0;
+  background-color: var(--fenzo-btn-ice);
+  color: var(--fenzo-btn-midnight);
+  border-color: rgba(157, 159, 168, 0.42);
+  box-shadow: 0 3px 10px -4px rgba(16, 17, 20, 0.14);
+}
+
+.fenzo-btn-icon:hover:not(:disabled):not(.is-loading) {
+  background-color: var(--fenzo-btn-ice);
+  border-color: var(--fenzo-btn-blue);
+  color: var(--fenzo-btn-midnight);
+  box-shadow: 0 10px 20px -8px rgba(16, 17, 20, 0.22);
+}
+
+.fenzo-btn-icon:hover:not(:disabled):not(.is-loading) svg {
+  transform: translate3d(0, -1px, 0) scale(1.07);
+}
+
+html.dark .fenzo-btn-icon,
+.fenzo-btn-on-dark.fenzo-btn-icon {
+  --fenzo-shine-opacity: 0.14;
+
+  background-color: var(--fenzo-btn-deep);
+  color: var(--fenzo-btn-ice);
+  border-color: rgba(157, 159, 168, 0.28);
+  box-shadow: 0 4px 12px -4px rgba(16, 17, 20, 0.56);
+}
+
+html.dark .fenzo-btn-icon:hover:not(:disabled):not(.is-loading),
+.fenzo-btn-on-dark.fenzo-btn-icon:hover:not(:disabled):not(.is-loading) {
+  background-color: #2E3038;
+  border-color: rgba(245, 245, 247, 0.45);
+  color: var(--fenzo-btn-ice);
+  box-shadow:
+    0 10px 22px -8px rgba(16, 17, 20, 0.72),
+    0 0 18px -6px rgba(196, 200, 208, 0.22);
+}
+
+.fenzo-btn-icon-gold,
+.fenzo-btn-icon.is-active,
+.fenzo-btn-icon[aria-pressed="true"] {
+  background-color: var(--fenzo-btn-lime) !important;
+  color: var(--fenzo-btn-midnight) !important;
+  border-color: var(--fenzo-btn-lime) !important;
+  box-shadow: 0 6px 16px -6px rgba(112, 224, 0, 0.34);
+}
+
+.fenzo-btn-icon-gold:hover:not(:disabled):not(.is-loading),
+.fenzo-btn-icon.is-active:hover:not(:disabled):not(.is-loading),
+.fenzo-btn-icon[aria-pressed="true"]:hover:not(:disabled):not(.is-loading) {
+  background-color: var(--fenzo-btn-lime) !important;
+  border-color: var(--fenzo-btn-ice) !important;
+  box-shadow: 0 10px 22px -6px rgba(112, 224, 0, 0.44);
+}
+
+.fenzo-btn-icon-gold svg,
+.fenzo-btn-icon.is-active svg,
+.fenzo-btn-icon[aria-pressed="true"] svg {
+  color: var(--fenzo-btn-midnight) !important;
+}
+
+.fenzo-btn-icon-chamfer {
+  border-radius: var(--fenzo-btn-radius-sm);
+}
+
+/* Video Center / Card Play Control — Neon Lime + Carbon Ink */
+.fenzo-player-play-chamber {
+  position: relative;
+  border-radius: var(--fenzo-btn-radius);
+  background-color: var(--fenzo-btn-lime);
+  color: var(--fenzo-btn-midnight);
+  border: 1px solid var(--fenzo-btn-lime);
+  box-shadow: 0 10px 24px -8px rgba(16, 17, 20, 0.72);
+  transition:
+    transform var(--fenzo-btn-duration) var(--fenzo-btn-ease),
+    background-color 260ms var(--fenzo-btn-ease),
+    box-shadow var(--fenzo-btn-duration) var(--fenzo-btn-ease);
+}
+
+.fenzo-player-play-chamber:hover {
+  transform: translate3d(0, -3px, 0) scale(1.04);
+  background-color: var(--fenzo-btn-lime);
+  box-shadow:
+    0 14px 28px -8px rgba(16, 17, 20, 0.85),
+    0 0 22px -6px rgba(112, 224, 0, 0.44);
+}
+
+/* ==========================================================================
+   6. SPECIALIZED CONTROLS — NAV, CHIPS/FILTERS (TITANIUM GRAY ACTIVE)
+   ========================================================================== */
+
+.fenzo-btn-nav {
+  --fenzo-shine-opacity: 0.12;
+
+  border-radius: var(--fenzo-btn-radius-sm);
+  background-color: transparent;
+  color: var(--fenzo-btn-deep);
+  border-color: transparent;
+}
+
+html.dark .fenzo-btn-nav {
+  color: var(--fenzo-btn-slate);
+}
+
+.fenzo-btn-nav:hover:not(:disabled):not(.is-loading) {
+  background-color: rgba(62, 65, 74, 0.08);
+  color: var(--fenzo-btn-midnight);
+  box-shadow: 0 8px 16px -10px rgba(16, 17, 20, 0.16);
+}
+
+html.dark .fenzo-btn-nav:hover:not(:disabled):not(.is-loading) {
+  background-color: rgba(25, 26, 31, 0.90);
+  color: var(--fenzo-btn-ice);
+  box-shadow: 0 8px 18px -10px rgba(16, 17, 20, 0.62);
+}
+
+.fenzo-btn-nav.is-active {
+  background-color: var(--fenzo-btn-blue);
+  color: var(--fenzo-btn-ice);
+  border-color: rgba(112, 224, 0, 0.45);
+  box-shadow: 0 8px 20px -8px rgba(16, 17, 20, 0.52);
+}
+
+.fenzo-btn-chip {
+  --fenzo-shine-opacity: 0.16;
+
+  border-radius: var(--fenzo-btn-radius-sm);
+  background-color: var(--fenzo-btn-ice);
+  color: var(--fenzo-btn-midnight);
+  border-color: rgba(157, 159, 168, 0.40);
+}
+
+html.dark .fenzo-btn-chip,
+.fenzo-btn-on-dark.fenzo-btn-chip {
+  background-color: var(--fenzo-btn-deep);
+  color: var(--fenzo-btn-slate);
+  border-color: rgba(157, 159, 168, 0.24);
+}
+
+.fenzo-btn-chip:hover:not(:disabled):not(.is-loading) {
+  background-color: var(--fenzo-btn-ice);
+  border-color: var(--fenzo-btn-blue);
+  color: var(--fenzo-btn-midnight);
+  box-shadow: 0 8px 18px -8px rgba(16, 17, 20, 0.22);
+}
+
+html.dark .fenzo-btn-chip:hover:not(:disabled):not(.is-loading),
+.fenzo-btn-on-dark.fenzo-btn-chip:hover:not(:disabled):not(.is-loading) {
+  background-color: #2E3038;
+  border-color: rgba(245, 245, 247, 0.42);
+  color: var(--fenzo-btn-ice);
+  box-shadow: 0 8px 18px -8px rgba(16, 17, 20, 0.56);
+}
+
+/* Selected Filters use Titanium Steel (#3E414A) with Studio White (#F5F5F7) + subtle Lime rim */
+.fenzo-btn-chip.is-active,
+.fenzo-btn-chip[aria-pressed="true"],
+.fenzo-btn-chip[aria-selected="true"] {
+  background-color: var(--fenzo-btn-blue) !important;
+  color: var(--fenzo-btn-ice) !important;
+  border-color: rgba(112, 224, 0, 0.55) !important;
+  font-weight: 700;
+  box-shadow: 0 8px 18px -6px rgba(16, 17, 20, 0.48);
+}
+
+.fenzo-btn-chip.is-active svg,
+.fenzo-btn-chip[aria-pressed="true"] svg,
+.fenzo-btn-chip[aria-selected="true"] svg {
+  color: var(--fenzo-btn-lime) !important;
+}
+
+/* Caution / Destructive Action kept cleanly inside Graphite Carbon/Lime-Rim discipline */
+.fenzo-btn-destructive {
+  --fenzo-shine-opacity: 0.18;
+
+  border-radius: var(--fenzo-btn-radius);
+  background-color: var(--fenzo-btn-deep);
+  color: var(--fenzo-btn-ice);
+  border-color: rgba(112, 224, 0, 0.52);
+  box-shadow: 0 4px 12px -4px rgba(16, 17, 20, 0.42);
+}
+
+.fenzo-btn-destructive:hover:not(:disabled):not(.is-loading) {
+  background-color: var(--fenzo-btn-midnight);
+  border-color: var(--fenzo-btn-lime);
+  color: var(--fenzo-btn-lime);
+  box-shadow: 0 12px 24px -8px rgba(16, 17, 20, 0.56);
+}
+
+/* ==========================================================================
+   REDUCED MOTION GUARD
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .fenzo-btn,
+  .fenzo-btn::after,
+  .fenzo-btn svg,
+  .fenzo-infinity,
+  .fenzo-infinity::after,
+  .fenzo-player-play-chamber,
+  .fenzo-hero-progress-fill {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

@@ -1,29 +1,32 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   Bookmark,
+  BookmarkCheck,
   Heart,
   Info,
-  Play,
+  MessageSquare,
   Share2,
-  Tv,
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { Language, MediaItem } from '../types/streaming';
+import { Language } from '../types/streaming';
 import { UI_COPY } from '../i18n/translations';
+import { DISCOVER_COPY } from '../features/discover/utils/discoverCopy';
 
 interface VideoControlsProps {
   language: Language;
-  media: MediaItem;
   isLiked: boolean;
   likesCount: number;
+  commentsCount: number;
   isInWatchlist: boolean;
   isMuted: boolean;
+  hasVideoAudio?: boolean;
   onToggleLike: () => void;
   onToggleWatchlist: () => void;
+  onOpenComments: () => void;
   onShare: () => void;
   onOpenDetails: () => void;
-  onWatchFull: () => void;
   onToggleMute: () => void;
 }
 
@@ -33,152 +36,236 @@ const formatCompactCount = (num: number): string => {
   return String(num);
 };
 
+interface MagneticRailButtonProps {
+  onClick: () => void;
+  ariaLabel: string;
+  ariaPressed?: boolean;
+  title?: string;
+  active?: boolean;
+  accent?: boolean;
+  children: React.ReactNode;
+  label: string;
+  labelClassName?: string;
+}
+
+const MagneticRailButton: React.FC<MagneticRailButtonProps> = ({
+  onClick,
+  ariaLabel,
+  ariaPressed,
+  title,
+  active = false,
+  accent = false,
+  children,
+  label,
+  labelClassName = '',
+}) => {
+  const prefersReducedMotion = useReducedMotion();
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [canHover, setCanHover] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const sync = () => setCanHover(mq.matches && !prefersReducedMotion);
+    sync();
+    mq.addEventListener?.('change', sync);
+    return () => mq.removeEventListener?.('change', sync);
+  }, [prefersReducedMotion]);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (!canHover) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 7;
+    const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 7;
+    setOffset({ x: dx, y: dy });
+  };
+
+  return (
+    <motion.button
+      type="button"
+      onClick={onClick}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => setOffset({ x: 0, y: 0 })}
+      whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
+      aria-pressed={ariaPressed}
+      aria-label={ariaLabel}
+      title={title}
+      style={
+        prefersReducedMotion
+          ? undefined
+          : { transform: `translate3d(${offset.x}px, ${offset.y}px, 0)` }
+      }
+      className="group flex flex-col items-center gap-1 cursor-pointer focus-visible:outline-none transition-transform duration-150"
+    >
+      <span
+        className={`relative flex h-11 w-11 md:h-12 md:w-12 items-center justify-center rounded-[15px] border backdrop-blur-xl transition-all duration-200 ${
+          active
+            ? 'border-[#70E000]/70 bg-[#70E000]/16 text-[#70E000] shadow-[0_10px_28px_-8px_rgba(112,224,0,0.45)]'
+            : accent
+              ? 'border-[#70E000]/35 bg-[#181C1E]/88 text-[#70E000] hover:border-[#70E000]/75 hover:bg-[#202426]'
+              : 'border-white/12 bg-[#181C1E]/86 text-[#F5F7F5] hover:border-[#70E000]/55 hover:bg-[#202426] hover:text-[#70E000]'
+        }`}
+      >
+        {children}
+      </span>
+      <span
+        className={`text-[10.5px] font-medium leading-tight tracking-tight drop-shadow transition-colors ${
+          active
+            ? 'text-[#70E000] font-semibold'
+            : accent
+              ? 'text-[#70E000] font-semibold'
+              : 'text-[#F5F7F5]/90 group-hover:text-[#F5F7F5]'
+        } ${labelClassName}`}
+      >
+        {label}
+      </span>
+    </motion.button>
+  );
+};
+
 export const VideoControls: React.FC<VideoControlsProps> = ({
   language,
-  media,
   isLiked,
   likesCount,
+  commentsCount,
   isInWatchlist,
   isMuted,
+  hasVideoAudio = false,
   onToggleLike,
   onToggleWatchlist,
+  onOpenComments,
   onShare,
   onOpenDetails,
-  onWatchFull,
   onToggleMute,
 }) => {
   const copy = UI_COPY[language].clips;
+  const discoverCopy = DISCOVER_COPY[language];
+  const prefersReducedMotion = useReducedMotion();
+  const [likeBurstKey, setLikeBurstKey] = useState(0);
+  const [saveBurstKey, setSaveBurstKey] = useState(0);
+  const prevLikedRef = useRef(isLiked);
+  const prevSavedRef = useRef(isInWatchlist);
+
+  useEffect(() => {
+    if (isLiked && !prevLikedRef.current) {
+      setLikeBurstKey((k) => k + 1);
+    }
+    prevLikedRef.current = isLiked;
+  }, [isLiked]);
+
+  useEffect(() => {
+    if (isInWatchlist && !prevSavedRef.current) {
+      setSaveBurstKey((k) => k + 1);
+    }
+    prevSavedRef.current = isInWatchlist;
+  }, [isInWatchlist]);
 
   return (
-    <>
-      {/* Top-End Sound Toggle */}
-      <button
-        type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          onToggleMute();
-        }}
-        aria-label={isMuted ? copy.unmute : copy.mute}
-        className={`absolute top-4 end-3 sm:end-4 z-20 flex h-10 w-10 items-center justify-center rounded-full backdrop-blur-md transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD000] ${
-          isMuted
-            ? 'bg-[#050B16]/72 text-[#F8FAFC] ring-1 ring-[#12366A] hover:ring-[#FFD000]/70'
-            : 'bg-[#FFD000] text-[#081A38] ring-1 ring-[#FFEB38] shadow-[0_0_18px_rgba(255,208,0,0.45)]'
-        }`}
+    <div
+      onClick={(e) => e.stopPropagation()}
+      className="flex flex-col items-center gap-3 md:gap-3.5"
+    >
+      {/* 1. Like */}
+      <MagneticRailButton
+        onClick={onToggleLike}
+        ariaPressed={isLiked}
+        ariaLabel={copy.like}
+        active={isLiked}
+        label={formatCompactCount(likesCount + (isLiked ? 1 : 0))}
+        labelClassName="font-mono-tabular"
       >
-        {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-      </button>
-
-      {/* Vertical Right/End Action Rail */}
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="flex flex-col items-center gap-3.5"
-      >
-        {/* Like */}
-        <button
-          type="button"
-          onClick={onToggleLike}
-          aria-pressed={isLiked}
-          aria-label={copy.like}
-          className="group flex flex-col items-center gap-1 cursor-pointer focus-visible:outline-none"
-        >
+        {likeBurstKey > 0 && isLiked && !prefersReducedMotion && (
           <span
-            className={`flex h-11 w-11 items-center justify-center rounded-full backdrop-blur-md transition-all duration-200 group-active:scale-90 ${
-              isLiked
-                ? 'bg-[#FFD000] text-[#081A38] shadow-[0_0_20px_rgba(255,208,0,0.5)]'
-                : 'bg-[#050B16]/72 text-[#F8FAFC] ring-1 ring-[#12366A] group-hover:ring-[#FFD000]/70 group-hover:text-[#FFD000]'
-            }`}
-          >
-            <Heart className={`h-5 w-5 ${isLiked ? 'fill-current' : ''}`} />
-          </span>
-          <span className="text-[11px] font-mono-tabular font-semibold text-[#F8FAFC] drop-shadow">
-            {formatCompactCount(likesCount + (isLiked ? 1 : 0))}
-          </span>
-        </button>
-
-        {/* Add to Favorites / Watchlist */}
-        <button
-          type="button"
-          onClick={onToggleWatchlist}
-          aria-pressed={isInWatchlist}
-          aria-label={isInWatchlist ? copy.saved : copy.favorite}
-          className="group flex flex-col items-center gap-1 cursor-pointer focus-visible:outline-none"
-        >
-          <span
-            className={`flex h-11 w-11 items-center justify-center rounded-full backdrop-blur-md transition-all duration-200 group-active:scale-90 ${
-              isInWatchlist
-                ? 'bg-[#FFD000] text-[#081A38] shadow-[0_0_18px_rgba(255,208,0,0.45)]'
-                : 'bg-[#050B16]/72 text-[#F8FAFC] ring-1 ring-[#12366A] group-hover:ring-[#FFD000]/70 group-hover:text-[#FFD000]'
-            }`}
-          >
-            <Bookmark className={`h-5 w-5 ${isInWatchlist ? 'fill-current' : ''}`} />
-          </span>
-          <span className="text-[11px] font-medium text-[#F8FAFC] drop-shadow">
-            {isInWatchlist ? copy.saved : copy.favorite}
-          </span>
-        </button>
-
-        {/* Share */}
-        <button
-          type="button"
-          onClick={onShare}
-          aria-label={copy.share}
-          className="group flex flex-col items-center gap-1 cursor-pointer focus-visible:outline-none"
-        >
-          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#050B16]/72 text-[#F8FAFC] ring-1 ring-[#12366A] backdrop-blur-md transition-all duration-200 group-hover:ring-[#FFD000]/70 group-hover:text-[#FFD000] group-active:scale-90">
-            <Share2 className="h-5 w-5" />
-          </span>
-          <span className="text-[11px] font-medium text-[#F8FAFC] drop-shadow">
-            {copy.share}
-          </span>
-        </button>
-
-        {/* View Movie Details */}
-        <button
-          type="button"
-          onClick={onOpenDetails}
-          aria-label={copy.details}
-          className="group flex flex-col items-center gap-1 cursor-pointer focus-visible:outline-none"
-        >
-          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#050B16]/72 text-[#F8FAFC] ring-1 ring-[#12366A] backdrop-blur-md transition-all duration-200 group-hover:ring-[#FFD000]/70 group-hover:text-[#FFD000] group-active:scale-90">
-            <Info className="h-5 w-5" />
-          </span>
-          <span className="text-[11px] font-medium text-[#F8FAFC] drop-shadow">
-            {copy.details}
-          </span>
-        </button>
-
-        {/* Open Related Series (if series) */}
-        {media.type === 'series' && (
-          <button
-            type="button"
-            onClick={onOpenDetails}
-            aria-label={copy.openSeries}
-            className="group flex flex-col items-center gap-1 cursor-pointer focus-visible:outline-none"
-          >
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#12366A]/85 text-[#FFD000] ring-1 ring-[#FFD000]/55 backdrop-blur-md transition-all duration-200 group-hover:bg-[#FFD000] group-hover:text-[#081A38] group-active:scale-90">
-              <Tv className="h-5 w-5" />
-            </span>
-            <span className="text-[11px] font-medium text-[#FFEB38] drop-shadow">
-              {copy.openSeries}
-            </span>
-          </button>
+            key={likeBurstKey}
+            aria-hidden="true"
+            className="fenzo-discover-heart-ring pointer-events-none absolute inset-0 rounded-[15px] border-2 border-[#70E000]"
+          />
         )}
-
-        {/* Watch Full Movie / Series */}
-        <button
-          type="button"
-          onClick={onWatchFull}
-          aria-label={copy.watchFull}
-          className="group flex flex-col items-center gap-1 cursor-pointer focus-visible:outline-none"
+        <motion.span
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : isLiked
+                ? { scale: [1, 1.24, 1] }
+                : { scale: 1 }
+          }
+          transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
         >
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#FFD000] to-[#FFEB38] text-[#081A38] shadow-[0_8px_24px_-4px_rgba(255,208,0,0.65)] transition-transform duration-200 group-hover:scale-105 group-active:scale-95">
-            <Play className="h-5 w-5 fill-current ms-0.5" />
-          </span>
-          <span className="text-[11px] font-semibold text-[#FFD000] drop-shadow">
-            {copy.watchFull}
-          </span>
-        </button>
-      </div>
-    </>
+          <Heart className={`h-5 w-5 ${isLiked ? 'fill-current' : ''}`} />
+        </motion.span>
+      </MagneticRailButton>
+
+      {/* 2. Save to Watchlist */}
+      <MagneticRailButton
+        onClick={onToggleWatchlist}
+        ariaPressed={isInWatchlist}
+        ariaLabel={isInWatchlist ? copy.saved : copy.favorite}
+        active={isInWatchlist}
+        label={isInWatchlist ? copy.saved : copy.favorite}
+      >
+        <motion.span
+          key={saveBurstKey}
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : isInWatchlist && saveBurstKey > 0
+                ? { scale: [1, 1.22, 1], y: [0, -2, 0] }
+                : { scale: 1 }
+          }
+          transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {isInWatchlist ? (
+            <BookmarkCheck className="h-5 w-5" />
+          ) : (
+            <Bookmark className="h-5 w-5" />
+          )}
+        </motion.span>
+      </MagneticRailButton>
+
+      {/* 3. Comments */}
+      <MagneticRailButton
+        onClick={onOpenComments}
+        ariaLabel={copy.comments}
+        label={commentsCount > 0 ? formatCompactCount(commentsCount) : copy.comments}
+        labelClassName={commentsCount > 0 ? 'font-mono-tabular' : ''}
+      >
+        <MessageSquare className="h-5 w-5" />
+      </MagneticRailButton>
+
+      {/* 4. Share */}
+      <MagneticRailButton
+        onClick={onShare}
+        ariaLabel={copy.share}
+        label={copy.share}
+      >
+        <Share2 className="h-5 w-5" />
+      </MagneticRailButton>
+
+      {/* 5. More Information */}
+      <MagneticRailButton
+        onClick={onOpenDetails}
+        ariaLabel={copy.details}
+        accent
+        label={copy.details}
+      >
+        <Info className="h-5 w-5" />
+      </MagneticRailButton>
+
+      {/* 6. Sound On / Off */}
+      <MagneticRailButton
+        onClick={onToggleMute}
+        ariaPressed={!isMuted}
+        ariaLabel={isMuted ? copy.unmute : copy.mute}
+        title={hasVideoAudio ? undefined : discoverCopy.noVideoAudioNote}
+        active={!isMuted && hasVideoAudio}
+        label={isMuted ? copy.unmute : copy.mute}
+      >
+        {isMuted ? (
+          <VolumeX className="h-5 w-5" />
+        ) : (
+          <Volume2 className="h-5 w-5" />
+        )}
+      </MagneticRailButton>
+    </div>
   );
 };

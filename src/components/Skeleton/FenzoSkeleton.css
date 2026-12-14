@@ -1,0 +1,144 @@
+/* ==========================================================================
+   FENZO — PREMIUM SKELETON LOADING & SHIMMER SYSTEM
+   Visual Identity Tokens:
+   - Primary background:   #17191D
+   - Secondary background: #202329
+   - Skeleton surface:     #292D32
+   - Shimmer highlight:    rgba(255, 255, 255, 0.09)
+   - Primary accent:       #70E000
+   - Secondary accent:     #4FAD00
+   - Main text:            #F5F5F5
+   - Secondary text:       #A0A4AB
+   ========================================================================== */
+
+@keyframes fenzo-shimmer-position {
+  0% {
+    background-position: 140% 0;
+  }
+  100% {
+    background-position: -140% 0;
+  }
+}
+
+@keyframes fenzo-shimmer-position-rtl {
+  0% {
+    background-position: -140% 0;
+  }
+  100% {
+    background-position: 140% 0;
+  }
+}
+
+/* Reusable Shimmer Skeleton Element */
+.fenzo-skeleton {
+  --fenzo-skel-bg: rgba(160, 164, 171, 0.22);
+  --fenzo-skel-highlight: rgba(255, 255, 255, 0.45);
+  position: relative;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background-color: var(--fenzo-skel-bg);
+  background-image: linear-gradient(
+    102deg,
+    transparent 0%,
+    transparent 34%,
+    var(--fenzo-skel-highlight) 50%,
+    transparent 66%,
+    transparent 100%
+  );
+  background-size: 230% 100%;
+  background-repeat: no-repeat;
+  animation: fenzo-shimmer-position 1.75s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+html.dark .fenzo-skeleton,
+.fenzo-skeleton-on-dark {
+  --fenzo-skel-bg: #23282b;
+  --fenzo-skel-highlight: rgba(245, 247, 245, 0.08);
+  background-color: #23282b;
+}
+
+html[dir="rtl"] .fenzo-skeleton {
+  background-image: linear-gradient(
+    258deg,
+    transparent 0%,
+    transparent 34%,
+    var(--fenzo-skel-highlight) 50%,
+    transparent 66%,
+    transparent 100%
+  );
+  animation-name: fenzo-shimmer-position-rtl;
+}
+
+/* Subtle Staggered Animation Timing */
+.fenzo-skeleton-stagger-1 {
+  animation-delay: 0.12s;
+}
+
+.fenzo-skeleton-stagger-2 {
+  animation-delay: 0.24s;
+}
+
+.fenzo-skeleton-stagger-3 {
+  animation-delay: 0.36s;
+}
+
+.fenzo-skeleton-stagger-4 {
+  animation-delay: 0.48s;
+}
+
+/* Subtle Primary CTA Accent Skeleton (Restrained #70E000 tint) */
+.fenzo-skeleton-accent {
+  --fenzo-skel-bg: rgba(79, 173, 0, 0.18);
+  --fenzo-skel-highlight: rgba(112, 224, 0, 0.16);
+  background-color: rgba(79, 173, 0, 0.18);
+  border: 1px solid rgba(112, 224, 0, 0.24);
+}
+
+html.dark .fenzo-skeleton-accent {
+  --fenzo-skel-bg: rgba(112, 224, 0, 0.12);
+  --fenzo-skel-highlight: rgba(112, 224, 0, 0.16);
+  background-color: rgba(112, 224, 0, 0.12);
+  border: 1px solid rgba(112, 224, 0, 0.24);
+}
+
+/* Reusable Shimmer Container Surface */
+.fenzo-shimmer {
+  position: relative;
+  pointer-events: none;
+  user-select: none;
+  background-color: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(160, 164, 171, 0.22);
+}
+
+html.dark .fenzo-shimmer,
+.fenzo-shimmer-on-dark {
+  background-color: #191D1F;
+  border: 1px solid rgba(245, 247, 245, 0.08);
+}
+
+/* Smooth fade transition when skeletons swap into loaded content */
+@keyframes fenzo-skeleton-content-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.fenzo-loaded-reveal {
+  animation: fenzo-skeleton-content-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Accessibility: Reduced Motion Compliance — Static Surfaces */
+@media (prefers-reduced-motion: reduce) {
+  .fenzo-skeleton {
+    animation: none !important;
+    background-image: none !important;
+  }
+
+  .fenzo-loaded-reveal {
+    animation: none !important;
+  }
+}

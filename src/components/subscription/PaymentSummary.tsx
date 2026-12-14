@@ -19,52 +19,52 @@ export const PaymentSummary: React.FC<PaymentSummaryProps> = ({
   const formattedTotal = formatConfiguredPrice(plan.configuredPrice, plan.currency, language);
 
   return (
-    <aside className="rounded-2xl bg-[#050B16]/90 p-5 sm:p-6 ring-1 ring-[#12366A]">
-      <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#12366A]">
-        <h3 className="text-sm font-bold tracking-wide text-[#F8FAFC]">
+    <aside className="fenzo-surface rounded-2xl p-5 sm:p-6">
+      <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#9D9FA8]/20">
+        <h3 className="text-sm font-bold tracking-wide text-[#F5F5F7]">
           {checkoutCopy.summaryTitle}
         </h3>
-        <ShieldCheck className="h-4 w-4 text-[#FFD000] shrink-0" aria-hidden="true" />
+        <ShieldCheck className="h-4 w-4 text-[#C4C8D0] shrink-0" aria-hidden="true" />
       </div>
 
       <dl className="mt-4 space-y-3 text-xs sm:text-sm">
         <div className="flex items-center justify-between gap-4">
-          <dt className="text-[#A9B6CA]">{checkoutCopy.planLabel}</dt>
-          <dd className="font-semibold text-[#F8FAFC]">{tText(plan.title, language)}</dd>
+          <dt className="text-[#9D9FA8]">{checkoutCopy.planLabel}</dt>
+          <dd className="font-semibold text-[#F5F5F7]">{tText(plan.title, language)}</dd>
         </div>
         <div className="flex items-center justify-between gap-4">
-          <dt className="text-[#A9B6CA]">{checkoutCopy.durationLabel}</dt>
-          <dd className="text-[#F8FAFC]">{tText(plan.cadenceLabel, language)}</dd>
+          <dt className="text-[#9D9FA8]">{checkoutCopy.durationLabel}</dt>
+          <dd className="text-[#F5F5F7]">{tText(plan.cadenceLabel, language)}</dd>
         </div>
         <div className="flex items-center justify-between gap-4">
-          <dt className="text-[#A9B6CA]">{checkoutCopy.qualityLabel}</dt>
-          <dd className="text-[#FFEB38] font-medium">{plan.maxQuality}</dd>
+          <dt className="text-[#9D9FA8]">{checkoutCopy.qualityLabel}</dt>
+          <dd className="text-[#70E000] font-medium">{plan.maxQuality}</dd>
         </div>
         <div className="flex items-center justify-between gap-4">
-          <dt className="text-[#A9B6CA]">{checkoutCopy.screensLabel}</dt>
-          <dd className="inline-flex items-center gap-1.5 text-[#F8FAFC]">
-            <Monitor className="h-3.5 w-3.5 text-[#FFD000]" aria-hidden="true" />
+          <dt className="text-[#9D9FA8]">{checkoutCopy.screensLabel}</dt>
+          <dd className="inline-flex items-center gap-1.5 text-[#F5F5F7]">
+            <Monitor className="h-3.5 w-3.5 text-[#C4C8D0]" aria-hidden="true" />
             <span className="font-mono-tabular">{plan.maxStreams}</span>
           </dd>
         </div>
         {promoCode.trim() && (
           <div className="flex items-center justify-between gap-4">
-            <dt className="text-[#A9B6CA]">{checkoutCopy.promoLabel}</dt>
-            <dd className="font-mono-tabular text-[#FFD000]">{promoCode.trim().toUpperCase()}</dd>
+            <dt className="text-[#9D9FA8]">{checkoutCopy.promoLabel}</dt>
+            <dd className="font-mono-tabular text-[#70E000]">{promoCode.trim().toUpperCase()}</dd>
           </div>
         )}
       </dl>
 
-      <div className="mt-5 pt-4 border-t border-[#12366A] flex items-baseline justify-between gap-3">
-        <span className="text-xs font-medium text-[#A9B6CA]">
+      <div className="mt-5 pt-4 border-t border-[#9D9FA8]/20 flex items-baseline justify-between gap-3">
+        <span className="text-xs font-medium text-[#9D9FA8]">
           {checkoutCopy.configuredTotalLabel}
         </span>
-        <span className="text-2xl font-bold text-[#FFD000] font-mono-tabular">
+        <span className="text-2xl font-bold text-[#70E000] font-mono-tabular">
           {formattedTotal}
         </span>
       </div>
 
-      <p className="mt-3 text-[11px] text-[#A9B6CA] leading-relaxed">
+      <p className="mt-3 text-[11px] text-[#9D9FA8] leading-relaxed">
         {tText(plan.billingNote, language)}
       </p>
     </aside>

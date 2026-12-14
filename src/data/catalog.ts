@@ -257,7 +257,7 @@ export const CATALOG: MediaItem[] = [
     recentlyAdded: true,
     recommended: true,
     awardWinning: true,
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
   },
   {
     id: 'severance',
@@ -297,7 +297,7 @@ export const CATALOG: MediaItem[] = [
     trending: true,
     recentlyAdded: true,
     awardWinning: true,
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
     seasons: [
       {
         seasonNumber: 1,
@@ -382,8 +382,8 @@ export const CATALOG: MediaItem[] = [
     imdbScore: '8.7',
     quality: '4K Dolby Vision',
     genres: ['sci-fi', 'adventure', 'drama'],
-    poster: '/images/movies/interstellar-poster.jpg',
-    backdrop: '/images/movies/interstellar-backdrop.jpg',
+    poster: '/src/assets/images/movie_poster_interstellar_space_1795966683845.jpg',
+    backdrop: '/src/assets/images/movie_backdrop_inception_city_1795966684303.jpg',
     director: { en: 'Christopher Nolan', ar: 'كريستوفر نولان', fa: 'کریستوفر نولان' },
     cast: [
       { id: 'c8', name: { en: 'Matthew McConaughey', ar: 'ماثيو ماكونهي', fa: 'متیو مک‌کانهی' }, role: { en: 'Joseph Cooper', ar: 'جوزيف كوبر', fa: 'جوزف کوپر' } },
@@ -394,7 +394,7 @@ export const CATALOG: MediaItem[] = [
     isExclusive: true,
     recommended: true,
     awardWinning: true,
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
   },
   {
     id: 'the-dark-knight',
@@ -432,7 +432,7 @@ export const CATALOG: MediaItem[] = [
     trending: true,
     recommended: true,
     awardWinning: true,
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
   },
   {
     id: 'oppenheimer',
@@ -470,7 +470,7 @@ export const CATALOG: MediaItem[] = [
     trending: true,
     recentlyAdded: true,
     awardWinning: true,
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
   },
   {
     id: 'a-separation',
@@ -510,7 +510,7 @@ export const CATALOG: MediaItem[] = [
     trending: true,
     awardWinning: true,
     recommended: true,
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
   },
   {
     id: 'the-salesman',
@@ -547,7 +547,7 @@ export const CATALOG: MediaItem[] = [
     ],
     awardWinning: true,
     recentlyAdded: true,
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
   },
   {
     id: 'about-elly',
@@ -584,7 +584,7 @@ export const CATALOG: MediaItem[] = [
     ],
     awardWinning: true,
     recommended: true,
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
   },
   {
     id: 'children-of-heaven',
@@ -621,7 +621,7 @@ export const CATALOG: MediaItem[] = [
     ],
     awardWinning: true,
     recommended: true,
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
   },
   {
     id: 'capernaum',
@@ -660,7 +660,7 @@ export const CATALOG: MediaItem[] = [
     isExclusive: true,
     awardWinning: true,
     recommended: true,
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
   },
   {
     id: 'theeb',
@@ -697,7 +697,7 @@ export const CATALOG: MediaItem[] = [
     ],
     awardWinning: true,
     recentlyAdded: true,
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
   },
   {
     id: 'al-hayba',
@@ -735,7 +735,7 @@ export const CATALOG: MediaItem[] = [
     isExclusive: true,
     trending: true,
     recentlyAdded: true,
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
     seasons: [
       {
         seasonNumber: 1,
@@ -830,7 +830,7 @@ export const CATALOG: MediaItem[] = [
     trending: true,
     awardWinning: true,
     recommended: true,
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
   },
   {
     id: 'spirited-away',
@@ -868,7 +868,7 @@ export const CATALOG: MediaItem[] = [
     trending: true,
     awardWinning: true,
     recommended: true,
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
   },
   {
     id: 'shutter-island',
@@ -905,7 +905,7 @@ export const CATALOG: MediaItem[] = [
     ],
     trending: true,
     recentlyAdded: true,
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
   },
   {
     id: 'breaking-bad',
@@ -944,7 +944,7 @@ export const CATALOG: MediaItem[] = [
     trending: true,
     recommended: true,
     awardWinning: true,
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
     seasons: [
       {
         seasonNumber: 1,
@@ -1039,7 +1039,7 @@ export const CATALOG: MediaItem[] = [
     trending: true,
     recentlyAdded: true,
     awardWinning: true,
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
     seasons: [
       {
         seasonNumber: 1,
@@ -1133,7 +1133,7 @@ export const CATALOG: MediaItem[] = [
     ],
     awardWinning: true,
     recommended: true,
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
   },
   {
     id: 'la-la-land',
@@ -1170,7 +1170,7 @@ export const CATALOG: MediaItem[] = [
     ],
     awardWinning: true,
     recommended: true,
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
   },
   {
     id: 'lotr-fellowship',
@@ -1208,7 +1208,7 @@ export const CATALOG: MediaItem[] = [
     featured: true,
     awardWinning: true,
     recommended: true,
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
   },
   {
     id: 'get-out',
@@ -1245,7 +1245,7 @@ export const CATALOG: MediaItem[] = [
     ],
     trending: true,
     awardWinning: true,
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
   },
 ];
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Loader2 } from 'lucide-react';
+import { CarouselRowSkeleton, HeroSkeleton, useDelayedLoading } from '../../../components/Skeleton';
 import { Language, MediaItem, tText, UserAccount, WatchProgress } from '../../../types/streaming';
 import { GENRE_LABELS } from '../../../i18n/translations';
 import { DISCOVERY_COPY } from '../data/copy';
@@ -88,6 +88,7 @@ export const SmartDiscoveryPage: React.FC<SmartDiscoveryPageProps> = ({
     }
   }, [loading, profile, preferences.onboardingCompleted, preferences.onboardingSkipped]);
 
+  const showDiscoverySkeleton = useDelayedLoading(loading && !profile, 100);
   const copy = DISCOVERY_COPY[language];
 
   const handleFeedback = async (
@@ -138,9 +139,22 @@ export const SmartDiscoveryPage: React.FC<SmartDiscoveryPageProps> = ({
   };
 
   if (loading && !profile) {
+    if (!showDiscoverySkeleton) {
+      return <div aria-busy="true" className="min-h-screen bg-[#F5F5F7] dark:bg-[#17191D]" />;
+    }
     return (
-      <div className="min-h-[60vh] flex items-center justify-center bg-[#050B16] text-[#A9B6CA]">
-        <Loader2 className="h-7 w-7 animate-spin text-[#FFD000]" aria-hidden="true" />
+      <div
+        role="status"
+        aria-busy="true"
+        aria-live="polite"
+        aria-label="Loading smart discovery"
+        className="min-h-screen bg-[#F5F5F7] dark:bg-transparent pb-24"
+      >
+        <HeroSkeleton />
+        <div className="pt-10 space-y-10">
+          <CarouselRowSkeleton count={6} variant="compact" showSubtitle />
+          <CarouselRowSkeleton count={6} variant="compact" showSubtitle />
+        </div>
       </div>
     );
   }
@@ -148,16 +162,18 @@ export const SmartDiscoveryPage: React.FC<SmartDiscoveryPageProps> = ({
   if (error || !profile || !sections) {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center">
-        <p className="text-sm text-[#A9B6CA]">
-          {error || 'Unable to load Smart Discovery recommendations.'}
-        </p>
-        <button
-          type="button"
-          onClick={() => void refreshRecommendations()}
-          className="mt-4 min-h-[44px] px-5 py-2 rounded-xl bg-[#FFD000] text-xs font-bold text-[#081A38] cursor-pointer"
-        >
-          Retry
-        </button>
+        <div className="fenzo-surface rounded-3xl p-8">
+          <p className="text-sm text-[#191A1F]/80 dark:text-[#9D9FA8]">
+            {error || 'Unable to load Smart Discovery recommendations.'}
+          </p>
+          <button
+            type="button"
+            onClick={() => void refreshRecommendations()}
+            className="fenzo-btn fenzo-btn-primary mt-5 min-h-[44px] px-6 py-2 text-xs"
+          >
+            {language === 'fa' ? 'تلاش مجدد' : language === 'ar' ? 'إعادة المحاولة' : 'Retry'}
+          </button>
+        </div>
       </div>
     );
   }
@@ -181,7 +197,7 @@ export const SmartDiscoveryPage: React.FC<SmartDiscoveryPageProps> = ({
     : copy.sections.becauseWatchedSubtitle;
 
   return (
-    <div className="bg-[#050B16] pb-24 md:pb-16">
+    <div className="bg-[#F5F5F7] dark:bg-transparent pb-24 md:pb-16">
       <SmartDiscoveryHero
         language={language}
         account={account}

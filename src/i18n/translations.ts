@@ -132,6 +132,7 @@ export const UI_COPY: Record<
     nav: {
       home: string;
       discovery: string;
+      releaseCalendar: string;
       movies: string;
       series: string;
       categories: string;
@@ -342,6 +343,14 @@ export const UI_COPY: Record<
       tapForSound: string;
       prevClip: string;
       nextClip: string;
+      typeMovie: string;
+      typeSeries: string;
+      comments: string;
+      playVideo: string;
+      pauseVideo: string;
+      loadingClip: string;
+      videoError: string;
+      retryVideo: string;
     };
     watchlist: {
       title: string;
@@ -526,10 +535,11 @@ export const UI_COPY: Record<
     nav: {
       home: 'Home',
       discovery: 'For You',
+      releaseCalendar: 'Calendar',
       movies: 'Movies',
       series: 'TV Series',
       categories: 'Categories',
-      clips: 'FENZO Clips',
+      clips: 'Explore',
       newReleases: 'New Releases',
       collections: 'Collections',
       search: 'Search',
@@ -791,6 +801,14 @@ export const UI_COPY: Record<
       tapForSound: 'Tap for sound',
       prevClip: 'Previous clip',
       nextClip: 'Next clip',
+      typeMovie: 'Film',
+      typeSeries: 'Series',
+      comments: 'Comments',
+      playVideo: 'Play',
+      pauseVideo: 'Pause',
+      loadingClip: 'Loading clip…',
+      videoError: 'Video stream unavailable — showing preview reel',
+      retryVideo: 'Retry',
     },
     watchlist: {
       title: 'My Watchlist',
@@ -983,10 +1001,11 @@ export const UI_COPY: Record<
     nav: {
       home: 'الرئيسية',
       discovery: 'اكتشف لك',
+      releaseCalendar: 'التقويم',
       movies: 'الأفلام',
       series: 'المسلسلات',
       categories: 'التصنيفات',
-      clips: 'مقاطع FENZO',
+      clips: 'استكشاف',
       newReleases: 'الأحدث',
       collections: 'المجموعات',
       search: 'البحث',
@@ -1248,6 +1267,14 @@ export const UI_COPY: Record<
       tapForSound: 'انقر لتشغيل الصوت',
       prevClip: 'المقطع السابق',
       nextClip: 'المقطع التالي',
+      typeMovie: 'فيلم',
+      typeSeries: 'مسلسل',
+      comments: 'التعليقات',
+      playVideo: 'تشغيل',
+      pauseVideo: 'إيقاف مؤقت',
+      loadingClip: 'جاري تحميل المقطع…',
+      videoError: 'تعذر تشغيل الفيديو — يتم عرض المعاينة',
+      retryVideo: 'إعادة المحاولة',
     },
     watchlist: {
       title: 'قائمة المشاهدة',
@@ -1439,10 +1466,11 @@ export const UI_COPY: Record<
     nav: {
       home: 'خانه',
       discovery: 'پیشنهاد هوشمند',
+      releaseCalendar: 'تقویم پخش',
       movies: 'فیلم‌ها',
       series: 'سریال‌ها',
       categories: 'دسته‌بندی‌ها',
-      clips: 'کلیپ‌های FENZO',
+      clips: 'اکسپلور',
       newReleases: 'تازه‌ترین‌ها',
       collections: 'مجموعه‌ها',
       search: 'جستجو',
@@ -1704,6 +1732,14 @@ export const UI_COPY: Record<
       tapForSound: 'برای صدا ضربه بزنید',
       prevClip: 'کلیپ قبلی',
       nextClip: 'کلیپ بعدی',
+      typeMovie: 'فیلم',
+      typeSeries: 'سریال',
+      comments: 'نظرات',
+      playVideo: 'پخش',
+      pauseVideo: 'توقف',
+      loadingClip: 'در حال بارگذاری کلیپ…',
+      videoError: 'پخش ویدیو با خطا مواجه شد — نمایش پیش‌نمایش',
+      retryVideo: 'تلاش مجدد',
     },
     watchlist: {
       title: 'لیست تماشای من',

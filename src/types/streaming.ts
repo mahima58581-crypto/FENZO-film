@@ -35,6 +35,7 @@ export type CategorySlug = GenreId | SpecialCollectionId;
 export type ScreenView =
   | 'home'
   | 'discovery'
+  | 'release-calendar'
   | 'movies'
   | 'series'
   | 'categories'
@@ -42,10 +43,19 @@ export type ScreenView =
   | 'subscription'
   | 'search'
   | 'watchlist'
+  | 'history'
   | 'details'
   | 'profile'
   | 'settings'
-  | 'fenzo-ai';
+  | 'fenzo-ai'
+  | 'membership'
+  | 'downloads'
+  | 'profiles'
+  | 'watch-party'
+  | 'soundtracks'
+  | 'soundtrack-detail'
+  | 'cast-explorer'
+  | 'cast-profile';
 
 export type ClipFeedCategory = 'for-you' | 'trending' | 'movies' | 'series' | 'new-clips';
 
@@ -150,12 +160,38 @@ export interface WatchProgress {
   updatedAt: number;
 }
 
+export interface OfflinePlaybackBundleRef {
+  downloadId: string;
+  sourceObjectUrl: string;
+  mimeType: string;
+  posterObjectUrl?: string;
+  qualityLabel: string;
+  resolution: string;
+  licenseExpiresAt?: string;
+  isPrototypeTestFile: boolean;
+  subtitleTracks?: {
+    id: SubtitleLang;
+    srclang: string;
+    label: LocalizedText;
+    src: string | null;
+    available: boolean;
+  }[];
+  audioTracks?: {
+    id: string;
+    languageCode: string;
+    label: LocalizedText;
+    channelNote?: string;
+    available: boolean;
+  }[];
+}
+
 export interface PlaybackSession {
   media: MediaItem;
   episode?: Episode;
   seasonNumber?: number;
   isTrailer?: boolean;
   startSeconds?: number;
+  offlineBundle?: OfflinePlaybackBundleRef;
 }
 
 export type VideoQuality = '4K UHD' | '1080p HD' | '720p';
@@ -174,6 +210,8 @@ export interface UserPreferences {
   notifyNewReleases: boolean;
   notifyContinueWatching: boolean;
   notifyRecommendations: boolean;
+  theme?: 'system' | 'light' | 'dark';
+  ratingSystem?: 'US' | 'IR' | 'MENA' | 'UK';
 }
 
 export interface UserAccount {
@@ -181,6 +219,13 @@ export interface UserAccount {
   email: string;
   isSignedIn: boolean;
   planId?: 'standard' | 'cinema' | 'signature';
+  avatarUrl?: string;
+  coverUrl?: string;
+  coverPosition?: {
+    x: number;
+    y: number;
+    zoom: number;
+  };
 }
 
 export interface NotificationItem {

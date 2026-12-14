@@ -1,0 +1,231 @@
+/* ==========================================================================
+   FENZO INFINITE CINEMATIC CAROUSEL
+   ========================================================================== */
+
+.fenzo-carousel-root {
+  --fenzo-carousel-bg: #101114;
+  --fenzo-carousel-surface: #202329;
+  --fenzo-carousel-accent: #70e000;
+  --fenzo-carousel-accent-alt: #4fad00;
+  --fenzo-carousel-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Viewport allows hover lift/glow vertically without horizontal overflow */
+.fenzo-carousel-viewport {
+  position: relative;
+  overflow-x: clip;
+  overflow-y: visible;
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fenzo-carousel-viewport:focus-visible {
+  outline: 2px solid var(--fenzo-carousel-accent);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.fenzo-carousel-viewport.is-dragging,
+.fenzo-carousel-viewport.is-dragging * {
+  cursor: grabbing !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+/* Prevent native browser ghost-image dragging inside carousel */
+.fenzo-carousel-track img,
+.fenzo-carousel-track a,
+.fenzo-carousel-track button {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+/* Suppress card hover expansion & pointer clicks while dragging */
+.fenzo-carousel-viewport.is-dragging .fenzo-carousel-slide {
+  pointer-events: none !important;
+}
+
+.fenzo-carousel-track {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.fenzo-carousel-slide {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.fenzo-carousel-slide > * {
+  width: 100% !important;
+}
+
+/* Edge Cinematic Vignette Fades */
+.fenzo-carousel-fade-start,
+.fenzo-carousel-fade-end {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(10px, 1.8vw, 26px);
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0.85;
+  transition: opacity 220ms ease;
+}
+
+.fenzo-carousel-fade-start {
+  inset-inline-start: 0;
+  background: linear-gradient(
+    to right,
+    rgba(245, 245, 247, 0.92) 0%,
+    rgba(245, 245, 247, 0) 100%
+  );
+}
+
+.fenzo-carousel-fade-end {
+  inset-inline-end: 0;
+  background: linear-gradient(
+    to left,
+    rgba(245, 245, 247, 0.92) 0%,
+    rgba(245, 245, 247, 0) 100%
+  );
+}
+
+html.dark .fenzo-carousel-fade-start {
+  background: linear-gradient(
+    to right,
+    rgba(16, 17, 20, 0.88) 0%,
+    rgba(16, 17, 20, 0) 100%
+  );
+}
+
+html.dark .fenzo-carousel-fade-end {
+  background: linear-gradient(
+    to left,
+    rgba(16, 17, 20, 0.88) 0%,
+    rgba(16, 17, 20, 0) 100%
+  );
+}
+
+html[dir="rtl"] .fenzo-carousel-fade-start {
+  background: linear-gradient(
+    to left,
+    rgba(245, 245, 247, 0.92) 0%,
+    rgba(245, 245, 247, 0) 100%
+  );
+}
+
+html[dir="rtl"] .fenzo-carousel-fade-end {
+  background: linear-gradient(
+    to right,
+    rgba(245, 245, 247, 0.92) 0%,
+    rgba(245, 245, 247, 0) 100%
+  );
+}
+
+html.dark[dir="rtl"] .fenzo-carousel-fade-start {
+  background: linear-gradient(
+    to left,
+    rgba(16, 17, 20, 0.88) 0%,
+    rgba(16, 17, 20, 0) 100%
+  );
+}
+
+html.dark[dir="rtl"] .fenzo-carousel-fade-end {
+  background: linear-gradient(
+    to right,
+    rgba(16, 17, 20, 0.88) 0%,
+    rgba(16, 17, 20, 0) 100%
+  );
+}
+
+/* Custom FENZO Carousel Navigation Controls */
+.fenzo-carousel-nav-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #17191d;
+  border: 1px solid rgba(25, 26, 31, 0.14);
+  box-shadow: 0 6px 16px -8px rgba(16, 17, 20, 0.2);
+  cursor: pointer;
+  transition:
+    transform 180ms var(--fenzo-carousel-ease),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 220ms var(--fenzo-carousel-ease);
+}
+
+html.dark .fenzo-carousel-nav-btn {
+  background-color: #202329;
+  color: #f5f5f5;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.72);
+}
+
+.fenzo-carousel-nav-btn:hover {
+  border-color: rgba(112, 224, 0, 0.75);
+  color: #4fad00;
+  transform: translate3d(0, -1px, 0) scale(1.04);
+  box-shadow:
+    0 10px 22px -8px rgba(0, 0, 0, 0.35),
+    0 0 18px -6px rgba(112, 224, 0, 0.4);
+}
+
+html.dark .fenzo-carousel-nav-btn:hover {
+  background-color: #24272d;
+  color: #70e000;
+  border-color: rgba(112, 224, 0, 0.7);
+  box-shadow:
+    0 12px 26px -10px rgba(0, 0, 0, 0.9),
+    0 0 20px -6px rgba(112, 224, 0, 0.38);
+}
+
+.fenzo-carousel-nav-btn:active {
+  transform: scale(0.93);
+}
+
+.fenzo-carousel-nav-btn:focus-visible {
+  outline: 2px solid #70e000;
+  outline-offset: 2px;
+}
+
+/* Progress Rail */
+.fenzo-carousel-progress-track {
+  position: relative;
+  height: 3px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: rgba(25, 26, 31, 0.12);
+}
+
+html.dark .fenzo-carousel-progress-track {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.fenzo-carousel-progress-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #4fad00 0%, #70e000 100%);
+  box-shadow: 0 0 12px rgba(112, 224, 0, 0.45);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fenzo-carousel-nav-btn,
+  .fenzo-carousel-fade-start,
+  .fenzo-carousel-fade-end {
+    transition: none !important;
+  }
+}

@@ -24,21 +24,20 @@ export const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({
     <section
       id="premium-plans"
       aria-labelledby="premium-plans-heading"
-      className="relative py-14 sm:py-20 bg-[#081A38] scroll-mt-24"
+      className="relative py-14 sm:py-20 bg-[#191A1F]/55 scroll-mt-24"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#FFD000]">
+          <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#70E000]">
             {copy.plansKicker}
           </p>
           <h2
             id="premium-plans-heading"
-            className="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-[#F8FAFC]"
-            style={{ textWrap: 'balance' }}
+            className="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-[#F5F5F7]"
           >
             {copy.plansTitle}
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-[#A9B6CA] leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#9D9FA8] leading-relaxed">
             {copy.plansSubtitle}
           </p>
         </div>
@@ -57,8 +56,8 @@ export const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({
         </div>
 
         {/* Transparent Configurable Pricing Note */}
-        <div className="mt-6 flex items-start gap-2.5 text-xs text-[#A9B6CA]">
-          <Info className="mt-0.5 h-4 w-4 text-[#FFD000] shrink-0" aria-hidden="true" />
+        <div className="mt-6 flex items-start gap-2.5 text-xs text-[#9D9FA8]">
+          <Info className="mt-0.5 h-4 w-4 text-[#C4C8D0] shrink-0" aria-hidden="true" />
           <p>{copy.plansPricingNotice}</p>
         </div>
       </div>

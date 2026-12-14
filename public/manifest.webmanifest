@@ -1,0 +1,19 @@
+{
+  "name": "FENZO — Premium Cinema & Streaming Platform",
+  "short_name": "FENZO",
+  "description": "Your Cinema, Anywhere. Watch acclaimed films, series, and licensed offline downloads on FENZO.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0A9396",
+  "background_color": "#001219",
+  "icons": [
+    {
+      "src": "/assets/aistudio/image_31a3ef8f.png",
+      "sizes": "318x312",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

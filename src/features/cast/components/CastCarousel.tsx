@@ -1,46 +1,119 @@
 import React, { useRef } from 'react';
-import { ChevronLeft, ChevronRight, User } from 'lucide-react';
-import { Language, tText } from '../../../types/streaming';
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Users } from 'lucide-react';
+import { isRtlLanguage, Language, tText } from '../../../types/streaming';
+import { MovieCreditMember } from '../models/castModel';
 import { castService } from '../services/castService';
+import { CAST_EXPLORER_COPY } from '../utils/castCopy';
+import { PersonPortrait } from './PersonPortrait';
 
 interface CastCarouselProps {
   movieId: string;
   language: Language;
   onSelectPerson: (personId: string) => void;
+  onOpenCastExplorer?: () => void;
 }
 
 export const CastCarousel: React.FC<CastCarouselProps> = ({
   movieId,
   language,
   onSelectPerson,
+  onOpenCastExplorer,
 }) => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const castMembers = castService.getCastForMovie(movieId);
+  const fullCredits = castService.getMovieFullCredits(movieId);
+  const allCast = [...fullCredits.leadCast, ...fullCredits.supportingCast];
 
-  if (castMembers.length === 0) {
+  if (allCast.length === 0) {
     return null;
   }
 
+  const copy = CAST_EXPLORER_COPY[language];
+  const isRtl = isRtlLanguage(language);
+  const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
+
   const scrollBy = (offset: number) => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollBy({ left: offset, behavior: 'smooth' });
-    }
+    scrollContainerRef.current?.scrollBy({ left: offset, behavior: 'smooth' });
   };
 
-  const isRtl = language === 'ar' || language === 'fa';
+  const renderGroup = (members: MovieCreditMember[], label: string, isLeadGroup: boolean) => {
+    if (members.length === 0) return null;
+    return (
+      <div className="space-y-3">
+        <div className="text-xs font-semibold uppercase tracking-wider text-[#52555E] dark:text-[#92999A]">
+          {label}
+        </div>
+        <div className="flex items-stretch gap-3.5 overflow-x-auto no-scrollbar pb-2 pt-1 scroll-smooth">
+          {members.map((actor) => {
+            const name = tText(actor.name, language);
+            return (
+              <button
+                key={`${actor.personId}-${actor.order}`}
+                type="button"
+                onClick={() => onSelectPerson(actor.personId)}
+                className={`fenzo-surface fenzo-surface-interactive group flex flex-col items-center shrink-0 ${
+                  isLeadGroup ? 'w-32 sm:w-36' : 'w-28 sm:w-32'
+                } text-start rounded-2xl p-2.5 cursor-pointer`}
+              >
+                <div
+                  className={`relative ${
+                    isLeadGroup ? 'h-36 w-full' : 'h-28 w-full'
+                  } overflow-hidden rounded-xl bg-[#191D1F] shadow-md`}
+                >
+                  <PersonPortrait
+                    src={actor.profileImage}
+                    alt={name}
+                    nameFallback={name}
+                    className="h-full w-full"
+                    imageClassName="group-hover:scale-105"
+                  />
+                </div>
+                <div className="mt-2.5 w-full text-center">
+                  <h4 className="font-bold text-xs text-[#101114] dark:text-[#F5F7F5] group-hover:text-[#70E000] truncate transition-colors">
+                    {name}
+                  </h4>
+                  <p className="mt-0.5 text-[11px] text-[#52555E] dark:text-[#92999A] truncate">
+                    {tText(actor.role, language)}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  };
 
   return (
-    <div className="mt-10">
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-[#FFD000]">
-          {language === 'fa' ? 'بازیگران اصلی' : language === 'ar' ? 'طاقم التمثيل الرئيسي' : 'Top Cast'}
-        </h3>
-        <div className="flex items-center gap-1">
+    <div className="mt-10 space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <span aria-hidden="true" className="h-4 w-1 rounded-full bg-[#3E414A] dark:bg-[#70E000]" />
+          <h3 className="text-sm font-bold uppercase tracking-wider text-[#3E414A] dark:text-[#70E000]">
+            {language === 'fa'
+              ? 'بازیگران و ستارگان اثر'
+              : language === 'ar'
+              ? 'طاقم التمثيل والنجوم'
+              : 'Cast & Performers'}
+          </h3>
+        </div>
+
+        <div className="flex items-center gap-2">
+          {onOpenCastExplorer && (
+            <button
+              type="button"
+              onClick={onOpenCastExplorer}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#191A1F]/[0.06] dark:bg-[#191D1F] px-3 py-1.5 text-xs font-semibold text-[#101114] dark:text-[#F5F7F5] border border-[#191A1F]/12 dark:border-white/10 hover:border-[#70E000] hover:text-[#70E000] transition-colors cursor-pointer"
+            >
+              <Users className="h-3.5 w-3.5 text-[#70E000]" aria-hidden="true" />
+              <span>{copy.movieDetailCredits.exploreAllPeople}</span>
+              <ArrowIcon className="h-3 w-3" aria-hidden="true" />
+            </button>
+          )}
           <button
             type="button"
             onClick={() => scrollBy(isRtl ? 320 : -320)}
             aria-label="Scroll left"
-            className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#081A38] text-[#A9B6CA] hover:bg-[#FFD000] hover:text-[#081A38] ring-1 ring-[#12366A] transition-colors cursor-pointer"
+            className="fenzo-btn fenzo-btn-icon h-9 w-9"
           >
             <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
           </button>
@@ -48,47 +121,16 @@ export const CastCarousel: React.FC<CastCarouselProps> = ({
             type="button"
             onClick={() => scrollBy(isRtl ? -320 : 320)}
             aria-label="Scroll right"
-            className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#081A38] text-[#A9B6CA] hover:bg-[#FFD000] hover:text-[#081A38] ring-1 ring-[#12366A] transition-colors cursor-pointer"
+            className="fenzo-btn fenzo-btn-icon h-9 w-9"
           >
             <ChevronRight className="h-4 w-4 rtl:rotate-180" />
           </button>
         </div>
       </div>
 
-      <div
-        ref={scrollContainerRef}
-        className="flex items-center gap-4 overflow-x-auto no-scrollbar pb-2 pt-1 scroll-smooth"
-      >
-        {castMembers.map((actor) => (
-          <button
-            key={actor.personId}
-            type="button"
-            onClick={() => onSelectPerson(actor.personId)}
-            className="group flex flex-col items-center shrink-0 w-28 sm:w-32 text-start rounded-2xl bg-[#081A38]/75 p-2.5 ring-1 ring-[#12366A] hover:ring-[#FFD000]/60 hover:bg-[#12366A]/60 transition-all cursor-pointer"
-          >
-            <div className="relative h-24 w-24 sm:h-28 sm:w-28 overflow-hidden rounded-xl bg-[#050B16] shadow-md">
-              {actor.profileImage ? (
-                <img
-                  src={actor.profileImage}
-                  alt={tText(actor.name, language)}
-                  className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center text-[#A9B6CA]">
-                  <User className="h-8 w-8" />
-                </div>
-              )}
-            </div>
-            <div className="mt-2.5 w-full text-center">
-              <h4 className="font-semibold text-xs text-[#F8FAFC] truncate">
-                {tText(actor.name, language)}
-              </h4>
-              <p className="mt-0.5 text-[11px] text-[#A9B6CA] truncate">
-                {tText(actor.role, language)}
-              </p>
-            </div>
-          </button>
-        ))}
+      <div ref={scrollContainerRef} className="space-y-5">
+        {renderGroup(fullCredits.leadCast, copy.movieDetailCredits.leadCast, true)}
+        {renderGroup(fullCredits.supportingCast, copy.movieDetailCredits.supportingCast, false)}
       </div>
     </div>
   );

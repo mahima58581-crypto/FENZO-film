@@ -16,7 +16,7 @@ export const MOOD_DEFINITIONS: MoodDefinition[] = [
     artwork: '/images/movies/the-dark-knight-backdrop.jpg',
     genres: ['action', 'crime', 'adventure'],
     tags: ['adrenaline', 'high-stakes', 'vigilante', 'survival', 'desert-epic'],
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
   },
   {
     id: 'mystery-suspense',
@@ -33,7 +33,7 @@ export const MOOD_DEFINITIONS: MoodDefinition[] = [
     artwork: '/images/movies/shutter-island-backdrop.jpg',
     genres: ['mystery', 'thriller', 'crime'],
     tags: ['disappearance', 'dark-mystery', 'memory-mystery', 'twist-ending', 'slow-burn'],
-    accentHue: '#FFEB38',
+    accentHue: '#70E000',
   },
   {
     id: 'emotional-stories',
@@ -50,7 +50,7 @@ export const MOOD_DEFINITIONS: MoodDefinition[] = [
     artwork: '/images/movies/a-separation-backdrop.jpg',
     genres: ['drama', 'romance', 'family'],
     tags: ['emotional-core', 'family-bond', 'bittersweet-love', 'social-realism', 'resilience'],
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
   },
   {
     id: 'relax-enjoy',
@@ -67,7 +67,7 @@ export const MOOD_DEFINITIONS: MoodDefinition[] = [
     artwork: '/images/movies/spirited-away-backdrop.jpg',
     genres: ['animation', 'family', 'romance', 'fantasy'],
     tags: ['gentle-pacing', 'uplifting', 'childhood-wonder', 'musical', 'spirit-realm'],
-    accentHue: '#FFEB38',
+    accentHue: '#70E000',
   },
   {
     id: 'adventure',
@@ -84,7 +84,7 @@ export const MOOD_DEFINITIONS: MoodDefinition[] = [
     artwork: '/images/movies/lotr-fellowship-backdrop.jpg',
     genres: ['adventure', 'fantasy', 'sci-fi'],
     tags: ['epic-journey', 'mythic-quest', 'fellowship', 'cosmic-expedition', 'historical-journey'],
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
   },
   {
     id: 'dark-intense',
@@ -101,7 +101,7 @@ export const MOOD_DEFINITIONS: MoodDefinition[] = [
     artwork: '/images/movies/breaking-bad-backdrop.jpg',
     genres: ['crime', 'thriller', 'horror'],
     tags: ['neo-noir', 'moral-reckoning', 'cartel-tension', 'power-struggle', 'intense-dialogue'],
-    accentHue: '#FFEB38',
+    accentHue: '#70E000',
   },
   {
     id: 'mind-bending',
@@ -118,7 +118,7 @@ export const MOOD_DEFINITIONS: MoodDefinition[] = [
     artwork: '/images/movies/severance-backdrop.jpg',
     genres: ['sci-fi', 'mystery', 'thriller'],
     tags: ['mind-bending', 'time-space', 'memory-mystery', 'philosophical', 'corporate-dystopia'],
-    accentHue: '#FFD000',
+    accentHue: '#3E414A',
   },
   {
     id: 'comedy-fun',
@@ -135,6 +135,6 @@ export const MOOD_DEFINITIONS: MoodDefinition[] = [
     artwork: '/images/movies/the-bear-backdrop.jpg',
     genres: ['comedy', 'romance', 'family'],
     tags: ['dark-humor', 'class-satire', 'fast-paced', 'musical', 'uplifting'],
-    accentHue: '#FFEB38',
+    accentHue: '#70E000',
   },
 ];

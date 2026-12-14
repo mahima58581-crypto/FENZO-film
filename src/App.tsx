@@ -3,16 +3,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Globe, Monitor, PlaySquare, Share2, Smartphone, Tv, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import {
   Episode,
   GenreId,
   isRtlLanguage,
   Language,
   MediaItem,
-  NotificationItem,
   PlaybackSession,
   ScreenView,
   tText,
@@ -20,9 +19,10 @@ import {
   UserPreferences,
   WatchProgress,
 } from './types/streaming';
-import { CATALOG, INITIAL_NOTIFICATIONS } from './data/catalog';
+import { CATALOG } from './data/catalog';
 import { UI_COPY } from './i18n/translations';
 import { SplashScreen } from './components/SplashScreen';
+import { CinematicBackground } from './components/CinematicBackground';
 import { Navbar } from './components/Navbar';
 import { HomeScreen } from './components/HomeScreen';
 import { DetailsScreen } from './components/DetailsScreen';
@@ -36,9 +36,77 @@ import { AuthModal } from './components/AuthModal';
 import { FenzoWordmark } from './components/FenzoWordmark';
 import { FENZOClipsPage } from './components/FENZOClipsPage';
 import { SubscriptionPage } from './components/SubscriptionPage';
+import { MembershipPage } from './features/membership/pages/MembershipPage';
 import { SmartDiscoveryPage } from './features/smart-discovery/pages/SmartDiscoveryPage';
 import { smartDiscoveryService } from './features/smart-discovery/services/smartDiscoveryService';
 import { FenzoAiAssistant } from './features/fenzo-ai/components/FenzoAiAssistant';
+import { useTheme } from './features/theme/hooks/useTheme';
+import { ThemePreference } from './features/theme/models/themeModel';
+import { contentRatingService } from './features/content-rating/services/contentRatingService';
+import { RatingSystemId } from './features/content-rating/models/contentRatingModel';
+import { ContentWarningModal } from './features/content-rating/components/ContentWarningModal';
+import { useNotifications } from './features/notifications/hooks/useNotifications';
+import { useWatchHistory } from './features/watch-history/hooks/useWatchHistory';
+import { WatchHistoryPage } from './features/watch-history/pages/WatchHistoryPage';
+import { playbackProgressService } from './features/player/services/playbackProgressService';
+import { useRecommendations } from './features/recommendations/hooks/useRecommendations';
+import { RECOMMENDATIONS_COPY } from './features/recommendations/utils/recommendationsCopy';
+import { MovieDetailPage } from './features/movie-detail/pages/MovieDetailPage';
+import { buildFenzoPath, parseFenzoRoute } from './features/movie-detail/utils/routeHelper';
+import { ReleaseCalendarPage } from './features/release-calendar/pages/ReleaseCalendarPage';
+import { SoundtracksPage } from './features/soundtracks/pages/SoundtracksPage';
+import { SoundtrackDetailPage } from './features/soundtracks/pages/SoundtrackDetailPage';
+import { SoundtrackPlayer } from './features/soundtracks/components/SoundtrackPlayer';
+import { SoundTrackAlbum, SoundTrackTrack } from './features/soundtracks/models/soundtrackModel';
+import { FENZO_SOUNDTRACKS } from './features/soundtracks/data/soundtracksData';
+import { toCategoryRouteSlug } from './features/categories/services/categoryDiscoveryService';
+import { useDownloads } from './features/downloads/hooks/useDownloads';
+import { useOfflineStatus } from './features/downloads/hooks/useOfflineStatus';
+import { DownloadRecord } from './features/downloads/models/downloadModels';
+import { DownloadsPage } from './features/downloads/pages/DownloadsPage';
+import { offlinePlaybackService } from './features/downloads/services/offlinePlaybackService';
+import { serviceWorkerService } from './features/downloads/services/serviceWorkerService';
+import { DOWNLOADS_COPY } from './features/downloads/utils/downloadsCopy';
+import { useProfiles } from './features/profiles/hooks/useProfiles';
+import { ProfileSelectorScreen } from './features/profiles/components/ProfileSelectorScreen';
+import { ManageProfilesModal } from './features/profiles/components/ManageProfilesModal';
+import { ProfileEditModal } from './features/profiles/components/ProfileEditModal';
+import { profileService } from './features/profiles/services/profileService';
+import { Profile } from './features/profiles/models/profileModel';
+import { WatchPartyProvider } from './features/watch-party/context/WatchPartyContext';
+import { WatchPartyEntryModal } from './features/watch-party/components/WatchPartyEntryModal';
+import { WatchPartyPage } from './features/watch-party/pages/WatchPartyPage';
+import { useWatchParty } from './features/watch-party/hooks/useWatchParty';
+import type { MovieDetailPageProps } from './features/movie-detail/pages/MovieDetailPage';
+import { MagneticButton } from './components/ui/MagneticButton';
+import { CastExplorerPage } from './features/cast/pages/CastExplorerPage';
+import { PersonProfilePage } from './features/cast/pages/PersonProfilePage';
+import { useCastExplorer } from './features/cast/hooks/useCastExplorer';
+import { castService } from './features/cast/services/castService';
+import { CAST_EXPLORER_COPY } from './features/cast/utils/castCopy';
+import { RouteTransitionBar } from './components/loading';
+
+const WatchPartyUrlAutoJoin: React.FC<{ initialInviteInput?: string | null }> = ({
+  initialInviteInput,
+}) => {
+  const { openJoinRoomModal, activeRoom } = useWatchParty();
+  const handledRef = useRef(false);
+
+  useEffect(() => {
+    if (handledRef.current || activeRoom || !initialInviteInput) return;
+    handledRef.current = true;
+    openJoinRoomModal(initialInviteInput);
+  }, [initialInviteInput, openJoinRoomModal, activeRoom]);
+
+  return null;
+};
+
+const MovieDetailWithWatchParty: React.FC<Omit<MovieDetailPageProps, 'onWatchTogether'>> = (
+  props
+) => {
+  const { openWatchTogetherForMedia } = useWatchParty();
+  return <MovieDetailPage {...props} onWatchTogether={openWatchTogetherForMedia} />;
+};
 
 type InfoModalTopic =
   | 'faq'
@@ -58,7 +126,6 @@ const STORAGE_KEYS = {
   progress: 'fenzo_progress_v2',
   watchHistory: 'fenzo_watch_history_v2',
   searchHistory: 'fenzo_search_history_v2',
-  notifications: 'fenzo_notifications_v2',
 };
 
 const DEFAULT_PREFS: UserPreferences = {
@@ -75,8 +142,8 @@ const DEFAULT_PREFS: UserPreferences = {
 };
 
 const DEFAULT_ACCOUNT: UserAccount = {
-  name: 'Layla Al-Mansoor',
-  email: 'layla@fenzocinema.com',
+  name: 'Karim',
+  email: 'mahima58581@gmail.com',
   isSignedIn: true,
   planId: 'cinema',
 };
@@ -120,25 +187,83 @@ function readStorage<T>(key: string, fallback: T): T {
 }
 
 export default function App() {
-  const [showSplash, setShowSplash] = useState(true);
-  const [activeScreen, setActiveScreen] = useState<ScreenView>('home');
+  const [initialRoute] = useState(() =>
+    typeof window !== 'undefined'
+      ? parseFenzoRoute(window.location.pathname)
+      : { screen: 'home' as ScreenView, movieSlug: null, categorySlug: null, watchPartyCode: null }
+  );
+  const [initialWatchPartyInvite] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const params = new URLSearchParams(window.location.search);
+    const queryParty = params.get('watchParty') || params.get('invite');
+    if (queryParty) return queryParty;
+    const parsed = parseFenzoRoute(window.location.pathname);
+    if (parsed.watchPartyCode) {
+      const token = params.get('token');
+      return token ? `${parsed.watchPartyCode}?token=${token}` : parsed.watchPartyCode;
+    }
+    return null;
+  });
+  const [showSplash, setShowSplash] = useState(
+    initialRoute.screen !== 'details' &&
+      initialRoute.screen !== 'watch-party' &&
+      initialRoute.screen !== 'cast-explorer' &&
+      initialRoute.screen !== 'cast-profile'
+  );
+  const [activeScreen, setActiveScreen] = useState<ScreenView>(initialRoute.screen);
   const [previousScreen, setPreviousScreen] = useState<ScreenView>('home');
-  const [selectedCategoryGenre, setSelectedCategoryGenre] = useState<GenreId | null>(null);
-  const [selectedMedia, setSelectedMedia] = useState<MediaItem>(CATALOG[0]);
+  const [selectedCategorySlug, setSelectedCategorySlug] = useState<string | null>(
+    initialRoute.categorySlug ?? null
+  );
+  const [selectedPersonId, setSelectedPersonId] = useState<string>(
+    initialRoute.personSlug || 'christopher-nolan'
+  );
+  const [selectedMovieSlug, setSelectedMovieSlug] = useState<string>(
+    initialRoute.movieSlug || CATALOG[0].id
+  );
+  const [selectedMedia, setSelectedMedia] = useState<MediaItem>(
+    () =>
+      (initialRoute.movieSlug &&
+        CATALOG.find((m) => m.id.toLowerCase() === initialRoute.movieSlug?.toLowerCase())) ||
+      CATALOG[0]
+  );
   const [playerSession, setPlayerSession] = useState<PlaybackSession | null>(null);
+  const [pendingWarningSession, setPendingWarningSession] = useState<PlaybackSession | null>(null);
   const [authModalMode, setAuthModalMode] = useState<'signin' | 'register' | null>(null);
   const [infoModalTopic, setInfoModalTopic] = useState<InfoModalTopic | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [quickSearchQuery, setQuickSearchQuery] = useState<string>('');
 
-  const [preferences, setPreferences] = useState<UserPreferences>(() =>
-    readStorage<UserPreferences>(STORAGE_KEYS.prefs, DEFAULT_PREFS)
-  );
+  const [currentSoundtrackAlbum, setCurrentSoundtrackAlbum] = useState<SoundTrackAlbum | null>(null);
+  const [currentSoundtrackTrack, setCurrentSoundtrackTrack] = useState<SoundTrackTrack | null>(null);
+  const [isSoundtrackPlaying, setIsSoundtrackPlaying] = useState(false);
+
   const [account, setAccount] = useState<UserAccount>(() =>
     readStorage<UserAccount>(STORAGE_KEYS.account, DEFAULT_ACCOUNT)
   );
+
+  const {
+    profiles,
+    activeProfile,
+    activeProfileId,
+    selectProfile,
+    createProfile,
+    updateProfile,
+    deleteProfile,
+    setDefaultProfile,
+  } = useProfiles(account);
+
+  const [showProfileSelector, setShowProfileSelector] = useState(false);
+  const [manageProfilesOpen, setManageProfilesOpen] = useState(false);
+  const [editingProfileTarget, setEditingProfileTarget] = useState<Profile | null | 'create'>(null);
+
+  const profKey = (base: string) => profileService.getScopedStorageKey(activeProfileId || 'default', base);
+
+  const [preferences, setPreferences] = useState<UserPreferences>(() =>
+    readStorage<UserPreferences>(profKey(STORAGE_KEYS.prefs), DEFAULT_PREFS)
+  );
   const [watchlist, setWatchlist] = useState<string[]>(() =>
-    readStorage<string[]>(STORAGE_KEYS.watchlist, [
+    readStorage<string[]>(profKey(STORAGE_KEYS.watchlist), [
       'dune-part-two',
       'severance',
       'a-separation',
@@ -147,21 +272,78 @@ export default function App() {
     ])
   );
   const [progressMap, setProgressMap] = useState<Record<string, WatchProgress>>(() =>
-    readStorage<Record<string, WatchProgress>>(STORAGE_KEYS.progress, INITIAL_PROGRESS)
+    readStorage<Record<string, WatchProgress>>(profKey(STORAGE_KEYS.progress), INITIAL_PROGRESS)
   );
   const [watchHistoryIds, setWatchHistoryIds] = useState<string[]>(() =>
-    readStorage<string[]>(STORAGE_KEYS.watchHistory, [
+    readStorage<string[]>(profKey(STORAGE_KEYS.watchHistory), [
       'severance',
       'dune-part-two',
       'the-dark-knight',
     ])
   );
   const [searchHistory, setSearchHistory] = useState<string[]>(() =>
-    readStorage<string[]>(STORAGE_KEYS.searchHistory, ['Dune: Part Two', 'Severance', 'A Separation'])
+    readStorage<string[]>(profKey(STORAGE_KEYS.searchHistory), ['Dune: Part Two', 'Severance', 'A Separation'])
   );
-  const [notifications, setNotifications] = useState<NotificationItem[]>(() =>
-    readStorage<NotificationItem[]>(STORAGE_KEYS.notifications, INITIAL_NOTIFICATIONS)
+
+  useEffect(() => {
+    if (!activeProfileId) return;
+    setPreferences(readStorage<UserPreferences>(profKey(STORAGE_KEYS.prefs), DEFAULT_PREFS));
+    setWatchlist(readStorage<string[]>(profKey(STORAGE_KEYS.watchlist), ['dune-part-two', 'severance', 'a-separation']));
+    setProgressMap(readStorage<Record<string, WatchProgress>>(profKey(STORAGE_KEYS.progress), INITIAL_PROGRESS));
+    setWatchHistoryIds(readStorage<string[]>(profKey(STORAGE_KEYS.watchHistory), ['severance', 'dune-part-two']));
+    setSearchHistory(readStorage<string[]>(profKey(STORAGE_KEYS.searchHistory), ['Dune: Part Two']));
+  }, [activeProfileId]);
+
+  useEffect(() => {
+    if (!activeProfileId) return;
+    try {
+      window.localStorage.setItem(profKey(STORAGE_KEYS.prefs), JSON.stringify(preferences));
+      window.localStorage.setItem(profKey(STORAGE_KEYS.watchlist), JSON.stringify(watchlist));
+      window.localStorage.setItem(profKey(STORAGE_KEYS.progress), JSON.stringify(progressMap));
+      window.localStorage.setItem(profKey(STORAGE_KEYS.watchHistory), JSON.stringify(watchHistoryIds));
+      window.localStorage.setItem(profKey(STORAGE_KEYS.searchHistory), JSON.stringify(searchHistory));
+    } catch {
+      // Ignore
+    }
+  }, [activeProfileId, preferences, watchlist, progressMap, watchHistoryIds, searchHistory]);
+
+  const [ratingSystem, setRatingSystem] = useState<RatingSystemId>(
+    () => preferences.ratingSystem ?? contentRatingService.getConfiguredRatingSystem()
   );
+
+  const {
+    preference: themePreference,
+    resolvedTheme,
+    setThemePreference,
+  } = useTheme(preferences.theme);
+
+  const {
+    followedMap: followedSeriesMap,
+    notifications,
+    unreadCount: unreadNotificationsCount,
+    followSeries,
+    unfollowSeries,
+    toggleSeriesAlerts,
+    markAsRead: handleMarkNotificationRead,
+    markAllAsRead: handleMarkAllNotificationsRead,
+    removeNotification: handleRemoveNotification,
+    clearAll: handleClearAllNotifications,
+    refreshNotifications,
+  } = useNotifications(CATALOG, preferences.notifyNewReleases);
+
+  const watchHistory = useWatchHistory(CATALOG, watchHistoryIds, progressMap);
+
+  const [ratingRevision, setRatingRevision] = useState(0);
+  const activeUserId = account.isSignedIn ? account.email || 'active-member' : 'guest-viewer';
+
+  const recommendations = useRecommendations({
+    userId: activeUserId,
+    catalog: CATALOG,
+    watchlistIds: watchlist,
+    watchHistoryIds,
+    progressMap,
+    ratingRevision,
+  });
 
   const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
@@ -170,11 +352,102 @@ export default function App() {
     }, 2800);
   }, []);
 
+  const castExplorer = useCastExplorer({
+    userId: activeUserId,
+    watchlist,
+    watchHistoryIds,
+    language: preferences.language,
+    onShowToast: showToast,
+  });
+
+  const offlineStatus = useOfflineStatus();
+  const downloads = useDownloads(account, preferences.language, showToast);
+  const offlineBlobRevokeRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    serviceWorkerService.register();
+    return () => {
+      offlineBlobRevokeRef.current?.();
+      offlineBlobRevokeRef.current = null;
+    };
+  }, []);
+
   useEffect(() => {
     const lang: Language = preferences.language;
     document.documentElement.lang = lang;
     document.documentElement.dir = isRtlLanguage(lang) ? 'rtl' : 'ltr';
   }, [preferences.language]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const parsed = parseFenzoRoute(window.location.pathname);
+      setActiveScreen(parsed.screen);
+      if (parsed.screen === 'details' && parsed.movieSlug) {
+        setSelectedMovieSlug(parsed.movieSlug);
+        const match = CATALOG.find(
+          (m) => m.id.toLowerCase() === parsed.movieSlug?.toLowerCase()
+        );
+        if (match) setSelectedMedia(match);
+      } else if (parsed.screen === 'cast-profile' && parsed.personSlug) {
+        setSelectedPersonId(parsed.personSlug);
+      } else if (parsed.screen === 'categories') {
+        setSelectedCategorySlug(parsed.categorySlug ?? null);
+      } else {
+        setSelectedCategorySlug(null);
+      }
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    if (activeScreen === 'details') {
+      const match = CATALOG.find((m) => m.id.toLowerCase() === selectedMovieSlug.toLowerCase());
+      document.title = match
+        ? `${tText(match.title, preferences.language)} — FENZO`
+        : 'FENZO — Cinema & Streaming';
+    } else if (activeScreen === 'cast-explorer') {
+      document.title = `${CAST_EXPLORER_COPY[preferences.language].brandTitle}`;
+    } else if (activeScreen === 'cast-profile') {
+      const personMatch = castService.getPersonById(selectedPersonId);
+      document.title = personMatch
+        ? `${tText(personMatch.name, preferences.language)} — FENZO Cast Explorer`
+        : `${CAST_EXPLORER_COPY[preferences.language].brandTitle}`;
+    } else if (activeScreen === 'search') {
+      document.title =
+        preferences.language === 'fa'
+          ? 'جستجو و کشف هوشمند — FENZO'
+          : preferences.language === 'ar'
+          ? 'البحث والاكتشاف الذكي — FENZO'
+          : 'Search & AI Discovery — FENZO';
+    } else if (activeScreen === 'membership') {
+      document.title =
+        preferences.language === 'fa'
+          ? 'مرکز عضویت سینمایی — FENZO'
+          : preferences.language === 'ar'
+          ? 'مركز العضوية السينمائية — FENZO'
+          : 'Membership Center — FENZO';
+    } else if (activeScreen === 'downloads') {
+      document.title = 'FENZO DOWNLOADS — Your Cinema, Anywhere';
+    } else if (activeScreen === 'watch-party') {
+      document.title =
+        preferences.language === 'fa'
+          ? 'تماشای گروهی — FENZO Watch Party'
+          : preferences.language === 'ar'
+          ? 'المشاهدة الجماعية — FENZO Watch Party'
+          : 'FENZO Watch Party — Watch Together';
+    } else if (activeScreen === 'clips') {
+      document.title =
+        preferences.language === 'fa'
+          ? 'کشف عمودی و کلیپ‌ها — FENZO'
+          : preferences.language === 'ar'
+          ? 'استكشاف ومقاطع فيديو — FENZO'
+          : 'Explore & Clips — FENZO';
+    } else if (activeScreen !== 'categories') {
+      document.title = 'FENZO — Premium Cinema & Streaming Platform';
+    }
+  }, [activeScreen, selectedMovieSlug, selectedPersonId, preferences.language]);
 
   useEffect(() => {
     try {
@@ -224,30 +497,101 @@ export default function App() {
     }
   }, [searchHistory]);
 
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_KEYS.notifications, JSON.stringify(notifications));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [notifications]);
-
-  const navigateTo = useCallback((screen: ScreenView) => {
-    if (screen !== 'details' && screen !== 'settings') {
-      setPreviousScreen(screen);
-    }
-    if (screen !== 'categories') {
-      setSelectedCategoryGenre(null);
-    }
-    setActiveScreen(screen);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const handleUpdatePreferences = useCallback((patch: Partial<UserPreferences>) => {
+    setPreferences((prev) => ({ ...prev, ...patch }));
   }, []);
+
+  const handleChangeThemePreference = useCallback(
+    (nextTheme: ThemePreference) => {
+      setThemePreference(nextTheme);
+      handleUpdatePreferences({ theme: nextTheme });
+    },
+    [setThemePreference, handleUpdatePreferences]
+  );
+
+  const handleChangeRatingSystem = useCallback(
+    (sys: RatingSystemId) => {
+      setRatingSystem(sys);
+      contentRatingService.setConfiguredRatingSystem(sys);
+      handleUpdatePreferences({ ratingSystem: sys });
+    },
+    [handleUpdatePreferences]
+  );
+
+  const pushRouteUrl = useCallback(
+    (
+      screen: ScreenView,
+      movieSlug?: string | null,
+      categorySlug?: string | null,
+      personSlug?: string | null
+    ) => {
+      if (typeof window === 'undefined') return;
+      const nextPath = buildFenzoPath(screen, movieSlug, categorySlug, personSlug);
+      if (window.location.pathname !== nextPath) {
+        window.history.pushState(
+          {
+            screen,
+            movieSlug: movieSlug ?? null,
+            categorySlug: categorySlug ?? null,
+            personSlug: personSlug ?? null,
+          },
+          '',
+          nextPath
+        );
+      }
+    },
+    []
+  );
+
+  const navigateTo = useCallback(
+    (screen: ScreenView) => {
+      if (screen !== 'details' && screen !== 'settings' && screen !== 'cast-profile') {
+        setPreviousScreen(screen);
+      }
+      if (screen !== 'search') {
+        setQuickSearchQuery('');
+      }
+      setSelectedCategorySlug(null);
+      setActiveScreen(screen);
+      pushRouteUrl(
+        screen,
+        screen === 'details' ? selectedMovieSlug : null,
+        null,
+        screen === 'cast-profile' ? selectedPersonId : null
+      );
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [pushRouteUrl, selectedMovieSlug, selectedPersonId]
+  );
+
+  const handleOpenCastExplorer = useCallback(() => {
+    if (activeScreen !== 'cast-explorer' && activeScreen !== 'cast-profile') {
+      setPreviousScreen(activeScreen);
+    }
+    setActiveScreen('cast-explorer');
+    pushRouteUrl('cast-explorer');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [activeScreen, pushRouteUrl]);
+
+  const handleOpenPersonProfile = useCallback(
+    (personId: string) => {
+      if (activeScreen !== 'cast-profile') {
+        setPreviousScreen(activeScreen);
+      }
+      setSelectedPersonId(personId);
+      setActiveScreen('cast-profile');
+      pushRouteUrl('cast-profile', null, null, personId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [activeScreen, pushRouteUrl]
+  );
 
   const navigateHomeSection = useCallback(
     (sectionId: string) => {
       if (activeScreen !== 'home') {
         setPreviousScreen('home');
         setActiveScreen('home');
+        pushRouteUrl('home');
         window.setTimeout(() => {
           document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 240);
@@ -255,15 +599,20 @@ export default function App() {
         document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     },
-    [activeScreen]
+    [activeScreen, pushRouteUrl]
   );
 
-  const handleSelectGenreFromHome = useCallback((genre: GenreId) => {
-    setPreviousScreen('home');
-    setSelectedCategoryGenre(genre);
-    setActiveScreen('categories');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  const handleSelectGenreFromHome = useCallback(
+    (genre: GenreId) => {
+      const routeSlug = toCategoryRouteSlug(genre);
+      setPreviousScreen('home');
+      setSelectedCategorySlug(routeSlug);
+      setActiveScreen('categories');
+      pushRouteUrl('categories', null, routeSlug);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [pushRouteUrl]
+  );
 
   const handleOpenDetails = useCallback(
     (item: MediaItem) => {
@@ -277,10 +626,37 @@ export default function App() {
         metadata: { source: activeScreen },
       });
       setSelectedMedia(item);
+      setSelectedMovieSlug(item.id);
       setActiveScreen('details');
+      pushRouteUrl('details', item.id);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
-    [activeScreen, account.isSignedIn, account.email]
+    [activeScreen, account.isSignedIn, account.email, pushRouteUrl]
+  );
+
+  const commitAndOpenPlayer = useCallback(
+    (session: PlaybackSession) => {
+      if (!session.isTrailer) {
+        setWatchHistoryIds((prev) =>
+          [session.media.id, ...prev.filter((id) => id !== session.media.id)].slice(0, 15)
+        );
+        const durationSec = session.episode
+          ? Math.max(1, session.episode.durationMinutes * 60)
+          : Math.max(1, session.media.durationMinutes * 60);
+        watchHistory.recordPlayback({
+          mediaId: session.media.id,
+          mediaType: session.media.type,
+          episodeId: session.episode?.id,
+          seasonNumber: session.seasonNumber,
+          episodeNumber: session.episode?.number,
+          episodeTitle: session.episode?.title,
+          positionSeconds: session.startSeconds ?? 0,
+          durationSeconds: durationSec,
+        });
+      }
+      setPlayerSession(session);
+    },
+    [watchHistory]
   );
 
   const handlePlay = useCallback(
@@ -314,19 +690,113 @@ export default function App() {
           ? Math.min(saved.positionSeconds, Math.max(0, saved.durationSeconds - 15))
           : 0;
 
-      if (!isTrailer) {
-        setWatchHistoryIds((prev) => [item.id, ...prev.filter((id) => id !== item.id)].slice(0, 15));
-      }
-
-      setPlayerSession({
+      const session: PlaybackSession = {
         media: item,
         episode: targetEpisode,
         seasonNumber: targetSeason,
         isTrailer,
         startSeconds,
+      };
+
+      if (contentRatingService.shouldShowPrePlaybackWarning(item, isTrailer, ratingSystem)) {
+        setPendingWarningSession(session);
+        return;
+      }
+
+      commitAndOpenPlayer(session);
+    },
+    [progressMap, ratingSystem, commitAndOpenPlayer]
+  );
+
+  const handleClosePlayer = useCallback(() => {
+    setPlayerSession(null);
+    if (offlineBlobRevokeRef.current) {
+      offlineBlobRevokeRef.current();
+      offlineBlobRevokeRef.current = null;
+    }
+  }, []);
+
+  const handlePlayOffline = useCallback(
+    async (record: DownloadRecord) => {
+      const dlCopy = DOWNLOADS_COPY[preferences.language];
+      const prep = await offlinePlaybackService.prepareOfflinePlayback(record, account);
+
+      if (!prep.allowed) {
+        const msg =
+          prep.reasonCode === 'expired_license'
+            ? dlCopy.library.playbackBlockedExpired
+            : prep.reasonCode === 'missing_blob'
+            ? dlCopy.library.playbackBlockedMissing
+            : dlCopy.library.playbackBlockedUnauthorized;
+        showToast(msg);
+        return;
+      }
+
+      if (offlineBlobRevokeRef.current) {
+        offlineBlobRevokeRef.current();
+      }
+      offlineBlobRevokeRef.current = prep.revoke;
+
+      const media =
+        CATALOG.find((m) => m.id === record.mediaId) ||
+        ({
+          id: record.mediaId,
+          type: record.mediaType,
+          region: 'international',
+          originalTitle: record.title.en,
+          title: record.title,
+          tagline: { en: '', ar: '', fa: '' },
+          synopsis: { en: '', ar: '', fa: '' },
+          year: new Date(record.createdAt).getFullYear(),
+          durationMinutes: record.durationMinutes,
+          rating: 'PG-13',
+          imdbScore: '',
+          quality: 'HD',
+          genres: [],
+          poster: record.posterUrl,
+          backdrop: record.backdropUrl,
+          director: { en: '', ar: '', fa: '' },
+          cast: [],
+          accentHue: '#3E414A',
+        } as MediaItem);
+
+      let targetEpisode: Episode | undefined;
+      if (record.episodeId && media.seasons) {
+        for (const s of media.seasons) {
+          const found = s.episodes.find((ep) => ep.id === record.episodeId);
+          if (found) {
+            targetEpisode = found;
+            break;
+          }
+        }
+      }
+      if (!targetEpisode && record.episodeId) {
+        targetEpisode = {
+          id: record.episodeId,
+          number: record.episodeNumber ?? 1,
+          title: record.episodeTitle ?? record.title,
+          description: { en: '', ar: '', fa: '' },
+          durationMinutes: record.durationMinutes,
+          thumbnail: record.posterUrl,
+        };
+      }
+
+      const saved = progressMap[media.id];
+      const startSeconds =
+        saved && (!targetEpisode || saved.episodeId === targetEpisode.id)
+          ? Math.min(saved.positionSeconds, Math.max(0, saved.durationSeconds - 15))
+          : 0;
+
+      commitAndOpenPlayer({
+        media,
+        episode: targetEpisode,
+        seasonNumber: record.seasonNumber,
+        isTrailer: false,
+        startSeconds,
+        offlineBundle: prep.bundle,
       });
     },
-    [progressMap]
+    [account, commitAndOpenPlayer, preferences.language, progressMap, showToast]
   );
 
   const handleToggleWatchlist = useCallback(
@@ -372,6 +842,33 @@ export default function App() {
         actionType: pct >= 90 ? 'completed' : 'watch_progress',
         metadata: { progressPercent: pct, source: 'player' },
       });
+
+      const media = CATALOG.find((m) => m.id === mediaId);
+      if (media) {
+        let matchedEpisode: Episode | undefined;
+        let resolvedSeason = seasonNumber;
+        if (episodeId && media.seasons) {
+          for (const season of media.seasons) {
+            const ep = season.episodes.find((e) => e.id === episodeId);
+            if (ep) {
+              matchedEpisode = ep;
+              resolvedSeason = season.seasonNumber;
+              break;
+            }
+          }
+        }
+        watchHistory.recordPlayback({
+          mediaId: media.id,
+          mediaType: media.type,
+          episodeId: matchedEpisode?.id ?? episodeId,
+          seasonNumber: resolvedSeason,
+          episodeNumber: matchedEpisode?.number,
+          episodeTitle: matchedEpisode?.title,
+          positionSeconds,
+          durationSeconds,
+        });
+      }
+
       setProgressMap((prev) => ({
         ...prev,
         [mediaId]: {
@@ -385,21 +882,60 @@ export default function App() {
         },
       }));
     },
-    [account.isSignedIn, account.email]
+    [account.isSignedIn, account.email, watchHistory]
   );
 
   const handleAddSearchHistory = useCallback((term: string) => {
     setSearchHistory((prev) => [term, ...prev.filter((t) => t !== term)].slice(0, 8));
   }, []);
 
+  const handleRemoveSearchHistory = useCallback((term: string) => {
+    setSearchHistory((prev) => prev.filter((t) => t !== term));
+  }, []);
+
+  const handleRemoveHistoryEntry = useCallback(
+    (key: string) => {
+      const target = watchHistory.entries.find((e) => e.key === key);
+      watchHistory.removeEntry(key);
+      if (target) {
+        playbackProgressService.clearProgress(target.mediaId, target.episodeId);
+        const remainingForMedia = watchHistory.entries.filter(
+          (e) => e.mediaId === target.mediaId && e.key !== key
+        );
+        if (remainingForMedia.length === 0) {
+          setWatchHistoryIds((prev) => prev.filter((id) => id !== target.mediaId));
+        }
+        setProgressMap((prev) => {
+          const existing = prev[target.mediaId];
+          if (!existing) return prev;
+          if (target.episodeId && existing.episodeId && existing.episodeId !== target.episodeId) {
+            return prev;
+          }
+          const next = { ...prev };
+          delete next[target.mediaId];
+          return next;
+        });
+      }
+    },
+    [watchHistory]
+  );
+
   const handleClearHistory = useCallback(() => {
+    watchHistory.clearHistory();
+    playbackProgressService.clearAll();
     setWatchHistoryIds([]);
     setProgressMap({});
     setSearchHistory([]);
-  }, []);
+  }, [watchHistory]);
 
-  const handleUpdatePreferences = useCallback((patch: Partial<UserPreferences>) => {
-    setPreferences((prev) => ({ ...prev, ...patch }));
+  const handleRemoveFromProgress = useCallback((mediaId: string) => {
+    playbackProgressService.clearProgress(mediaId);
+    setProgressMap((prev) => {
+      if (!prev[mediaId]) return prev;
+      const next = { ...prev };
+      delete next[mediaId];
+      return next;
+    });
   }, []);
 
   const handleActivatePlan = useCallback(
@@ -416,7 +952,13 @@ export default function App() {
 
   const handleSubmitAccount = useCallback(
     (nextAccount: UserAccount, mode: 'signin' | 'register') => {
-      setAccount((prev) => ({ ...nextAccount, planId: prev.planId || 'cinema' }));
+      setAccount((prev) => ({
+        ...nextAccount,
+        planId: prev.planId || 'cinema',
+        avatarUrl: nextAccount.avatarUrl ?? prev.avatarUrl,
+        coverUrl: nextAccount.coverUrl ?? prev.coverUrl,
+        coverPosition: nextAccount.coverPosition ?? prev.coverPosition,
+      }));
       setAuthModalMode(null);
       showToast(
         mode === 'register'
@@ -427,22 +969,92 @@ export default function App() {
     [preferences.language, showToast]
   );
 
+  const handleUpdateAccount = useCallback((patch: Partial<UserAccount>) => {
+    setAccount((prev) => ({ ...prev, ...patch }));
+  }, []);
+
   const handleSignOut = useCallback(() => {
     setAccount((prev) => ({ ...prev, isSignedIn: false }));
   }, []);
 
-  const handleMarkNotificationRead = useCallback((id: string) => {
-    setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)));
-  }, []);
+  const handleRatingChanged = useCallback(
+    (movieId: string, score: number | null) => {
+      setRatingRevision((prev) => prev + 1);
+      if (score !== null && (score >= 7 || score <= 4)) {
+        void smartDiscoveryService.recordActivity(activeUserId, {
+          movieId,
+          actionType: score >= 7 ? 'rated_positive' : 'rated_negative',
+          metadata: { source: 'ratings-reviews' },
+        });
+      }
+    },
+    [activeUserId]
+  );
 
-  const handleMarkAllNotificationsRead = useCallback(() => {
-    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
-  }, []);
+  const handleToggleFavoriteMovie = useCallback(
+    (movieId: string) => {
+      const wasFavorite = recommendations.explicitPrefs?.favoriteMovieIds.includes(movieId) ?? false;
+      void recommendations.toggleFavoriteMovie(movieId);
+      const media = CATALOG.find((m) => m.id === movieId);
+      if (media) {
+        const mediaTitle = tText(media.title, preferences.language);
+        const recCopy = RECOMMENDATIONS_COPY[preferences.language].actions;
+        showToast(`${mediaTitle} · ${wasFavorite ? recCopy.favoriteMovie : recCopy.favoritedMovie}`);
+      }
+    },
+    [recommendations, preferences.language, showToast]
+  );
+
+  const handleExcludeMovie = useCallback(
+    (movieId: string) => {
+      void recommendations.excludeMovie(movieId);
+      const media = CATALOG.find((m) => m.id === movieId);
+      if (media) {
+        const mediaTitle = tText(media.title, preferences.language);
+        showToast(`${mediaTitle} · ${RECOMMENDATIONS_COPY[preferences.language].actions.notForMe}`);
+      }
+    },
+    [recommendations, preferences.language, showToast]
+  );
+
+  const handleToggleFavoriteGenre = useCallback(
+    (genreId: GenreId) => {
+      void recommendations.toggleFavoriteGenre(genreId);
+    },
+    [recommendations]
+  );
+
+  const handleRemoveMovieExclusion = useCallback(
+    (movieId: string) => {
+      void recommendations.removeExclusion(movieId);
+      const media = CATALOG.find((m) => m.id === movieId);
+      if (media) {
+        const mediaTitle = tText(media.title, preferences.language);
+        showToast(`${mediaTitle} · ${RECOMMENDATIONS_COPY[preferences.language].actions.restoreExcluded}`);
+      }
+    },
+    [recommendations, preferences.language, showToast]
+  );
 
   const footerCopy = UI_COPY[preferences.language].footer;
 
+  const watchPartyViewer = {
+    userId: account.isSignedIn ? account.email || 'active-member' : 'guest-viewer',
+    name: activeProfile?.name || account.name || 'FENZO Guest',
+    avatarUrl: activeProfile?.avatarUrl || account.avatarUrl,
+    isSignedIn: account.isSignedIn,
+    language: preferences.language,
+  };
+
   return (
-    <div className="min-h-screen bg-[#081A38] text-[#F8FAFC] flex flex-col">
+    <WatchPartyProvider
+      viewer={watchPartyViewer}
+      onNavigateToWatchPartyScreen={() => navigateTo('watch-party')}
+      onShowToast={showToast}
+    >
+      <WatchPartyUrlAutoJoin initialInviteInput={initialWatchPartyInvite} />
+      <div className="relative min-h-screen bg-[#F5F5F7] dark:bg-[#101114] text-[#101114] dark:text-[#F5F5F7] flex flex-col">
+      <CinematicBackground resolvedTheme={resolvedTheme} />
       {showSplash && (
         <SplashScreen
           language={preferences.language}
@@ -450,12 +1062,40 @@ export default function App() {
         />
       )}
 
+      <div className="relative z-10 flex-1 flex flex-col">
+      <RouteTransitionBar
+        routeKey={`${activeScreen}-${selectedMovieSlug}-${selectedCategorySlug || ''}-${selectedPersonId}`}
+      />
+
       <Navbar
         activeScreen={activeScreen}
+        activeCategorySlug={selectedCategorySlug}
         language={preferences.language}
         account={account}
+        activeProfile={activeProfile}
+        ratingSystem={ratingSystem}
         isHomeHero={activeScreen === 'home'}
+        themePreference={themePreference}
+        resolvedTheme={resolvedTheme}
+        onChangeThemePreference={handleChangeThemePreference}
+        catalog={CATALOG}
+        notifications={notifications}
+        unreadNotificationsCount={unreadNotificationsCount}
+        followedSeriesMap={followedSeriesMap}
+        onOpenNotificationSeries={handleOpenDetails}
+        onMarkNotificationRead={handleMarkNotificationRead}
+        onMarkAllNotificationsRead={handleMarkAllNotificationsRead}
+        onRemoveNotification={handleRemoveNotification}
+        onClearAllNotifications={handleClearAllNotifications}
         onNavigate={navigateTo}
+        onNavigateCategory={(slug) => {
+          setPreviousScreen(activeScreen);
+          setSelectedCategorySlug(slug);
+          setActiveScreen('categories');
+          pushRouteUrl('categories', null, slug);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        onOpenDetails={handleOpenDetails}
         onNavigateHomeSection={navigateHomeSection}
         onOpenAuth={(mode) => setAuthModalMode(mode)}
         onSignOut={handleSignOut}
@@ -467,12 +1107,21 @@ export default function App() {
           navigateTo('search');
         }}
         onToggleLanguage={(lang) => handleUpdatePreferences({ language: lang })}
+        downloadsBadgeCount={downloads.activeDownloads.length + downloads.completedDownloads.length}
+        onOpenProfiles={() => setShowProfileSelector(true)}
+        onOpenManageProfiles={() => setManageProfilesOpen(true)}
       />
 
       <main className="flex-1">
         <AnimatePresence mode="wait">
           <motion.div
-            key={`${activeScreen}-${activeScreen === 'details' ? selectedMedia.id : 'view'}`}
+            key={`${activeScreen}-${
+              activeScreen === 'details'
+                ? selectedMovieSlug
+                : activeScreen === 'cast-profile'
+                ? selectedPersonId
+                : 'view'
+            }`}
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
@@ -485,14 +1134,39 @@ export default function App() {
                 watchlist={watchlist}
                 progressMap={progressMap}
                 account={account}
+                ratingSystem={ratingSystem}
+                recommendationBundle={recommendations.sections}
+                hasTastePreferences={recommendations.profile?.hasPreferences ?? false}
+                favoriteMovieIds={recommendations.explicitPrefs?.favoriteMovieIds ?? []}
+                followedSeriesMap={followedSeriesMap}
+                recommendationsLoading={recommendations.loading}
+                recommendationsError={recommendations.error}
+                onRetryRecommendations={() => void recommendations.refresh()}
                 onOpenDetails={handleOpenDetails}
                 onPlay={(item) => handlePlay(item)}
                 onPlayTrailer={(item) => handlePlay(item, undefined, undefined, true)}
                 onToggleWatchlist={handleToggleWatchlist}
+                onToggleFavoriteMovie={handleToggleFavoriteMovie}
+                onExcludeMovie={handleExcludeMovie}
+                onRemoveFromProgress={handleRemoveFromProgress}
+                onFollowSeries={followSeries}
+                onUnfollowSeries={unfollowSeries}
                 onSelectGenre={handleSelectGenreFromHome}
+                onSelectCollection={(routeSlug) => {
+                  setPreviousScreen('home');
+                  setSelectedCategorySlug(routeSlug);
+                  setActiveScreen('categories');
+                  pushRouteUrl('categories', null, routeSlug);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
                 onOpenLibrary={() => navigateTo('categories')}
+                onOpenMovies={() => navigateTo('movies')}
                 onOpenSeries={() => navigateTo('series')}
                 onOpenSmartDiscovery={() => navigateTo('discovery')}
+                onOpenExplore={() => navigateTo('clips')}
+                onOpenCastExplorer={handleOpenCastExplorer}
+                onOpenPersonProfile={handleOpenPersonProfile}
+                onOpenReleaseCalendar={() => navigateTo('release-calendar')}
               />
             )}
 
@@ -505,6 +1179,23 @@ export default function App() {
                 onOpenDetails={handleOpenDetails}
                 onPlay={(item) => handlePlay(item)}
                 onToggleWatchlist={handleToggleWatchlist}
+                onShowToast={showToast}
+              />
+            )}
+
+            {activeScreen === 'release-calendar' && (
+              <ReleaseCalendarPage
+                catalog={CATALOG}
+                language={preferences.language}
+                watchlist={watchlist}
+                followedSeriesMap={followedSeriesMap}
+                ratingSystem={ratingSystem}
+                onFollowSeries={followSeries}
+                onUnfollowSeries={unfollowSeries}
+                onToggleSeriesAlerts={toggleSeriesAlerts}
+                onOpenDetails={handleOpenDetails}
+                onToggleWatchlist={handleToggleWatchlist}
+                onRefreshNotifications={refreshNotifications}
                 onShowToast={showToast}
               />
             )}
@@ -522,20 +1213,106 @@ export default function App() {
                 language={preferences.language}
                 account={account}
                 onApplyPlan={handleActivatePlan}
+                onNavigateToMembership={() => navigateTo('membership')}
+              />
+            )}
+
+            {activeScreen === 'membership' && (
+              <MembershipPage
+                language={preferences.language}
+                account={account}
+                onApplyPlan={handleActivatePlan}
+                onNavigateToPlans={() => navigateTo('subscription')}
+                showToast={showToast}
               />
             )}
 
             {activeScreen === 'details' && (
-              <DetailsScreen
-                item={selectedMedia}
+              <MovieDetailWithWatchParty
+                movieIdOrSlug={selectedMovieSlug}
                 catalog={CATALOG}
                 language={preferences.language}
+                account={account}
                 watchlist={watchlist}
+                watchHistoryIds={watchHistoryIds}
                 progressMap={progressMap}
-                onBack={() => setActiveScreen(previousScreen)}
+                ratingSystem={ratingSystem}
+                ratingRevision={ratingRevision}
+                isFavoriteMovie={
+                  recommendations.explicitPrefs?.favoriteMovieIds.includes(selectedMovieSlug) ??
+                  false
+                }
+                seriesFollowState={followedSeriesMap[selectedMovieSlug]}
+                onChangeRatingSystem={handleChangeRatingSystem}
+                onFollowSeries={followSeries}
+                onUnfollowSeries={unfollowSeries}
+                onToggleSeriesAlerts={toggleSeriesAlerts}
+                onToggleFavoriteMovie={handleToggleFavoriteMovie}
+                onExcludeMovie={handleExcludeMovie}
+                onRatingChanged={handleRatingChanged}
+                onBack={() => navigateTo(previousScreen)}
+                onGoHome={() => navigateTo('home')}
+                onOpenSearch={() => navigateTo('search')}
                 onPlay={handlePlay}
                 onOpenDetails={handleOpenDetails}
                 onToggleWatchlist={handleToggleWatchlist}
+                onShowToast={showToast}
+                downloadRecords={downloads.records}
+                downloadMetricsMap={downloads.metricsMap}
+                onStartDownload={downloads.startDownload}
+                onStartSeasonDownload={downloads.startSeasonDownload}
+                onPauseDownload={downloads.pauseDownload}
+                onResumeDownload={downloads.resumeDownload}
+                onCancelDownload={downloads.cancelDownload}
+                onCancelMultipleDownloads={downloads.cancelMultipleDownloads}
+                onRetryDownload={downloads.retryDownload}
+                onDeleteDownload={downloads.deleteDownload}
+                onPlayOffline={(rec) => void handlePlayOffline(rec)}
+                onOpenDownloadsPage={() => navigateTo('downloads')}
+                onOpenMembershipPage={() =>
+                  navigateTo(account.isSignedIn && account.planId ? 'membership' : 'subscription')
+                }
+                onOpenSoundtrackAlbum={(album) => {
+                  setCurrentSoundtrackAlbum(album);
+                  setActiveScreen('soundtrack-detail');
+                }}
+                onPlaySoundtrackTrack={(album, track) => {
+                  setCurrentSoundtrackAlbum(album);
+                  setCurrentSoundtrackTrack(track);
+                  setIsSoundtrackPlaying(true);
+                }}
+                onSelectPerson={handleOpenPersonProfile}
+                onOpenCastExplorer={handleOpenCastExplorer}
+              />
+            )}
+
+            {activeScreen === 'cast-explorer' && (
+              <CastExplorerPage
+                language={preferences.language}
+                sections={castExplorer.sections}
+                favoritePersonIds={castExplorer.favoritePersonIds}
+                onSelectPerson={handleOpenPersonProfile}
+                onToggleFavoritePerson={castExplorer.toggleFavoritePerson}
+              />
+            )}
+
+            {activeScreen === 'cast-profile' && (
+              <PersonProfilePage
+                personId={selectedPersonId}
+                language={preferences.language}
+                favoritePersonIds={castExplorer.favoritePersonIds}
+                followedPersonIds={castExplorer.followedPersonIds}
+                onBack={() =>
+                  navigateTo(
+                    previousScreen === 'cast-profile' ? 'cast-explorer' : previousScreen
+                  )
+                }
+                onOpenCastExplorer={handleOpenCastExplorer}
+                onSelectPerson={handleOpenPersonProfile}
+                onOpenDetails={handleOpenDetails}
+                onToggleFavoritePerson={castExplorer.toggleFavoritePerson}
+                onToggleFollowPerson={castExplorer.toggleFollowPerson}
+                onShowToast={showToast}
               />
             )}
 
@@ -546,8 +1323,21 @@ export default function App() {
                 watchlist={watchlist}
                 searchHistory={searchHistory}
                 initialQuery={quickSearchQuery}
+                ratingSystem={ratingSystem}
+                userId={activeUserId}
+                watchHistoryIds={watchHistoryIds}
+                recommendationBundle={recommendations.sections}
+                tasteProfile={recommendations.profile}
                 onAddSearchHistory={handleAddSearchHistory}
+                onRemoveSearchHistory={handleRemoveSearchHistory}
                 onClearSearchHistory={() => setSearchHistory([])}
+                onSelectCategoryRoute={(routeSlug) => {
+                  setPreviousScreen('search');
+                  setSelectedCategorySlug(routeSlug);
+                  setActiveScreen('categories');
+                  pushRouteUrl('categories', null, routeSlug);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
                 onOpenDetails={handleOpenDetails}
                 onPlay={(item) => handlePlay(item)}
                 onToggleWatchlist={handleToggleWatchlist}
@@ -561,9 +1351,16 @@ export default function App() {
                 catalog={CATALOG}
                 language={preferences.language}
                 watchlist={watchlist}
+                ratingSystem={ratingSystem}
                 mode={activeScreen}
-                initialGenre={activeScreen === 'categories' ? selectedCategoryGenre : null}
-                onClearInitialGenre={() => setSelectedCategoryGenre(null)}
+                initialCategorySlug={activeScreen === 'categories' ? selectedCategorySlug : null}
+                recommendationBundle={recommendations.sections}
+                tasteProfile={recommendations.profile}
+                onCategoryRouteChange={(slug) => {
+                  setSelectedCategorySlug(slug);
+                  pushRouteUrl('categories', null, slug);
+                }}
+                onClearInitialGenre={() => setSelectedCategorySlug(null)}
                 onOpenDetails={handleOpenDetails}
                 onPlay={(item) => handlePlay(item)}
                 onToggleWatchlist={handleToggleWatchlist}
@@ -574,11 +1371,62 @@ export default function App() {
               <FENZOClipsPage
                 catalog={CATALOG}
                 language={preferences.language}
+                account={account}
                 watchlist={watchlist}
-                isSuspended={Boolean(playerSession || authModalMode || infoModalTopic)}
+                isSuspended={Boolean(
+                  playerSession || pendingWarningSession || authModalMode || infoModalTopic
+                )}
                 onToggleWatchlist={handleToggleWatchlist}
                 onOpenDetails={handleOpenDetails}
                 onPlayFullMovie={(item) => handlePlay(item)}
+                onShowToast={showToast}
+              />
+            )}
+
+            {activeScreen === 'soundtracks' && (
+              <SoundtracksPage
+                catalog={CATALOG}
+                language={preferences.language}
+                watchlist={watchlist}
+                currentAlbum={currentSoundtrackAlbum}
+                currentTrack={currentSoundtrackTrack}
+                isAudioPlaying={isSoundtrackPlaying}
+                onOpenDetails={handleOpenDetails}
+                onToggleWatchlist={handleToggleWatchlist}
+                onSelectAlbum={(album) => {
+                  setCurrentSoundtrackAlbum(album);
+                  setActiveScreen('soundtrack-detail');
+                }}
+                onPlayTrack={(album, track) => {
+                  setCurrentSoundtrackAlbum(album);
+                  setCurrentSoundtrackTrack(track);
+                  setIsSoundtrackPlaying(true);
+                }}
+                onTogglePlay={() => setIsSoundtrackPlaying((prev) => !prev)}
+                onOpenComposerProfile={(personId) => handleOpenPersonProfile(personId)}
+                onShowToast={showToast}
+              />
+            )}
+
+            {activeScreen === 'soundtrack-detail' && currentSoundtrackAlbum && (
+              <SoundtrackDetailPage
+                album={currentSoundtrackAlbum}
+                catalog={CATALOG}
+                language={preferences.language}
+                watchlist={watchlist}
+                currentTrack={currentSoundtrackTrack}
+                isPlaying={isSoundtrackPlaying}
+                onBack={() => setActiveScreen('soundtracks')}
+                onOpenDetails={handleOpenDetails}
+                onToggleWatchlist={handleToggleWatchlist}
+                onPlayTrack={(album, track) => {
+                  setCurrentSoundtrackAlbum(album);
+                  setCurrentSoundtrackTrack(track);
+                  setIsSoundtrackPlaying(true);
+                }}
+                onTogglePlay={() => setIsSoundtrackPlaying((prev) => !prev)}
+                onSelectAlbum={(album) => setCurrentSoundtrackAlbum(album)}
+                onOpenComposerProfile={(personId) => handleOpenPersonProfile(personId)}
                 onShowToast={showToast}
               />
             )}
@@ -588,10 +1436,26 @@ export default function App() {
                 catalog={CATALOG}
                 watchlist={watchlist}
                 language={preferences.language}
+                ratingSystem={ratingSystem}
                 onOpenDetails={handleOpenDetails}
                 onPlay={(item) => handlePlay(item)}
                 onToggleWatchlist={handleToggleWatchlist}
                 onExploreHome={() => navigateTo('home')}
+              />
+            )}
+
+            {activeScreen === 'history' && (
+              <WatchHistoryPage
+                catalog={CATALOG}
+                language={preferences.language}
+                entries={watchHistory.entries}
+                filter={watchHistory.filter}
+                onChangeFilter={watchHistory.setFilter}
+                onResume={(item, episode, seasonNumber) => handlePlay(item, episode, seasonNumber)}
+                onOpenDetails={handleOpenDetails}
+                onRemoveEntry={handleRemoveHistoryEntry}
+                onClearAll={handleClearHistory}
+                onExploreCatalog={() => navigateTo('home')}
               />
             )}
 
@@ -601,254 +1465,221 @@ export default function App() {
                 language={preferences.language}
                 account={account}
                 preferences={preferences}
+                ratingSystem={ratingSystem}
                 watchlist={watchlist}
                 watchHistoryIds={watchHistoryIds}
                 progressMap={progressMap}
                 notifications={notifications}
+                tasteProfile={recommendations.profile}
+                explicitFavoriteGenres={recommendations.explicitPrefs?.favoriteGenres ?? []}
+                isLoading={recommendations.loading && !recommendations.profile}
+                error={recommendations.error}
+                onRetry={() => void recommendations.refresh()}
+                onToggleFavoriteGenre={handleToggleFavoriteGenre}
+                onToggleFavoriteMovie={handleToggleFavoriteMovie}
+                onRemoveMovieExclusion={handleRemoveMovieExclusion}
                 onOpenDetails={handleOpenDetails}
                 onPlay={(item) => handlePlay(item)}
                 onToggleWatchlist={handleToggleWatchlist}
-                onClearHistory={() => setWatchHistoryIds([])}
+                onClearHistory={handleClearHistory}
+                onOpenHistoryPage={() => navigateTo('history')}
                 onOpenSettings={() => navigateTo('settings')}
                 onOpenAuth={(mode) => setAuthModalMode(mode)}
                 onSignOut={handleSignOut}
                 onMarkNotificationRead={handleMarkNotificationRead}
                 onMarkAllNotificationsRead={handleMarkAllNotificationsRead}
+                onClearAllNotifications={handleClearAllNotifications}
                 onToggleLanguage={(lang) => handleUpdatePreferences({ language: lang })}
+                onUpdateAccount={handleUpdateAccount}
+                onShowToast={showToast}
+                onNavigateToMembership={() => navigateTo('membership')}
               />
             )}
 
             {activeScreen === 'settings' && (
               <SettingsScreen
                 preferences={preferences}
+                themePreference={themePreference}
+                resolvedTheme={resolvedTheme}
+                ratingSystem={ratingSystem}
+                onChangeThemePreference={handleChangeThemePreference}
+                onChangeRatingSystem={handleChangeRatingSystem}
                 onUpdatePreferences={handleUpdatePreferences}
                 onReplaySplash={() => setShowSplash(true)}
                 onClearHistory={handleClearHistory}
+                onOpenReleaseCalendar={() => navigateTo('release-calendar')}
                 onBack={() => navigateTo('profile')}
+              />
+            )}
+
+            {activeScreen === 'downloads' && (
+              <DownloadsPage
+                language={preferences.language}
+                isOffline={offlineStatus.isOffline}
+                canInstallPwa={offlineStatus.canInstallPwa}
+                onInstallPwa={offlineStatus.promptInstall}
+                activeDownloads={downloads.activeDownloads}
+                completedDownloads={downloads.completedDownloads}
+                failedDownloads={downloads.failedDownloads}
+                metricsMap={downloads.metricsMap}
+                storageSummary={downloads.storageSummary}
+                devices={downloads.devices}
+                currentDeviceId={downloads.currentDeviceId}
+                onPause={downloads.pauseDownload}
+                onResume={downloads.resumeDownload}
+                onCancel={downloads.cancelDownload}
+                onRetry={downloads.retryDownload}
+                onDelete={downloads.deleteDownload}
+                onDeleteMany={downloads.deleteMultipleDownloads}
+                onDeleteAll={downloads.deleteAllDownloads}
+                onRevokeDevice={downloads.revokeDevice}
+                onPlayOffline={(rec) => void handlePlayOffline(rec)}
+                onOpenDetails={(mediaId) => {
+                  const found = CATALOG.find((m) => m.id === mediaId);
+                  if (found) handleOpenDetails(found);
+                }}
+                onExploreCatalog={() => navigateTo('home')}
+              />
+            )}
+
+            {activeScreen === 'watch-party' && (
+              <WatchPartyPage
+                language={preferences.language}
+                preferences={preferences}
+                onExploreCatalog={() => navigateTo('home')}
               />
             )}
           </motion.div>
         </AnimatePresence>
       </main>
 
-      {/* SECTION 16 — MULTI-COLUMN FOOTER (hidden on full-screen vertical clips feed) */}
+      <SoundtrackPlayer
+        currentAlbum={currentSoundtrackAlbum}
+        currentTrack={currentSoundtrackTrack}
+        isPlaying={isSoundtrackPlaying}
+        language={preferences.language}
+        onTogglePlay={() => setIsSoundtrackPlaying((prev) => !prev)}
+        onNextTrack={() => {
+          if (!currentSoundtrackAlbum || !currentSoundtrackTrack) return;
+          const tracks = currentSoundtrackAlbum.tracks;
+          const idx = tracks.findIndex((t) => t.id === currentSoundtrackTrack.id);
+          if (idx >= 0 && idx < tracks.length - 1) {
+            setCurrentSoundtrackTrack(tracks[idx + 1]);
+            setIsSoundtrackPlaying(true);
+          }
+        }}
+        onPrevTrack={() => {
+          if (!currentSoundtrackAlbum || !currentSoundtrackTrack) return;
+          const tracks = currentSoundtrackAlbum.tracks;
+          const idx = tracks.findIndex((t) => t.id === currentSoundtrackTrack.id);
+          if (idx > 0) {
+            setCurrentSoundtrackTrack(tracks[idx - 1]);
+            setIsSoundtrackPlaying(true);
+          }
+        }}
+        onSelectTrack={(album, track) => {
+          setCurrentSoundtrackAlbum(album);
+          setCurrentSoundtrackTrack(track);
+          setIsSoundtrackPlaying(true);
+        }}
+        onClosePlayer={() => {
+          setIsSoundtrackPlaying(false);
+          setCurrentSoundtrackTrack(null);
+        }}
+        onOpenAlbum={(album) => {
+          setCurrentSoundtrackAlbum(album);
+          setActiveScreen('soundtrack-detail');
+        }}
+      />
+
+      {/* SECTION 16 — COMPACT FOOTER BAR (hidden on full-screen vertical clips feed) */}
       {activeScreen !== 'clips' && (
-      <footer className="border-t border-[#FFD000]/20 bg-[#0A1020] pb-20 md:pb-0">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-12 lg:py-14">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
-            {/* Column 1: Brand + Tagline + Description + Social Icons */}
-            <div className="lg:col-span-5">
-              <button
-                type="button"
-                onClick={() => navigateTo('home')}
-                className="inline-flex items-center cursor-pointer"
-                aria-label="FENZO Home"
-              >
-                <FenzoWordmark variant="mark" size="lg" />
-              </button>
-              <p className="mt-3 text-xs font-semibold tracking-wider uppercase text-[#FFD000]">
-                {UI_COPY[preferences.language].splash.tagline}
-              </p>
-              <p className="mt-2.5 text-xs sm:text-sm text-[#A9B6CA] leading-relaxed max-w-sm">
-                {footerCopy.brandDesc}
-              </p>
+        <footer className="border-t border-[#9D9FA8]/25 bg-[#F5F5F7] dark:bg-[#101114]/82 backdrop-blur-md pb-20 md:pb-0">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-[#191A1F] dark:text-[#9D9FA8]">
+              <p>{footerCopy.copyright}</p>
 
-              <div className="mt-5 flex items-center gap-2.5">
-                {[
-                  { label: 'FENZO Web', icon: Globe, action: () => setInfoModalTopic('desktop') },
-                  { label: 'FENZO Cinema Channel', icon: PlaySquare, action: () => navigateTo('series') },
-                  { label: 'Share FENZO', icon: Share2, action: () => setInfoModalTopic('contact') },
-                ].map((social) => {
-                  const Icon = social.icon;
-                  return (
-                    <button
-                      key={social.label}
-                      type="button"
-                      onClick={social.action}
-                      aria-label={social.label}
-                      className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#081A38] text-[#A9B6CA] hover:bg-[#FFD000] hover:text-[#081A38] ring-1 ring-[#12366A] transition-colors cursor-pointer"
-                    >
-                      <Icon className="h-4 w-4" />
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Column 2: Explore */}
-            <div className="lg:col-span-2">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#FFD000]">
-                {footerCopy.exploreTitle}
-              </h2>
-              <ul className="mt-4 space-y-2.5 text-xs sm:text-sm text-[#A9B6CA]">
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('movies')}
-                    className="hover:text-[#F8FAFC] transition-colors cursor-pointer"
-                  >
-                    {footerCopy.exploreLinks.movies}
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('series')}
-                    className="hover:text-[#F8FAFC] transition-colors cursor-pointer"
-                  >
-                    {footerCopy.exploreLinks.series}
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('categories')}
-                    className="hover:text-[#F8FAFC] transition-colors cursor-pointer"
-                  >
-                    {footerCopy.exploreLinks.genres}
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => navigateHomeSection('section-new-releases')}
-                    className="hover:text-[#F8FAFC] transition-colors cursor-pointer"
-                  >
-                    {footerCopy.exploreLinks.newReleases}
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => navigateHomeSection('section-collections')}
-                    className="hover:text-[#F8FAFC] transition-colors cursor-pointer"
-                  >
-                    {footerCopy.exploreLinks.collections}
-                  </button>
-                </li>
-              </ul>
-            </div>
-
-            {/* Column 3: Support */}
-            <div className="lg:col-span-2">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#FFD000]">
-                {footerCopy.supportTitle}
-              </h2>
-              <ul className="mt-4 space-y-2.5 text-xs sm:text-sm text-[#A9B6CA]">
-                {(
-                  [
-                    { key: 'faq', label: footerCopy.supportLinks.faq },
-                    { key: 'contact', label: footerCopy.supportLinks.contact },
-                    { key: 'help', label: footerCopy.supportLinks.help },
-                    { key: 'terms', label: footerCopy.supportLinks.terms },
-                    { key: 'privacy', label: footerCopy.supportLinks.privacy },
-                  ] as const
-                ).map((item) => (
-                  <li key={item.key}>
-                    <button
-                      type="button"
-                      onClick={() => setInfoModalTopic(item.key)}
-                      className="hover:text-[#F8FAFC] transition-colors cursor-pointer"
-                    >
-                      {item.label}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Column 4: Applications */}
-            <div className="lg:col-span-3">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#FFD000]">
-                {footerCopy.appsTitle}
-              </h2>
-              <div className="mt-4 grid grid-cols-2 gap-2.5">
-                {(
-                  [
-                    { key: 'android', label: footerCopy.appLinks.android, icon: Smartphone },
-                    { key: 'ios', label: footerCopy.appLinks.ios, icon: Smartphone },
-                    { key: 'tv', label: footerCopy.appLinks.tv, icon: Tv },
-                    { key: 'desktop', label: footerCopy.appLinks.desktop, icon: Monitor },
-                  ] as const
-                ).map((appItem) => {
-                  const Icon = appItem.icon;
-                  return (
-                    <button
-                      key={appItem.key}
-                      type="button"
-                      onClick={() => setInfoModalTopic(appItem.key)}
-                      className="flex items-center gap-2 min-h-[42px] px-3 rounded-xl bg-[#081A38] hover:bg-[#FFD000] text-xs font-medium text-[#A9B6CA] hover:text-[#081A38] ring-1 ring-[#12366A] transition-colors text-start cursor-pointer"
-                    >
-                      <Icon className="h-3.5 w-3.5 shrink-0" />
-                      <span className="truncate">{appItem.label}</span>
-                    </button>
-                  );
-                })}
+              <div className="flex flex-wrap items-center gap-2 text-[#191A1F] dark:text-[#9D9FA8]">
+                <MagneticButton
+                  type="button"
+                  variant="custom"
+                  magneticStrength="subtle"
+                  maxOffset={3}
+                  onClick={handleOpenCastExplorer}
+                  className="fenzo-btn fenzo-btn-ghost min-h-[30px] px-2 py-1 text-xs font-semibold hover:text-[#70E000]"
+                >
+                  {CAST_EXPLORER_COPY[preferences.language].backToCastExplorer}
+                </MagneticButton>
+                <span aria-hidden="true">·</span>
+                <MagneticButton
+                  type="button"
+                  variant="custom"
+                  magneticStrength="subtle"
+                  maxOffset={3}
+                  onClick={() => setInfoModalTopic('terms')}
+                  className="fenzo-btn fenzo-btn-ghost min-h-[30px] px-2 py-1 text-xs"
+                >
+                  {footerCopy.terms}
+                </MagneticButton>
+                <span aria-hidden="true">·</span>
+                <MagneticButton
+                  type="button"
+                  variant="custom"
+                  magneticStrength="subtle"
+                  maxOffset={3}
+                  onClick={() => setInfoModalTopic('privacy')}
+                  className="fenzo-btn fenzo-btn-ghost min-h-[30px] px-2 py-1 text-xs"
+                >
+                  {footerCopy.privacy}
+                </MagneticButton>
+                <span aria-hidden="true">·</span>
+                <MagneticButton
+                  type="button"
+                  variant="custom"
+                  magneticStrength="subtle"
+                  maxOffset={3}
+                  onClick={() => setAuthModalMode('signin')}
+                  className="fenzo-btn fenzo-btn-ghost min-h-[30px] px-2 py-1 text-xs"
+                >
+                  {account.isSignedIn
+                    ? UI_COPY[preferences.language].auth.switchAccount
+                    : UI_COPY[preferences.language].auth.signInButton}
+                </MagneticButton>
+                <span aria-hidden="true">·</span>
+                <MagneticButton
+                  type="button"
+                  variant="custom"
+                  magneticStrength="subtle"
+                  maxOffset={3}
+                  onClick={() =>
+                    handleUpdatePreferences({
+                      language:
+                        preferences.language === 'en'
+                          ? 'ar'
+                          : preferences.language === 'ar'
+                          ? 'fa'
+                          : 'en',
+                    })
+                  }
+                  className="fenzo-btn fenzo-btn-chip min-h-[30px] px-2.5 py-1 text-xs"
+                >
+                  {preferences.language === 'en'
+                    ? 'العربية'
+                    : preferences.language === 'ar'
+                    ? 'فارسی'
+                    : 'English'}
+                </MagneticButton>
               </div>
             </div>
           </div>
-
-          <div className="mt-10 pt-6 border-t border-[#12366A] flex flex-wrap items-center justify-between gap-4 text-xs text-[#A9B6CA]">
-            <p>{footerCopy.copyright}</p>
-
-            <div className="flex flex-wrap items-center gap-4 text-[#A9B6CA]">
-              <button
-                type="button"
-                onClick={() => setInfoModalTopic('terms')}
-                className="hover:text-[#FFD000] transition-colors cursor-pointer"
-              >
-                {footerCopy.terms}
-              </button>
-              <span aria-hidden="true">·</span>
-              <button
-                type="button"
-                onClick={() => setInfoModalTopic('privacy')}
-                className="hover:text-[#FFD000] transition-colors cursor-pointer"
-              >
-                {footerCopy.privacy}
-              </button>
-              <span aria-hidden="true">·</span>
-              <button
-                type="button"
-                onClick={() => setAuthModalMode('signin')}
-                className="hover:text-[#FFD000] transition-colors cursor-pointer"
-              >
-                {account.isSignedIn
-                  ? UI_COPY[preferences.language].auth.switchAccount
-                  : UI_COPY[preferences.language].auth.signInButton}
-              </button>
-              <span aria-hidden="true">·</span>
-              <button
-                type="button"
-                onClick={() =>
-                  handleUpdatePreferences({
-                    language:
-                      preferences.language === 'en'
-                        ? 'ar'
-                        : preferences.language === 'ar'
-                        ? 'fa'
-                        : 'en',
-                  })
-                }
-                className="text-[#FFD000] hover:text-[#FFEB38] font-medium transition-colors cursor-pointer"
-              >
-                {preferences.language === 'en'
-                  ? 'العربية'
-                  : preferences.language === 'ar'
-                  ? 'فارسی'
-                  : 'English'}
-              </button>
-            </div>
-          </div>
-        </div>
-      </footer>
+        </footer>
       )}
 
       {toastMessage && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 md:bottom-6 end-4 sm:end-6 z-50 rounded-xl bg-[#0A1020] px-4 py-3 text-xs sm:text-sm font-medium text-[#F8FAFC] shadow-2xl ring-1 ring-[#FFD000]"
+          className="fenzo-glass fixed bottom-20 md:bottom-6 end-4 sm:end-6 z-50 rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold text-[#101114] dark:text-[#F5F5F7] shadow-2xl ring-1 ring-[#9D9FA8]/55"
         >
           {toastMessage}
         </div>
@@ -858,38 +1689,46 @@ export default function App() {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A1020]/88 backdrop-blur-md p-4"
+          className="fenzo-modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4"
           onClick={() => setInfoModalTopic(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl bg-gradient-to-b from-[#081A38] to-[#0A1020] p-6 sm:p-7 shadow-2xl ring-1 ring-[#FFD000]/30"
+            className="fenzo-modal-panel relative w-full max-w-md rounded-3xl p-6 sm:p-7"
           >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#9D9FA8]/70 to-transparent"
+            />
             <div className="flex items-center justify-between gap-4">
               <FenzoWordmark variant="mark" size="sm" />
-              <button
+              <MagneticButton
                 type="button"
+                variant="custom"
+                magneticStrength="subtle"
                 onClick={() => setInfoModalTopic(null)}
                 aria-label={UI_COPY[preferences.language].player.close}
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0A1020] text-[#A9B6CA] hover:bg-[#FFD000] hover:text-[#081A38] ring-1 ring-[#12366A] transition-colors cursor-pointer"
+                className="fenzo-btn fenzo-btn-icon h-9 w-9"
               >
                 <X className="h-4 w-4" />
-              </button>
+              </MagneticButton>
             </div>
-            <h2 className="mt-5 text-lg sm:text-xl font-bold text-[#F8FAFC]">
+            <h2 className="mt-5 text-lg sm:text-xl font-bold text-[#101114] dark:text-[#F5F5F7]">
               {footerCopy.supportModalDesc[infoModalTopic].title}
             </h2>
-            <p className="mt-2.5 text-sm text-[#A9B6CA] leading-relaxed">
+            <p className="mt-2.5 text-sm text-[#191A1F] dark:text-[#9D9FA8] leading-relaxed">
               {footerCopy.supportModalDesc[infoModalTopic].body}
             </p>
             <div className="mt-6 flex justify-end">
-              <button
+              <MagneticButton
                 type="button"
+                variant="custom"
+                magneticStrength="strong"
                 onClick={() => setInfoModalTopic(null)}
-                className="min-h-[42px] px-5 py-2 rounded-xl bg-[#FFD000] hover:bg-[#FFEB38] text-xs sm:text-sm font-bold text-[#081A38] transition-colors cursor-pointer"
+                className="fenzo-btn fenzo-btn-primary min-h-[42px] px-5 py-2 text-xs sm:text-sm"
               >
                 {UI_COPY[preferences.language].player.close}
-              </button>
+              </MagneticButton>
             </div>
           </div>
         </div>
@@ -905,12 +1744,29 @@ export default function App() {
         />
       )}
 
+      {pendingWarningSession && (
+        <ContentWarningModal
+          media={pendingWarningSession.media}
+          language={preferences.language}
+          ratingSystem={ratingSystem}
+          onCancel={() => setPendingWarningSession(null)}
+          onConfirm={(dontAskAgain) => {
+            const session = pendingWarningSession;
+            if (dontAskAgain) {
+              contentRatingService.acknowledgeMediaWarning(session.media.id);
+            }
+            setPendingWarningSession(null);
+            commitAndOpenPlayer(session);
+          }}
+        />
+      )}
+
       {playerSession && (
         <VideoPlayerModal
           session={playerSession}
           language={preferences.language}
           preferences={preferences}
-          onClose={() => setPlayerSession(null)}
+          onClose={handleClosePlayer}
           onSaveProgress={handleSaveProgress}
           onSelectEpisode={(episode, seasonNumber) =>
             setPlayerSession((prev) =>
@@ -921,12 +1777,66 @@ export default function App() {
                     seasonNumber,
                     startSeconds: 0,
                     isTrailer: false,
+                    offlineBundle: undefined,
                   }
                 : null
             )
           }
         />
       )}
-    </div>
+
+      {showProfileSelector && (
+        <ProfileSelectorScreen
+          profiles={profiles}
+          language={preferences.language}
+          onSelectProfile={(id, pin) => {
+            const ok = selectProfile(id, pin);
+            if (ok) setShowProfileSelector(false);
+            return ok;
+          }}
+          onOpenManageProfiles={() => {
+            setShowProfileSelector(false);
+            setManageProfilesOpen(true);
+          }}
+          onOpenCreateProfile={() => {
+            setShowProfileSelector(false);
+            setEditingProfileTarget('create');
+          }}
+        />
+      )}
+
+      {manageProfilesOpen && (
+        <ManageProfilesModal
+          profiles={profiles}
+          language={preferences.language}
+          onClose={() => setManageProfilesOpen(false)}
+          onOpenCreate={() => setEditingProfileTarget('create')}
+          onOpenEdit={(p) => setEditingProfileTarget(p)}
+          onDeleteProfile={deleteProfile}
+          onSetDefault={setDefaultProfile}
+        />
+      )}
+
+      {editingProfileTarget !== null && (
+        <ProfileEditModal
+          language={preferences.language}
+          editingProfile={typeof editingProfileTarget === 'object' ? editingProfileTarget : null}
+          onClose={() => setEditingProfileTarget(null)}
+          onSave={(input) => {
+            if (editingProfileTarget === 'create') {
+              createProfile(input);
+              showToast(preferences.language === 'fa' ? 'پروفایل جدید ساخته شد' : 'Profile created successfully');
+            } else if (editingProfileTarget) {
+              updateProfile({ id: editingProfileTarget.id, ...input });
+              showToast(preferences.language === 'fa' ? 'پروفایل به‌روزرسانی شد' : 'Profile updated successfully');
+            }
+          }}
+        />
+      )}
+
+      <WatchPartyEntryModal language={preferences.language} />
+      </div>
+      </div>
+    </WatchPartyProvider>
   );
 }

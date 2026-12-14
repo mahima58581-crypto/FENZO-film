@@ -1,0 +1,180 @@
+/* ==========================================================================
+   FENZO MEMBERSHIP CENTER — THREE UNIQUE SUBSCRIPTION EDITIONS
+   Palette:
+   - Primary Green:  #70E000
+   - Background:     #101213
+   - Surface:        #191D1F
+   - Card Bg:        #202426
+   - Primary Text:   #F5F7F5
+   - Secondary Text: #92999A
+   Strictly GPU-composited animations (transform, opacity) + reduced-motion guard.
+   ========================================================================== */
+
+/* Essential: Subtle brushed titanium grain (image-free CSS sheen) */
+.fenzo-essential-metal {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(245, 247, 245, 0.015) 0px,
+      rgba(245, 247, 245, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(155deg, #202426 0%, #191D1F 54%, #121517 100%);
+}
+
+/* Plus: Continuous animated emerald light beam passing through the card */
+@keyframes fenzo-plus-beam-sweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-150%, -15%, 0) rotate(22deg);
+  }
+  20% {
+    opacity: 0.24;
+  }
+  50% {
+    opacity: 0.34;
+  }
+  80% {
+    opacity: 0.18;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(185%, 15%, 0) rotate(22deg);
+  }
+}
+
+.fenzo-plus-emerald-sweep {
+  animation: fenzo-plus-beam-sweep 6.8s cubic-bezier(0.35, 0.05, 0.25, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Plus: Subtle animated decorative accent hairline */
+@keyframes fenzo-plus-line-flow {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: translate3d(-8%, 0, 0);
+  }
+  50% {
+    opacity: 0.78;
+    transform: translate3d(8%, 0, 0);
+  }
+}
+
+.fenzo-plus-line-pulse {
+  animation: fenzo-plus-line-flow 4.5s ease-in-out infinite;
+}
+
+/* Plus CTA button subtle light sweep on hover */
+@keyframes fenzo-cta-sweep {
+  0% {
+    transform: translate3d(-140%, 0, 0) skewX(-20deg);
+  }
+  100% {
+    transform: translate3d(240%, 0, 0) skewX(-20deg);
+  }
+}
+
+.fenzo-plus-cta:hover .fenzo-plus-cta-glint {
+  animation: fenzo-cta-sweep 750ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Elite: Flagship diagonal smoked-glass light sweep */
+@keyframes fenzo-elite-glass-sweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-160%, 0, 0) skewX(-18deg);
+  }
+  18% {
+    opacity: 0.35;
+  }
+  65% {
+    opacity: 0.28;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(210%, 0, 0) skewX(-18deg);
+  }
+}
+
+.fenzo-elite-sweep {
+  animation: fenzo-elite-glass-sweep 5.6s cubic-bezier(0.25, 0.85, 0.25, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Elite: Moving emerald rim reflection */
+@keyframes fenzo-elite-rim-drift {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: translate3d(-10%, 0, 0) scaleX(0.95);
+  }
+  50% {
+    opacity: 0.88;
+    transform: translate3d(10%, 0, 0) scaleX(1.05);
+  }
+}
+
+.fenzo-elite-rim-glow {
+  animation: fenzo-elite-rim-drift 5.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Elite: Sovereign Emblem Orbital Rotation */
+@keyframes fenzo-elite-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fenzo-elite-emblem-orbit {
+  animation: fenzo-elite-orbit 18s linear infinite;
+  will-change: transform;
+}
+
+@keyframes fenzo-elite-core-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.fenzo-elite-core-pulse {
+  animation: fenzo-elite-core-breathe 3.6s ease-in-out infinite;
+}
+
+/* Elite CTA subtle halo pulse */
+.fenzo-elite-cta {
+  box-shadow:
+    0 12px 32px -10px rgba(112, 224, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.fenzo-elite-cta:hover {
+  box-shadow:
+    0 16px 38px -8px rgba(112, 224, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Strict Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  .fenzo-plus-emerald-sweep,
+  .fenzo-plus-line-pulse,
+  .fenzo-plus-cta:hover .fenzo-plus-cta-glint,
+  .fenzo-elite-sweep,
+  .fenzo-elite-rim-glow,
+  .fenzo-elite-emblem-orbit,
+  .fenzo-elite-core-pulse {
+    animation: none !important;
+    will-change: auto !important;
+  }
+}

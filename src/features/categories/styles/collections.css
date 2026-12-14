@@ -1,0 +1,144 @@
+/* ==========================================================================
+   FENZO — CINEMATIC WORLDS (Collections & Genres Discovery)
+   Sophisticated dark archive surfaces with #70E000 signature accents
+   ========================================================================== */
+
+.fenzo-collections-canvas {
+  position: relative;
+  background-color: #0b0d0e;
+  background-image:
+    radial-gradient(ellipse 75% 42% at 50% 0%, rgba(112, 224, 0, 0.06) 0%, rgba(11, 13, 14, 0) 65%),
+    radial-gradient(ellipse 50% 35% at 90% 25%, rgba(255, 255, 255, 0.025) 0%, rgba(11, 13, 14, 0) 60%);
+}
+
+/* Fine film grain atmosphere over deep charcoal surfaces */
+.fenzo-collections-texture {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+.fenzo-collections-surface {
+  background: linear-gradient(164deg, #181c1e 0%, #111416 100%);
+  border: 1px solid rgba(245, 247, 245, 0.1);
+  box-shadow:
+    0 22px 54px -18px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(245, 247, 245, 0.07);
+}
+
+.fenzo-collections-card {
+  position: relative;
+  overflow: hidden;
+  background-color: #181c1e;
+  border: 1px solid rgba(245, 247, 245, 0.1);
+  box-shadow:
+    0 20px 46px -18px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 rgba(245, 247, 245, 0.07);
+  transition:
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.fenzo-collections-card:hover {
+  border-color: rgba(112, 224, 0, 0.45);
+  box-shadow:
+    0 28px 64px -16px rgba(0, 0, 0, 0.92),
+    0 0 32px -12px rgba(112, 224, 0, 0.22),
+    inset 0 1px 0 rgba(112, 224, 0, 0.2);
+}
+
+/* Subtle diagonal light sweep on hover */
+.fenzo-collections-sweep::after {
+  content: '';
+  position: absolute;
+  inset-block: -35%;
+  inset-inline-start: -45%;
+  width: 34%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 247, 245, 0.16) 45%,
+    rgba(112, 224, 0, 0.14) 55%,
+    transparent 100%
+  );
+  transform: translate3d(-160%, 0, 0) skewX(-22deg);
+  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.fenzo-collections-sweep:hover::after {
+  transform: translate3d(440%, 0, 0) skewX(-22deg);
+}
+
+.fenzo-collections-cta {
+  background-color: #70e000;
+  color: #0b0d0e;
+  box-shadow:
+    0 14px 32px -10px rgba(112, 224, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease,
+    box-shadow 220ms ease;
+}
+
+.fenzo-collections-cta:hover {
+  background-color: #7ef20c;
+  transform: translate3d(0, -1px, 0);
+  box-shadow:
+    0 18px 38px -10px rgba(112, 224, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+@keyframes fenzo-collections-aura-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.fenzo-collections-aura {
+  animation: fenzo-collections-aura-pulse 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.fenzo-collections-canvas .fenzo-surface {
+  background: linear-gradient(164deg, #181c1e 0%, #111416 100%);
+  border-color: rgba(245, 247, 245, 0.1);
+  color: #f5f7f5;
+}
+
+.fenzo-collections-canvas .fenzo-surface-interactive:hover {
+  border-color: rgba(112, 224, 0, 0.42);
+}
+
+.fenzo-collections-canvas .fenzo-input {
+  background-color: #0b0d0e;
+  border-color: rgba(245, 247, 245, 0.12);
+  color: #f5f7f5;
+}
+
+.fenzo-collections-canvas .fenzo-input::placeholder {
+  color: #92999a;
+}
+
+.fenzo-collections-canvas .fenzo-input:focus {
+  border-color: rgba(112, 224, 0, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fenzo-collections-card,
+  .fenzo-collections-sweep::after,
+  .fenzo-collections-cta,
+  .fenzo-collections-aura {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

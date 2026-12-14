@@ -11,6 +11,7 @@ interface UsePlayerKeyboardShortcutsOptions {
   onToggleMute: () => void;
   onToggleFullscreen: () => void;
   onToggleTheater: () => void;
+  onToggleSubtitles?: () => void;
   onClosePopover: () => void;
   onExitFullscreen: () => void;
   onClosePlayer: () => void;
@@ -39,6 +40,7 @@ export function usePlayerKeyboardShortcuts({
   onToggleMute,
   onToggleFullscreen,
   onToggleTheater,
+  onToggleSubtitles,
   onClosePopover,
   onExitFullscreen,
   onClosePlayer,
@@ -100,6 +102,10 @@ export function usePlayerKeyboardShortcuts({
         e.preventDefault();
         onToggleTheater();
         onRevealControls();
+      } else if (key === 'c' && onToggleSubtitles) {
+        e.preventDefault();
+        onToggleSubtitles();
+        onRevealControls();
       }
     };
 
@@ -115,6 +121,7 @@ export function usePlayerKeyboardShortcuts({
     onToggleMute,
     onToggleFullscreen,
     onToggleTheater,
+    onToggleSubtitles,
     onClosePopover,
     onExitFullscreen,
     onClosePlayer,

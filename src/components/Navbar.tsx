@@ -2,76 +2,102 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   Bookmark,
-  Check,
   ChevronDown,
+  ChevronRight,
   Clapperboard,
-  Compass,
-  Film,
-  Globe,
-  Heart,
+  Crown,
   Home,
-  LogIn,
-  LogOut,
-  Menu,
-  PlayCircle,
   Search,
-  Settings,
   Sparkles,
-  Tv,
   User,
-  X,
 } from 'lucide-react';
-import { Language, ScreenView, UserAccount } from '../types/streaming';
+import { RatingSystemId } from '../features/content-rating/models/contentRatingModel';
+import {
+  EpisodeNotification,
+  SeriesFollowState,
+} from '../features/notifications/models/notificationModel';
+import { Profile } from '../features/profiles/models/profileModel';
+import { ResolvedTheme, ThemePreference } from '../features/theme/models/themeModel';
 import { UI_COPY } from '../i18n/translations';
-import { USER_AVATAR_URL } from '../data/catalog';
+import { Language, MediaItem, ScreenView, tText, UserAccount } from '../types/streaming';
 import { FenzoWordmark } from './FenzoWordmark';
-import { MediaImage } from './MediaImage';
+import {
+  MegaMenuId,
+  NAVBAR_COPY,
+  PRIMARY_NAV_LINKS,
+  PrimaryNavLinkConfig,
+} from './navbar/navConfig';
+import { NavbarMegaMenu } from './navbar/NavbarMegaMenu';
+import { NavbarProfileMenu } from './navbar/NavbarProfileMenu';
 
-interface NavbarProps {
+export interface NavbarProps {
   activeScreen: ScreenView;
+  activeCategorySlug?: string | null;
   language: Language;
   account: UserAccount;
+  activeProfile?: Profile | null;
+  ratingSystem?: RatingSystemId;
   isHomeHero?: boolean;
+  themePreference: ThemePreference;
+  resolvedTheme: ResolvedTheme;
+  onChangeThemePreference: (pref: ThemePreference) => void;
+  catalog: MediaItem[];
+  notifications: EpisodeNotification[];
+  unreadNotificationsCount: number;
+  followedSeriesMap: Record<string, SeriesFollowState>;
+  onOpenNotificationSeries: (media: MediaItem) => void;
+  onMarkNotificationRead: (id: string) => void;
+  onMarkAllNotificationsRead: () => void;
+  onRemoveNotification: (id: string) => void;
+  onClearAllNotifications: () => void;
   onNavigate: (screen: ScreenView) => void;
+  onNavigateCategory?: (slug: string) => void;
+  onOpenDetails?: (item: MediaItem) => void;
   onNavigateHomeSection: (sectionId: string) => void;
   onOpenAuth: (mode: 'signin' | 'register') => void;
   onSignOut?: () => void;
   onQuickSearch?: (query: string) => void;
   onToggleLanguage?: (lang: Language) => void;
+  downloadsBadgeCount?: number;
+  onOpenProfiles?: () => void;
+  onOpenManageProfiles?: () => void;
 }
-
-const LANGUAGE_OPTIONS: { code: Language; nativeLabel: string; shortCode: string }[] = [
-  { code: 'en', nativeLabel: 'English', shortCode: 'EN' },
-  { code: 'ar', nativeLabel: 'العربية', shortCode: 'AR' },
-  { code: 'fa', nativeLabel: 'فارسی', shortCode: 'FA' },
-];
 
 export const Navbar: React.FC<NavbarProps> = ({
   activeScreen,
+  activeCategorySlug = null,
   language,
   account,
+  activeProfile = null,
   isHomeHero = false,
+  resolvedTheme,
+  onChangeThemePreference,
+  catalog,
+  notifications,
+  unreadNotificationsCount,
+  onOpenNotificationSeries,
+  onMarkNotificationRead,
+  onMarkAllNotificationsRead,
   onNavigate,
-  onNavigateHomeSection,
+  onNavigateCategory,
+  onOpenDetails,
   onOpenAuth,
   onSignOut,
   onQuickSearch,
   onToggleLanguage,
+  downloadsBadgeCount = 0,
+  onOpenProfiles,
+  onOpenManageProfiles,
 }) => {
-  const copy = UI_COPY[language].nav;
+  const navCopy = UI_COPY[language].nav;
+  const copy = NAVBAR_COPY[language];
   const prefersReducedMotion = useReducedMotion();
 
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [searchExpanded, setSearchExpanded] = useState(false);
-  const [searchValue, setSearchValue] = useState('');
-  const [langMenuOpen, setLangMenuOpen] = useState(false);
-  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const [activeMegaMenu, setActiveMegaMenu] = useState<MegaMenuId | null>(null);
 
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
-  const searchBoxRef = useRef<HTMLDivElement | null>(null);
-  const langDropdownRef = useRef<HTMLDivElement | null>(null);
-  const profileDropdownRef = useRef<HTMLDivElement | null>(null);
+  const navBarRef = useRef<HTMLDivElement | null>(null);
+  const hoverCloseTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -83,603 +109,368 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, []);
 
   useEffect(() => {
-    if (searchExpanded) {
-      const id = window.setTimeout(() => searchInputRef.current?.focus(), 60);
-      return () => window.clearTimeout(id);
-    }
-  }, [searchExpanded]);
-
-  // Close dropdowns and inline search on outside pointer down or Escape
-  useEffect(() => {
     const handlePointerDown = (e: MouseEvent) => {
-      const target = e.target as Node;
-      if (langDropdownRef.current && !langDropdownRef.current.contains(target)) {
-        setLangMenuOpen(false);
-      }
-      if (profileDropdownRef.current && !profileDropdownRef.current.contains(target)) {
-        setProfileMenuOpen(false);
-      }
-      if (
-        searchExpanded &&
-        searchBoxRef.current &&
-        !searchBoxRef.current.contains(target) &&
-        !searchValue.trim()
-      ) {
-        setSearchExpanded(false);
+      if (navBarRef.current && !navBarRef.current.contains(e.target as Node)) {
+        setActiveMegaMenu(null);
       }
     };
-
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setLangMenuOpen(false);
-        setProfileMenuOpen(false);
-        setSearchExpanded(false);
-        setMobileMenuOpen(false);
+        setActiveMegaMenu(null);
       }
     };
-
     document.addEventListener('mousedown', handlePointerDown);
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.removeEventListener('mousedown', handlePointerDown);
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [searchExpanded, searchValue]);
+  }, []);
 
-  const navItems: {
-    id: ScreenView;
-    label: string;
-    icon: React.ComponentType<{ className?: string }>;
-    isActive: boolean;
-  }[] = [
-    {
-      id: 'home',
-      label: copy.home,
-      icon: Home,
-      isActive: activeScreen === 'home',
-    },
-    {
-      id: 'discovery',
-      label: copy.discovery,
-      icon: Sparkles,
-      isActive: activeScreen === 'discovery',
-    },
-    {
-      id: 'movies',
-      label: copy.movies,
-      icon: Film,
-      isActive: activeScreen === 'movies',
-    },
-    {
-      id: 'series',
-      label: copy.series,
-      icon: Tv,
-      isActive: activeScreen === 'series',
-    },
-    {
-      id: 'categories',
-      label: copy.categories,
-      icon: Compass,
-      isActive: activeScreen === 'categories',
-    },
-    {
-      id: 'clips',
-      label: copy.clips,
-      icon: Clapperboard,
-      isActive: activeScreen === 'clips',
-    },
-    {
-      id: 'watchlist',
-      label: copy.watchlist,
-      icon: Bookmark,
-      isActive: activeScreen === 'watchlist',
-    },
-    {
-      id: 'fenzo-ai',
-      label: 'FENZO AI',
-      icon: Sparkles,
-      isActive: activeScreen === 'fenzo-ai',
-    },
-  ];
+  useEffect(() => {
+    return () => {
+      if (hoverCloseTimerRef.current) {
+        window.clearTimeout(hoverCloseTimerRef.current);
+      }
+    };
+  }, []);
+
+  const clearMegaCloseTimer = () => {
+    if (hoverCloseTimerRef.current) {
+      window.clearTimeout(hoverCloseTimerRef.current);
+      hoverCloseTimerRef.current = null;
+    }
+  };
+
+  const openMegaMenu = (id: MegaMenuId) => {
+    clearMegaCloseTimer();
+    setActiveMegaMenu(id);
+  };
+
+  const scheduleCloseMegaMenu = () => {
+    clearMegaCloseTimer();
+    hoverCloseTimerRef.current = window.setTimeout(() => {
+      setActiveMegaMenu(null);
+    }, 130);
+  };
+
+  const handleCategoryRoute = (slug: string) => {
+    setActiveMegaMenu(null);
+    if (onNavigateCategory) {
+      onNavigateCategory(slug);
+    } else {
+      onNavigate('categories');
+    }
+  };
+
+  const handleScreenRoute = (screen: ScreenView) => {
+    setActiveMegaMenu(null);
+    onNavigate(screen);
+  };
+
+  const handleOpenMovieDetails = (item: MediaItem) => {
+    setActiveMegaMenu(null);
+    if (onOpenDetails) {
+      onOpenDetails(item);
+    } else {
+      onNavigate('details');
+    }
+  };
+
+  const isLinkActive = (link: PrimaryNavLinkConfig): boolean => {
+    if (link.categorySlug) {
+      return activeScreen === 'categories' && activeCategorySlug === link.categorySlug;
+    }
+    if (link.id === 'collections') {
+      return (
+        activeScreen === 'categories' &&
+        activeCategorySlug !== 'iranian-movies' &&
+        activeCategorySlug !== 'international-movies' &&
+        activeCategorySlug !== 'family'
+      );
+    }
+    return activeScreen === link.screen;
+  };
+
+  const useHeroOverlay = isHomeHero && !scrolled && !activeMegaMenu;
+  const hasActiveSubscription = Boolean(account.isSignedIn && account.planId);
 
   const mobileTabs: {
     id: ScreenView;
     label: string;
     icon: React.ComponentType<{ className?: string }>;
   }[] = [
-    { id: 'home', label: copy.home, icon: Home },
-    { id: 'discovery', label: copy.discovery, icon: Sparkles },
-    { id: 'clips', label: copy.clips, icon: Clapperboard },
-    { id: 'watchlist', label: copy.watchlist, icon: Bookmark },
-    { id: 'profile', label: copy.profile, icon: User },
+    { id: 'home', label: navCopy.home, icon: Home },
+    { id: 'fenzo-ai', label: 'FENZO AI', icon: Sparkles },
+    { id: 'clips', label: navCopy.clips, icon: Clapperboard },
+    { id: 'watchlist', label: navCopy.watchlist, icon: Bookmark },
+    { id: 'profile', label: navCopy.profile, icon: User },
   ];
 
-  const currentLangOption =
-    LANGUAGE_OPTIONS.find((opt) => opt.code === language) || LANGUAGE_OPTIONS[0];
-
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmed = searchValue.trim();
-    if (onQuickSearch) {
-      onQuickSearch(trimmed);
-    } else {
-      onNavigate('search');
-    }
-    setSearchExpanded(false);
-    setMobileMenuOpen(false);
-  };
-
-  const floatingShellClass = scrolled
-    ? 'h-13 md:h-[58px] bg-[#050B16]/90 backdrop-blur-2xl border border-[#FFD000]/30 shadow-[0_20px_48px_-14px_rgba(5,11,22,0.96),0_0_26px_-12px_rgba(255,208,0,0.24)]'
-    : isHomeHero
-    ? 'h-14 md:h-[64px] bg-[#081A38]/42 backdrop-blur-md border border-[#12366A]/65 shadow-[0_14px_38px_-14px_rgba(5,11,22,0.75)]'
-    : 'h-14 md:h-[64px] bg-[#081A38]/76 backdrop-blur-xl border border-[#12366A]/85 shadow-[0_16px_42px_-14px_rgba(5,11,22,0.9)]';
+  const surfaceClass = useHeroOverlay
+    ? 'bg-transparent border-b border-transparent'
+    : activeMegaMenu
+    ? 'bg-[#F5F5F7]/90 dark:bg-[#101114]/90 backdrop-blur-2xl border-b border-[#9D9FA8]/25 shadow-[var(--fenzo-nav-shadow)]'
+    : scrolled
+    ? 'bg-[var(--fenzo-nav-bg-scrolled)] backdrop-blur-xl border-b border-[#9D9FA8]/22 shadow-[var(--fenzo-nav-shadow)]'
+    : 'bg-transparent border-b border-transparent';
 
   return (
     <>
-      <header className="sticky top-0 z-40 px-2.5 sm:px-5 lg:px-8 pt-2 sm:pt-2.5 transition-all duration-300">
+      <header className="sticky top-0 z-40 h-14 md:h-[74px] pointer-events-none">
         <div
-          className={`relative mx-auto flex max-w-[1440px] items-center justify-between gap-2 sm:gap-3 rounded-2xl px-3 sm:px-4 lg:px-5 transition-all duration-300 ${floatingShellClass}`}
+          ref={navBarRef}
+          className={`pointer-events-auto relative w-full transition-[height,background-color,border-color,box-shadow,backdrop-filter] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            scrolled ? 'h-14 md:h-[60px]' : 'h-14 md:h-[74px]'
+          } ${surfaceClass}`}
         >
-          {/* Specular Top Edge Highlight */}
+          {/* Specular Top Edge */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-[#FFEB38]/45 to-transparent"
+            className={`pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#9D9FA8]/65 to-transparent transition-opacity duration-300 ${
+              scrolled || activeMegaMenu ? 'opacity-100' : 'opacity-0'
+            }`}
           />
 
-          {/* Brand Section + Primary Navigation */}
-          <div className="flex items-center gap-2 lg:gap-4 xl:gap-6 min-w-0">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onNavigate('home');
-              }}
-              aria-label="FENZO Home"
-              className="group relative flex items-center min-h-[42px] px-1.5 rounded-xl whitespace-nowrap shrink-0 cursor-pointer transition-transform duration-200 hover:scale-[1.03] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD000]"
-            >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-1 rounded-xl bg-[radial-gradient(circle_at_30%_50%,rgba(255,208,0,0.18),transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-              />
-              <FenzoWordmark variant="mark" size="md" className="relative" />
-            </button>
+          <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 lg:px-8">
+            <div className="flex items-center gap-2 sm:gap-4 lg:gap-6 min-w-0">
 
-            {/* Desktop & Tablet Primary Navigation with Shared Animated Indicator */}
-            <nav
-              className="hidden md:flex items-center gap-0.5 lg:gap-1"
-              aria-label="Primary Navigation"
-            >
-              {navItems.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      setLangMenuOpen(false);
-                      setProfileMenuOpen(false);
-                      onNavigate(item.id);
-                    }}
-                    className={`group relative inline-flex items-center gap-1.5 px-2 lg:px-2.5 xl:px-3 py-2 rounded-xl text-xs xl:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD000] ${
-                      item.isActive
-                        ? 'text-[#F8FAFC]'
-                        : 'text-[#A9B6CA] hover:text-[#F8FAFC] hover:bg-[#12366A]/35'
-                    }`}
-                  >
-                    {item.isActive && (
-                      <motion.span
-                        layoutId="fenzo-navbar-active-indicator"
-                        transition={
-                          prefersReducedMotion
-                            ? { duration: 0.01 }
-                            : { type: 'spring', stiffness: 380, damping: 32 }
-                        }
-                        className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#FFD000]/22 via-[#FFEB38]/14 to-[#FFD000]/22 ring-1 ring-[#FFD000]/60 shadow-[0_0_20px_-4px_rgba(255,208,0,0.45)]"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="absolute inset-x-3.5 bottom-0 h-[2px] rounded-full bg-gradient-to-r from-[#FFD000] to-[#FFEB38]"
-                        />
-                      </motion.span>
-                    )}
-                    <Icon
-                      className={`relative z-10 h-4 w-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 ${
-                        item.isActive
-                          ? 'text-[#FFD000] scale-105'
-                          : 'text-[#A9B6CA] group-hover:text-[#FFD000]'
-                      }`}
-                    />
-                    <span
-                      className={`relative z-10 ${
-                        searchExpanded ? 'hidden xl:inline' : 'hidden lg:inline'
-                      } ${item.isActive ? 'text-[#F8FAFC] font-semibold' : ''}`}
-                    >
-                      {item.label}
-                    </span>
-                  </button>
-                );
-              })}
-            </nav>
-          </div>
-
-          {/* Right/End Utility Cluster: Expandable Search + Language + Subscribe + User Profile */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {/* Expandable Inline Search */}
-            <div ref={searchBoxRef} className="relative flex items-center">
-              <AnimatePresence initial={false} mode="wait">
-                {searchExpanded ? (
-                  <motion.form
-                    key="expanded-search"
-                    onSubmit={handleSearchSubmit}
-                    initial={prefersReducedMotion ? { opacity: 1 } : { width: 42, opacity: 0.5 }}
-                    animate={{ width: 'auto', opacity: 1 }}
-                    exit={prefersReducedMotion ? { opacity: 0 } : { width: 42, opacity: 0 }}
-                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                    className="flex items-center h-10 w-44 sm:w-56 md:w-60 rounded-xl bg-[#050B16]/90 px-2.5 ring-1 ring-[#FFD000]/75 shadow-[0_0_18px_-4px_rgba(255,208,0,0.35)]"
-                  >
-                    <Search className="h-4 w-4 text-[#FFD000] shrink-0" />
-                    <input
-                      ref={searchInputRef}
-                      type="text"
-                      value={searchValue}
-                      onChange={(e) => setSearchValue(e.target.value)}
-                      placeholder={copy.searchPlaceholder}
-                      aria-label={copy.search}
-                      className="min-w-0 flex-1 bg-transparent px-2 text-xs sm:text-sm text-[#F8FAFC] placeholder-[#A9B6CA]/80 focus:outline-none"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSearchValue('');
-                        setSearchExpanded(false);
-                      }}
-                      aria-label="Close search"
-                      className="flex h-6 w-6 items-center justify-center rounded-lg text-[#A9B6CA] hover:bg-[#12366A] hover:text-[#FFD000] transition-colors cursor-pointer"
-                    >
-                      <X className="h-3.5 w-3.5" />
-                    </button>
-                  </motion.form>
-                ) : (
-                  <motion.button
-                    key="collapsed-search"
-                    type="button"
-                    onClick={() => {
-                      setLangMenuOpen(false);
-                      setProfileMenuOpen(false);
-                      setSearchExpanded(true);
-                    }}
-                    aria-label={copy.search}
-                    className={`flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD000] ${
-                      activeScreen === 'search'
-                        ? 'bg-[#FFD000] text-[#081A38] shadow-[0_6px_18px_rgba(255,208,0,0.35)]'
-                        : 'bg-[#0A1020]/55 text-[#A9B6CA] hover:text-[#FFD000] hover:bg-[#12366A]/65 ring-1 ring-[#12366A]/90'
-                    }`}
-                  >
-                    <Search className="h-4 w-4" />
-                  </motion.button>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Compact Glass-Navy Language Dropdown */}
-            {onToggleLanguage && (
-              <div ref={langDropdownRef} className="relative hidden sm:block">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setProfileMenuOpen(false);
-                    setLangMenuOpen((prev) => !prev);
-                  }}
-                  aria-expanded={langMenuOpen}
-                  aria-label="Switch language"
-                  className={`inline-flex items-center gap-1.5 h-10 px-2.5 lg:px-3 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD000] ${
-                    langMenuOpen
-                      ? 'bg-[#12366A]/85 text-[#FFD000] ring-1 ring-[#FFD000]/65'
-                      : 'bg-[#0A1020]/55 hover:bg-[#12366A]/65 text-[#F8FAFC] ring-1 ring-[#12366A]/90 hover:ring-[#FFD000]/40'
-                  }`}
-                >
-                  <Globe className="h-3.5 w-3.5 text-[#FFD000]" />
-                  <span>{currentLangOption.shortCode}</span>
-                  <ChevronDown
-                    className={`h-3 w-3 text-[#A9B6CA] transition-transform duration-200 ${
-                      langMenuOpen ? 'rotate-180 text-[#FFD000]' : ''
-                    }`}
-                  />
-                </button>
-
-                <AnimatePresence>
-                  {langMenuOpen && (
-                    <motion.div
-                      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8, scale: 0.96 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.96 }}
-                      transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute end-0 top-full mt-2 w-44 overflow-hidden rounded-2xl bg-[#050B16]/95 backdrop-blur-2xl p-1.5 ring-1 ring-[#12366A] shadow-[0_24px_48px_-12px_rgba(5,11,22,0.95)]"
-                    >
-                      {LANGUAGE_OPTIONS.map((opt) => {
-                        const selected = opt.code === language;
-                        return (
-                          <button
-                            key={opt.code}
-                            type="button"
-                            onClick={() => {
-                              onToggleLanguage(opt.code);
-                              setLangMenuOpen(false);
-                            }}
-                            className={`flex w-full items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
-                              selected
-                                ? 'bg-[#12366A]/80 text-[#FFD000]'
-                                : 'text-[#A9B6CA] hover:bg-[#12366A]/45 hover:text-[#F8FAFC]'
-                            }`}
-                          >
-                            <span>{opt.nativeLabel}</span>
-                            {selected ? (
-                              <Check className="h-3.5 w-3.5 text-[#FFD000]" />
-                            ) : (
-                              <span className="text-[10px] font-mono-tabular text-[#A9B6CA]/70">
-                                {opt.shortCode}
-                              </span>
-                            )}
-                          </button>
-                        );
-                      })}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            )}
-
-            {/* Distinctive Electric-Yellow Glossy Subscribe CTA */}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setLangMenuOpen(false);
-                setProfileMenuOpen(false);
-                onNavigate('subscription');
-              }}
-              aria-current={activeScreen === 'subscription' ? 'page' : undefined}
-              className={`group relative hidden sm:inline-flex items-center gap-1.5 h-10 px-3.5 lg:px-4 rounded-xl overflow-hidden bg-gradient-to-r from-[#FFD000] via-[#FFEB38] to-[#FFD000] hover:brightness-105 active:scale-[0.97] text-xs lg:text-sm font-bold text-[#081A38] ring-1 transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8FAFC] ${
-                activeScreen === 'subscription'
-                  ? 'ring-[#F8FAFC] shadow-[0_10px_28px_-4px_rgba(255,208,0,0.75)]'
-                  : 'ring-[#FFEB38]/75 shadow-[0_8px_24px_-6px_rgba(255,208,0,0.55)] hover:shadow-[0_10px_28px_-4px_rgba(255,208,0,0.72)]'
-              }`}
-            >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-2 top-0 h-px bg-white/60"
-              />
-              <Sparkles className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-12" />
-              <span>{copy.subscribe}</span>
-            </button>
-
-            {/* Premium User Profile Control & Dropdown */}
-            {account.isSignedIn ? (
-              <div ref={profileDropdownRef} className="relative">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLangMenuOpen(false);
-                    setProfileMenuOpen((prev) => !prev);
-                  }}
-                  aria-expanded={profileMenuOpen}
-                  aria-label={copy.profile}
-                  className={`flex items-center gap-2 h-10 px-1.5 sm:px-2.5 rounded-xl transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD000] ${
-                    profileMenuOpen || activeScreen === 'profile' || activeScreen === 'settings'
-                      ? 'bg-[#12366A]/85 text-[#FFD000] ring-1 ring-[#FFD000]/65'
-                      : 'bg-[#0A1020]/65 hover:bg-[#12366A]/70 text-[#F8FAFC] ring-1 ring-[#12366A]/90 hover:ring-[#FFD000]/40'
-                  }`}
-                >
-                  <MediaImage
-                    src={USER_AVATAR_URL}
-                    alt={account.name}
-                    className="h-7 w-7 rounded-lg ring-1 ring-[#FFD000]/50 shrink-0"
-                    loading="eager"
-                  />
-                  <span className="hidden xl:inline text-xs font-semibold max-w-[104px] truncate">
-                    {account.name}
-                  </span>
-                  <ChevronDown
-                    className={`hidden sm:block h-3.5 w-3.5 text-[#A9B6CA] transition-transform duration-200 ${
-                      profileMenuOpen ? 'rotate-180 text-[#FFD000]' : ''
-                    }`}
-                  />
-                </button>
-
-                <AnimatePresence>
-                  {profileMenuOpen && (
-                    <motion.div
-                      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8, scale: 0.96 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.96 }}
-                      transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute end-0 top-full mt-2 w-60 overflow-hidden rounded-2xl bg-[#050B16]/96 backdrop-blur-2xl p-2 ring-1 ring-[#12366A] shadow-[0_24px_54px_-12px_rgba(5,11,22,0.98)]"
-                    >
-                      <div className="flex items-center gap-2.5 px-2.5 py-2 border-b border-[#12366A]/80 mb-1.5">
-                        <MediaImage
-                          src={USER_AVATAR_URL}
-                          alt={account.name}
-                          className="h-9 w-9 rounded-xl ring-1 ring-[#FFD000]/45 shrink-0"
-                          loading="eager"
-                        />
-                        <div className="min-w-0">
-                          <p className="text-xs sm:text-sm font-semibold text-[#F8FAFC] truncate">
-                            {account.name}
-                          </p>
-                          <p className="text-[11px] text-[#A9B6CA] truncate">{account.email}</p>
-                        </div>
-                      </div>
-
-                      <div className="space-y-0.5">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setProfileMenuOpen(false);
-                            onNavigate('profile');
-                          }}
-                          className="flex w-full items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-[#F8FAFC] hover:bg-[#12366A]/70 hover:text-[#FFD000] transition-colors cursor-pointer"
-                        >
-                          <User className="h-4 w-4 text-[#FFD000]" />
-                          <span>{copy.myAccount}</span>
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setProfileMenuOpen(false);
-                            onNavigate('watchlist');
-                          }}
-                          className="flex w-full items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-[#F8FAFC] hover:bg-[#12366A]/70 hover:text-[#FFD000] transition-colors cursor-pointer"
-                        >
-                          <Heart className="h-4 w-4 text-[#FFD000]" />
-                          <span>{copy.myFavorites}</span>
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setProfileMenuOpen(false);
-                            onNavigateHomeSection('section-continue-watching');
-                          }}
-                          className="flex w-full items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-[#F8FAFC] hover:bg-[#12366A]/70 hover:text-[#FFD000] transition-colors cursor-pointer"
-                        >
-                          <PlayCircle className="h-4 w-4 text-[#FFD000]" />
-                          <span>{copy.continueWatching}</span>
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setProfileMenuOpen(false);
-                            onNavigate('settings');
-                          }}
-                          className="flex w-full items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-[#F8FAFC] hover:bg-[#12366A]/70 hover:text-[#FFD000] transition-colors cursor-pointer"
-                        >
-                          <Settings className="h-4 w-4 text-[#FFD000]" />
-                          <span>{copy.settings}</span>
-                        </button>
-                      </div>
-
-                      <div className="mt-1.5 pt-1.5 border-t border-[#12366A]/80">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setProfileMenuOpen(false);
-                            onSignOut?.();
-                          }}
-                          className="flex w-full items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-[#A9B6CA] hover:bg-[#12366A]/65 hover:text-[#FFD000] transition-colors cursor-pointer"
-                        >
-                          <LogOut className="h-4 w-4" />
-                          <span>{copy.signOut}</span>
-                        </button>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            ) : (
               <button
                 type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenAuth('signin');
-                }}
-                className="inline-flex items-center gap-1.5 h-10 px-3 sm:px-4 rounded-xl bg-[#0A1020]/75 hover:bg-[#12366A] text-xs sm:text-sm font-medium text-[#F8FAFC] ring-1 ring-[#12366A] hover:ring-[#FFD000]/50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                onClick={() => handleScreenRoute('home')}
+                aria-label="FENZO Home"
+                className="group relative flex items-center min-h-[42px] px-1 rounded-[10px] whitespace-nowrap shrink-0 cursor-pointer transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9D9FA8]"
               >
-                <LogIn className="h-3.5 w-3.5 text-[#FFD000]" />
-                <span>{copy.login}</span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-1.5 rounded-xl bg-[radial-gradient(circle_at_35%_50%,rgba(157,159,168,0.28),transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                />
+                <FenzoWordmark
+                  variant="mark"
+                  size={scrolled ? 'sm' : 'md'}
+                  className="relative transition-transform duration-200"
+                />
               </button>
-            )}
 
-            {/* Mobile Drawer Menu Trigger */}
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-expanded={mobileMenuOpen}
-              aria-label={copy.menu}
-              className="md:hidden flex h-10 w-10 items-center justify-center rounded-xl bg-[#0A1020]/65 text-[#A9B6CA] hover:text-[#FFD000] hover:bg-[#12366A]/65 ring-1 ring-[#12366A]/90 transition-colors cursor-pointer"
-            >
-              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
-          </div>
-        </div>
+              <nav
+                aria-label="Primary Navigation"
+                className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 min-w-0"
+              >
+                {PRIMARY_NAV_LINKS.map((link) => {
+                  const active = isLinkActive(link);
+                  const megaOpen = link.megaMenu && activeMegaMenu === link.megaMenu;
 
-        {/* Mobile Floating Drawer */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="md:hidden mt-2 mx-auto max-w-[1440px] rounded-2xl border border-[#FFD000]/25 bg-[#050B16]/96 backdrop-blur-2xl p-4 shadow-2xl"
-            >
-              <div className="grid grid-cols-2 gap-2">
-                {navItems.map((item) => {
-                  const Icon = item.icon;
                   return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => {
-                        setMobileMenuOpen(false);
-                        onNavigate(item.id);
+                    <div
+                      key={link.id}
+                      onMouseEnter={() => {
+                        if (link.megaMenu) {
+                          openMegaMenu(link.megaMenu);
+                        } else {
+                          clearMegaCloseTimer();
+                          setActiveMegaMenu(null);
+                        }
                       }}
-                      className={`flex items-center gap-2 min-h-[44px] px-3.5 rounded-xl text-start text-sm font-medium transition-colors cursor-pointer ${
-                        item.isActive
-                          ? 'bg-gradient-to-r from-[#FFD000] to-[#FFEB38] text-[#081A38] font-bold'
-                          : 'bg-[#081A38] text-[#A9B6CA] hover:text-[#F8FAFC] hover:bg-[#12366A] ring-1 ring-[#12366A]'
-                      }`}
+                      onMouseLeave={() => {
+                        if (link.megaMenu) {
+                          scheduleCloseMegaMenu();
+                        }
+                      }}
+                      className="relative flex items-center"
                     >
-                      <Icon className="h-4 w-4 shrink-0" />
-                      <span className="truncate">{item.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="mt-3 pt-3 border-t border-[#12366A] flex flex-wrap items-center gap-2">
-                {onToggleLanguage && (
-                  <div className="flex items-center gap-1 rounded-xl bg-[#081A38] p-1 ring-1 ring-[#12366A]">
-                    {LANGUAGE_OPTIONS.map((opt) => (
                       <button
-                        key={opt.code}
                         type="button"
-                        onClick={() => onToggleLanguage(opt.code)}
-                        className={`min-h-[36px] px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                          opt.code === language
-                            ? 'bg-[#FFD000] text-[#081A38]'
-                            : 'text-[#A9B6CA] hover:text-[#F8FAFC]'
+                        onClick={() => {
+                          if (link.categorySlug) {
+                            handleCategoryRoute(link.categorySlug);
+                          } else {
+                            handleScreenRoute(link.screen);
+                          }
+                        }}
+                        aria-current={active ? 'page' : undefined}
+                        aria-expanded={link.megaMenu ? Boolean(megaOpen) : undefined}
+                        className={`group relative inline-flex items-center gap-2 h-10 px-3 xl:px-3.5 text-[13px] xl:text-sm whitespace-nowrap shrink-0 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000] ${
+                          active
+                            ? 'text-[#F5F5F7] font-bold'
+                            : 'text-[#A0A4AB] font-medium'
                         }`}
                       >
-                        {opt.nativeLabel}
-                      </button>
-                    ))}
-                  </div>
-                )}
+                        {/* Ambient Live Glowing Beacon for the Active Link */}
+                        {active && (
+                          <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#70E000] opacity-75" />
+                            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#70E000] shadow-[0_0_8px_#70E000]" />
+                          </span>
+                        )}
 
+                        {/* Continuous Ambient Twinkling AI Sparkles (runs without hover) */}
+                        {link.isAi && (
+                          <motion.div
+                            animate={
+                              prefersReducedMotion
+                                ? undefined
+                                : {
+                                    rotate: [0, 8, -6, 0],
+                                    scale: [1, 1.15, 0.95, 1],
+                                  }
+                            }
+                            transition={{
+                              repeat: Infinity,
+                              duration: 3.6,
+                              ease: 'easeInOut',
+                            }}
+                            className="shrink-0"
+                          >
+                            <Sparkles className="h-3.5 w-3.5 text-[#70E000] drop-shadow-[0_0_6px_rgba(112,224,0,0.7)]" />
+                          </motion.div>
+                        )}
+
+                        <span>{tText(link.label, language)}</span>
+
+                        {link.isAi && (
+                          <span className="relative hidden xl:inline-flex items-center px-1.5 py-0.5 rounded-[5px] bg-[#191A1F] text-[#70E000] border border-[#70E000]/40 text-[10px] font-bold tracking-wide leading-none shadow-[0_0_8px_rgba(112,224,0,0.25)]">
+                            AI
+                          </span>
+                        )}
+
+                        {link.megaMenu && (
+                          <ChevronDown
+                            className={`h-3 w-3 shrink-0 transition-transform duration-200 ${
+                              megaOpen ? 'rotate-180 text-[#70E000]' : 'text-[#A0A4AB]/70'
+                            }`}
+                          />
+                        )}
+
+                        {/* Active Underline with Continuous Laser Sweep Animation (no hover needed) */}
+                        {active && (
+                          <motion.div
+                            layoutId="fenzo-navbar-active-underline"
+                            transition={
+                              prefersReducedMotion
+                                ? { duration: 0.01 }
+                                : { type: 'spring', stiffness: 420, damping: 34 }
+                            }
+                            className="absolute inset-x-2.5 bottom-0.5 h-[2.5px] rounded-full overflow-hidden bg-[#70E000] shadow-[0_0_12px_rgba(112,224,0,0.95)] z-20"
+                          >
+                            {!prefersReducedMotion && (
+                              <motion.span
+                                animate={{
+                                  x: ['-100%', '200%'],
+                                }}
+                                transition={{
+                                  repeat: Infinity,
+                                  duration: 2.4,
+                                  ease: 'easeInOut',
+                                  repeatDelay: 1.2,
+                                }}
+                                className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white to-transparent opacity-90 blur-[0.5px]"
+                              />
+                            )}
+                          </motion.div>
+                        )}
+                      </button>
+                    </div>
+                  );
+                })}
+              </nav>
+            </div>
+
+            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+              <div className="relative flex items-center">
                 <button
                   type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onNavigate('subscription');
-                  }}
-                  className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 rounded-xl bg-gradient-to-r from-[#FFD000] to-[#FFEB38] text-sm font-bold text-[#081A38] cursor-pointer"
+                  onClick={() => handleScreenRoute('search')}
+                  aria-current={activeScreen === 'search' ? 'page' : undefined}
+                  aria-label={copy.searchLabel}
+                  className={`fenzo-btn h-9 sm:h-10 px-2.5 sm:px-3.5 text-xs xl:text-[13px] ${
+                    activeScreen === 'search'
+                      ? 'fenzo-btn-primary'
+                      : `fenzo-btn-secondary ${useHeroOverlay ? 'fenzo-btn-on-dark' : ''}`
+                  }`}
                 >
-                  <Sparkles className="h-4 w-4" />
-                  <span>{copy.subscribe}</span>
+                  <Search className="h-4 w-4 shrink-0" />
+                  <span className="hidden sm:inline">{copy.searchLabel}</span>
                 </button>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+
+              <button
+                type="button"
+                onClick={() =>
+                  handleScreenRoute(hasActiveSubscription ? 'membership' : 'subscription')
+                }
+                aria-current={
+                  activeScreen === 'subscription' || activeScreen === 'membership'
+                    ? 'page'
+                    : undefined
+                }
+                className={`fenzo-btn fenzo-btn-primary hidden sm:inline-flex h-10 px-3.5 gap-2 text-xs lg:text-sm font-bold ${
+                  activeScreen === 'subscription' || activeScreen === 'membership'
+                    ? 'ring-2 ring-[#101114]/35 dark:ring-[#70E000]/65'
+                    : ''
+                }`}
+              >
+                <Crown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>
+                  {hasActiveSubscription
+                    ? language === 'fa'
+                      ? 'مرکز عضویت'
+                      : language === 'ar'
+                      ? 'مركز العضوية'
+                      : 'Membership'
+                    : navCopy.subscribe}
+                </span>
+                <ChevronRight className="fenzo-btn-arrow h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />
+              </button>
+
+              <NavbarProfileMenu
+                language={language}
+                account={account}
+                activeProfile={activeProfile}
+                activeScreen={activeScreen}
+                useHeroOverlay={useHeroOverlay}
+                resolvedTheme={resolvedTheme}
+                catalog={catalog}
+                notifications={notifications}
+                unreadNotificationsCount={unreadNotificationsCount}
+                downloadsBadgeCount={downloadsBadgeCount}
+                prefersReducedMotion={prefersReducedMotion}
+                onNavigate={handleScreenRoute}
+                onOpenAuth={onOpenAuth}
+                onSignOut={onSignOut}
+                onOpenProfiles={onOpenProfiles}
+                onOpenManageProfiles={onOpenManageProfiles}
+                onChangeThemePreference={onChangeThemePreference}
+                onOpenNotificationSeries={handleOpenMovieDetails}
+                onMarkNotificationRead={onMarkNotificationRead}
+                onMarkAllNotificationsRead={onMarkAllNotificationsRead}
+              />
+            </div>
+          </div>
+
+          <AnimatePresence>
+            {activeMegaMenu && (
+              <NavbarMegaMenu
+                menuId={activeMegaMenu}
+                language={language}
+                catalog={catalog}
+                activeScreen={activeScreen}
+                activeCategorySlug={activeCategorySlug}
+                prefersReducedMotion={prefersReducedMotion}
+                onMouseEnter={clearMegaCloseTimer}
+                onMouseLeave={scheduleCloseMegaMenu}
+                onSelectScreen={handleScreenRoute}
+                onSelectCategory={handleCategoryRoute}
+                onOpenDetails={handleOpenMovieDetails}
+              />
+            )}
+          </AnimatePresence>
+        </div>
       </header>
 
-      {/* Mobile Fixed Bottom Navigation Bar with Shared Animated Yellow Active Indicator */}
+      {/* Mobile Fixed Bottom Navigation Dock */}
       <nav
         aria-label="Mobile Navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 h-16 bg-[#050B16]/94 backdrop-blur-2xl border-t border-[#12366A] pb-safe shadow-[0_-10px_32px_rgba(5,11,22,0.85)]"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 h-16 bg-[#F5F5F7]/95 dark:bg-[#101114]/96 backdrop-blur-2xl border-t border-[#9D9FA8]/25 pb-safe shadow-[0_-12px_34px_rgba(16,17,20,0.16)] dark:shadow-[0_-12px_36px_rgba(16,17,20,0.94)]"
       >
         <div className="grid h-full grid-cols-5 items-center px-1.5">
           {mobileTabs.map((tab) => {
@@ -690,12 +481,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onNavigate(tab.id);
-                }}
-                className={`relative flex flex-col items-center justify-center min-h-[46px] py-1 rounded-xl transition-colors cursor-pointer ${
-                  isActive ? 'text-[#FFD000]' : 'text-[#A9B6CA] hover:text-[#F8FAFC]'
+                onClick={() => handleScreenRoute(tab.id)}
+                className={`relative flex flex-col items-center justify-center min-h-[46px] py-1 rounded-[10px] transition-colors cursor-pointer ${
+                  isActive
+                    ? 'text-[#F5F5F7]'
+                    : 'text-[#191A1F] dark:text-[#9D9FA8] hover:text-[#101114] dark:hover:text-[#F5F5F7]'
                 }`}
               >
                 {isActive && (
@@ -706,16 +496,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                         ? { duration: 0.01 }
                         : { type: 'spring', stiffness: 420, damping: 32 }
                     }
-                    className="absolute inset-x-1.5 inset-y-1 rounded-xl bg-[#FFD000]/14 ring-1 ring-[#FFD000]/45"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-3 -top-1 h-[2.5px] rounded-full bg-gradient-to-r from-[#FFD000] to-[#FFEB38] shadow-[0_0_10px_rgba(255,208,0,0.85)]"
-                    />
-                  </motion.span>
+                    className="absolute inset-x-1.5 inset-y-1 rounded-[10px] bg-[#191A1F] ring-1 ring-[#70E000]/65"
+                  />
                 )}
-                <Icon className={`relative z-10 h-5 w-5 transition-transform ${isActive ? 'text-[#FFD000] scale-105' : ''}`} />
-                <span className="relative z-10 mt-1 text-[10px] font-medium tracking-tight whitespace-nowrap truncate max-w-[64px]">
+                <Icon
+                  className={`relative z-10 h-5 w-5 transition-transform ${
+                    isActive ? 'text-[#70E000] scale-105' : ''
+                  }`}
+                />
+                <span
+                  className={`relative z-10 mt-1 text-[10px] font-semibold tracking-tight whitespace-nowrap truncate max-w-[64px] ${
+                    isActive ? 'text-[#F5F5F7]' : ''
+                  }`}
+                >
                   {tab.label}
                 </span>
               </button>

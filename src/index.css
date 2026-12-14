@@ -1,39 +1,243 @@
 @import "tailwindcss";
+@import "./styles/fenzo-buttons.css";
+@import "./features/watch-party/styles/watch-party.css";
+@import "./components/MovieCard/ExpandableMovieCard.css";
+@import "./components/Skeleton/FenzoSkeleton.css";
+@import "./components/InfiniteCarousel/InfiniteCinematicCarousel.css";
+@import "./components/loading/fenzo-loading.css";
+@import "./features/membership/components/plans/membership-plans.css";
+@import "./features/membership/components/shared/membership-center.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   FENZO DESIGN SYSTEM — GRAPHITE CARBON NOIR IDENTITY
+   Curated Monochrome Studio Palette (Zero Navy / Blue):
+   - Deep Charcoal:  #101114  (Main bg, navbar, cinematic sections, footer)
+   - Graphite Gray:  #191A1F  (Cards, containers, sidebars, modals, dropdowns)
+   - Titanium Steel: #3E414A  (Selected nav, active states, indicators, filters)
+   - Neon Lime:  #70E000  (Primary CTAs, premium labels, key highlights)
+   - Studio White:   #F5F5F7  (Headings, primary text, important icons)
+   - Ash Silver:     #9D9FA8  (Secondary text, metadata, inactive icons)
+   ========================================================================== */
 
 :root {
-  --fenzo-bg: #081A38;
-  --fenzo-royal: #12366A;
-  --fenzo-deep: #0A1020;
-  --fenzo-yellow: #FFD000;
-  --fenzo-gold: #FFEB38;
-  --fenzo-white: #F8FAFC;
-  --fenzo-muted: #A9B6CA;
-  --fenzo-border: rgba(255, 208, 0, 0.18);
-  --fenzo-border-subtle: rgba(169, 182, 202, 0.16);
+  /* Core Graphite Noir Brand Identity Tokens */
+  --fenzo-midnight-navy: #101114;
+  --fenzo-deep-navy: #191A1F;
+  --fenzo-electric-blue: #3E414A;
+  --fenzo-electric-lime: #70E000;
+  --fenzo-ice-white: #F5F5F7;
+  --fenzo-slate-blue: #9D9FA8;
+
+  /* Compatibility Aliases mapped to Graphite Noir */
+  --fenzo-teal: #3E414A;
+  --fenzo-teal-bright: #C4C8D0;
+  --fenzo-teal-deep: #191A1F;
+  --fenzo-cream: #F5F5F7;
+  --fenzo-amber: #70E000;
+  --fenzo-amber-deep: #3E414A;
+  --fenzo-midnight: #101114;
+  --fenzo-white-pure: #F5F5F7;
+
+  /* Semantic Surface & Text Tokens (Light Theme — Studio Platinum Canvas) */
+  --fenzo-bg: #F5F5F7;
+  --fenzo-surface: rgba(25, 26, 31, 0.06);
+  --fenzo-surface-alt: rgba(157, 159, 168, 0.14);
+  --fenzo-surface-elevated: rgba(245, 245, 247, 0.96);
+  --fenzo-surface-glass: rgba(245, 245, 247, 0.88);
+  --fenzo-royal: #191A1F;
+  --fenzo-deep: #F5F5F7;
+  --fenzo-accent: #3E414A;
+  --fenzo-glow: #9D9FA8;
+  --fenzo-highlight: #70E000;
+  --fenzo-white: #101114;
+  --fenzo-muted: #52555E;
+  --fenzo-border: rgba(25, 26, 31, 0.14);
+  --fenzo-border-subtle: rgba(157, 159, 168, 0.28);
+  --fenzo-border-accent: rgba(62, 65, 74, 0.44);
+
+  /* Navbar Tokens (Light) */
+  --fenzo-nav-bg: transparent;
+  --fenzo-nav-bg-scrolled: rgba(245, 245, 247, 0.86);
+  --fenzo-nav-border: transparent;
+  --fenzo-nav-dropdown: rgba(245, 245, 247, 0.98);
+  --fenzo-nav-shadow: 0 14px 34px -16px rgba(16, 17, 20, 0.14);
+
+  /* Typography Tokens */
+  --font-fa: 'Vazirmatn', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ar: 'IBM Plex Sans Arabic', 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-en: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing & Layout Tokens */
+  --fenzo-container-max: 1440px;
+  --fenzo-nav-height: 76px;
+  --fenzo-nav-height-scrolled: 64px;
+  --fenzo-space-section: clamp(2.25rem, 4vw, 3.75rem);
+  --fenzo-space-card: clamp(1rem, 2vw, 1.5rem);
+
+  /* Radius Tokens */
+  --fenzo-radius-sm: 10px;
+  --fenzo-radius-md: 14px;
+  --fenzo-radius-lg: 20px;
+  --fenzo-radius-xl: 26px;
+  --fenzo-radius-pill: 9999px;
+
+  /* Elevation & Shadow System */
+  --fenzo-shadow-sm: 0 4px 14px -4px rgba(16, 17, 20, 0.08);
+  --fenzo-shadow-md: 0 14px 34px -12px rgba(16, 17, 20, 0.14);
+  --fenzo-shadow-lg: 0 24px 58px -16px rgba(16, 17, 20, 0.22);
+  --fenzo-shadow-teal: 0 14px 36px -10px rgba(62, 65, 74, 0.34);
+  --fenzo-shadow-amber: 0 12px 30px -10px rgba(112, 224, 0, 0.28);
+  --fenzo-ring-specular: inset 0 1px 0 rgba(245, 245, 247, 0.85);
+
+  /* Motion & Easing Tokens */
+  --fenzo-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --fenzo-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --fenzo-ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1.12);
+  --fenzo-dur-fast: 160ms;
+  --fenzo-dur-base: 260ms;
+  --fenzo-dur-slow: 460ms;
+  --fenzo-dur-cinema: 680ms;
+
+  /* Interactive Focus Token */
+  --fenzo-focus-ring: 0 0 0 2px #F5F5F7, 0 0 0 4px #3E414A;
 }
+
+html.dark {
+  --fenzo-bg: #101114;
+  --fenzo-surface: #191A1F;
+  --fenzo-surface-alt: #101114;
+  --fenzo-surface-elevated: rgba(25, 26, 31, 0.96);
+  --fenzo-surface-glass: rgba(25, 26, 31, 0.82);
+  --fenzo-royal: #191A1F;
+  --fenzo-deep: #101114;
+  --fenzo-accent: #3E414A;
+  --fenzo-glow: #C4C8D0;
+  --fenzo-highlight: #70E000;
+  --fenzo-white: #F5F5F7;
+  --fenzo-muted: #9D9FA8;
+  --fenzo-border: rgba(157, 159, 168, 0.20);
+  --fenzo-border-subtle: rgba(157, 159, 168, 0.16);
+  --fenzo-border-accent: rgba(196, 200, 208, 0.38);
+
+  --fenzo-nav-bg: transparent;
+  --fenzo-nav-bg-scrolled: rgba(16, 17, 20, 0.88);
+  --fenzo-nav-border: rgba(157, 159, 168, 0.14);
+  --fenzo-nav-dropdown: rgba(25, 26, 31, 0.98);
+  --fenzo-nav-shadow: 0 18px 46px -16px rgba(16, 17, 20, 0.86);
+
+  --fenzo-shadow-sm: 0 6px 18px -6px rgba(16, 17, 20, 0.72);
+  --fenzo-shadow-md: 0 18px 44px -14px rgba(16, 17, 20, 0.88);
+  --fenzo-shadow-lg: 0 28px 72px -18px rgba(16, 17, 20, 0.94);
+  --fenzo-shadow-teal: 0 16px 40px -10px rgba(16, 17, 20, 0.72), 0 0 24px -8px rgba(196, 200, 208, 0.14);
+  --fenzo-shadow-amber: 0 14px 36px -10px rgba(112, 224, 0, 0.26);
+  --fenzo-ring-specular: inset 0 1px 0 rgba(245, 245, 247, 0.08);
+
+  --fenzo-focus-ring: 0 0 0 2px #101114, 0 0 0 4px #70E000;
+}
+
+/* ==========================================================================
+   BASE TYPOGRAPHY & MULTILINGUAL FONT SYSTEM (FA / AR / EN)
+   ========================================================================== */
 
 @layer base {
   html {
     background-color: var(--fenzo-bg);
     color: var(--fenzo-white);
-    font-family: 'Outfit', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--font-en);
     scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 200ms ease, color 200ms ease;
   }
 
-  html[dir="rtl"] {
-    font-family: 'IBM Plex Sans Arabic', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  html[lang="fa"] {
+    font-family: var(--font-fa);
+    letter-spacing: 0;
+  }
+
+  html[lang="ar"] {
+    font-family: var(--font-ar);
+    letter-spacing: 0;
+  }
+
+  html[lang="en"] {
+    font-family: var(--font-en);
   }
 
   body {
     background-color: var(--fenzo-bg);
-    background-image: radial-gradient(circle at 50% 0%, rgba(18, 54, 106, 0.42) 0%, rgba(8, 26, 56, 0) 60%);
     color: var(--fenzo-white);
     overflow-x: hidden;
+    line-height: 1.6;
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+  }
+
+  html[dir="rtl"] body {
+    line-height: 1.78;
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] h4 {
+    letter-spacing: 0;
+    line-height: 1.32;
+    text-wrap: balance;
+  }
+
+  html[dir="ltr"] h1,
+  html[dir="ltr"] h2,
+  html[dir="ltr"] h3,
+  html[dir="ltr"] h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  html.dark body {
+    background-image:
+      radial-gradient(ellipse 84% 46% at 50% -6%, rgba(196, 200, 208, 0.08) 0%, rgba(25, 26, 31, 0.24) 44%, rgba(16, 17, 20, 0) 76%),
+      radial-gradient(ellipse 46% 32% at 88% 12%, rgba(112, 224, 0, 0.04) 0%, rgba(16, 17, 20, 0) 64%);
+  }
+
+  html.light body {
+    background-image:
+      radial-gradient(ellipse 82% 44% at 50% -6%, rgba(62, 65, 74, 0.06) 0%, rgba(157, 159, 168, 0.08) 40%, rgba(245, 245, 247, 0) 70%);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--fenzo-electric-blue);
+    outline-offset: 2px;
+  }
+
+  html.dark :focus-visible {
+    outline-color: var(--fenzo-electric-lime);
   }
 }
 
+.font-fa {
+  font-family: var(--font-fa);
+}
+
+.font-ar {
+  font-family: var(--font-ar);
+}
+
+.font-en {
+  font-family: var(--font-en);
+}
+
 .font-mono-tabular {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
@@ -50,14 +254,219 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+/* ==========================================================================
+   GRAPHITE NOIR SURFACES, CARDS, GLASS & SPECULAR DEPTH
+   ========================================================================== */
+
+.fenzo-surface {
+  background: #F5F5F7;
+  border: 1px solid rgba(157, 159, 168, 0.34);
+  box-shadow: var(--fenzo-shadow-sm), var(--fenzo-ring-specular);
+}
+
+html.dark .fenzo-surface {
+  background: linear-gradient(
+    158deg,
+    rgba(25, 26, 31, 0.88) 0%,
+    rgba(16, 17, 20, 0.94) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--fenzo-shadow-md), var(--fenzo-ring-specular);
+}
+
+.fenzo-surface-interactive {
+  transition:
+    transform var(--fenzo-dur-base) var(--fenzo-ease-out),
+    border-color var(--fenzo-dur-base) ease,
+    box-shadow var(--fenzo-dur-base) var(--fenzo-ease-out);
+}
+
+.fenzo-surface-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(62, 65, 74, 0.56);
+  box-shadow:
+    var(--fenzo-shadow-lg),
+    0 0 28px -10px rgba(62, 65, 74, 0.24),
+    var(--fenzo-ring-specular);
+}
+
+html.dark .fenzo-surface-interactive:hover {
+  border-color: rgba(112, 224, 0, 0.48);
+  box-shadow:
+    var(--fenzo-shadow-lg),
+    0 0 28px -10px rgba(112, 224, 0, 0.14),
+    var(--fenzo-ring-specular);
+}
+
+.fenzo-glass {
+  background: var(--fenzo-surface-glass);
+  backdrop-filter: blur(22px) saturate(1.15);
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+  border: 1px solid var(--fenzo-border-subtle);
+  box-shadow: var(--fenzo-shadow-md), var(--fenzo-ring-specular);
+}
+
+.fenzo-modal-backdrop {
+  background: rgba(16, 17, 20, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.fenzo-modal-panel {
+  background: #F5F5F7;
+  border: 1px solid rgba(157, 159, 168, 0.36);
+  box-shadow: var(--fenzo-shadow-lg), var(--fenzo-ring-specular);
+}
+
+html.dark .fenzo-modal-panel {
+  background: linear-gradient(
+    168deg,
+    #191A1F 0%,
+    #101114 100%
+  );
+  border: 1px solid rgba(157, 159, 168, 0.22);
+  box-shadow:
+    0 32px 84px -20px rgba(16, 17, 20, 0.96),
+    0 0 42px -14px rgba(196, 200, 208, 0.12),
+    0 0 0 1px rgba(245, 245, 247, 0.06) inset;
+}
+
+.fenzo-input {
+  background: #F5F5F7;
+  color: #101114;
+  border: 1px solid rgba(157, 159, 168, 0.45);
+  transition:
+    border-color var(--fenzo-dur-fast) ease,
+    box-shadow var(--fenzo-dur-fast) ease,
+    background-color var(--fenzo-dur-fast) ease;
+}
+
+.fenzo-input::placeholder {
+  color: #9D9FA8;
+  opacity: 0.9;
+}
+
+.fenzo-input:focus {
+  outline: none;
+  background: #F5F5F7;
+  border-color: #3E414A;
+  box-shadow: 0 0 0 3px rgba(62, 65, 74, 0.18);
+}
+
+html.dark .fenzo-input {
+  background: #101114;
+  color: #F5F5F7;
+  border: 1px solid rgba(157, 159, 168, 0.28);
+}
+
+html.dark .fenzo-input::placeholder {
+  color: #9D9FA8;
+}
+
+html.dark .fenzo-input:focus {
+  background: #191A1F;
+  border-color: #70E000;
+  box-shadow: 0 0 0 3px rgba(112, 224, 0, 0.16);
+}
+
+/* ==========================================================================
+   CONSOLIDATED PLAYER & DOWNLOADS CINEMATIC SURFACES
+   ========================================================================== */
+
+.fenzo-player-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(25, 26, 31, 0.94) 0%,
+    rgba(16, 17, 20, 0.98) 100%
+  );
+  backdrop-filter: blur(22px) saturate(1.15);
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+  border: 1px solid rgba(157, 159, 168, 0.22);
+  box-shadow:
+    0 24px 64px -16px rgba(16, 17, 20, 0.96),
+    inset 0 1px 0 rgba(245, 245, 247, 0.10);
+}
+
+.fenzo-player-stage {
+  background-color: #111215;
+  box-shadow:
+    0 32px 90px -20px rgba(16, 17, 20, 0.98),
+    0 0 0 1px rgba(157, 159, 168, 0.26);
+}
+
+.fenzo-player-center-play {
+  background-color: #70E000;
+  color: #101114;
+  border: 1px solid #70E000;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px -8px rgba(16, 17, 20, 0.72);
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fenzo-player-center-play:hover {
+  background-color: #70E000;
+  color: #101114;
+  transform: translate3d(0, -3px, 0);
+  box-shadow:
+    0 18px 34px -8px rgba(16, 17, 20, 0.85),
+    0 0 24px -4px rgba(112, 224, 0, 0.42);
+}
+
+.fenzo-downloads-surface {
+  background: #F5F5F7;
+  border: 1px solid rgba(157, 159, 168, 0.34);
+  box-shadow: var(--fenzo-shadow-sm), var(--fenzo-ring-specular);
+}
+
+html.dark .fenzo-downloads-surface {
+  background: linear-gradient(
+    155deg,
+    rgba(25, 26, 31, 0.94) 0%,
+    rgba(16, 17, 20, 0.98) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(157, 159, 168, 0.20);
+  box-shadow:
+    0 20px 48px -20px rgba(16, 17, 20, 0.94),
+    inset 0 1px 0 rgba(245, 245, 247, 0.08);
+}
+
+.fenzo-downloads-hero-glow {
+  background: radial-gradient(
+    ellipse 70% 55% at 18% 0%,
+    rgba(196, 200, 208, 0.14) 0%,
+    rgba(25, 26, 31, 0.30) 45%,
+    rgba(16, 17, 20, 0) 78%
+  );
+}
+
+.fenzo-downloads-progress-bar {
+  background: linear-gradient(90deg, #9D9FA8 0%, #70E000 100%);
+  box-shadow: 0 0 14px rgba(112, 224, 0, 0.42);
+}
+
+/* Button styles are managed centrally in ./styles/fenzo-buttons.css */
+
+/* Skeleton shimmer rules live in ./components/Skeleton/FenzoSkeleton.css */
+
+/* ==========================================================================
+   SPLASH & REVEAL KEYFRAMES (ELECTRIC NOIR ATMOSPHERE — COMPOSITOR GPU)
+   ========================================================================== */
+
 @keyframes fenzo-reveal-fade {
   0% {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translate3d(0, 8px, 0);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -81,10 +490,10 @@
   }
 }
 
-@keyframes fenzo-ambient-blue {
+@keyframes fenzo-ambient-teal {
   0% {
     opacity: 0;
-    transform: scale(0.88);
+    transform: scale(0.9);
   }
   100% {
     opacity: 1;
@@ -95,10 +504,10 @@
 @keyframes fenzo-rays-emerge {
   0% {
     opacity: 0;
-    transform: translate3d(0, -10px, 0) scale(0.95);
+    transform: translate3d(0, -10px, 0) scale(0.96);
   }
   100% {
-    opacity: 0.55;
+    opacity: 0.62;
     transform: translate3d(0, 0, 0) scale(1);
   }
 }
@@ -106,7 +515,7 @@
 @keyframes fenzo-logo-emerge {
   0% {
     opacity: 0;
-    transform: scale(0.85);
+    transform: scale(0.88);
   }
   100% {
     opacity: 1;
@@ -141,15 +550,24 @@
     transform: scale(1.04);
   }
   100% {
-    opacity: 0.35;
+    opacity: 0.40;
     transform: scale(1);
+  }
+}
+
+@keyframes fenzo-ring-orbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
   }
 }
 
 @keyframes fenzo-loading-track-in {
   0% {
     opacity: 0;
-    transform: scaleX(0.6);
+    transform: scaleX(0.65);
   }
   100% {
     opacity: 1;
@@ -179,69 +597,74 @@
   }
   100% {
     opacity: 0;
-    transform: translate3d(10px, -34px, 0) scale(1.1);
+    transform: translate3d(10px, -30px, 0) scale(1.08);
   }
 }
 
 .animate-fenzo-reveal {
-  animation: fenzo-reveal-fade 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fenzo-reveal-fade 0.55s var(--fenzo-ease-out) forwards;
 }
 
 .animate-fenzo-line {
-  animation: fenzo-line-expand 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  animation: fenzo-line-expand 0.65s var(--fenzo-ease-out) 0.1s both;
 }
 
-/* Cinematic Splash Sequence (0ms -> 2300ms+) */
 .fenzo-splash-backdrop {
-  animation: fenzo-backdrop-enter 400ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
+  animation: fenzo-backdrop-enter 220ms var(--fenzo-ease-smooth) 0ms both;
 }
 
-.fenzo-splash-ambient-blue {
-  animation: fenzo-ambient-blue 600ms cubic-bezier(0.22, 1, 0.36, 1) 400ms both;
+.fenzo-splash-ambient-teal,
+.fenzo-splash-ambient-purple {
+  animation: fenzo-ambient-teal 420ms var(--fenzo-ease-smooth) 80ms both;
 }
 
 .fenzo-splash-rays {
-  animation: fenzo-rays-emerge 700ms cubic-bezier(0.22, 1, 0.36, 1) 400ms both;
+  animation: fenzo-rays-emerge 460ms var(--fenzo-ease-smooth) 80ms both;
 }
 
 .fenzo-splash-logo {
-  animation: fenzo-logo-emerge 600ms cubic-bezier(0.16, 1, 0.3, 1) 1000ms both;
+  animation: fenzo-logo-emerge 420ms var(--fenzo-ease-out) 140ms both;
   will-change: transform, opacity;
 }
 
 .fenzo-splash-edge-glow {
-  animation: fenzo-edge-glow 850ms cubic-bezier(0.22, 1, 0.36, 1) 1600ms both;
+  animation: fenzo-edge-glow 620ms var(--fenzo-ease-smooth) 260ms both;
   will-change: transform, opacity;
 }
 
+.fenzo-splash-ring-orbit {
+  animation: fenzo-ring-orbit 9s linear infinite;
+  will-change: transform;
+}
+
 .fenzo-splash-sweep-beam {
-  animation: fenzo-gold-sweep 700ms cubic-bezier(0.25, 0.8, 0.25, 1) 1600ms both;
+  animation: fenzo-gold-sweep 580ms cubic-bezier(0.25, 0.8, 0.25, 1) 260ms both;
   will-change: transform, opacity;
 }
 
 .fenzo-splash-wordmark {
-  animation: fenzo-reveal-fade 550ms cubic-bezier(0.16, 1, 0.3, 1) 1450ms both;
+  animation: fenzo-reveal-fade 380ms var(--fenzo-ease-out) 220ms both;
 }
 
 .fenzo-splash-tagline {
-  animation: fenzo-reveal-fade 550ms cubic-bezier(0.16, 1, 0.3, 1) 1700ms both;
+  animation: fenzo-reveal-fade 380ms var(--fenzo-ease-out) 300ms both;
 }
 
 .fenzo-splash-loader-track {
-  animation: fenzo-loading-track-in 400ms cubic-bezier(0.16, 1, 0.3, 1) 2000ms both;
+  animation: fenzo-loading-track-in 260ms var(--fenzo-ease-out) 320ms both;
 }
 
 .fenzo-splash-loader-beam {
-  animation: fenzo-loading-beam 1.5s cubic-bezier(0.4, 0, 0.2, 1) 2300ms infinite;
+  animation: fenzo-loading-beam 1.25s cubic-bezier(0.4, 0, 0.2, 1) 360ms infinite;
   will-change: transform;
 }
 
 .fenzo-splash-enter-btn {
-  animation: fenzo-reveal-fade 500ms cubic-bezier(0.16, 1, 0.3, 1) 1950ms both;
+  animation: fenzo-reveal-fade 360ms var(--fenzo-ease-out) 340ms both;
 }
 
 .fenzo-splash-particle {
-  animation: fenzo-particle-float 4.2s ease-in-out infinite;
+  animation: fenzo-particle-float 4s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
@@ -254,6 +677,15 @@
   mask-position: center;
 }
 
+@keyframes fenzo-hero-ring-fill {
+  0% {
+    stroke-dashoffset: 128.8;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -261,5 +693,12 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .fenzo-infinity,
+  .fenzo-btn,
+  .fenzo-btn::after,
+  .fenzo-surface-interactive {
+    transition: none;
   }
 }

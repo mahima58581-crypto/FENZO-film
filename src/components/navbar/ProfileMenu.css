@@ -1,0 +1,737 @@
+/* =================================
+   FENZO PREMIUM PROFILE PANEL
+================================= */
+
+.fenzo-profile-panel {
+  --fenzo-green: #70E000;
+  --fenzo-bg: #151719;
+  --fenzo-card: #1D2023;
+  --fenzo-hover: #25292C;
+  --fenzo-text: #F5F7F5;
+  --fenzo-muted: #92999A;
+  --fenzo-border: rgba(255, 255, 255, 0.075);
+
+  width: 258px;
+  max-width: calc(100vw - 20px);
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-height: calc(100vh - 80px);
+
+  padding: 12px 10px 9px;
+  border-radius: 13px;
+
+  background: linear-gradient(
+    145deg,
+    #1D2022 0%,
+    #141618 55%,
+    #101213 100%
+  );
+
+  color: var(--fenzo-text);
+
+  border: 1px solid rgba(255, 255, 255, 0.09);
+
+  box-shadow:
+    0 20px 65px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  font-family: inherit;
+
+  animation: fenzoPanelEnter 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fenzo-profile-panel *,
+.fenzo-profile-panel *::before,
+.fenzo-profile-panel *::after {
+  box-sizing: border-box;
+}
+
+.fenzo-profile-panel button {
+  font: inherit;
+}
+
+/* Background effects */
+
+.fenzo-panel-glow {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+
+  top: -120px;
+  right: -50px;
+
+  background: var(--fenzo-green);
+  opacity: 0.1;
+  filter: blur(70px);
+
+  pointer-events: none;
+  z-index: -1;
+
+  animation: fenzoGlow 7s ease-in-out infinite alternate;
+}
+
+.fenzo-panel-noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  z-index: -1;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* Profile Header */
+
+.fenzo-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 1px 2px 10px;
+  border-bottom: 1px solid var(--fenzo-border);
+}
+
+.fenzo-avatar-wrapper {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.fenzo-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  object-fit: cover;
+  position: relative;
+  z-index: 2;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.35s ease;
+}
+
+.fenzo-avatar-wrapper:hover .fenzo-avatar {
+  transform: scale(1.07) rotate(-3deg);
+}
+
+.fenzo-avatar-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+
+  border: 1px solid var(--fenzo-green);
+  opacity: 0.65;
+
+  animation: fenzoRing 3s ease-in-out infinite;
+}
+
+.fenzo-online-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  bottom: 1px;
+  right: 1px;
+
+  background: var(--fenzo-green);
+  border: 1.5px solid var(--fenzo-bg);
+  border-radius: 50%;
+  z-index: 3;
+}
+
+.fenzo-user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.fenzo-user-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--fenzo-text);
+  line-height: 1.2;
+}
+
+.fenzo-user-name svg {
+  color: var(--fenzo-green);
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+}
+
+.fenzo-user-email {
+  direction: ltr;
+  text-align: right;
+
+  margin-top: 2px;
+
+  color: var(--fenzo-muted);
+  font-size: 9.5px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fenzo-user-plan {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+
+  margin-top: 2px;
+
+  color: var(--fenzo-green);
+  font-size: 9.5px;
+  font-weight: 800;
+}
+
+.fenzo-user-plan svg {
+  fill: rgba(112, 224, 0, 0.14);
+  width: 10px;
+  height: 10px;
+}
+
+/* Premium Card */
+
+.fenzo-premium-card {
+  position: relative;
+  width: 100%;
+  min-height: 52px;
+
+  margin: 9px 0 10px;
+  padding: 7px 9px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border: 1px solid rgba(112, 224, 0, 0.25);
+  border-radius: 9px;
+
+  color: var(--fenzo-text);
+
+  background: linear-gradient(
+    115deg,
+    rgba(112, 224, 0, 0.12),
+    rgba(112, 224, 0, 0.025) 65%,
+    rgba(255, 255, 255, 0.025)
+  );
+
+  overflow: hidden;
+  cursor: pointer;
+
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.fenzo-premium-card:hover {
+  transform: translateY(-1.5px);
+  border-color: rgba(112, 224, 0, 0.65);
+
+  box-shadow:
+    0 6px 22px rgba(112, 224, 0, 0.12),
+    inset 0 0 16px rgba(112, 224, 0, 0.05);
+}
+
+.fenzo-premium-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fenzo-premium-icon {
+  width: 29px;
+  height: 29px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--fenzo-green);
+
+  border-radius: 7px;
+  background: rgba(112, 224, 0, 0.12);
+  flex-shrink: 0;
+}
+
+.fenzo-premium-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.fenzo-premium-content strong,
+.fenzo-premium-content span {
+  display: block;
+  text-align: right;
+}
+
+.fenzo-premium-content strong {
+  font-size: 9.5px;
+  letter-spacing: 0.8px;
+  color: #FFFFFF;
+}
+
+.fenzo-premium-content span {
+  margin-top: 1px;
+  color: var(--fenzo-muted);
+  font-size: 8.5px;
+}
+
+.fenzo-premium-arrow {
+  width: 22px;
+  height: 22px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--fenzo-green);
+  border-radius: 5px;
+  background: rgba(112, 224, 0, 0.09);
+
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+}
+
+.fenzo-premium-arrow svg {
+  width: 13px;
+  height: 13px;
+}
+
+.fenzo-premium-card:hover .fenzo-premium-arrow {
+  transform: translate(-2px, -2px);
+}
+
+.fenzo-premium-sparkle {
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  color: var(--fenzo-green);
+  opacity: 0.35;
+  width: 11px;
+  height: 11px;
+  animation: fenzoSparkle 3s ease-in-out infinite;
+}
+
+/* Section */
+
+.fenzo-menu-section {
+  padding: 4px 0 7px;
+  border-bottom: 1px solid var(--fenzo-border);
+}
+
+.fenzo-section-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  margin: 1px 4px 5px;
+
+  color: #889091;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+
+.fenzo-section-line {
+  height: 1px;
+  flex: 1;
+  background: var(--fenzo-border);
+}
+
+/* Menu Items */
+
+.fenzo-menu-item {
+  position: relative;
+  width: 100%;
+  min-height: 33px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 0 6px;
+  margin: 1px 0;
+
+  border: 1px solid transparent;
+  border-radius: 7px;
+
+  color: var(--fenzo-text);
+  background: transparent;
+
+  text-align: right;
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 0.25s ease;
+}
+
+.fenzo-item-icon {
+  width: 18px;
+  height: 18px;
+
+  display: grid;
+  place-items: center;
+
+  color: #929B9B;
+  flex-shrink: 0;
+
+  transition:
+    color 0.25s ease,
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.fenzo-item-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.fenzo-item-label {
+  flex: 1;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-align: start;
+}
+
+.fenzo-item-arrow {
+  color: var(--fenzo-green);
+  opacity: 0;
+  transform: translate(3px, 3px);
+
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+}
+
+.fenzo-menu-item:hover {
+  background: rgba(112, 224, 0, 0.065);
+  border-color: rgba(112, 224, 0, 0.12);
+  transform: translateX(-2px);
+}
+
+.fenzo-menu-item:hover .fenzo-item-icon {
+  color: var(--fenzo-green);
+  transform: scale(1.1);
+}
+
+.fenzo-menu-item:hover .fenzo-item-arrow {
+  opacity: 0.85;
+  transform: translate(0, 0);
+}
+
+.fenzo-menu-item:focus-visible,
+.fenzo-premium-card:focus-visible,
+.fenzo-logout-button:focus-visible {
+  outline: 2px solid var(--fenzo-green);
+  outline-offset: 1px;
+}
+
+/* VIP */
+
+.fenzo-vip-mini {
+  padding: 2px 4px;
+  border: 1px solid rgba(112, 224, 0, 0.45);
+  border-radius: 4px;
+
+  color: var(--fenzo-green);
+  font-size: 7.5px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+
+/* Notifications */
+
+.fenzo-notification-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+
+  background: var(--fenzo-green);
+  box-shadow: 0 0 8px var(--fenzo-green);
+  flex-shrink: 0;
+}
+
+.fenzo-chevron {
+  color: var(--fenzo-muted);
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+}
+
+.fenzo-chevron.rotated {
+  transform: rotate(180deg);
+  color: var(--fenzo-green);
+}
+
+.fenzo-notification-panel {
+  margin: 3px 4px 6px;
+  padding: 7px 8px;
+
+  border-radius: 7px;
+  border: 1px solid var(--fenzo-border);
+  background: rgba(255, 255, 255, 0.025);
+
+  animation: fenzoExpand 0.25s ease both;
+}
+
+.fenzo-notification-message {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  font-size: 9.5px;
+  color: var(--fenzo-muted);
+  line-height: 1.6;
+  text-align: start;
+}
+
+.fenzo-notification-status {
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--fenzo-green);
+}
+
+.fenzo-notification-panel button {
+  display: block;
+  margin-top: 6px;
+  padding: 0;
+
+  border: 0;
+  color: var(--fenzo-green);
+  background: transparent;
+  font-size: 9.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: start;
+  transition: opacity 0.2s ease;
+}
+
+.fenzo-notification-panel button:hover {
+  opacity: 0.85;
+  text-decoration: underline;
+}
+
+/* Theme switch */
+
+.fenzo-theme-switch {
+  width: 32px;
+  height: 18px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 2px;
+  border-radius: 16px;
+
+  background: #303638;
+  transition: background 0.25s ease;
+  flex-shrink: 0;
+}
+
+.fenzo-theme-knob {
+  width: 13px;
+  height: 13px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+  background: var(--fenzo-green);
+  color: #111;
+
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.fenzo-theme-item:hover .fenzo-theme-switch {
+  background: rgba(112, 224, 0, 0.23);
+}
+
+.fenzo-theme-item:hover .fenzo-theme-knob {
+  transform: rotate(35deg);
+}
+
+/* Logout */
+
+.fenzo-logout-section {
+  padding-top: 7px;
+}
+
+.fenzo-logout-button {
+  width: 100%;
+  min-height: 33px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 0 6px;
+
+  border: 1px solid transparent;
+  border-radius: 7px;
+
+  background: transparent;
+  color: #A0A5A5;
+
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+  text-align: start;
+}
+
+.fenzo-logout-button svg:first-child {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.25s ease;
+}
+
+.fenzo-logout-button:hover {
+  color: #FF6B6B;
+  background: rgba(255, 75, 75, 0.08);
+  border-color: rgba(255, 75, 75, 0.16);
+}
+
+.fenzo-logout-button:hover svg:first-child {
+  transform: translateX(-3px);
+}
+
+.fenzo-logout-arrow {
+  margin-right: auto;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  width: 12px;
+  height: 12px;
+}
+
+.fenzo-logout-button:hover .fenzo-logout-arrow {
+  opacity: 1;
+}
+
+/* Footer */
+
+.fenzo-panel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  padding-top: 8px;
+
+  color: var(--fenzo-green);
+  font-size: 8.5px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+}
+
+.fenzo-panel-footer svg {
+  width: 12px;
+  height: 12px;
+}
+
+.fenzo-footer-version {
+  color: #666E6F;
+  font-size: 7px;
+  letter-spacing: 0.6px;
+}
+
+/* Animations */
+
+@keyframes fenzoPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes fenzoGlow {
+  from {
+    transform: translate(0, 0);
+    opacity: 0.07;
+  }
+
+  to {
+    transform: translate(-25px, 16px);
+    opacity: 0.14;
+  }
+}
+
+@keyframes fenzoRing {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+
+  50% {
+    transform: scale(1.06);
+    opacity: 0.2;
+  }
+}
+
+@keyframes fenzoSparkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: rotate(0deg) scale(0.9);
+  }
+
+  50% {
+    opacity: 0.85;
+    transform: rotate(45deg) scale(1.2);
+  }
+}
+
+@keyframes fenzoExpand {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .fenzo-profile-panel {
+    width: 100%;
+    border-radius: 12px;
+    padding: 12px 10px 9px;
+  }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .fenzo-profile-panel,
+  .fenzo-profile-panel *,
+  .fenzo-profile-panel *::before,
+  .fenzo-profile-panel *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
