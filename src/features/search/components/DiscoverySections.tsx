@@ -85,7 +85,7 @@ export const DiscoverySections: React.FC<DiscoverySectionsProps> = ({
 
   return (
     <section aria-labelledby="fenzo-search-personalized-heading" className="space-y-8">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+      <div className="fenzo-shell">
         <h2
           id="fenzo-search-personalized-heading"
           className="text-2xl sm:text-3xl font-bold tracking-tight text-[#101114] dark:text-[#F5F5F7]"
@@ -97,7 +97,7 @@ export const DiscoverySections: React.FC<DiscoverySectionsProps> = ({
         </p>
       </div>
 
-      <div className="mx-auto max-w-[1440px] space-y-10">
+      <div className="w-full space-y-10">
         {renderRecCarousel(copy.pickedForYou, picked)}
         {hasPersonalization && renderRecCarousel(copy.basedOnTaste, byTaste)}
         {hasPersonalization && renderRecCarousel(copy.similarToFavorites, similarFavs)}

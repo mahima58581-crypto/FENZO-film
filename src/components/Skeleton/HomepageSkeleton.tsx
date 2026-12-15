@@ -21,7 +21,7 @@ export const HomepageSkeleton: React.FC<HomepageSkeletonProps> = React.memo(
 
       {/* Quick Discovery Categories Bar */}
       <div className="py-8 sm:py-10">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div className="fenzo-shell">
           <div className="mb-4 flex items-center justify-between gap-4">
             <div className="flex items-center gap-2.5">
               <span aria-hidden="true" className="h-5 w-1 rounded-full bg-[#292D32]" />
@@ -44,7 +44,7 @@ export const HomepageSkeleton: React.FC<HomepageSkeletonProps> = React.memo(
 
       {/* Exclusive Originals Spotlight Placeholder */}
       <div className="border-y border-white/10 py-10 sm:py-12">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div className="fenzo-shell">
           <ShimmerEffect onDark className="overflow-hidden rounded-3xl">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
               <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6">
@@ -88,7 +88,7 @@ export const HomepageSkeleton: React.FC<HomepageSkeletonProps> = React.memo(
 
       {/* Popular TV Series 4-Col Grid */}
       <div className="border-b border-white/10 py-10 sm:py-12">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div className="fenzo-shell">
           <div className="mb-4 flex items-center justify-between gap-4">
             <div className="flex items-center gap-2.5">
               <span aria-hidden="true" className="h-5 w-1 rounded-full bg-[#292D32]" />
@@ -111,7 +111,7 @@ export const HomepageSkeleton: React.FC<HomepageSkeletonProps> = React.memo(
 
       {/* Genre Collections 3-Col Grid */}
       <div className="py-10 sm:py-12">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div className="fenzo-shell">
           <div className="mb-5 space-y-2">
             <div className="flex items-center gap-2.5">
               <span aria-hidden="true" className="h-5 w-1 rounded-full bg-[#292D32]" />

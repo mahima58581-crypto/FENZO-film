@@ -78,18 +78,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     setActiveIndex((prev) => (prev - 1 + allEntries.length) % allEntries.length);
   }, [allEntries.length]);
 
-  const selectEntry = useCallback(
-    (entry: HeroEntry) => {
-      const idx = allEntries.findIndex(
-        (item) => item.day === entry.day && item.media.id === entry.media.id
-      );
-      if (idx >= 0) {
-        setActiveIndex(idx);
-      }
-    },
-    [allEntries]
-  );
-
   // Smooth Auto-Advance paused while hovering, interacting, or when hero is off-screen
   useEffect(() => {
     if (allEntries.length <= 1 || isPaused || !isInViewport || prefersReducedMotion) return;
@@ -142,9 +130,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       onKeyDown={handleKeyDown}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative -mt-14 md:-mt-[74px] w-full overflow-hidden bg-[#17191D] focus:outline-none"
+      className="relative -mt-14 md:-mt-[74px] w-full h-[100dvh] min-h-[680px] sm:min-h-[740px] lg:min-h-[820px] overflow-hidden bg-[#17191D] focus:outline-none"
     >
-      <div className="relative min-h-[640px] sm:min-h-[680px] lg:min-h-[760px] flex flex-col justify-end">
+      <div className="relative w-full h-full min-h-[100dvh] flex flex-col justify-end">
         {/* Full-Bleed Cinema Backdrop & Layered Gradients */}
         <HeroBackground
           activeMedia={activeEntry.media}
@@ -155,9 +143,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         />
 
         {/* Hero Content Container */}
-        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-24 sm:pt-28 lg:pt-32 pb-8 sm:pb-10 lg:pb-12">
+        <div className="relative z-10 fenzo-shell w-full pt-24 sm:pt-28 lg:pt-32 pb-10 sm:pb-14 lg:pb-16 xl:pb-20">
           {/* Main Asymmetric Grid: Start Side (Info + CTAs) | End Side (Poster Card) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-8 lg:gap-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-8 lg:gap-12 w-full">
             {/* Start Column (Right in Persian RTL) */}
             <div className="lg:col-span-5 space-y-5 min-w-0">
               <FeaturedMovieInfo
@@ -173,7 +161,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                 <HeroActionButtons
                   language={language}
-                  onWatchOnline={() => onPlay(activeEntry.media)}
+                  onWatchOnline={() => onOpenDetails(activeEntry.media)}
                 />
 
                 <div className="lg:hidden">
@@ -196,7 +184,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 activeEntry={activeEntry}
                 language={language}
                 prefersReducedMotion={prefersReducedMotion}
-                onSelectEntry={selectEntry}
+                onSelectEntry={(entry) => onOpenDetails(entry.media)}
                 onMouseEnter={() => setIsPaused(true)}
                 onMouseLeave={() => setIsPaused(false)}
               />
@@ -211,7 +199,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   onPrev={goPrev}
                   onNext={goNext}
                 />
-                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] bg-[#191A1F]/85 border border-white/10 backdrop-blur-md shadow-[0_8px_24px_-6px_rgba(0,0,0,0.65)] font-mono-tabular text-xs font-medium text-[#A0A4AB]">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] bg-[#70E000]/15 hover:bg-[#70E000]/25 border border-[#70E000]/30 hover:border-[#70E000]/60 backdrop-blur-md shadow-[0_8px_24px_-6px_rgba(112,224,0,0.2)] transition-all duration-300 font-mono-tabular text-xs font-medium text-[#A0A4AB]">
                   <span className="text-[#70E000] font-bold">
                     {String(safeIndex + 1).padStart(2, '0')}
                   </span>

@@ -104,7 +104,7 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
       language === 'fa' ? 'تلاش مجدد' : language === 'ar' ? 'إعادة المحاولة' : 'Try Again';
 
     return (
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-20">
+      <div className="fenzo-shell py-20">
         <div className="fenzo-surface mx-auto max-w-lg rounded-3xl p-8 text-center">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3E414A]/15 dark:bg-[#202329] text-[#70E000] ring-1 ring-white/10">
             <AlertCircle className="h-6 w-6" aria-hidden="true" />
@@ -167,7 +167,7 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
           className="pointer-events-none absolute -top-20 end-16 h-64 w-64 rounded-full bg-[#3E414A]/22 blur-3xl"
         />
 
-        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-8 pb-10 sm:py-12">
+        <div className="relative fenzo-shell pt-8 pb-10 sm:py-12">
           <MagneticButton
             type="button"
             variant="custom"
@@ -200,7 +200,7 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1440px] pt-8 space-y-10">
+      <div className="w-full pt-8 space-y-10">
         {/* Horizontal Carousels for Trending & Newest */}
         {trendingItems.length > 0 && (
           <CarouselRow

@@ -16,6 +16,7 @@ import {
 } from '../components/CollectionsDiscoveryToolbar';
 import { CollectionsHero } from '../components/CollectionsHero';
 import { CollectionSpotlightSection } from '../components/CollectionSpotlightSection';
+
 import { CuratedContentRows } from '../components/CuratedContentRows';
 import { DiscoveryCardGrid } from '../components/DiscoveryCardGrid';
 import { FeaturedCollections } from '../components/FeaturedCollections';
@@ -228,7 +229,7 @@ export const CategoryDiscoveryPage: React.FC<CategoryDiscoveryPageProps> = ({
       language === 'fa' ? 'تلاش مجدد' : language === 'ar' ? 'إعادة المحاولة' : 'Try Again';
 
     return (
-      <div className="fenzo-collections-canvas min-h-screen mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-20">
+      <div className="fenzo-collections-canvas min-h-screen fenzo-shell py-20">
         <div className="fenzo-collections-surface mx-auto max-w-lg rounded-3xl p-8 text-center">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#202426] text-[#70E000] border border-white/10">
             <AlertCircle className="h-6 w-6" aria-hidden="true" />
@@ -292,7 +293,7 @@ export const CategoryDiscoveryPage: React.FC<CategoryDiscoveryPageProps> = ({
           />
         )}
 
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 space-y-14 pt-8 sm:pt-10">
+        <div className="fenzo-shell space-y-14 pt-8 sm:pt-10">
           {/* 2. Overview Search, Format Filter & Sort Discovery Bar */}
           {isOverviewRoot && (
             <CollectionsDiscoveryToolbar
@@ -342,6 +343,10 @@ export const CategoryDiscoveryPage: React.FC<CategoryDiscoveryPageProps> = ({
               onHoverBackdrop={(src) => setHoveredBackdrop(src)}
             />
           )}
+
+
+
+
 
           {/* 4. Asymmetric Editorial Collection Spotlight */}
           {isOverviewRoot && (
@@ -425,7 +430,7 @@ export const CategoryDiscoveryPage: React.FC<CategoryDiscoveryPageProps> = ({
 
         {/* 8. Quick Cross-Genre Switcher inside a specific category page */}
         {mode === 'categories' && activeCategoryMeta && (
-          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 mt-14 pt-10 border-t border-white/[0.08]">
+          <div className="fenzo-shell mt-14 pt-10 border-t border-white/[0.08]">
             <GenreExplorer
               language={language}
               genres={genreCategories}

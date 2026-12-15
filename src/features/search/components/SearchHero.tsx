@@ -65,7 +65,7 @@ export const SearchHero: React.FC<SearchHeroProps> = ({
         className="pointer-events-none absolute -top-28 inset-x-0 mx-auto h-80 w-[34rem] rounded-full bg-[#3E414A]/20 blur-3xl"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-11 sm:py-16 lg:py-20">
+      <div className="relative z-10 fenzo-shell py-11 sm:py-16 lg:py-20">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}

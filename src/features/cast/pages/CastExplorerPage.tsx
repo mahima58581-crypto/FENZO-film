@@ -50,7 +50,7 @@ export const CastExplorerPage: React.FC<CastExplorerPageProps> = ({
           className="pointer-events-none absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#70E000]/40 to-transparent"
         />
 
-        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-24 sm:pt-28 pb-10 sm:pb-12">
+        <div className="relative fenzo-shell pt-24 sm:pt-28 pb-10 sm:pb-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8 space-y-3">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#70E000]">
@@ -102,7 +102,7 @@ export const CastExplorerPage: React.FC<CastExplorerPageProps> = ({
       </section>
 
       {/* Main Content Area: Either Filtered Search Results OR Curated Discovery Sections */}
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-10 space-y-12 sm:space-y-14">
+      <div className="fenzo-shell pt-10 space-y-12 sm:space-y-14">
         {isFiltering ? (
           <section className="space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3">

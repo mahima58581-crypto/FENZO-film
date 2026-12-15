@@ -14,61 +14,61 @@ export interface MoodVisualSpec {
 export const COLLECTION_MOODS: Record<string, MoodVisualSpec> = {
   'fenzo-selection': {
     tintGradient:
-      'linear-gradient(155deg, rgba(112,224,0,0.16) 0%, rgba(17,20,22,0.55) 45%, rgba(11,13,14,0.96) 100%)',
+      'linear-gradient(170deg, rgba(112,224,0,0.08) 0%, rgba(17,20,22,0.22) 45%, rgba(11,13,14,0.88) 100%)',
     hoverTintGradient:
-      'linear-gradient(155deg, rgba(112,224,0,0.26) 0%, rgba(17,20,22,0.45) 45%, rgba(11,13,14,0.94) 100%)',
+      'linear-gradient(170deg, rgba(112,224,0,0.14) 0%, rgba(17,20,22,0.16) 45%, rgba(11,13,14,0.84) 100%)',
     accentRim: 'rgba(112, 224, 0, 0.45)',
-    imageFilterClass: 'contrast-[1.06] saturate-[1.08]',
+    imageFilterClass: 'contrast-[1.05] saturate-[1.08]',
   },
   'award-winning': {
     tintGradient:
-      'linear-gradient(155deg, rgba(212,188,122,0.16) 0%, rgba(24,28,30,0.55) 48%, rgba(11,13,14,0.96) 100%)',
+      'linear-gradient(170deg, rgba(212,188,122,0.08) 0%, rgba(24,28,30,0.22) 48%, rgba(11,13,14,0.88) 100%)',
     hoverTintGradient:
-      'linear-gradient(155deg, rgba(212,188,122,0.24) 0%, rgba(112,224,0,0.10) 48%, rgba(11,13,14,0.94) 100%)',
+      'linear-gradient(170deg, rgba(212,188,122,0.14) 0%, rgba(112,224,0,0.06) 48%, rgba(11,13,14,0.84) 100%)',
     accentRim: 'rgba(212, 188, 122, 0.36)',
-    imageFilterClass: 'contrast-[1.08] brightness-[0.94]',
+    imageFilterClass: 'contrast-[1.06]',
   },
   'hidden-gems': {
     tintGradient:
-      'linear-gradient(155deg, rgba(104,132,164,0.16) 0%, rgba(17,20,22,0.58) 50%, rgba(11,13,14,0.96) 100%)',
+      'linear-gradient(170deg, rgba(104,132,164,0.08) 0%, rgba(17,20,22,0.22) 50%, rgba(11,13,14,0.88) 100%)',
     hoverTintGradient:
-      'linear-gradient(155deg, rgba(112,224,0,0.18) 0%, rgba(24,28,30,0.48) 50%, rgba(11,13,14,0.94) 100%)',
+      'linear-gradient(170deg, rgba(112,224,0,0.12) 0%, rgba(24,28,30,0.16) 50%, rgba(11,13,14,0.84) 100%)',
     accentRim: 'rgba(146, 153, 154, 0.35)',
-    imageFilterClass: 'contrast-[1.05] saturate-[0.95]',
+    imageFilterClass: 'contrast-[1.05]',
   },
   'essential-crime': {
     tintGradient:
-      'linear-gradient(160deg, rgba(22,25,29,0.45) 0%, rgba(11,13,14,0.72) 55%, rgba(11,13,14,0.98) 100%)',
+      'linear-gradient(170deg, rgba(22,25,29,0.12) 0%, rgba(11,13,14,0.34) 52%, rgba(11,13,14,0.9) 100%)',
     hoverTintGradient:
-      'linear-gradient(160deg, rgba(112,224,0,0.14) 0%, rgba(11,13,14,0.62) 55%, rgba(11,13,14,0.96) 100%)',
+      'linear-gradient(170deg, rgba(112,224,0,0.1) 0%, rgba(11,13,14,0.26) 52%, rgba(11,13,14,0.86) 100%)',
     accentRim: 'rgba(245, 247, 245, 0.18)',
-    imageFilterClass: 'contrast-[1.18] saturate-[0.78]',
+    imageFilterClass: 'contrast-[1.1] saturate-[0.9]',
   },
   'greatest-mystery': {
     tintGradient:
-      'linear-gradient(160deg, rgba(145,112,72,0.16) 0%, rgba(17,20,22,0.66) 52%, rgba(11,13,14,0.97) 100%)',
+      'linear-gradient(170deg, rgba(145,112,72,0.08) 0%, rgba(17,20,22,0.28) 52%, rgba(11,13,14,0.88) 100%)',
     hoverTintGradient:
-      'linear-gradient(160deg, rgba(112,224,0,0.16) 0%, rgba(17,20,22,0.56) 52%, rgba(11,13,14,0.95) 100%)',
+      'linear-gradient(170deg, rgba(112,224,0,0.12) 0%, rgba(17,20,22,0.22) 52%, rgba(11,13,14,0.84) 100%)',
     accentRim: 'rgba(170, 140, 96, 0.28)',
-    imageFilterClass: 'contrast-[1.1] saturate-[0.88]',
+    imageFilterClass: 'contrast-[1.06] saturate-[0.96]',
   },
   'fenzo-originals': {
     tintGradient:
-      'linear-gradient(155deg, rgba(112,224,0,0.14) 0%, rgba(17,20,22,0.62) 52%, rgba(11,13,14,0.97) 100%)',
+      'linear-gradient(170deg, rgba(112,224,0,0.08) 0%, rgba(17,20,22,0.26) 52%, rgba(11,13,14,0.88) 100%)',
     hoverTintGradient:
-      'linear-gradient(155deg, rgba(112,224,0,0.24) 0%, rgba(17,20,22,0.5) 52%, rgba(11,13,14,0.94) 100%)',
+      'linear-gradient(170deg, rgba(112,224,0,0.16) 0%, rgba(17,20,22,0.2) 52%, rgba(11,13,14,0.84) 100%)',
     accentRim: 'rgba(112, 224, 0, 0.36)',
-    imageFilterClass: 'contrast-[1.06]',
+    imageFilterClass: 'contrast-[1.05]',
   },
 };
 
 export const DEFAULT_COLLECTION_MOOD: MoodVisualSpec = {
   tintGradient:
-    'linear-gradient(160deg, rgba(24,28,30,0.38) 0%, rgba(17,20,22,0.68) 55%, rgba(11,13,14,0.97) 100%)',
+    'linear-gradient(170deg, rgba(24,28,30,0.12) 0%, rgba(17,20,22,0.28) 52%, rgba(11,13,14,0.88) 100%)',
   hoverTintGradient:
-    'linear-gradient(160deg, rgba(112,224,0,0.14) 0%, rgba(17,20,22,0.58) 55%, rgba(11,13,14,0.95) 100%)',
+    'linear-gradient(170deg, rgba(112,224,0,0.1) 0%, rgba(17,20,22,0.22) 52%, rgba(11,13,14,0.84) 100%)',
   accentRim: 'rgba(245, 247, 245, 0.14)',
-  imageFilterClass: 'contrast-[1.05]',
+  imageFilterClass: 'contrast-[1.04]',
 };
 
 /**
@@ -78,121 +78,121 @@ export const DEFAULT_COLLECTION_MOOD: MoodVisualSpec = {
 export const GENRE_MOODS: Record<GenreId, MoodVisualSpec> = {
   horror: {
     tintGradient:
-      'linear-gradient(165deg, rgba(128,24,34,0.24) 0%, rgba(11,13,14,0.72) 55%, rgba(11,13,14,0.98) 100%)',
+      'linear-gradient(170deg, rgba(128,24,34,0.12) 0%, rgba(11,13,14,0.34) 55%, rgba(11,13,14,0.9) 100%)',
     hoverTintGradient:
-      'linear-gradient(165deg, rgba(160,30,42,0.3) 0%, rgba(11,13,14,0.62) 55%, rgba(11,13,14,0.96) 100%)',
+      'linear-gradient(170deg, rgba(160,30,42,0.18) 0%, rgba(11,13,14,0.26) 55%, rgba(11,13,14,0.86) 100%)',
     accentRim: 'rgba(196, 54, 68, 0.32)',
-    imageFilterClass: 'contrast-[1.15] brightness-[0.84] saturate-[0.82]',
+    imageFilterClass: 'contrast-[1.08] saturate-[0.94]',
   },
   'sci-fi': {
     tintGradient:
-      'linear-gradient(165deg, rgba(56,142,168,0.22) 0%, rgba(17,20,22,0.66) 54%, rgba(11,13,14,0.97) 100%)',
+      'linear-gradient(170deg, rgba(56,142,168,0.12) 0%, rgba(17,20,22,0.28) 54%, rgba(11,13,14,0.88) 100%)',
     hoverTintGradient:
-      'linear-gradient(165deg, rgba(112,224,0,0.22) 0%, rgba(17,20,22,0.56) 54%, rgba(11,13,14,0.95) 100%)',
+      'linear-gradient(170deg, rgba(112,224,0,0.14) 0%, rgba(17,20,22,0.22) 54%, rgba(11,13,14,0.84) 100%)',
     accentRim: 'rgba(112, 224, 0, 0.32)',
-    imageFilterClass: 'contrast-[1.08] saturate-[1.1]',
+    imageFilterClass: 'contrast-[1.06] saturate-[1.1]',
   },
   crime: {
     tintGradient:
-      'linear-gradient(165deg, rgba(32,36,42,0.45) 0%, rgba(11,13,14,0.76) 56%, rgba(11,13,14,0.98) 100%)',
+      'linear-gradient(170deg, rgba(32,36,42,0.14) 0%, rgba(11,13,14,0.36) 56%, rgba(11,13,14,0.9) 100%)',
     hoverTintGradient:
-      'linear-gradient(165deg, rgba(112,224,0,0.16) 0%, rgba(11,13,14,0.66) 56%, rgba(11,13,14,0.96) 100%)',
+      'linear-gradient(170deg, rgba(112,224,0,0.1) 0%, rgba(11,13,14,0.28) 56%, rgba(11,13,14,0.86) 100%)',
     accentRim: 'rgba(245, 247, 245, 0.2)',
-    imageFilterClass: 'contrast-[1.2] saturate-[0.68]',
+    imageFilterClass: 'contrast-[1.1] saturate-[0.86]',
   },
   drama: {
     tintGradient:
-      'linear-gradient(165deg, rgba(168,118,74,0.18) 0%, rgba(17,20,22,0.68) 54%, rgba(11,13,14,0.97) 100%)',
+      'linear-gradient(170deg, rgba(168,118,74,0.1) 0%, rgba(17,20,22,0.28) 54%, rgba(11,13,14,0.88) 100%)',
     hoverTintGradient:
-      'linear-gradient(165deg, rgba(196,142,88,0.24) 0%, rgba(17,20,22,0.58) 54%, rgba(11,13,14,0.95) 100%)',
+      'linear-gradient(170deg, rgba(196,142,88,0.14) 0%, rgba(17,20,22,0.22) 54%, rgba(11,13,14,0.84) 100%)',
     accentRim: 'rgba(212, 160, 108, 0.26)',
-    imageFilterClass: 'contrast-[1.05] saturate-[0.96]',
+    imageFilterClass: 'contrast-[1.04]',
   },
   action: {
     tintGradient:
-      'linear-gradient(165deg, rgba(112,224,0,0.14) 0%, rgba(17,20,22,0.68) 54%, rgba(11,13,14,0.97) 100%)',
+      'linear-gradient(170deg, rgba(112,224,0,0.08) 0%, rgba(17,20,22,0.28) 54%, rgba(11,13,14,0.88) 100%)',
     hoverTintGradient:
-      'linear-gradient(165deg, rgba(112,224,0,0.24) 0%, rgba(17,20,22,0.56) 54%, rgba(11,13,14,0.95) 100%)',
+      'linear-gradient(170deg, rgba(112,224,0,0.14) 0%, rgba(17,20,22,0.2) 54%, rgba(11,13,14,0.84) 100%)',
     accentRim: 'rgba(112, 224, 0, 0.32)',
-    imageFilterClass: 'contrast-[1.12]',
+    imageFilterClass: 'contrast-[1.08]',
   },
   thriller: {
     tintGradient:
-      'linear-gradient(165deg, rgba(78,108,114,0.22) 0%, rgba(11,13,14,0.72) 55%, rgba(11,13,14,0.98) 100%)',
+      'linear-gradient(170deg, rgba(78,108,114,0.12) 0%, rgba(11,13,14,0.32) 55%, rgba(11,13,14,0.9) 100%)',
     hoverTintGradient:
-      'linear-gradient(165deg, rgba(112,224,0,0.2) 0%, rgba(11,13,14,0.62) 55%, rgba(11,13,14,0.96) 100%)',
+      'linear-gradient(170deg, rgba(112,224,0,0.12) 0%, rgba(11,13,14,0.24) 55%, rgba(11,13,14,0.86) 100%)',
     accentRim: 'rgba(112, 224, 0, 0.28)',
-    imageFilterClass: 'contrast-[1.14] saturate-[0.86]',
+    imageFilterClass: 'contrast-[1.08] saturate-[0.94]',
   },
   mystery: {
     tintGradient:
-      'linear-gradient(165deg, rgba(124,96,158,0.2) 0%, rgba(11,13,14,0.72) 55%, rgba(11,13,14,0.98) 100%)',
+      'linear-gradient(170deg, rgba(124,96,158,0.12) 0%, rgba(11,13,14,0.32) 55%, rgba(11,13,14,0.9) 100%)',
     hoverTintGradient:
-      'linear-gradient(165deg, rgba(112,224,0,0.18) 0%, rgba(11,13,14,0.62) 55%, rgba(11,13,14,0.96) 100%)',
+      'linear-gradient(170deg, rgba(112,224,0,0.12) 0%, rgba(11,13,14,0.24) 55%, rgba(11,13,14,0.86) 100%)',
     accentRim: 'rgba(164, 134, 198, 0.28)',
-    imageFilterClass: 'contrast-[1.1] saturate-[0.88]',
+    imageFilterClass: 'contrast-[1.06] saturate-[0.94]',
   },
   adventure: {
     tintGradient:
-      'linear-gradient(165deg, rgba(184,136,72,0.2) 0%, rgba(17,20,22,0.66) 54%, rgba(11,13,14,0.97) 100%)',
+      'linear-gradient(170deg, rgba(184,136,72,0.1) 0%, rgba(17,20,22,0.28) 54%, rgba(11,13,14,0.88) 100%)',
     hoverTintGradient:
-      'linear-gradient(165deg, rgba(112,224,0,0.2) 0%, rgba(17,20,22,0.56) 54%, rgba(11,13,14,0.95) 100%)',
+      'linear-gradient(170deg, rgba(112,224,0,0.12) 0%, rgba(17,20,22,0.22) 54%, rgba(11,13,14,0.84) 100%)',
     accentRim: 'rgba(208, 160, 92, 0.28)',
-    imageFilterClass: 'contrast-[1.06] saturate-[1.08]',
+    imageFilterClass: 'contrast-[1.05] saturate-[1.08]',
   },
   comedy: {
     tintGradient:
-      'linear-gradient(165deg, rgba(194,158,64,0.18) 0%, rgba(17,20,22,0.66) 54%, rgba(11,13,14,0.97) 100%)',
+      'linear-gradient(170deg, rgba(194,158,64,0.1) 0%, rgba(17,20,22,0.28) 54%, rgba(11,13,14,0.88) 100%)',
     hoverTintGradient:
-      'linear-gradient(165deg, rgba(112,224,0,0.18) 0%, rgba(17,20,22,0.56) 54%, rgba(11,13,14,0.95) 100%)',
+      'linear-gradient(170deg, rgba(112,224,0,0.12) 0%, rgba(17,20,22,0.22) 54%, rgba(11,13,14,0.84) 100%)',
     accentRim: 'rgba(218, 182, 82, 0.28)',
     imageFilterClass: 'saturate-[1.08]',
   },
   romance: {
     tintGradient:
-      'linear-gradient(165deg, rgba(168,78,128,0.22) 0%, rgba(17,20,22,0.66) 54%, rgba(11,13,14,0.97) 100%)',
+      'linear-gradient(170deg, rgba(168,78,128,0.12) 0%, rgba(17,20,22,0.28) 54%, rgba(11,13,14,0.88) 100%)',
     hoverTintGradient:
-      'linear-gradient(165deg, rgba(196,94,148,0.28) 0%, rgba(17,20,22,0.56) 54%, rgba(11,13,14,0.95) 100%)',
+      'linear-gradient(170deg, rgba(196,94,148,0.16) 0%, rgba(17,20,22,0.22) 54%, rgba(11,13,14,0.84) 100%)',
     accentRim: 'rgba(212, 114, 164, 0.3)',
-    imageFilterClass: 'saturate-[1.12]',
+    imageFilterClass: 'saturate-[1.1]',
   },
   fantasy: {
     tintGradient:
-      'linear-gradient(165deg, rgba(76,142,118,0.22) 0%, rgba(17,20,22,0.66) 54%, rgba(11,13,14,0.97) 100%)',
+      'linear-gradient(170deg, rgba(76,142,118,0.12) 0%, rgba(17,20,22,0.28) 54%, rgba(11,13,14,0.88) 100%)',
     hoverTintGradient:
-      'linear-gradient(165deg, rgba(112,224,0,0.24) 0%, rgba(17,20,22,0.56) 54%, rgba(11,13,14,0.95) 100%)',
+      'linear-gradient(170deg, rgba(112,224,0,0.14) 0%, rgba(17,20,22,0.22) 54%, rgba(11,13,14,0.84) 100%)',
     accentRim: 'rgba(112, 224, 0, 0.3)',
-    imageFilterClass: 'contrast-[1.08] saturate-[1.08]',
+    imageFilterClass: 'contrast-[1.06] saturate-[1.08]',
   },
   animation: {
     tintGradient:
-      'linear-gradient(165deg, rgba(84,158,186,0.22) 0%, rgba(17,20,22,0.64) 54%, rgba(11,13,14,0.97) 100%)',
+      'linear-gradient(170deg, rgba(84,158,186,0.12) 0%, rgba(17,20,22,0.26) 54%, rgba(11,13,14,0.88) 100%)',
     hoverTintGradient:
-      'linear-gradient(165deg, rgba(112,224,0,0.22) 0%, rgba(17,20,22,0.54) 54%, rgba(11,13,14,0.95) 100%)',
+      'linear-gradient(170deg, rgba(112,224,0,0.14) 0%, rgba(17,20,22,0.2) 54%, rgba(11,13,14,0.84) 100%)',
     accentRim: 'rgba(118, 194, 220, 0.3)',
-    imageFilterClass: 'saturate-[1.14]',
+    imageFilterClass: 'saturate-[1.12]',
   },
   documentary: {
     tintGradient:
-      'linear-gradient(165deg, rgba(116,128,136,0.2) 0%, rgba(17,20,22,0.68) 54%, rgba(11,13,14,0.97) 100%)',
+      'linear-gradient(170deg, rgba(116,128,136,0.1) 0%, rgba(17,20,22,0.28) 54%, rgba(11,13,14,0.88) 100%)',
     hoverTintGradient:
-      'linear-gradient(165deg, rgba(112,224,0,0.18) 0%, rgba(17,20,22,0.58) 54%, rgba(11,13,14,0.95) 100%)',
+      'linear-gradient(170deg, rgba(112,224,0,0.12) 0%, rgba(17,20,22,0.22) 54%, rgba(11,13,14,0.84) 100%)',
     accentRim: 'rgba(146, 153, 154, 0.3)',
-    imageFilterClass: 'contrast-[1.08]',
+    imageFilterClass: 'contrast-[1.06]',
   },
   historical: {
     tintGradient:
-      'linear-gradient(165deg, rgba(164,122,74,0.22) 0%, rgba(17,20,22,0.68) 54%, rgba(11,13,14,0.97) 100%)',
+      'linear-gradient(170deg, rgba(164,122,74,0.12) 0%, rgba(17,20,22,0.28) 54%, rgba(11,13,14,0.88) 100%)',
     hoverTintGradient:
-      'linear-gradient(165deg, rgba(112,224,0,0.18) 0%, rgba(17,20,22,0.58) 54%, rgba(11,13,14,0.95) 100%)',
+      'linear-gradient(170deg, rgba(112,224,0,0.12) 0%, rgba(17,20,22,0.22) 54%, rgba(11,13,14,0.84) 100%)',
     accentRim: 'rgba(192, 146, 92, 0.3)',
-    imageFilterClass: 'contrast-[1.1] saturate-[0.9]',
+    imageFilterClass: 'contrast-[1.06] saturate-[0.96]',
   },
   family: {
     tintGradient:
-      'linear-gradient(165deg, rgba(112,172,118,0.2) 0%, rgba(17,20,22,0.64) 54%, rgba(11,13,14,0.97) 100%)',
+      'linear-gradient(170deg, rgba(112,172,118,0.1) 0%, rgba(17,20,22,0.26) 54%, rgba(11,13,14,0.88) 100%)',
     hoverTintGradient:
-      'linear-gradient(165deg, rgba(112,224,0,0.24) 0%, rgba(17,20,22,0.54) 54%, rgba(11,13,14,0.95) 100%)',
+      'linear-gradient(170deg, rgba(112,224,0,0.14) 0%, rgba(17,20,22,0.2) 54%, rgba(11,13,14,0.84) 100%)',
     accentRim: 'rgba(112, 224, 0, 0.28)',
     imageFilterClass: 'saturate-[1.06]',
   },

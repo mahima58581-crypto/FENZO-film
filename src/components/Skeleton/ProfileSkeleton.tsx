@@ -9,7 +9,7 @@ export const ProfileSkeleton: React.FC<{ className?: string }> = React.memo(
       aria-busy="true"
       aria-live="polite"
       aria-label="Loading user profile"
-      className={`mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-8 pb-28 md:pb-16 pointer-events-none select-none ${className}`}
+      className={`fenzo-shell pt-8 pb-28 md:pb-16 pointer-events-none select-none ${className}`}
     >
       {/* Profile Identity Header Card */}
       <ShimmerEffect className="rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -55,7 +55,7 @@ export const WatchlistSkeleton: React.FC<{ count?: number; className?: string }>
       aria-busy="true"
       aria-live="polite"
       aria-label="Loading watchlist"
-      className={`mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-8 pb-28 md:pb-16 pointer-events-none select-none ${className}`}
+      className={`fenzo-shell pt-8 pb-28 md:pb-16 pointer-events-none select-none ${className}`}
     >
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
         <div className="space-y-2">
@@ -81,7 +81,7 @@ export const WatchHistorySkeleton: React.FC<{ count?: number; className?: string
       aria-busy="true"
       aria-live="polite"
       aria-label="Loading watch history"
-      className={`mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-8 pb-28 md:pb-16 pointer-events-none select-none ${className}`}
+      className={`fenzo-shell pt-8 pb-28 md:pb-16 pointer-events-none select-none ${className}`}
     >
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-6">
         <div className="space-y-2">
@@ -135,7 +135,7 @@ export const SubscriptionSkeleton: React.FC<{ className?: string }> = React.memo
       aria-label="Loading membership details"
       className={`min-h-screen bg-[#F5F5F7] dark:bg-transparent pb-24 md:pb-16 pointer-events-none select-none ${className}`}
     >
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-6 sm:pt-8 space-y-10">
+      <div className="fenzo-shell pt-6 sm:pt-8 space-y-10">
         {/* Status Banner */}
         <ShimmerEffect className="rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">

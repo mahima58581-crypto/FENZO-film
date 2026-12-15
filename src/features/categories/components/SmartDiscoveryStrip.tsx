@@ -83,7 +83,7 @@ export const SmartDiscoveryStrip: React.FC<SmartDiscoveryStripProps> = ({
 
   return (
     <section aria-labelledby="fenzo-smart-discovery-heading" className="space-y-8 pt-4">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+      <div className="fenzo-shell">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3E414A] dark:text-[#70E000]">
           <Sparkles className="h-4 w-4 text-[#3E414A] dark:text-[#70E000]" />
           <span>FENZO Discovery</span>
@@ -101,7 +101,7 @@ export const SmartDiscoveryStrip: React.FC<SmartDiscoveryStripProps> = ({
         </p>
       </div>
 
-      <div className="mx-auto max-w-[1440px] space-y-10">
+      <div className="w-full space-y-10">
         {renderRecommendedRow(copy.pickedForYou, recommendedItems)}
         {hasPersonalization && renderRecommendedRow(copy.basedOnTaste, genreMatchItems)}
         {hasPersonalization && renderRecommendedRow(copy.similarToFavorites, favoriteSimilarItems)}

@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowDown, Disc3, Pause, Play, Volume2 } from 'lucide-react';
 import { Language, MediaItem, tText } from '../../../types/streaming';
+import { MediaImage } from '../../../components/MediaImage';
 import { SoundTrackAlbum, SoundTrackTrack } from '../models/soundtrackModel';
 import { SOUNDTRACKS_COPY } from '../utils/soundtrackCopy';
 
@@ -80,7 +81,7 @@ export const SoundtracksHero: React.FC<SoundtracksHeroProps> = ({
         ))}
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-10 sm:py-14">
+      <div className="relative z-10 fenzo-shell py-10 sm:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           {/* Editorial Title & Actions */}
           <motion.div
@@ -206,11 +207,15 @@ export const SoundtracksHero: React.FC<SoundtracksHeroProps> = ({
                   onClick={() => onOpenAlbum(spotlightAlbum)}
                   className="group relative h-24 w-24 sm:h-28 sm:w-28 shrink-0 overflow-hidden rounded-[14px] border border-white/15 bg-[#0B0D0E] cursor-pointer"
                 >
-                  <img
+                  <MediaImage
                     src={spotlightAlbum.coverImage}
                     alt={tText(spotlightAlbum.title, language)}
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    contentId={`soundtrack:${spotlightAlbum.id}`}
+                    titleFallback={tText(spotlightAlbum.title, language)}
+                    loading="eager"
+                    fetchPriority="high"
+                    className="h-full w-full"
+                    imgClassName="transition-transform duration-500 group-hover:scale-105"
                   />
                 </button>
 

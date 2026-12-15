@@ -108,6 +108,11 @@ export const FeaturedMovieCarousel: React.FC<FeaturedMovieCarouselProps> = ({
           <MediaImage
             src={entry.media.poster}
             alt={titleText}
+            contentId={entry.media.id}
+            titleFallback={titleText}
+            loading={indexOffset < 5 ? 'eager' : 'lazy'}
+            fetchPriority={isSelected ? 'high' : 'auto'}
+            sizes="(max-width: 640px) 124px, 152px"
             className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
           />
 

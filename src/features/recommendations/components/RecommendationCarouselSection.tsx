@@ -115,6 +115,7 @@ export const RecommendationCarouselSection: React.FC<RecommendationCarouselSecti
       actionSlot={actionSlot}
       className="fenzo-loaded-reveal"
       getItemKey={(rec) => rec.movie.id}
+      getItemImageUrl={(rec) => rec.movie.poster}
       onItemActivate={(rec) => onOpenDetails(rec.movie)}
       emptySlot={
         <div className="px-4 sm:px-6 lg:px-10">

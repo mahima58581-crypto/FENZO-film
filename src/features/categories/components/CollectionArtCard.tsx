@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Film } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { isRtlLanguage, Language, tText } from '../../../types/streaming';
 import { FenzoWordmark } from '../../../components/FenzoWordmark';
 import { MediaImage } from '../../../components/MediaImage';
@@ -42,8 +42,6 @@ export const CollectionArtCard: React.FC<CollectionArtCardProps> = ({
 
   const { cardRef, canHoverDesktop, isHovered, glareX, glareY, rotateX, rotateY, bind } =
     useInteractivePlanCard({ tiltStrength: 2.1, parallaxStrength: 4 });
-
-  const [imgFailed, setImgFailed] = useState(false);
 
   const mood = COLLECTION_MOODS[collection.id] ?? DEFAULT_COLLECTION_MOOD;
   const title = tText(collection.title, language);
@@ -98,20 +96,15 @@ export const CollectionArtCard: React.FC<CollectionArtCardProps> = ({
       >
         {/* Background Artwork + Atmospheric Mood Grading */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#111416]">
-          {artwork && !imgFailed ? (
-            <img
-              src={artwork}
-              alt={title}
-              loading={index < 4 ? 'eager' : 'lazy'}
-              referrerPolicy="no-referrer"
-              onError={() => setImgFailed(true)}
-              className={`h-full w-full object-cover opacity-72 transition-transform duration-700 ease-out group-hover:scale-[1.07] ${mood.imageFilterClass}`}
-            />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center bg-[#181C1E] text-[#92999A]">
-              <Film className="h-9 w-9 opacity-45" />
-            </div>
-          )}
+          <MediaImage
+            src={artwork || ''}
+            alt={title}
+            contentId={`collection:${collection.id}`}
+            titleFallback={title}
+            loading={index < 4 ? 'eager' : 'lazy'}
+            className="h-full w-full opacity-72"
+            imgClassName={`transition-transform duration-700 ease-out group-hover:scale-[1.07] ${mood.imageFilterClass}`}
+          />
 
           {/* Collection-Specific Atmospheric Gradient */}
           <div
@@ -188,7 +181,9 @@ export const CollectionArtCard: React.FC<CollectionArtCardProps> = ({
                   <MediaImage
                     src={item.poster}
                     alt={tText(item.title, language)}
-                    className="h-full w-full [&_img]:object-cover"
+                    contentId={item.id}
+                    titleFallback={tText(item.title, language)}
+                    className="h-full w-full"
                   />
                 </div>
               ))}

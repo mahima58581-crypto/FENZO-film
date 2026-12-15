@@ -70,7 +70,7 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Spacing & Layout Tokens */
-  --fenzo-container-max: 1440px;
+  --fenzo-container-max: 100%;
   --fenzo-nav-height: 76px;
   --fenzo-nav-height-scrolled: 64px;
   --fenzo-space-section: clamp(2.25rem, 4vw, 3.75rem);
@@ -252,6 +252,14 @@ html.dark {
 
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Full-width responsive OTT container system */
+.fenzo-shell {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2.8vw, 3.25rem);
 }
 
 /* ==========================================================================

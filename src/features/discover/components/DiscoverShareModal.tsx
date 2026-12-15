@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Check, Copy, Link2, Share2, X } from 'lucide-react';
 import { FenzoClip, Language, MediaItem, tText } from '../../../types/streaming';
+import { MediaImage } from '../../../components/MediaImage';
 import { DISCOVER_COPY } from '../utils/discoverCopy';
 
 interface DiscoverShareModalProps {
@@ -122,11 +123,13 @@ export const DiscoverShareModal: React.FC<DiscoverShareModalProps> = ({
             {/* Selected Film Preview */}
             <div className="mt-4 flex items-center gap-3.5 rounded-[15px] border border-white/[0.08] bg-[#0B0D0E]/75 p-3">
               <div className="h-16 w-12 shrink-0 overflow-hidden rounded-[9px] border border-white/10 bg-[#181C1E]">
-                <img
+                <MediaImage
                   src={media?.poster || clip.posterImage}
                   alt={media ? tText(media.title, language) : tText(clip.title, language)}
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
+                  contentId={media?.id ?? clip.id}
+                  titleFallback={media ? tText(media.title, language) : tText(clip.title, language)}
+                  loading="eager"
+                  className="h-full w-full"
                 />
               </div>
               <div className="min-w-0 flex-1">

@@ -232,7 +232,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }`}
           />
 
-          <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 lg:px-8">
+          <div className="fenzo-shell flex h-full items-center justify-between gap-2 sm:gap-4">
             <div className="flex items-center gap-2 sm:gap-4 lg:gap-6 min-w-0">
 
               <button

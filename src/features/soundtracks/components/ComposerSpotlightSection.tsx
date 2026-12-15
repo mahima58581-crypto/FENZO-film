@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Disc3, Filter } from 'lucide-react';
 import { Language, isRtlLanguage, tText } from '../../../types/streaming';
+import { MediaImage } from '../../../components/MediaImage';
 import { VERIFIED_PEOPLE_DB } from '../../cast/data/peopleDatabase';
 import { SoundTrackAlbum } from '../models/soundtrackModel';
 import { SOUNDTRACKS_COPY } from '../utils/soundtrackCopy';
@@ -88,12 +89,14 @@ export const ComposerSpotlightSection: React.FC<ComposerSpotlightSectionProps> =
               {/* Portrait + Identity Header */}
               <div className="flex items-center gap-4">
                 <div className="h-16 w-16 shrink-0 overflow-hidden rounded-[13px] border border-[#70E000]/35 bg-[#0B0D0E]">
-                  <img
+                  <MediaImage
                     src={composer.portrait}
                     alt={composer.name}
+                    contentId={`composer:${composer.personId}`}
+                    titleFallback={composer.name}
                     loading="lazy"
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover"
+                    objectPosition="top"
+                    className="h-full w-full"
                   />
                 </div>
 

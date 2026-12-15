@@ -15,6 +15,7 @@ import {
   UserRound,
 } from 'lucide-react';
 import { Language, MediaItem, isRtlLanguage, tText } from '../../../types/streaming';
+import { MediaImage } from '../../../components/MediaImage';
 import { VERIFIED_PEOPLE_DB } from '../../cast/data/peopleDatabase';
 import { SoundtrackCard } from '../components/SoundtrackCard';
 import { FENZO_SOUNDTRACKS } from '../data/soundtracksData';
@@ -119,7 +120,7 @@ export const SoundtrackDetailPage: React.FC<SoundtrackDetailPageProps> = ({
   return (
     <div className="fenzo-st-canvas min-h-screen pb-32 pt-6">
       {/* Back button */}
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 mb-6">
+      <div className="fenzo-shell mb-6">
         <button
           type="button"
           onClick={onBack}
@@ -131,7 +132,7 @@ export const SoundtrackDetailPage: React.FC<SoundtrackDetailPageProps> = ({
       </div>
 
       {/* Immersive Album Hero Header */}
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 mb-10">
+      <div className="fenzo-shell mb-10">
         <motion.div
           initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -143,11 +144,13 @@ export const SoundtrackDetailPage: React.FC<SoundtrackDetailPageProps> = ({
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 overflow-hidden opacity-28 blur-3xl scale-110"
           >
-            <img
+            <MediaImage
               src={album.backdropImage || album.coverImage}
               alt=""
-              referrerPolicy="no-referrer"
-              className="h-full w-full object-cover"
+              ariaHidden
+              contentId={`soundtrack:${album.id}`}
+              loading="eager"
+              className="h-full w-full"
             />
           </div>
           <div
@@ -159,11 +162,14 @@ export const SoundtrackDetailPage: React.FC<SoundtrackDetailPageProps> = ({
             {/* Large 1:1 Album Artwork */}
             <div className="lg:col-span-4 flex justify-center">
               <div className="relative aspect-square w-60 sm:w-80 overflow-hidden rounded-[18px] border border-[#70E000]/35 bg-[#0B0D0E] shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
-                <img
+                <MediaImage
                   src={album.coverImage}
                   alt={tText(album.title, language)}
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
+                  contentId={`soundtrack:${album.id}`}
+                  titleFallback={tText(album.title, language)}
+                  loading="eager"
+                  fetchPriority="high"
+                  className="h-full w-full"
                 />
               </div>
             </div>
@@ -277,7 +283,7 @@ export const SoundtrackDetailPage: React.FC<SoundtrackDetailPageProps> = ({
       </div>
 
       {/* Tracklist Section */}
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 space-y-12">
+      <div className="fenzo-shell space-y-12">
         <section className="space-y-4">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-lg sm:text-xl font-black text-[#F5F7F5]">

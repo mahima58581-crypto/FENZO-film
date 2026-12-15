@@ -364,7 +364,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       language === 'fa' ? 'تلاش مجدد' : language === 'ar' ? 'إعادة المحاولة' : 'Try Again';
 
     return (
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-20">
+      <div className="fenzo-shell py-20">
         <div className="fenzo-surface mx-auto max-w-lg rounded-3xl p-8 text-center">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3E414A]/15 dark:bg-[#202329] text-[#70E000] ring-1 ring-white/10">
             <AlertCircle className="h-6 w-6" aria-hidden="true" />
@@ -388,7 +388,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   }
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-8 pb-28 md:pb-16 fenzo-loaded-reveal">
+    <div className="fenzo-shell pt-8 pb-28 md:pb-16 fenzo-loaded-reveal">
       <section className="fenzo-surface relative overflow-hidden flex flex-col lg:flex-row lg:items-center justify-between gap-6 rounded-3xl p-6 sm:p-8">
         {account.coverUrl && (
           <>

@@ -93,7 +93,7 @@ export const SubscriptionPage: React.FC<SubscriptionPageProps> = ({
     <div className="bg-[#101114] pb-16 md:pb-0 fenzo-loaded-reveal">
       {account.isSignedIn && account.planId && onNavigateToMembership && (
         <div className="bg-gradient-to-r from-[#3E414A]/22 to-[#191A1F] border-b border-[#9D9FA8]/25 py-2.5 px-4 text-center text-xs sm:text-sm">
-          <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+          <div className="w-full mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-3">
             <span className="text-[#70E000] font-semibold">
               {language === 'fa'
                 ? 'اشتراک فعال شما برقرار است.'

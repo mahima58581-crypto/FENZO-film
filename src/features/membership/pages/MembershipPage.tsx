@@ -146,7 +146,7 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
         className="fenzo-membership-grid-texture pointer-events-none absolute inset-0"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-6 sm:pt-8 space-y-12">
+      <div className="relative z-10 fenzo-shell pt-6 sm:pt-8 space-y-12">
         {/* Scenario Simulator Toolbar */}
         <MembershipSimulator
           language={language}

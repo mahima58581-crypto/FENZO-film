@@ -194,10 +194,14 @@ export const PersonProfilePage: React.FC<PersonProfilePageProps> = ({
             style={{ transform: `translate3d(0, ${parallaxOffset}px, 0) scale(1.06)` }}
             className="pointer-events-none absolute inset-0 opacity-28 transition-transform duration-150 ease-out"
           >
-            <img
+            <MediaImage
               src={person.heroBackdrop}
               alt=""
-              className="h-full w-full object-cover blur-[2px]"
+              ariaHidden
+              contentId={`person:${person.id}`}
+              loading="eager"
+              fetchPriority="high"
+              className="h-full w-full"
             />
           </div>
         )}
@@ -210,7 +214,7 @@ export const PersonProfilePage: React.FC<PersonProfilePageProps> = ({
           className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#101213] via-[#101213]/75 to-transparent rtl:bg-gradient-to-l"
         />
 
-        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-24 sm:pt-28 pb-10 sm:pb-14">
+        <div className="relative fenzo-shell pt-24 sm:pt-28 pb-10 sm:pb-14">
           {/* Top Breadcrumb Navigation */}
           <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-xs sm:text-sm">
@@ -350,7 +354,7 @@ export const PersonProfilePage: React.FC<PersonProfilePageProps> = ({
       </header>
 
       {/* BODY CONTENT SECTIONS */}
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-10 sm:pt-12 space-y-14">
+      <div className="fenzo-shell pt-10 sm:pt-12 space-y-14">
         {/* 2. BIOGRAPHY, CAREER SUMMARY & PERSONAL DETAILS */}
         <ScrollReveal distance="sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

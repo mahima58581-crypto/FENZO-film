@@ -2,7 +2,7 @@ import React from 'react';
 
 export const CastExplorerSkeleton: React.FC = () => {
   return (
-    <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-10 space-y-10" aria-busy="true">
+    <div className="fenzo-shell py-10 space-y-10" aria-busy="true">
       <div className="rounded-3xl bg-[#191D1F]/80 p-6 sm:p-10 space-y-4">
         <div className="fenzo-skeleton h-4 w-44 rounded-md" />
         <div className="fenzo-skeleton h-10 w-3/4 max-w-xl rounded-xl" />
@@ -30,7 +30,7 @@ export const CastExplorerSkeleton: React.FC = () => {
 
 export const PersonProfileSkeleton: React.FC = () => {
   return (
-    <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-10 space-y-10" aria-busy="true">
+    <div className="fenzo-shell py-10 space-y-10" aria-busy="true">
       <div className="rounded-3xl bg-[#191D1F] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-4">
           <div className="fenzo-skeleton aspect-[3/4] max-w-[320px] rounded-2xl" />

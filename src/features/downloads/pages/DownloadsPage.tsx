@@ -93,7 +93,7 @@ export const DownloadsPage: React.FC<DownloadsPageProps> = ({
           className="pointer-events-none absolute inset-0 fenzo-downloads-hero-glow"
         />
 
-        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-8 sm:py-10">
+        <div className="relative fenzo-shell py-8 sm:py-10">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="max-w-2xl">
               <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#3E414A] dark:text-[#70E000]">
@@ -222,7 +222,7 @@ export const DownloadsPage: React.FC<DownloadsPageProps> = ({
       </header>
 
       {/* Main Content */}
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-8 space-y-10">
+      <div className="fenzo-shell py-8 space-y-10">
         {showActive && (
           <ActiveDownloadsSection
             records={activeDownloads}

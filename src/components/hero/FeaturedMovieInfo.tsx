@@ -46,12 +46,15 @@ export const FeaturedMovieInfo: React.FC<FeaturedMovieInfoProps> = ({
       : `${media.durationMinutes} ${copy.minutesUnit}`;
 
   const itemVariants = {
-    hidden: prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 },
+    hidden: prefersReducedMotion
+      ? { opacity: 1, y: 0 }
+      : { opacity: 0, y: 18, filter: 'blur(6px)' },
     visible: {
       opacity: 1,
       y: 0,
+      filter: 'blur(0px)',
       transition: {
-        duration: prefersReducedMotion ? 0.01 : 0.42,
+        duration: prefersReducedMotion ? 0.01 : 0.52,
         ease: [0.16, 1, 0.3, 1] as const,
       },
     },
@@ -65,15 +68,16 @@ export const FeaturedMovieInfo: React.FC<FeaturedMovieInfoProps> = ({
         animate="visible"
         exit={{
           opacity: 0,
-          y: prefersReducedMotion ? 0 : -8,
-          transition: { duration: prefersReducedMotion ? 0.01 : 0.18 },
+          y: prefersReducedMotion ? 0 : -14,
+          filter: prefersReducedMotion ? 'none' : 'blur(6px)',
+          transition: { duration: prefersReducedMotion ? 0.01 : 0.24, ease: 'easeIn' },
         }}
         variants={{
           hidden: { opacity: 1 },
           visible: {
             opacity: 1,
             transition: {
-              staggerChildren: prefersReducedMotion ? 0 : 0.06,
+              staggerChildren: prefersReducedMotion ? 0 : 0.07,
             },
           },
         }}
@@ -81,12 +85,27 @@ export const FeaturedMovieInfo: React.FC<FeaturedMovieInfoProps> = ({
       >
         {/* 1. Large Sequence Number + Main Title */}
         <motion.div variants={itemVariants} className="flex items-baseline gap-3.5 sm:gap-4">
-          <span
+          <motion.span
             aria-hidden="true"
-            className="font-mono-tabular text-4xl sm:text-5xl lg:text-[54px] font-extralight leading-none tracking-tighter text-[#A0A4AB]/65 select-none shrink-0"
+            initial={
+              prefersReducedMotion
+                ? { opacity: 1 }
+                : { opacity: 0, y: 26, scale: 0.78, filter: 'blur(10px)' }
+            }
+            animate={{
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              filter: 'blur(0px)',
+              transition: {
+                duration: prefersReducedMotion ? 0.01 : 0.58,
+                ease: [0.16, 1, 0.3, 1],
+              },
+            }}
+            className="font-mono-tabular text-4xl sm:text-5xl lg:text-[56px] font-light leading-none tracking-tighter text-[#70E000] drop-shadow-[0_0_22px_rgba(112,224,0,0.65)] select-none shrink-0"
           >
             {formatPadIndex(dayIndex)}
-          </span>
+          </motion.span>
           <h1
             onClick={onSelectTitle}
             className="text-2xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight text-[#F5F5F5] hover:text-[#70E000] transition-colors duration-200 cursor-pointer leading-[1.16] text-balance drop-shadow-[0_4px_20px_rgba(16,17,20,0.9)]"

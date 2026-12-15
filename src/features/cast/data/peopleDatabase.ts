@@ -847,7 +847,7 @@ export const VERIFIED_PEOPLE_DB: Record<string, VerifiedPersonRecord> = {
       ar: 'ربط بين اتساع الفضاء ومشاعر الأبوة الصادقة في واحدة من أكثر لحظات السينما تأثيراً.',
       fa: 'او عظمت فضایی میان‌ستاره‌ای را با اندوه و عشق یک پدر به تماشاگر پیوند زد.',
     },
-    profileImage: '/src/assets/images/movie_poster_interstellar_space_1795966683845.jpg',
+    profileImage: '/images/movies/interstellar-poster.jpg',
     heroBackdrop: '/images/movies/interstellar-backdrop.jpg',
     knownForDepartment: 'Acting',
     nationality: { en: 'American', ar: 'أمريكي', fa: 'آمریکایی' },

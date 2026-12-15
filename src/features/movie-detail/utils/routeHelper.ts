@@ -32,6 +32,7 @@ const SCREEN_PATHS: Record<
   soundtracks: '/soundtracks',
   'soundtrack-detail': '/soundtrack-detail',
   'cast-explorer': '/cast',
+  academy: '/academy',
 };
 
 function safeDecodeSegment(raw: string): string {

@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { AlertCircle, RotateCcw } from 'lucide-react';
 import {
   GenreId,
@@ -15,6 +15,8 @@ import { HomepageSkeleton, useDelayedLoading } from './Skeleton';
 import { RatingSystemId } from '../features/content-rating/models/contentRatingModel';
 import { RecommendationSectionsBundle } from '../features/recommendations/models/recommendationModel';
 import { SeriesFollowState } from '../features/notifications/models/notificationModel';
+import { ReleaseRecord } from '../features/release-calendar/models/releaseModel';
+import { releaseDataService } from '../features/release-calendar/services/releaseDataService';
 import { ContinueWatchingSection } from '../features/home/components/ContinueWatchingSection';
 import { PersonalizedDiscoverySection } from '../features/home/components/PersonalizedDiscoverySection';
 import { TrendingNowSection } from '../features/home/components/TrendingNowSection';
@@ -102,6 +104,28 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 }) => {
   const copy = HOME_REDESIGN_COPY[language];
   const showHomepageSkeleton = useDelayedLoading(Boolean(isLoading) && catalog.length === 0, 100);
+  const [upcomingRecords, setUpcomingRecords] = useState<ReleaseRecord[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    void releaseDataService
+      .getAllReleases()
+      .then((records) => {
+        if (!active) return;
+        const verifiedUpcoming = records.filter(
+          (r) =>
+            (r.status === 'upcoming' || r.status === 'today') &&
+            Boolean(r.releaseDate)
+        );
+        setUpcomingRecords(verifiedUpcoming.slice(0, 8));
+      })
+      .catch(() => {
+        if (active) setUpcomingRecords([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, [catalog]);
 
   const curated = useMemo(
     () =>
@@ -134,7 +158,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       language === 'fa' ? 'تلاش مجدد' : language === 'ar' ? 'إعادة المحاولة' : 'Try Again';
 
     return (
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-20">
+      <div className="fenzo-shell py-20">
         <div className="fenzo-surface mx-auto max-w-lg rounded-3xl p-8 text-center">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3E414A]/15 dark:bg-[#202329] text-[#70E000] ring-1 ring-white/10">
             <AlertCircle className="h-6 w-6" aria-hidden="true" />
@@ -163,6 +187,30 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       }`
     : undefined;
 
+  const hasContinue = curated.continueItems.length > 0;
+  const hasBecauseWatched = Boolean(curated.becauseWatched && curated.becauseWatched.items.length > 0);
+  const hasUpcoming = upcomingRecords.length > 0;
+
+  const totalChaptersCount =
+    (hasContinue ? 1 : 0) +
+    1 + // Personalized / Discovery
+    (curated.trendingItems.length > 0 ? 1 : 0) +
+    (curated.newReleasesItems.length > 0 ? 1 : 0) +
+    (curated.exclusiveItems.length > 0 ? 1 : 0) +
+    (curated.popularMovies.length > 0 ? 1 : 0) +
+    (curated.popularSeries.length > 0 ? 1 : 0) +
+    (hasBecauseWatched ? 1 : 0) +
+    (curated.genreCategories.length > 0 ? 1 : 0) +
+    (curated.topRatedItems.length > 0 ? 1 : 0) +
+    (curated.hiddenGemsItems.length > 0 ? 1 : 0) +
+    (hasUpcoming ? 1 : 0) +
+    1 + // Cast & Directors Spotlight
+    (curated.curatedCollections.length > 0 ? 1 : 0);
+
+  const totalSectionsLabel = String(totalChaptersCount).padStart(2, '0');
+  let chapterCounter = 0;
+  const nextChapter = () => String(++chapterCounter).padStart(2, '0');
+
   return (
     <div className="pb-24 md:pb-16 bg-[#F5F5F7] dark:bg-transparent fenzo-loaded-reveal">
       {/* EXISTING HERO SECTION — PRESERVED PIXEL-FOR-PIXEL */}
@@ -175,13 +223,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       />
 
       {/* REDESIGNED HOMEPAGE CONTENT BELOW HERO */}
-      <div className="fenzo-home-body space-y-14 sm:space-y-16">
-        {/* SECTION 01 — CONTINUE WATCHING */}
-        {curated.continueItems.length > 0 && (
+      <div className="fenzo-home-body space-y-12 sm:space-y-14 lg:space-y-16">
+        {/* CONTINUE WATCHING */}
+        {hasContinue && (
           <ScrollReveal distance="sm">
             <ContinueWatchingSection
               language={language}
               entries={curated.continueItems}
+              indexLabel={nextChapter()}
+              totalSectionsLabel={totalSectionsLabel}
+              showChapterDivider={false}
               onPlay={onPlay}
               onOpenDetails={onOpenDetails}
               onRemoveFromProgress={onRemoveFromProgress}
@@ -189,9 +240,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </ScrollReveal>
         )}
 
-        {/* SECTION 02 — PERSONALIZED FOR YOU (or Clearly Labeled Curated Discovery) */}
+        {/* PERSONALIZED FOR YOU (or Curated Discovery) */}
         <ScrollReveal distance="sm">
-          <div className={curated.continueItems.length === 0 ? 'pt-8 sm:pt-10' : ''}>
+          <div className={!hasContinue ? 'pt-8 sm:pt-10' : ''}>
             <PersonalizedDiscoverySection
               language={language}
               ratingSystem={ratingSystem}
@@ -201,6 +252,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               watchlist={watchlist}
               isLoading={recommendationsLoading}
               error={recommendationsError}
+              indexLabel={nextChapter()}
+              totalSectionsLabel={totalSectionsLabel}
+              showChapterDivider={hasContinue}
               onRetry={onRetryRecommendations}
               onOpenDetails={onOpenDetails}
               onPlay={onPlay}
@@ -210,7 +264,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </div>
         </ScrollReveal>
 
-        {/* SECTION 03 — TRENDING NOW */}
+        {/* TRENDING NOW */}
         {curated.trendingItems.length > 0 && (
           <ScrollReveal>
             <TrendingNowSection
@@ -218,6 +272,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               items={curated.trendingItems}
               watchlist={watchlist}
               ratingSystem={ratingSystem}
+              indexLabel={nextChapter()}
+              totalSectionsLabel={totalSectionsLabel}
               onOpenDetails={onOpenDetails}
               onPlay={onPlay}
               onToggleWatchlist={onToggleWatchlist}
@@ -225,12 +281,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </ScrollReveal>
         )}
 
-        {/* SECTION 04 — NEW RELEASES */}
+        {/* NEW RELEASES */}
         {curated.newReleasesItems.length > 0 && (
           <ScrollReveal>
             <HomeMediaShelf
               id="section-latest-releases"
-              indexLabel="04"
+              indexLabel={nextChapter()}
+              totalSectionsLabel={totalSectionsLabel}
+              tone="releases"
               title={copy.newReleasesTitle}
               subtitle={copy.newReleasesSubtitle}
               items={curated.newReleasesItems}
@@ -245,13 +303,15 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </ScrollReveal>
         )}
 
-        {/* SECTION 05 — FENZO ORIGINALS & EXCLUSIVES */}
+        {/* FENZO ORIGINALS & EXCLUSIVES */}
         {curated.exclusiveItems.length > 0 && (
           <ScrollReveal>
             <OriginalsSpotlightSection
               language={language}
               items={curated.exclusiveItems}
               watchlist={watchlist}
+              indexLabel={nextChapter()}
+              totalSectionsLabel={totalSectionsLabel}
               onPlay={onPlay}
               onOpenDetails={onOpenDetails}
               onToggleWatchlist={onToggleWatchlist}
@@ -259,12 +319,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </ScrollReveal>
         )}
 
-        {/* SECTION 06 — POPULAR MOVIES */}
+        {/* POPULAR MOVIES */}
         {curated.popularMovies.length > 0 && (
           <ScrollReveal>
             <HomeMediaShelf
               id="section-popular-movies"
-              indexLabel="06"
+              indexLabel={nextChapter()}
+              totalSectionsLabel={totalSectionsLabel}
+              tone="editorial"
               title={copy.popularMoviesTitle}
               subtitle={copy.popularMoviesSubtitle}
               items={curated.popularMovies}
@@ -280,12 +342,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </ScrollReveal>
         )}
 
-        {/* SECTION 07 — POPULAR SERIES */}
+        {/* POPULAR SERIES */}
         {curated.popularSeries.length > 0 && (
           <ScrollReveal>
             <HomeMediaShelf
               id="section-popular-series"
-              indexLabel="07"
+              indexLabel={nextChapter()}
+              totalSectionsLabel={totalSectionsLabel}
+              tone="series"
               title={copy.popularSeriesTitle}
               subtitle={copy.popularSeriesSubtitle}
               items={curated.popularSeries}
@@ -293,7 +357,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               watchlist={watchlist}
               ratingSystem={ratingSystem}
               cardVariant="series"
-              visibleCards={{ base: 1.92, sm: 2.85, md: 3.6, lg: 4.5, xl: 4.75 }}
+              visibleCards={{ base: 2, sm: 3, md: 3, lg: 4, xl: 5, xxl: 6, xxxl: 7 }}
               actionLabel={copy.viewAllSeries}
               onActionClick={onOpenSeries}
               onOpenDetails={onOpenDetails}
@@ -303,12 +367,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </ScrollReveal>
         )}
 
-        {/* SECTION 08 — BECAUSE YOU WATCHED */}
-        {curated.becauseWatched && curated.becauseWatched.items.length > 0 && (
+        {/* BECAUSE YOU WATCHED */}
+        {hasBecauseWatched && curated.becauseWatched && (
           <ScrollReveal>
             <HomeMediaShelf
               id="section-because-watched"
-              indexLabel="08"
+              indexLabel={nextChapter()}
+              totalSectionsLabel={totalSectionsLabel}
+              tone="editorial"
               title={copy.becauseWatchedTitle}
               subtitle={becauseWatchedSubtitle}
               items={curated.becauseWatched.items}
@@ -322,24 +388,28 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </ScrollReveal>
         )}
 
-        {/* SECTION 09 — EXPLORE BY GENRE */}
+        {/* EXPLORE BY GENRE */}
         {curated.genreCategories.length > 0 && (
           <ScrollReveal>
             <GenreDiscoverySection
               language={language}
               genres={curated.genreCategories}
+              indexLabel={nextChapter()}
+              totalSectionsLabel={totalSectionsLabel}
               onSelectGenre={onSelectGenre}
               onOpenAllGenres={onOpenLibrary}
             />
           </ScrollReveal>
         )}
 
-        {/* SECTION 10 — TOP RATED */}
+        {/* TOP RATED */}
         {curated.topRatedItems.length > 0 && (
           <ScrollReveal>
             <HomeMediaShelf
               id="section-top-rated"
-              indexLabel="10"
+              indexLabel={nextChapter()}
+              totalSectionsLabel={totalSectionsLabel}
+              tone="topRated"
               title={copy.topRatedTitle}
               subtitle={copy.topRatedSubtitle}
               items={curated.topRatedItems}
@@ -353,7 +423,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </ScrollReveal>
         )}
 
-        {/* SECTION 11 — HIDDEN GEMS */}
+        {/* HIDDEN GEMS */}
         {curated.hiddenGemsItems.length > 0 && (
           <ScrollReveal>
             <HiddenGemsEditorialSection
@@ -361,6 +431,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               items={curated.hiddenGemsItems}
               watchlist={watchlist}
               ratingSystem={ratingSystem}
+              indexLabel={nextChapter()}
+              totalSectionsLabel={totalSectionsLabel}
               onOpenDetails={onOpenDetails}
               onPlay={onPlay}
               onToggleWatchlist={onToggleWatchlist}
@@ -368,35 +440,44 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </ScrollReveal>
         )}
 
-        {/* SECTION 12 — UPCOMING RELEASES (Renders strictly when verified dates exist) */}
-        <UpcomingReleasesSection
-          language={language}
-          catalog={catalog}
-          followedSeriesMap={followedSeriesMap}
-          onFollowSeries={onFollowSeries}
-          onUnfollowSeries={onUnfollowSeries}
-          onOpenDetails={onOpenDetails}
-          onOpenReleaseCalendar={onOpenReleaseCalendar}
-        />
+        {/* UPCOMING RELEASES (Renders strictly when verified dates exist) */}
+        {hasUpcoming && (
+          <UpcomingReleasesSection
+            language={language}
+            catalog={catalog}
+            followedSeriesMap={followedSeriesMap}
+            prefetchedRecords={upcomingRecords}
+            indexLabel={nextChapter()}
+            totalSectionsLabel={totalSectionsLabel}
+            onFollowSeries={onFollowSeries}
+            onUnfollowSeries={onUnfollowSeries}
+            onOpenDetails={onOpenDetails}
+            onOpenReleaseCalendar={onOpenReleaseCalendar}
+          />
+        )}
 
-        {/* SECTION 13 — CAST & DIRECTORS SPOTLIGHT */}
+        {/* CAST & DIRECTORS SPOTLIGHT */}
         <ScrollReveal>
           <CastDirectorsSpotlightSection
             language={language}
             catalog={catalog}
             watchlist={watchlist}
+            indexLabel={nextChapter()}
+            totalSectionsLabel={totalSectionsLabel}
             onOpenPersonProfile={onOpenPersonProfile}
             onOpenCastExplorer={onOpenCastExplorer}
             onOpenDetails={onOpenDetails}
           />
         </ScrollReveal>
 
-        {/* SECTION 14 — FENZO COLLECTIONS */}
+        {/* FENZO COLLECTIONS */}
         {curated.curatedCollections.length > 0 && (
           <ScrollReveal>
             <HomeCollectionsEntrySection
               language={language}
               collections={curated.curatedCollections}
+              indexLabel={nextChapter()}
+              totalSectionsLabel={totalSectionsLabel}
               onSelectCollection={(slug) =>
                 onSelectCollection ? onSelectCollection(slug) : onOpenLibrary()
               }

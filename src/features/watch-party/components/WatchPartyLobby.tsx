@@ -156,7 +156,7 @@ export const WatchPartyLobby: React.FC<WatchPartyLobbyProps> = ({
         />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-8 sm:py-12">
+      <div className="relative z-10 fenzo-shell py-8 sm:py-12">
         {/* Top Lobby Utility Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#9D9FA8]/20">
           <div className="flex items-center gap-3">

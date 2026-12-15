@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
-import { Disc3, Pause, Play } from 'lucide-react';
+import React from 'react';
+import { Pause, Play } from 'lucide-react';
 import { Language, MediaItem, tText } from '../../../types/streaming';
+import { MediaImage } from '../../../components/MediaImage';
 import { useInteractivePlanCard } from '../../membership/components/plans/useInteractivePlanCard';
 import { SoundTrackAlbum } from '../models/soundtrackModel';
 import { SOUNDTRACKS_COPY } from '../utils/soundtrackCopy';
@@ -26,8 +27,6 @@ export const SoundtrackCard: React.FC<SoundtrackCardProps> = ({
 }) => {
   const copy = SOUNDTRACKS_COPY[language];
   const genreLabel = copy.genres[album.genre];
-  const [imageLoaded, setImageLoaded] = useState(false);
-  const [imageError, setImageError] = useState(false);
 
   const { cardRef, canHoverDesktop, isHovered, glareX, glareY, rotateX, rotateY, parallaxX, parallaxY, bind } =
     useInteractivePlanCard({
@@ -73,38 +72,25 @@ export const SoundtrackCard: React.FC<SoundtrackCardProps> = ({
 
       {/* Large Cinematic Artwork Container */}
       <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#0B0D0E]">
-        {!imageLoaded && !imageError && (
-          <div aria-hidden="true" className="fenzo-st-shimmer absolute inset-0" />
-        )}
-
-        {imageError ? (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#181C1E] to-[#0B0D0E] p-4 text-center">
-            <Disc3 className="h-8 w-8 text-[#70E000]/70" aria-hidden="true" />
-            <span className="text-xs font-bold text-[#92999A] line-clamp-2">{albumTitle}</span>
-          </div>
-        ) : (
-          <img
-            src={album.backdropImage || album.coverImage}
-            alt={albumTitle}
-            loading="lazy"
-            referrerPolicy="no-referrer"
-            onLoad={() => setImageLoaded(true)}
-            onError={() => setImageError(true)}
-            style={
-              canHoverDesktop
-                ? {
-                    transform: `translate3d(${parallaxX * 0.45}px, ${parallaxY * 0.45}px, 0) scale(${
-                      isHovered ? 1.07 : 1.01
-                    })`,
-                    transition: isHovered ? 'transform 180ms ease-out' : 'transform 480ms cubic-bezier(0.16, 1, 0.3, 1)',
-                  }
-                : undefined
-            }
-            className={`h-full w-full object-cover transition-opacity duration-300 ${
-              imageLoaded ? 'opacity-100' : 'opacity-0'
-            } ${!canHoverDesktop ? 'group-hover:scale-105 transition-transform duration-500' : ''}`}
-          />
-        )}
+        <MediaImage
+          src={album.backdropImage || album.coverImage}
+          alt={albumTitle}
+          contentId={`soundtrack:${album.id}`}
+          titleFallback={albumTitle}
+          loading="lazy"
+          imgStyle={
+            canHoverDesktop
+              ? {
+                  transform: `translate3d(${parallaxX * 0.45}px, ${parallaxY * 0.45}px, 0) scale(${
+                    isHovered ? 1.07 : 1.01
+                  })`,
+                  transition: isHovered ? 'transform 180ms ease-out' : 'transform 480ms cubic-bezier(0.16, 1, 0.3, 1)',
+                }
+              : undefined
+          }
+          className="h-full w-full"
+          imgClassName={!canHoverDesktop ? 'group-hover:scale-105 transition-transform duration-500' : ''}
+        />
 
         {/* Measured Gradient Scrim for 4.5:1 Legibility */}
         <div

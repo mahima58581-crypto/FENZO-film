@@ -28,7 +28,7 @@ export const SubscriptionFooter: React.FC<SubscriptionFooterProps> = ({
         aria-labelledby="trust-transparency-heading"
         className="py-14 sm:py-20 bg-[#101114] border-t border-[#9D9FA8]/20"
       >
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div className="fenzo-shell">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#70E000]">
               {copy.trustKicker}
@@ -68,7 +68,7 @@ export const SubscriptionFooter: React.FC<SubscriptionFooterProps> = ({
 
       {/* 11 — Final Cinematic CTA Section */}
       <section className="py-14 sm:py-20 bg-[#191A1F]/55 border-t border-[#9D9FA8]/20">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div className="fenzo-shell">
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#3E414A]/24 via-[#191A1F] to-[#101114] px-6 py-12 sm:px-12 sm:py-16 text-center ring-1 ring-[#9D9FA8]/40 shadow-[0_28px_72px_-20px_rgba(16,17,20,0.95)]">
             <div
               aria-hidden="true"

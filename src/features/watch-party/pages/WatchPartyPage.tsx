@@ -234,7 +234,7 @@ export const WatchPartyPage: React.FC<WatchPartyPageProps> = ({
       />
 
       {/* Two-Column Social Screening Workspace (RTL-aligned: Builder on Right, Sessions on Left) */}
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+      <div className="fenzo-shell py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         {/* Right in RTL (First in DOM): Discovery + Friends + Room Settings + Launch CTA */}
         <form
           ref={builderRef}

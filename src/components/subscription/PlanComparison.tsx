@@ -22,7 +22,7 @@ export const PlanComparison: React.FC<PlanComparisonProps> = ({ language, onSele
       aria-labelledby="plan-comparison-heading"
       className="py-14 sm:py-20 bg-[#101114] border-y border-[#9D9FA8]/20"
     >
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+      <div className="fenzo-shell">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#70E000]">
             {copy.comparisonKicker}

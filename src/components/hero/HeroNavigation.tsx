@@ -26,17 +26,17 @@ export const HeroNavigation: React.FC<HeroNavigationProps> = ({
   const NextIcon = isRtl ? ChevronLeft : ChevronRight;
 
   return (
-    <div className="inline-flex items-center gap-1.5 p-1 rounded-[12px] bg-[#191A1F]/85 border border-white/10 backdrop-blur-md shadow-[0_8px_24px_-6px_rgba(0,0,0,0.65)]">
+    <div className="inline-flex items-center gap-1.5 p-1 rounded-[12px] bg-[#70E000]/15 hover:bg-[#70E000]/30 border border-[#70E000]/35 hover:border-[#70E000]/70 backdrop-blur-md shadow-[0_8px_24px_-6px_rgba(112,224,0,0.25)] hover:shadow-[0_8px_32px_rgba(112,224,0,0.45)] transition-all duration-300">
       {/* Previous Button */}
       <MagneticButton
         variant="custom"
         magneticStrength="subtle"
         onClick={onPrev}
         aria-label={copy.previousTitle}
-        className="fenzo-btn group relative overflow-hidden flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-[8px] bg-[#70E000] border border-[#70E000] text-[#17191D] shadow-[0_4px_14px_-3px_rgba(112,224,0,0.4)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-110 hover:shadow-[0_8px_22px_-4px_rgba(112,224,0,0.6)] active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5]"
+        className="fenzo-btn group relative overflow-hidden flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-[8px] bg-[#70E000]/20 hover:bg-[#70E000] border border-[#70E000]/40 hover:border-[#70E000] text-[#70E000] hover:text-[#17191D] shadow-[0_4px_14px_-3px_rgba(112,224,0,0.2)] hover:shadow-[0_8px_24px_rgba(112,224,0,0.7)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000]"
       >
         <PrevIcon
-          className={`h-4 w-4 stroke-[2.5] text-[#17191D] transition-transform duration-200 ${
+          className={`h-4 w-4 stroke-[2.5] text-[#70E000] group-hover:text-[#17191D] transition-colors duration-200 ${
             isRtl ? 'group-hover:translate-x-0.5' : 'group-hover:-translate-x-0.5'
           }`}
           aria-hidden="true"
@@ -44,7 +44,7 @@ export const HeroNavigation: React.FC<HeroNavigationProps> = ({
       </MagneticButton>
 
       {/* Subtle Divider */}
-      <span aria-hidden="true" className="h-4 w-px bg-white/10 shrink-0" />
+      <span aria-hidden="true" className="h-4 w-px bg-[#70E000]/35 shrink-0" />
 
       {/* Next Button */}
       <MagneticButton
@@ -52,10 +52,10 @@ export const HeroNavigation: React.FC<HeroNavigationProps> = ({
         magneticStrength="subtle"
         onClick={onNext}
         aria-label={copy.nextTitle}
-        className="fenzo-btn group relative overflow-hidden flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-[8px] bg-[#70E000] border border-[#70E000] text-[#17191D] shadow-[0_4px_14px_-3px_rgba(112,224,0,0.4)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-110 hover:shadow-[0_8px_22px_-4px_rgba(112,224,0,0.6)] active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5]"
+        className="fenzo-btn group relative overflow-hidden flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-[8px] bg-[#70E000]/20 hover:bg-[#70E000] border border-[#70E000]/40 hover:border-[#70E000] text-[#70E000] hover:text-[#17191D] shadow-[0_4px_14px_-3px_rgba(112,224,0,0.2)] hover:shadow-[0_8px_24px_rgba(112,224,0,0.7)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000]"
       >
         <NextIcon
-          className={`relative z-10 h-4 w-4 stroke-[2.5] text-[#17191D] transition-transform duration-200 ${
+          className={`relative z-10 h-4 w-4 stroke-[2.5] text-[#70E000] group-hover:text-[#17191D] transition-colors duration-200 ${
             isRtl ? 'group-hover:-translate-x-0.5' : 'group-hover:translate-x-0.5'
           }`}
           aria-hidden="true"

@@ -1,13 +1,14 @@
-import React, { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Film } from 'lucide-react';
+import React, { useMemo } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { isRtlLanguage, Language, tText } from '../../../types/streaming';
+import { MediaImage } from '../../../components/MediaImage';
 import { CategoryDefinition } from '../../categories/models/categoryModel';
 import {
   COLLECTION_MOODS,
   DEFAULT_COLLECTION_MOOD,
 } from '../../categories/utils/collectionsArtDirection';
 import { HOME_REDESIGN_COPY } from '../utils/homeCopy';
-import { HomeSectionHeader } from './HomeSectionHeader';
+import { EditorialCarouselSection } from './EditorialCarouselSection';
 
 import catFenzoSelectionImg from '../../../assets/images/cat_fenzo_selection_teal_1796574577424.jpg';
 import catAwardLaurelImg from '../../../assets/images/cat_award_laurel_teal_1796574577168.jpg';
@@ -19,6 +20,9 @@ import catCrimeNoirImg from '../../../assets/images/cat_crime_noir_1795867603146
 interface HomeCollectionsEntrySectionProps {
   language: Language;
   collections: CategoryDefinition[];
+  indexLabel?: string;
+  totalSectionsLabel?: string;
+  showChapterDivider?: boolean;
   onSelectCollection: (routeSlug: string) => void;
   onOpenAllCollections: () => void;
 }
@@ -41,16 +45,27 @@ const ENTRY_COLLECTION_IDS = [
   'arabic-movies',
 ];
 
+function resolveCollectionArt(collection: CategoryDefinition): string {
+  return (
+    ENTRY_ART_OVERRIDES[collection.id] ??
+    collection.artwork ??
+    collection.items.find((i) => Boolean(i.backdrop))?.backdrop ??
+    ''
+  );
+}
+
 export const HomeCollectionsEntrySection: React.FC<HomeCollectionsEntrySectionProps> = ({
   language,
   collections,
+  indexLabel = '14',
+  totalSectionsLabel,
+  showChapterDivider = true,
   onSelectCollection,
   onOpenAllCollections,
 }) => {
   const copy = HOME_REDESIGN_COPY[language];
   const isRtl = isRtlLanguage(language);
   const DirectionalArrow = isRtl ? ArrowLeft : ArrowRight;
-  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   const featuredCollections = useMemo(() => {
     const populated = collections.filter((c) => c.count > 0);
@@ -73,102 +88,83 @@ export const HomeCollectionsEntrySection: React.FC<HomeCollectionsEntrySectionPr
   if (featuredCollections.length === 0) return null;
 
   return (
-    <section
+    <EditorialCarouselSection
       id="section-collections"
-      aria-labelledby="home-collections-heading"
-      className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 scroll-mt-24"
-    >
-      <HomeSectionHeader
-        id="home-collections-heading"
-        indexLabel="14"
-        title={copy.collectionsTitle}
-        subtitle={copy.collectionsSubtitle}
-        actionSlot={
+      indexLabel={indexLabel}
+      totalSectionsLabel={totalSectionsLabel}
+      showChapterDivider={showChapterDivider}
+      tone="collections"
+      title={copy.collectionsTitle}
+      subtitle={copy.collectionsSubtitle}
+      count={0}
+      items={featuredCollections}
+      language={language}
+      loop={false}
+      visibleCards={{ base: 1, sm: 2, md: 2, lg: 3, xl: 3, xxl: 4, xxxl: 5 }}
+      speed={1}
+      actionLabel={copy.collectionsExploreAll}
+      onActionClick={onOpenAllCollections}
+      getItemKey={(collection) => `col-${collection.id}`}
+      getItemImageUrl={(collection) => resolveCollectionArt(collection) || undefined}
+      onItemActivate={(collection) => onSelectCollection(collection.routeSlug)}
+      renderItem={(collection) => {
+        const mood = COLLECTION_MOODS[collection.id] ?? DEFAULT_COLLECTION_MOOD;
+        const artSrc = resolveCollectionArt(collection);
+        const title = tText(collection.title, language);
+
+        return (
           <button
             type="button"
-            onClick={onOpenAllCollections}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[10px] border border-black/10 dark:border-white/14 bg-white/80 dark:bg-[#181C1E] px-3.5 text-xs font-bold text-[#101114] dark:text-[#F5F7F5] hover:border-[#70E000]/60 hover:text-[#4FAD00] dark:hover:text-[#70E000] transition-colors cursor-pointer whitespace-nowrap"
+            onClick={() => onSelectCollection(collection.routeSlug)}
+            style={{ borderColor: mood.accentRim }}
+            className="fenzo-home-card fenzo-home-sweep group relative flex min-h-[172px] sm:min-h-[188px] w-full flex-col justify-between overflow-hidden rounded-[18px] border bg-[#111416] p-4 sm:p-5 text-start cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000]"
           >
-            <span>{copy.collectionsExploreAll}</span>
-            <DirectionalArrow className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-        }
-      />
+            <div className="pointer-events-none absolute inset-0 bg-[#111416]">
+              <MediaImage
+                src={artSrc}
+                alt={title}
+                contentId={`collection:${collection.id}`}
+                titleFallback={title}
+                loading="lazy"
+                sizes="(max-width: 640px) 92vw, (max-width: 1280px) 45vw, 380px"
+                className="h-full w-full"
+                imgClassName={`transition-transform duration-700 ease-out group-hover:scale-[1.06] ${mood.imageFilterClass}`}
+              />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-        {featuredCollections.map((collection, idx) => {
-          const mood = COLLECTION_MOODS[collection.id] ?? DEFAULT_COLLECTION_MOOD;
-          const artSrc =
-            ENTRY_ART_OVERRIDES[collection.id] ??
-            collection.artwork ??
-            collection.items.find((i) => Boolean(i.backdrop))?.backdrop ??
-            null;
-          const title = tText(collection.title, language);
-          const hasImage = Boolean(artSrc) && !failedImages[collection.id];
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 transition-opacity duration-300"
+                style={{ background: mood.tintGradient }}
+              />
+            </div>
 
-          return (
-            <button
-              key={collection.id}
-              type="button"
-              onClick={() => onSelectCollection(collection.routeSlug)}
-              style={{ borderColor: mood.accentRim }}
-              className={`fenzo-home-card fenzo-home-sweep group relative flex min-h-[210px] sm:min-h-[232px] flex-col justify-between overflow-hidden rounded-[20px] border bg-[#111416] p-5 sm:p-6 text-start cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000] ${
-                idx === 0 ? 'lg:col-span-2' : ''
-              }`}
-            >
-              <div className="pointer-events-none absolute inset-0 bg-[#111416]">
-                {hasImage ? (
-                  <img
-                    src={artSrc!}
-                    alt={title}
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    onError={() =>
-                      setFailedImages((prev) => ({ ...prev, [collection.id]: true }))
-                    }
-                    className={`h-full w-full object-cover opacity-76 transition-transform duration-700 ease-out group-hover:scale-[1.06] ${mood.imageFilterClass}`}
-                  />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-[#181C1E] text-[#92999A]">
-                    <Film className="h-8 w-8 opacity-45" aria-hidden="true" />
-                  </div>
-                )}
+            <div className="relative z-10 flex items-center justify-between gap-2 text-xs">
+              <span className="font-bold text-[#70E000] truncate">
+                {tText(collection.kicker, language)}
+              </span>
+              <span className="font-mono-tabular font-extrabold text-[#F5F7F5]/90 shrink-0">
+                {collection.count} {copy.titlesUnit}
+              </span>
+            </div>
 
-                <div
+            <div className="relative z-10 mt-auto pt-8 space-y-1.5">
+              <h3 className="text-xl sm:text-2xl font-black tracking-tight text-[#F5F7F5] group-hover:text-[#70E000] transition-colors text-balance">
+                {title}
+              </h3>
+              <p className="text-xs sm:text-sm text-[#F5F7F5]/78 line-clamp-2 max-w-xl leading-relaxed">
+                {tText(collection.description, language)}
+              </p>
+              <div className="pt-1 inline-flex items-center gap-1.5 text-xs font-bold text-[#92999A] group-hover:text-[#70E000] transition-colors">
+                <span>{copy.openCollection}</span>
+                <DirectionalArrow
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
                   aria-hidden="true"
-                  className="absolute inset-0 transition-opacity duration-300"
-                  style={{ background: mood.tintGradient }}
                 />
               </div>
-
-              <div className="relative z-10 flex items-center justify-between gap-2 text-xs">
-                <span className="font-bold text-[#70E000] truncate">
-                  {tText(collection.kicker, language)}
-                </span>
-                <span className="font-mono-tabular font-extrabold text-[#F5F7F5]/90 shrink-0">
-                  {collection.count} {copy.titlesUnit}
-                </span>
-              </div>
-
-              <div className="relative z-10 mt-auto pt-8 space-y-1.5">
-                <h3 className="text-xl sm:text-2xl font-black tracking-tight text-[#F5F7F5] group-hover:text-[#70E000] transition-colors text-balance">
-                  {title}
-                </h3>
-                <p className="text-xs sm:text-sm text-[#F5F7F5]/78 line-clamp-2 max-w-xl leading-relaxed">
-                  {tText(collection.description, language)}
-                </p>
-                <div className="pt-1 inline-flex items-center gap-1.5 text-xs font-bold text-[#92999A] group-hover:text-[#70E000] transition-colors">
-                  <span>{copy.openCollection}</span>
-                  <DirectionalArrow
-                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </div>
-              </div>
-            </button>
-          );
-        })}
-      </div>
-    </section>
+            </div>
+          </button>
+        );
+      }}
+    />
   );
 };

@@ -12,6 +12,8 @@ interface PosterCardProps {
   cardVariant?: MovieCardVariant;
   badge?: 'trending' | 'new';
   fluid?: boolean;
+  loading?: 'lazy' | 'eager';
+  fetchPriority?: 'high' | 'low' | 'auto';
   ratingSystem?: RatingSystemId;
   onOpenDetails: (item: MediaItem) => void;
   onPlay: (item: MediaItem) => void;
@@ -27,6 +29,8 @@ export const PosterCard: React.FC<PosterCardProps> = ({
   cardVariant,
   badge,
   fluid = false,
+  loading = 'lazy',
+  fetchPriority = 'auto',
   ratingSystem = 'US',
   onOpenDetails,
   onPlay,
@@ -46,6 +50,8 @@ export const PosterCard: React.FC<PosterCardProps> = ({
       variant={resolvedVariant}
       badge={badge}
       fluid={fluid}
+      loading={loading}
+      fetchPriority={fetchPriority}
       ratingSystem={ratingSystem}
       onOpenDetails={onOpenDetails}
       onPlay={onPlay}

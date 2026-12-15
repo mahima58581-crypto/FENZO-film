@@ -24,7 +24,7 @@ export const MovieDetailsSkeleton: React.FC<MovieDetailsSkeletonProps> = React.m
           className="absolute inset-0 bg-gradient-to-t from-[#17191D] via-[#17191D]/78 to-[#17191D]/45"
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-24 pb-10 sm:pb-14">
+        <div className="relative z-10 fenzo-shell pt-24 pb-10 sm:pb-14">
           {/* Top Back Action */}
           <div className="mb-8">
             <SkeletonBase rounded="md" tone="on-dark" className="h-10 w-28" />
@@ -71,7 +71,7 @@ export const MovieDetailsSkeleton: React.FC<MovieDetailsSkeletonProps> = React.m
       </section>
 
       {/* Main Content Body */}
-      <div className="mx-auto max-w-[1440px] space-y-14 pt-10 sm:pt-12">
+      <div className="w-full space-y-14 pt-10 sm:pt-12">
         {/* 2. Movie Information Spec Grid */}
         <section className="px-4 sm:px-6 lg:px-10 space-y-5">
           <div className="flex items-center gap-2.5">

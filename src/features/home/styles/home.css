@@ -1,12 +1,239 @@
 /* ==========================================================================
-   FENZO — THE ULTIMATE CINEMATIC HOME (Scoped strictly below HeroSection)
-   Preserves Navbar, HeroSection, and global CinematicBackground untouched.
+   FENZO — CINEMATIC EDITORIAL 2.0 (Scoped strictly below HeroSection)
+   Preserves Navbar, HeroSection, and global page background untouched.
    ========================================================================== */
 
 .fenzo-home-body {
   position: relative;
+  overflow-x: clip;
 }
 
+/* Editorial Chapter Divider between Homepage Sections */
+.fenzo-chapter-rule {
+  position: relative;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(16, 17, 20, 0.12) 18%,
+    rgba(16, 17, 20, 0.08) 82%,
+    transparent 100%
+  );
+}
+
+html.dark .fenzo-chapter-rule {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 247, 245, 0.14) 18%,
+    rgba(245, 247, 245, 0.07) 82%,
+    transparent 100%
+  );
+}
+
+.fenzo-chapter-rule::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  height: 1px;
+  width: 84px;
+  background: linear-gradient(
+    90deg,
+    #70e000 0%,
+    rgba(112, 224, 0, 0) 100%
+  );
+  opacity: 0.72;
+}
+
+html[dir="rtl"] .fenzo-chapter-rule::after {
+  background: linear-gradient(
+    270deg,
+    #70e000 0%,
+    rgba(112, 224, 0, 0) 100%
+  );
+}
+
+/* Scoped Section Identity Panel Atmospheric Treatment (Unboxed, Blends Into Page) */
+.fenzo-editorial-identity {
+  position: relative;
+  isolation: isolate;
+}
+
+.fenzo-editorial-identity::before {
+  content: '';
+  position: absolute;
+  inset: -14px -12px -10px -8px;
+  border-radius: 20px;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(
+    115% 88% at 14% 16%,
+    rgba(112, 224, 0, 0.065) 0%,
+    rgba(112, 224, 0, 0.015) 45%,
+    transparent 74%
+  );
+  opacity: 0.75;
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[dir="rtl"] .fenzo-editorial-identity::before {
+  background: radial-gradient(
+    115% 88% at 86% 16%,
+    rgba(112, 224, 0, 0.065) 0%,
+    rgba(112, 224, 0, 0.015) 45%,
+    transparent 74%
+  );
+}
+
+html.dark .fenzo-editorial-identity::before {
+  background: radial-gradient(
+    115% 88% at 14% 16%,
+    rgba(112, 224, 0, 0.085) 0%,
+    rgba(24, 30, 28, 0.24) 48%,
+    transparent 76%
+  );
+}
+
+html.dark[dir="rtl"] .fenzo-editorial-identity::before {
+  background: radial-gradient(
+    115% 88% at 86% 16%,
+    rgba(112, 224, 0, 0.085) 0%,
+    rgba(24, 30, 28, 0.24) 48%,
+    transparent 76%
+  );
+}
+
+.fenzo-carousel-root:hover .fenzo-editorial-identity::before,
+.fenzo-carousel-root:focus-within .fenzo-editorial-identity::before {
+  opacity: 1;
+}
+
+/* Sculpted Architectural Background Numeral in Identity Panel */
+.fenzo-editorial-watermark {
+  font-variant-numeric: tabular-nums;
+  line-height: 0.84;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(16, 17, 20, 0.11);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 10%, transparent 96%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 10%, transparent 96%);
+  user-select: none;
+  pointer-events: none;
+  transition: -webkit-text-stroke-color 320ms ease, opacity 320ms ease;
+}
+
+html.dark .fenzo-editorial-watermark {
+  -webkit-text-stroke: 1px rgba(245, 247, 245, 0.1);
+}
+
+.fenzo-carousel-root:hover .fenzo-editorial-watermark,
+.fenzo-carousel-root:focus-within .fenzo-editorial-watermark {
+  -webkit-text-stroke-color: rgba(112, 224, 0, 0.28);
+}
+
+/* Editorial Side-Identity Vertical Divider Filament */
+@media (min-width: 768px) {
+  .fenzo-editorial-identity::after {
+    content: '';
+    position: absolute;
+    inset-inline-end: -1px;
+    top: 12%;
+    height: 44px;
+    width: 2px;
+    border-radius: 9999px;
+    background: linear-gradient(
+      180deg,
+      rgba(112, 224, 0, 0) 0%,
+      rgba(112, 224, 0, 0.85) 50%,
+      rgba(112, 224, 0, 0) 100%
+    );
+    opacity: 0.48;
+    transition: opacity 280ms ease, transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .fenzo-carousel-root:hover .fenzo-editorial-identity::after,
+  .fenzo-carousel-root:focus-within .fenzo-editorial-identity::after {
+    opacity: 1;
+    transform: translate3d(0, 12px, 0);
+  }
+}
+
+/* Distinctive Circular FENZO Carousel Navigation Controls */
+.fenzo-editorial-nav-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  width: 38px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #101114;
+  border: 1px solid rgba(16, 17, 20, 0.14);
+  box-shadow: 0 8px 20px -10px rgba(16, 17, 20, 0.24);
+  cursor: pointer;
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease,
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark .fenzo-editorial-nav-btn {
+  background: linear-gradient(145deg, rgba(32, 36, 40, 0.94), rgba(16, 19, 22, 0.96));
+  color: #f5f7f5;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    0 10px 24px -10px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.fenzo-editorial-nav-btn:hover {
+  border-color: rgba(112, 224, 0, 0.82);
+  color: #4fad00;
+  transform: translate3d(0, -1px, 0) scale(1.05);
+  box-shadow:
+    0 12px 26px -10px rgba(0, 0, 0, 0.42),
+    0 0 18px -5px rgba(112, 224, 0, 0.42);
+}
+
+html.dark .fenzo-editorial-nav-btn:hover {
+  background: linear-gradient(145deg, rgba(38, 44, 42, 0.98), rgba(18, 22, 20, 0.98));
+  color: #70e000;
+  border-color: rgba(112, 224, 0, 0.78);
+  box-shadow:
+    0 14px 28px -10px rgba(0, 0, 0, 0.92),
+    0 0 22px -5px rgba(112, 224, 0, 0.42);
+}
+
+.fenzo-editorial-nav-btn:active {
+  transform: scale(0.92);
+}
+
+.fenzo-editorial-nav-btn:focus-visible {
+  outline: 2px solid #70e000;
+  outline-offset: 2px;
+}
+
+/* Active Slide Subtle Visual Emphasis (Inactive cards stay bright and clean) */
+.fenzo-carousel-slide[data-active="true"] .fenzo-card-frame,
+.fenzo-carousel-slide[data-active="true"] .fenzo-home-card {
+  border-color: rgba(112, 224, 0, 0.34);
+  box-shadow:
+    0 18px 40px -18px rgba(0, 0, 0, 0.68),
+    0 0 22px -12px rgba(112, 224, 0, 0.22);
+}
+
+.fenzo-carousel-slide[data-active="true"] .fenzo-card-edge-rim,
+.fenzo-carousel-slide[data-active="true"] .fenzo-home-rim::before {
+  opacity: 0.78;
+}
+
+/* Surface & Card Styling */
 .fenzo-home-surface {
   position: relative;
   background: rgba(255, 255, 255, 0.92);
@@ -30,17 +257,17 @@ html.dark .fenzo-home-surface {
   position: relative;
   overflow: hidden;
   transition:
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms ease,
-    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .fenzo-home-card:hover {
   transform: translate3d(0, -4px, 0);
-  border-color: rgba(112, 224, 0, 0.48);
+  border-color: rgba(112, 224, 0, 0.56);
   box-shadow:
-    0 26px 56px -20px rgba(0, 0, 0, 0.56),
-    0 0 28px -12px rgba(112, 224, 0, 0.24);
+    0 26px 56px -20px rgba(0, 0, 0, 0.58),
+    0 0 28px -12px rgba(112, 224, 0, 0.28);
 }
 
 /* Specular emerald top rim on elevated cinema cards */
@@ -60,14 +287,14 @@ html.dark .fenzo-home-surface {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(112, 224, 0, 0.72) 50%,
+    rgba(112, 224, 0, 0.78) 50%,
     transparent 100%
   );
   transition: opacity 220ms ease, inset-inline 260ms ease;
 }
 
 .fenzo-home-rim:hover::before {
-  opacity: 0.95;
+  opacity: 1;
   inset-inline: 4%;
 }
 
@@ -81,7 +308,7 @@ html.dark .fenzo-home-surface {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(245, 247, 245, 0.13) 48%,
+    rgba(245, 247, 245, 0.14) 48%,
     rgba(112, 224, 0, 0.12) 55%,
     transparent 100%
   );
@@ -118,20 +345,20 @@ html[dir="rtl"] .fenzo-home-sweep:hover::after {
 }
 
 html.dark .fenzo-rank-numeral {
-  -webkit-text-stroke: 1.5px rgba(245, 247, 245, 0.24);
+  -webkit-text-stroke: 1.5px rgba(245, 247, 245, 0.26);
 }
 
 .fenzo-rank-numeral.is-top {
-  -webkit-text-stroke: 1.5px rgba(79, 173, 0, 0.65);
+  -webkit-text-stroke: 1.5px rgba(79, 173, 0, 0.72);
 }
 
 html.dark .fenzo-rank-numeral.is-top {
-  -webkit-text-stroke: 1.5px rgba(112, 224, 0, 0.72);
-  filter: drop-shadow(0 6px 18px rgba(112, 224, 0, 0.16));
+  -webkit-text-stroke: 1.5px rgba(112, 224, 0, 0.78);
+  filter: drop-shadow(0 6px 18px rgba(112, 224, 0, 0.22));
 }
 
 .group\/rank:hover .fenzo-rank-numeral {
-  transform: translate3d(0, -4px, 0);
+  transform: translate3d(0, -3px, 0);
   -webkit-text-stroke-color: #70e000;
 }
 
@@ -161,7 +388,11 @@ html.dark .fenzo-rank-numeral.is-top {
   .fenzo-home-rim::before,
   .fenzo-home-sweep::after,
   .fenzo-rank-numeral,
-  .fenzo-home-cta {
+  .fenzo-home-cta,
+  .fenzo-editorial-identity::before,
+  .fenzo-editorial-identity::after,
+  .fenzo-editorial-watermark,
+  .fenzo-editorial-nav-btn {
     transition: none !important;
     transform: none !important;
   }

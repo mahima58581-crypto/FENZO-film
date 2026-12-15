@@ -57,7 +57,7 @@ export const MoodDiscoverySection: React.FC<MoodDiscoverySectionProps> = ({
       aria-labelledby="mood-discovery-heading"
       className="py-12 sm:py-16 bg-[#F5F5F7] dark:bg-[#101114] border-y border-[#9D9FA8]/22 dark:border-[#9D9FA8]/20 scroll-mt-24"
     >
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+      <div className="fenzo-shell">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#3E414A] dark:text-[#70E000]">

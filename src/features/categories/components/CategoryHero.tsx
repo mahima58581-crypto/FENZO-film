@@ -189,7 +189,7 @@ export const CategoryHero: React.FC<CategoryHeroProps> = ({
         className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#70E000]/45 to-transparent"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-7 pb-10 sm:pt-10 sm:pb-12">
+      <div className="relative z-10 fenzo-shell pt-7 pb-10 sm:pt-10 sm:pb-12">
         {activeCategory && (
           <button
             type="button"

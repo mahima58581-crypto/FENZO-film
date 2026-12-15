@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { MessageSquareText, Star, X } from 'lucide-react';
 import { Language, MediaItem, UserAccount, isRtlLanguage, tText } from '../types/streaming';
 import { USER_AVATAR_URL } from '../data/catalog';
+import { MediaImage } from './MediaImage';
 import { useRatingsReviews } from '../features/ratings-reviews/hooks/useRatingsReviews';
 import { RATINGS_REVIEWS_COPY } from '../features/ratings-reviews/utils/ratingsReviewsCopy';
 import { ReviewCard } from '../features/ratings-reviews/components/ReviewCard';
@@ -130,11 +131,13 @@ export const ExploreCommentsDrawer: React.FC<ExploreCommentsDrawerProps> = ({
             <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] bg-[#181C1E]/75 px-5 py-4">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="h-12 w-8.5 shrink-0 overflow-hidden rounded-[7px] border border-white/12 bg-[#0B0D0E]">
-                  <img
+                  <MediaImage
                     src={media.poster}
                     alt={tText(media.title, language)}
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover"
+                    contentId={media.id}
+                    titleFallback={tText(media.title, language)}
+                    loading="eager"
+                    className="h-full w-full"
                   />
                 </div>
 
@@ -195,11 +198,13 @@ export const ExploreCommentsDrawer: React.FC<ExploreCommentsDrawerProps> = ({
                 >
                   <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[#70E000]/40 bg-[#0B0D0E] flex items-center justify-center text-xs font-bold text-[#70E000]">
                     {account.isSignedIn ? (
-                      <img
+                      <MediaImage
                         src={USER_AVATAR_URL}
                         alt={authorName}
-                        referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover"
+                        contentId="user-avatar"
+                        titleFallback={authorName}
+                        loading="eager"
+                        className="h-full w-full"
                       />
                     ) : (
                       <span>{userInitial}</span>

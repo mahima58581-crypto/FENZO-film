@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Film } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { GenreId, isRtlLanguage, Language, tText } from '../../../types/streaming';
+import { MediaImage } from '../../../components/MediaImage';
 import { useInteractivePlanCard } from '../../membership/components/plans/useInteractivePlanCard';
 import { CategoryDefinition } from '../models/categoryModel';
 import {
@@ -40,8 +41,6 @@ export const GenreWorldCard: React.FC<GenreWorldCardProps> = ({
 
   const { cardRef, canHoverDesktop, isHovered, glareX, glareY, rotateX, rotateY, bind } =
     useInteractivePlanCard({ tiltStrength: 2.4, parallaxStrength: 4 });
-
-  const [imgFailed, setImgFailed] = useState(false);
 
   const genreId = (genre.genreId ?? genre.id) as GenreId;
   const mood = GENRE_MOODS[genreId] ?? DEFAULT_COLLECTION_MOOD;
@@ -83,20 +82,15 @@ export const GenreWorldCard: React.FC<GenreWorldCardProps> = ({
       >
         {/* Background Cinema Frame + Subtle Zoom on Hover */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#111416]">
-          {artwork && !imgFailed ? (
-            <img
-              src={artwork}
-              alt={title}
-              loading={index < 6 ? 'eager' : 'lazy'}
-              referrerPolicy="no-referrer"
-              onError={() => setImgFailed(true)}
-              className={`h-full w-full object-cover opacity-75 transition-transform duration-700 ease-out group-hover:scale-[1.09] ${mood.imageFilterClass}`}
-            />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center bg-[#181C1E] text-[#92999A]">
-              <Film className="h-8 w-8 opacity-45" />
-            </div>
-          )}
+          <MediaImage
+            src={artwork || ''}
+            alt={title}
+            contentId={`genre:${genre.id}`}
+            titleFallback={title}
+            loading={index < 6 ? 'eager' : 'lazy'}
+            className="h-full w-full opacity-75"
+            imgClassName={`transition-transform duration-700 ease-out group-hover:scale-[1.09] ${mood.imageFilterClass}`}
+          />
 
           {/* Genre Atmospheric Gradient Overlay */}
           <div

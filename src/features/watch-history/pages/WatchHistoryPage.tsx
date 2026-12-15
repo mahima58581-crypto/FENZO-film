@@ -173,7 +173,7 @@ export const WatchHistoryPage: React.FC<WatchHistoryPageProps> = ({
       language === 'fa' ? 'تلاش مجدد' : language === 'ar' ? 'إعادة المحاولة' : 'Try Again';
 
     return (
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-20">
+      <div className="fenzo-shell py-20">
         <div className="fenzo-surface mx-auto max-w-lg rounded-3xl p-8 text-center">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3E414A]/15 dark:bg-[#202329] text-[#70E000] ring-1 ring-white/10">
             <AlertCircle className="h-6 w-6" aria-hidden="true" />
@@ -213,7 +213,7 @@ export const WatchHistoryPage: React.FC<WatchHistoryPageProps> = ({
   };
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-8 pb-28 md:pb-16 fenzo-loaded-reveal">
+    <div className="fenzo-shell pt-8 pb-28 md:pb-16 fenzo-loaded-reveal">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#9D9FA8]/25 dark:border-[#9D9FA8]/20 pb-6">
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-[#3E414A] dark:text-[#70E000]">

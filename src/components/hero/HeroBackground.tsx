@@ -49,7 +49,10 @@ export const HeroBackground: React.FC<HeroBackgroundProps> = ({
             <MediaImage
               src={activeMedia.backdrop}
               alt={titleText}
+              contentId={activeMedia.id}
               loading="eager"
+              fetchPriority="high"
+              sizes="100vw"
               className="h-full w-full [&_img]:object-cover [&_img]:brightness-[0.86] [&_img]:contrast-[1.08] [&_img]:saturate-[1.05]"
             />
           </motion.div>

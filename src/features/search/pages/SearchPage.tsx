@@ -103,7 +103,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({
         onJumpToAi={jumpToAiSection}
       />
 
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 space-y-12 pt-8 sm:pt-10">
+      <div className="fenzo-shell space-y-12 pt-8 sm:pt-10">
         {/* 2. Search History & Popular Terms */}
         {!state.isQueryOrFilterActive && !state.isEmptyCatalog && (
           <SearchHistory

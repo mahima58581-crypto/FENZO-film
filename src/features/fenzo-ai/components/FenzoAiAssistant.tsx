@@ -203,7 +203,7 @@ export const FenzoAiAssistant: React.FC<FenzoAiAssistantProps> = ({
   };
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-8 sm:py-12 pb-24">
+    <div className="fenzo-shell py-8 sm:py-12 pb-24">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-[#9D9FA8]/22 dark:border-[#9D9FA8]/20">
         <div className="max-w-2xl">

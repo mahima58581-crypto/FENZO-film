@@ -371,7 +371,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({
       />
 
       {/* Main Content Flow */}
-      <div className="mx-auto max-w-[1440px] space-y-14 pt-10 sm:pt-12">
+      <div className="w-full space-y-14 pt-10 sm:pt-12">
         {/* 2. Editorial Film Information & Content Advisories */}
         <ScrollReveal distance="sm">
           <MovieInformationSection
@@ -463,7 +463,12 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({
                         <MediaImage
                           src={ep.thumbnail}
                           alt={epTitle}
-                          className="h-full w-full transition-transform duration-300 group-hover:scale-105"
+                          contentId={`${movie.id}:${ep.id}`}
+                          titleFallback={epTitle}
+                          loading="lazy"
+                          sizes="(max-width: 640px) 100vw, 176px"
+                          className="h-full w-full"
+                          imgClassName="transition-transform duration-300 group-hover:scale-105"
                         />
                         <div className="absolute inset-0 flex items-center justify-center bg-[#101114]/35 group-hover:bg-[#101114]/55 transition-colors">
                           <span className="fenzo-player-play-chamber flex h-10 w-10 items-center justify-center">
@@ -588,7 +593,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({
             error={recsError}
             onRetry={() => void refreshRecs()}
             onOpenDetails={onOpenDetails}
-            onPlay={(m) => onPlay(m)}
+            onPlay={(m) => onOpenDetails(m)}
             onToggleWatchlist={onToggleWatchlist}
             onToggleFavoriteMovie={(id) =>
               onToggleFavoriteMovie ? onToggleFavoriteMovie(id) : void localToggleFavorite(id)

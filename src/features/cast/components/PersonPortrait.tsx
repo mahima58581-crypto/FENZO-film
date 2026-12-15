@@ -1,10 +1,17 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Clapperboard } from 'lucide-react';
+import {
+  hasImageFailed,
+  isImageCached,
+  markImageFailed,
+  markImageLoaded,
+} from '../../../utils/imageCache';
 
 interface PersonPortraitProps {
   src: string | null;
   alt: string;
   nameFallback: string;
+  personId?: string;
   className?: string;
   imageClassName?: string;
   loading?: 'lazy' | 'eager';
@@ -22,20 +29,45 @@ export const PersonPortrait: React.FC<PersonPortraitProps> = ({
   src,
   alt,
   nameFallback,
+  personId,
   className = '',
   imageClassName = '',
   loading = 'lazy',
   showSpotlightLighting = true,
 }) => {
-  const [loaded, setLoaded] = useState(false);
-  const [errored, setErrored] = useState(false);
+  const cleanSrc = typeof src === 'string' ? src.trim() : '';
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  const [loaded, setLoaded] = useState<boolean>(() => isImageCached(cleanSrc));
+  const [errored, setErrored] = useState<boolean>(() =>
+    cleanSrc ? hasImageFailed(cleanSrc) : true
+  );
 
   useEffect(() => {
-    setLoaded(false);
+    if (!cleanSrc) {
+      setLoaded(false);
+      setErrored(true);
+      return;
+    }
+    if (hasImageFailed(cleanSrc)) {
+      setLoaded(false);
+      setErrored(true);
+      return;
+    }
     setErrored(false);
-  }, [src]);
+    setLoaded(isImageCached(cleanSrc));
+  }, [cleanSrc]);
 
-  if (errored || !src) {
+  useLayoutEffect(() => {
+    const el = imgRef.current;
+    if (!el || !cleanSrc || errored) return;
+    if (el.complete && el.naturalWidth > 0) {
+      markImageLoaded(cleanSrc);
+      setLoaded(true);
+    }
+  }, [cleanSrc, errored]);
+
+  if (errored || !cleanSrc) {
     return (
       <div
         className={`relative flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#202426] via-[#191D1F] to-[#101213] text-[#F5F7F5] select-none ${className}`}
@@ -54,17 +86,33 @@ export const PersonPortrait: React.FC<PersonPortraitProps> = ({
 
   return (
     <div className={`relative overflow-hidden bg-[#191D1F] ${className}`}>
-      {!loaded && <div aria-hidden="true" className="fenzo-skeleton absolute inset-0" />}
+      {!loaded && (
+        <div
+          aria-hidden="true"
+          className="fenzo-skeleton fenzo-skeleton-on-dark absolute inset-0"
+        />
+      )}
       <img
-        src={src}
+        ref={imgRef}
+        src={cleanSrc}
         alt={alt}
         loading={loading}
         decoding="async"
         draggable={false}
-        onLoad={() => setLoaded(true)}
-        onError={() => setErrored(true)}
-        className={`h-full w-full object-cover object-top transition-[opacity,transform,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          loaded ? 'opacity-100 scale-100 blur-0' : 'opacity-0 scale-[1.04] blur-md'
+        referrerPolicy="no-referrer"
+        onLoad={() => {
+          markImageLoaded(cleanSrc);
+          setLoaded(true);
+        }}
+        onError={() => {
+          markImageFailed(cleanSrc, {
+            contentId: personId ? `person:${personId}` : 'person',
+            alt,
+          });
+          setErrored(true);
+        }}
+        className={`h-full w-full object-cover object-top transition-[opacity,transform] duration-300 ease-out ${
+          loaded ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.02]'
         } ${imageClassName}`}
       />
       {showSpotlightLighting && (

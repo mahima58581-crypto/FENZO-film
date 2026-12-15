@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Disc3, Play, Volume2 } from 'lucide-react';
 import { Language, MediaItem, isRtlLanguage, tText } from '../../../types/streaming';
+import { MediaImage } from '../../../components/MediaImage';
 import { SoundTrackAlbum, SoundTrackTrack } from '../models/soundtrackModel';
 import { SOUNDTRACKS_COPY } from '../utils/soundtrackCopy';
 
@@ -68,12 +69,14 @@ export const ExclusiveAlbumShowcase: React.FC<ExclusiveAlbumShowcaseProps> = ({
         >
           {/* Full-bleed atmospheric backdrop */}
           <div aria-hidden="true" className="absolute inset-0">
-            <img
+            <MediaImage
               src={anchorAlbum.backdropImage || anchorAlbum.coverImage}
               alt=""
+              ariaHidden
+              contentId={`soundtrack:${anchorAlbum.id}`}
               loading="lazy"
-              referrerPolicy="no-referrer"
-              className="h-full w-full object-cover opacity-38 transition-transform duration-700"
+              className="h-full w-full opacity-38"
+              imgClassName="transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D0E] via-[#0B0D0E]/82 to-[#0B0D0E]/45" />
           </div>
@@ -86,11 +89,14 @@ export const ExclusiveAlbumShowcase: React.FC<ExclusiveAlbumShowcaseProps> = ({
                 onClick={() => onOpenAlbum(anchorAlbum)}
                 className="group relative h-32 w-32 sm:h-36 sm:w-36 shrink-0 overflow-hidden rounded-[14px] border border-[#70E000]/45 bg-[#0B0D0E] shadow-[0_20px_50px_-14px_rgba(0,0,0,0.92)] cursor-pointer"
               >
-                <img
+                <MediaImage
                   src={anchorAlbum.coverImage}
                   alt={tText(anchorAlbum.title, language)}
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  contentId={`soundtrack:${anchorAlbum.id}`}
+                  titleFallback={tText(anchorAlbum.title, language)}
+                  loading="lazy"
+                  className="h-full w-full"
+                  imgClassName="transition-transform duration-500 group-hover:scale-105"
                 />
               </button>
 
@@ -221,12 +227,14 @@ export const ExclusiveAlbumShowcase: React.FC<ExclusiveAlbumShowcaseProps> = ({
                 className="group relative flex flex-1 items-center gap-4 overflow-hidden rounded-[16px] border border-white/[0.09] bg-[#181C1E]/92 p-4 transition-all hover:border-[#70E000]/45 hover:bg-[#202426] cursor-pointer"
               >
                 <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-[11px] border border-white/10 bg-[#0B0D0E]">
-                  <img
+                  <MediaImage
                     src={album.coverImage}
                     alt={tText(album.title, language)}
+                    contentId={`soundtrack:${album.id}`}
+                    titleFallback={tText(album.title, language)}
                     loading="lazy"
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="h-full w-full"
+                    imgClassName="transition-transform duration-500 group-hover:scale-105"
                   />
                   {firstPlayable && (
                     <button

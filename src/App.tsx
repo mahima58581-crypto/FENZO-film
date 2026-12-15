@@ -85,6 +85,7 @@ import { useCastExplorer } from './features/cast/hooks/useCastExplorer';
 import { castService } from './features/cast/services/castService';
 import { CAST_EXPLORER_COPY } from './features/cast/utils/castCopy';
 import { RouteTransitionBar } from './components/loading';
+import { AcademyHomeScreen } from './features/academy/pages/AcademyHomeScreen';
 
 const WatchPartyUrlAutoJoin: React.FC<{ initialInviteInput?: string | null }> = ({
   initialInviteInput,
@@ -1143,8 +1144,8 @@ export default function App() {
                 recommendationsError={recommendations.error}
                 onRetryRecommendations={() => void recommendations.refresh()}
                 onOpenDetails={handleOpenDetails}
-                onPlay={(item) => handlePlay(item)}
-                onPlayTrailer={(item) => handlePlay(item, undefined, undefined, true)}
+                onPlay={(item) => handleOpenDetails(item)}
+                onPlayTrailer={(item) => handleOpenDetails(item)}
                 onToggleWatchlist={handleToggleWatchlist}
                 onToggleFavoriteMovie={handleToggleFavoriteMovie}
                 onExcludeMovie={handleExcludeMovie}
@@ -1177,7 +1178,7 @@ export default function App() {
                 watchlist={watchlist}
                 progressMap={progressMap}
                 onOpenDetails={handleOpenDetails}
-                onPlay={(item) => handlePlay(item)}
+                onPlay={(item) => handleOpenDetails(item)}
                 onToggleWatchlist={handleToggleWatchlist}
                 onShowToast={showToast}
               />
@@ -1204,7 +1205,7 @@ export default function App() {
               <FenzoAiAssistant
                 language={preferences.language}
                 onOpenDetails={handleOpenDetails}
-                onPlay={(item) => handlePlay(item)}
+                onPlay={(item) => handleOpenDetails(item)}
               />
             )}
 
@@ -1339,7 +1340,7 @@ export default function App() {
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 onOpenDetails={handleOpenDetails}
-                onPlay={(item) => handlePlay(item)}
+                onPlay={(item) => handleOpenDetails(item)}
                 onToggleWatchlist={handleToggleWatchlist}
               />
             )}
@@ -1362,7 +1363,7 @@ export default function App() {
                 }}
                 onClearInitialGenre={() => setSelectedCategorySlug(null)}
                 onOpenDetails={handleOpenDetails}
-                onPlay={(item) => handlePlay(item)}
+                onPlay={(item) => handleOpenDetails(item)}
                 onToggleWatchlist={handleToggleWatchlist}
               />
             )}
@@ -1378,10 +1379,12 @@ export default function App() {
                 )}
                 onToggleWatchlist={handleToggleWatchlist}
                 onOpenDetails={handleOpenDetails}
-                onPlayFullMovie={(item) => handlePlay(item)}
+                onPlayFullMovie={(item) => handleOpenDetails(item)}
                 onShowToast={showToast}
               />
             )}
+
+            {activeScreen === 'academy' && <AcademyHomeScreen />}
 
             {activeScreen === 'soundtracks' && (
               <SoundtracksPage
@@ -1438,7 +1441,7 @@ export default function App() {
                 language={preferences.language}
                 ratingSystem={ratingSystem}
                 onOpenDetails={handleOpenDetails}
-                onPlay={(item) => handlePlay(item)}
+                onPlay={(item) => handleOpenDetails(item)}
                 onToggleWatchlist={handleToggleWatchlist}
                 onExploreHome={() => navigateTo('home')}
               />
@@ -1451,7 +1454,7 @@ export default function App() {
                 entries={watchHistory.entries}
                 filter={watchHistory.filter}
                 onChangeFilter={watchHistory.setFilter}
-                onResume={(item, episode, seasonNumber) => handlePlay(item, episode, seasonNumber)}
+                onResume={(item) => handleOpenDetails(item)}
                 onOpenDetails={handleOpenDetails}
                 onRemoveEntry={handleRemoveHistoryEntry}
                 onClearAll={handleClearHistory}
@@ -1479,7 +1482,7 @@ export default function App() {
                 onToggleFavoriteMovie={handleToggleFavoriteMovie}
                 onRemoveMovieExclusion={handleRemoveMovieExclusion}
                 onOpenDetails={handleOpenDetails}
-                onPlay={(item) => handlePlay(item)}
+                onPlay={(item) => handleOpenDetails(item)}
                 onToggleWatchlist={handleToggleWatchlist}
                 onClearHistory={handleClearHistory}
                 onOpenHistoryPage={() => navigateTo('history')}
@@ -1595,7 +1598,7 @@ export default function App() {
       {/* SECTION 16 — COMPACT FOOTER BAR (hidden on full-screen vertical clips feed) */}
       {activeScreen !== 'clips' && (
         <footer className="border-t border-[#9D9FA8]/25 bg-[#F5F5F7] dark:bg-[#101114]/82 backdrop-blur-md pb-20 md:pb-0">
-          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-6">
+          <div className="fenzo-shell py-6">
             <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-[#191A1F] dark:text-[#9D9FA8]">
               <p>{footerCopy.copyright}</p>
 

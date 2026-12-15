@@ -24,6 +24,8 @@ export interface ExpandableMovieCardProps {
   progress?: WatchProgress;
   badge?: 'trending' | 'new';
   fluid?: boolean;
+  loading?: 'lazy' | 'eager';
+  fetchPriority?: 'high' | 'low' | 'auto';
   ratingSystem?: RatingSystemId;
   onOpenDetails: (item: MediaItem) => void;
   onPlay: (item: MediaItem) => void;
@@ -48,6 +50,8 @@ export const ExpandableMovieCard: React.FC<ExpandableMovieCardProps> = React.mem
     progress,
     badge,
     fluid = false,
+    loading = 'lazy',
+    fetchPriority = 'auto',
     ratingSystem = 'US',
     onOpenDetails,
     onPlay,
@@ -129,8 +133,11 @@ export const ExpandableMovieCard: React.FC<ExpandableMovieCardProps> = React.mem
                 <MediaImage
                   src={item.backdrop || item.poster}
                   alt={localizedTitle}
+                  contentId={item.id}
                   titleFallback={localizedTitle}
-                  loading="lazy"
+                  loading={loading}
+                  fetchPriority={fetchPriority}
+                  sizes="(max-width: 640px) 92vw, 340px"
                   className="fenzo-card-poster-media absolute inset-0 h-full w-full"
                 />
                 <span aria-hidden="true" className="fenzo-card-scrim-base" />
@@ -191,7 +198,7 @@ export const ExpandableMovieCard: React.FC<ExpandableMovieCardProps> = React.mem
     }
 
     const useLandscape = layout === 'landscape';
-    const aspectClass = useLandscape ? 'aspect-video' : 'aspect-[3/4]';
+    const aspectClass = useLandscape ? 'aspect-video' : 'aspect-[2/3]';
     const imageSrc = useLandscape ? item.backdrop || item.poster : item.poster;
     const widthClass = fluid ? 'w-full' : VARIANT_WIDTH_CLASSES[variant];
 
@@ -223,8 +230,15 @@ export const ExpandableMovieCard: React.FC<ExpandableMovieCardProps> = React.mem
               <MediaImage
                 src={imageSrc}
                 alt={localizedTitle}
+                contentId={item.id}
                 titleFallback={localizedTitle}
-                loading="lazy"
+                loading={loading}
+                fetchPriority={fetchPriority}
+                sizes={
+                  useLandscape
+                    ? '(max-width: 640px) 90vw, 360px'
+                    : '(max-width: 640px) 46vw, (max-width: 1024px) 25vw, 220px'
+                }
                 className="fenzo-card-poster-media absolute inset-0 h-full w-full"
               />
               <span aria-hidden="true" className="fenzo-card-scrim-base" />

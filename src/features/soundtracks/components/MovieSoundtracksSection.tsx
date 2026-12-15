@@ -1,6 +1,7 @@
 import React from 'react';
 import { Disc3, Play } from 'lucide-react';
 import { Language, MediaItem, tText } from '../../../types/streaming';
+import { MediaImage } from '../../../components/MediaImage';
 import { SoundTrackAlbum, SoundTrackTrack } from '../models/soundtrackModel';
 import { FENZO_SOUNDTRACKS } from '../data/soundtracksData';
 
@@ -43,11 +44,14 @@ export const MovieSoundtracksSection: React.FC<MovieSoundtracksSectionProps> = (
               className="group flex items-center gap-4 rounded-[15px] bg-[#181C1E] border border-white/[0.09] p-3.5 hover:border-[#70E000]/55 transition-all cursor-pointer text-start"
             >
               <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[10px] border border-white/10 bg-[#0B0D0E]">
-                <img
+                <MediaImage
                   src={album.coverImage}
                   alt={tText(album.title, language)}
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover transition-transform group-hover:scale-105"
+                  contentId={`soundtrack:${album.id}`}
+                  titleFallback={tText(album.title, language)}
+                  loading="lazy"
+                  className="h-full w-full"
+                  imgClassName="transition-transform group-hover:scale-105"
                 />
                 {firstTrack && (
                   <button

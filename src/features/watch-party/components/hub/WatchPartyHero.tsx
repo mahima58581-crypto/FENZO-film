@@ -64,7 +64,7 @@ export const WatchPartyHero: React.FC<WatchPartyHeroProps> = ({
         className="pointer-events-none absolute inset-x-0 bottom-0 h-px fenzo-wp-metallic-line opacity-60"
       />
 
-      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-6 pb-8 sm:pt-8 sm:pb-11">
+      <div className="relative fenzo-shell pt-6 pb-8 sm:pt-8 sm:pb-11">
         {/* Top Utility Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-7">
           <div className="flex flex-wrap items-center gap-2.5">

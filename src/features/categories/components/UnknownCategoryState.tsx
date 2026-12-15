@@ -24,7 +24,7 @@ export const UnknownCategoryState: React.FC<UnknownCategoryStateProps> = ({
   const isRtl = isRtlLanguage(language);
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-16 sm:py-24">
+    <div className="fenzo-shell py-16 sm:py-24">
       <div className="fenzo-surface mx-auto max-w-2xl rounded-3xl p-8 sm:p-12 text-center">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#3E414A]/12 dark:bg-[#101114] text-[#3E414A] dark:text-[#70E000] border border-[#9D9FA8]/30 dark:border-[#9D9FA8]/25">
           <Compass className="h-7 w-7" />

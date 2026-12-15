@@ -74,7 +74,7 @@ export const SmartDiscoveryHero: React.FC<SmartDiscoveryHeroProps> = ({
         )}
       </div>
 
-      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-18 lg:pb-20">
+      <div className="relative fenzo-shell pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-18 lg:pb-20">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}

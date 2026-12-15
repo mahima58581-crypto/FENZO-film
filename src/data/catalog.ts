@@ -382,8 +382,8 @@ export const CATALOG: MediaItem[] = [
     imdbScore: '8.7',
     quality: '4K Dolby Vision',
     genres: ['sci-fi', 'adventure', 'drama'],
-    poster: '/src/assets/images/movie_poster_interstellar_space_1795966683845.jpg',
-    backdrop: '/src/assets/images/movie_backdrop_inception_city_1795966684303.jpg',
+    poster: '/images/movies/interstellar-poster.jpg',
+    backdrop: '/images/movies/interstellar-backdrop.jpg',
     director: { en: 'Christopher Nolan', ar: 'كريستوفر نولان', fa: 'کریستوفر نولان' },
     cast: [
       { id: 'c8', name: { en: 'Matthew McConaughey', ar: 'ماثيو ماكونهي', fa: 'متیو مک‌کانهی' }, role: { en: 'Joseph Cooper', ar: 'جوزيف كوبر', fa: 'جوزف کوپر' } },

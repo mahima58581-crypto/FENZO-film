@@ -57,22 +57,26 @@
 .fenzo-carousel-slide {
   flex: 0 0 auto;
   min-width: 0;
+  box-sizing: border-box;
 }
 
 .fenzo-carousel-slide > * {
   width: 100% !important;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
-/* Edge Cinematic Vignette Fades */
+/* Edge Cinematic Vignette Fades (used only when explicitly enabled) */
 .fenzo-carousel-fade-start,
 .fenzo-carousel-fade-end {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: clamp(10px, 1.8vw, 26px);
+  width: clamp(8px, 1.2vw, 18px);
   pointer-events: none;
   z-index: 20;
-  opacity: 0.85;
+  opacity: 0.65;
   transition: opacity 220ms ease;
 }
 
@@ -200,11 +204,16 @@ html.dark .fenzo-carousel-nav-btn:hover {
 /* Progress Rail */
 .fenzo-carousel-progress-track {
   position: relative;
-  height: 3px;
+  height: 2px;
   width: 100%;
   overflow: hidden;
   border-radius: 9999px;
   background-color: rgba(25, 26, 31, 0.12);
+  transition: height 180ms ease;
+}
+
+.group:hover .fenzo-carousel-progress-track {
+  height: 3px;
 }
 
 html.dark .fenzo-carousel-progress-track {

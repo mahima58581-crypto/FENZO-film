@@ -55,7 +55,7 @@ export const PremiumHero: React.FC<PremiumHeroProps> = ({
         <div className="pointer-events-none absolute -bottom-36 start-[6%] h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(157,159,168,0.28)_0%,transparent_70%)] blur-3xl" />
       </div>
 
-      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-10 pb-14 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-24">
+      <div className="relative fenzo-shell pt-10 pb-14 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Primary Editorial Column */}
           <motion.div

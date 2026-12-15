@@ -185,7 +185,7 @@ export const SoundtracksPage: React.FC<SoundtracksPageProps> = ({
 
       <div
         ref={discoveryAnchorRef}
-        className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-8 space-y-12 scroll-mt-20"
+        className="fenzo-shell pt-8 space-y-12 scroll-mt-20"
       >
         {/* Horizontal Search & Multi-Facet Filter Toolbar */}
         <SoundtracksFilterBar

@@ -24,7 +24,7 @@ export const CategoryPageSkeleton: React.FC<CategoryPageSkeletonProps> = React.m
           className="absolute inset-0 bg-gradient-to-t from-[#17191D] via-[#17191D]/82 to-[#17191D]/70"
         />
 
-        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-8 pb-10 sm:py-12">
+        <div className="relative fenzo-shell pt-8 pb-10 sm:py-12">
           {mode === 'detail' && (
             <SkeletonBase rounded="md" tone="on-dark" className="mb-6 h-11 w-36" />
           )}
@@ -48,7 +48,7 @@ export const CategoryPageSkeleton: React.FC<CategoryPageSkeletonProps> = React.m
       </section>
 
       {mode === 'overview' ? (
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 space-y-12 pt-8">
+        <div className="fenzo-shell space-y-12 pt-8">
           {/* Featured Editorial Collections Grid */}
           <div className="space-y-5">
             <div className="flex items-end justify-between border-b border-white/10 pb-4">
@@ -108,7 +108,7 @@ export const CategoryPageSkeleton: React.FC<CategoryPageSkeletonProps> = React.m
           </div>
         </div>
       ) : (
-        <div className="mx-auto max-w-[1440px] pt-8 space-y-10">
+        <div className="w-full pt-8 space-y-10">
           {/* Trending Carousel in Category */}
           <CarouselRowSkeleton count={6} variant="standard" />
 

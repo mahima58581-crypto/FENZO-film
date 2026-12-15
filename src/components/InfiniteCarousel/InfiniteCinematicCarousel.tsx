@@ -1,7 +1,8 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { isRtlLanguage, Language } from '../../types/streaming';
+import { preloadAdjacentImages } from '../../utils/imageCache';
 import { MagneticButton } from '../ui/MagneticButton';
 import {
   ResponsiveVisibleCards,
@@ -28,6 +29,7 @@ export interface InfiniteCinematicCarouselProps<T> {
     meta: InfiniteCarouselRenderMeta
   ) => React.ReactNode;
   getItemKey?: (item: T, index: number) => string;
+  getItemImageUrl?: (item: T) => string | undefined;
   onItemActivate?: (item: T, index: number) => void;
   visibleCards?: ResponsiveVisibleCards;
   speed?: number;
@@ -83,6 +85,7 @@ export function InfiniteCinematicCarousel<T>({
   language,
   renderItem,
   getItemKey,
+  getItemImageUrl,
   onItemActivate,
   visibleCards,
   speed = 1,
@@ -104,6 +107,8 @@ export function InfiniteCinematicCarousel<T>({
   const isRtl = isRtlLanguage(language);
   const prefersReducedMotion = Boolean(useReducedMotion());
   const copy = LABELS[language];
+  const sectionRef = useRef<HTMLElement>(null);
+  const [isNearViewport, setIsNearViewport] = useState(false);
 
   const {
     viewportRef,
@@ -112,6 +117,7 @@ export function InfiniteCinematicCarousel<T>({
     isDragging,
     isInfinite,
     activeIndex,
+    visibleCount,
     cardWidth,
     gapPx,
     stepPx,
@@ -196,8 +202,41 @@ export function InfiniteCinematicCarousel<T>({
     goToIndex(targetIdx);
   };
 
+  const itemImageUrls = useMemo(() => {
+    if (!getItemImageUrl) return [];
+    return items.map((item) => getItemImageUrl(item));
+  }, [items, getItemImageUrl]);
+
+  useEffect(() => {
+    if (isNearViewport || itemImageUrls.length === 0) return;
+    const node = sectionRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setIsNearViewport(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsNearViewport(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '320px 0px' }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [isNearViewport, itemImageUrls.length]);
+
+  useEffect(() => {
+    if (!isNearViewport || itemImageUrls.length === 0) return;
+    preloadAdjacentImages(itemImageUrls, activeIndex, visibleCount, 2);
+  }, [isNearViewport, itemImageUrls, activeIndex, visibleCount]);
+
   return (
     <section
+      ref={sectionRef}
       id={id}
       aria-label={title}
       className={`fenzo-carousel-root relative scroll-mt-24 ${className}`}
@@ -249,41 +288,6 @@ export function InfiniteCinematicCarousel<T>({
 
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0 self-start sm:self-end">
             {actionSlot}
-
-            {hasMultiple && (
-              <div className="flex items-center gap-1.5">
-                <MagneticButton
-                  variant="custom"
-                  magneticStrength="subtle"
-                  maxOffset={4}
-                  magneticRadius={12}
-                  onClick={() => stepBy(-1)}
-                  aria-label={`${copy.previous} — ${title}`}
-                  className="fenzo-carousel-nav-btn h-9 w-9"
-                >
-                  {isRtl ? (
-                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                  ) : (
-                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                  )}
-                </MagneticButton>
-                <MagneticButton
-                  variant="custom"
-                  magneticStrength="subtle"
-                  maxOffset={4}
-                  magneticRadius={12}
-                  onClick={() => stepBy(1)}
-                  aria-label={`${copy.next} — ${title}`}
-                  className="fenzo-carousel-nav-btn h-9 w-9"
-                >
-                  {isRtl ? (
-                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                  ) : (
-                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                  )}
-                </MagneticButton>
-              </div>
-            )}
           </div>
         </div>
       ) : (
@@ -318,41 +322,6 @@ export function InfiniteCinematicCarousel<T>({
 
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             {actionSlot}
-
-            {hasMultiple && (
-              <div className="flex items-center gap-1.5">
-                <MagneticButton
-                  variant="custom"
-                  magneticStrength="subtle"
-                  maxOffset={4}
-                  magneticRadius={12}
-                  onClick={() => stepBy(-1)}
-                  aria-label={`${copy.previous} — ${title}`}
-                  className="fenzo-carousel-nav-btn h-10 w-10 sm:h-9 sm:w-9"
-                >
-                  {isRtl ? (
-                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                  ) : (
-                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                  )}
-                </MagneticButton>
-                <MagneticButton
-                  variant="custom"
-                  magneticStrength="subtle"
-                  maxOffset={4}
-                  magneticRadius={12}
-                  onClick={() => stepBy(1)}
-                  aria-label={`${copy.next} — ${title}`}
-                  className="fenzo-carousel-nav-btn h-10 w-10 sm:h-9 sm:w-9"
-                >
-                  {isRtl ? (
-                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                  ) : (
-                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                  )}
-                </MagneticButton>
-              </div>
-            )}
           </div>
         </div>
       )}
@@ -361,13 +330,45 @@ export function InfiniteCinematicCarousel<T>({
         emptySlot ?? null
       ) : (
         <>
-          {/* Interactive Infinite Track Viewport */}
-          <div className={`relative ${trackPaddingClassName}`}>
+          {/* Interactive Infinite Track Viewport with Edge Navigation Buttons */}
+          <div className={`relative group/carousel ${trackPaddingClassName}`}>
             {showEdgeFades && isInfinite && (
               <>
                 <span aria-hidden="true" className="fenzo-carousel-fade-start" />
                 <span aria-hidden="true" className="fenzo-carousel-fade-end" />
               </>
+            )}
+
+            {/* Left Edge Navigation Button */}
+            {hasMultiple && (
+              <button
+                type="button"
+                onClick={() => stepBy(isRtl ? 1 : -1)}
+                aria-label={`${copy.previous} — ${title}`}
+                className="absolute -start-3 sm:-start-5 top-1/2 -translate-y-1/2 z-30 hidden sm:flex items-center justify-center h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-[#70E000]/15 hover:bg-[#70E000] border border-[#70E000]/35 hover:border-[#70E000] text-[#70E000] hover:text-[#17191D] backdrop-blur-md shadow-[0_8px_24px_rgba(112,224,0,0.25)] hover:shadow-[0_8px_32px_rgba(112,224,0,0.5)] transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
+              >
+                {isRtl ? (
+                  <ChevronRight className="h-5 w-5 stroke-[2.5]" aria-hidden="true" />
+                ) : (
+                  <ChevronLeft className="h-5 w-5 stroke-[2.5]" aria-hidden="true" />
+                )}
+              </button>
+            )}
+
+            {/* Right Edge Navigation Button */}
+            {hasMultiple && (
+              <button
+                type="button"
+                onClick={() => stepBy(isRtl ? -1 : 1)}
+                aria-label={`${copy.next} — ${title}`}
+                className="absolute -end-3 sm:-end-5 top-1/2 -translate-y-1/2 z-30 hidden sm:flex items-center justify-center h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-[#70E000]/15 hover:bg-[#70E000] border border-[#70E000]/35 hover:border-[#70E000] text-[#70E000] hover:text-[#17191D] backdrop-blur-md shadow-[0_8px_24px_rgba(112,224,0,0.25)] hover:shadow-[0_8px_32px_rgba(112,224,0,0.5)] transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
+              >
+                {isRtl ? (
+                  <ChevronLeft className="h-5 w-5 stroke-[2.5]" aria-hidden="true" />
+                ) : (
+                  <ChevronRight className="h-5 w-5 stroke-[2.5]" aria-hidden="true" />
+                )}
+              </button>
             )}
 
             <div

@@ -50,7 +50,7 @@ export const RecommendationSectionRow: React.FC<RecommendationSectionRowProps> =
   const emptyFallback = DISCOVERY_COPY[language].sections.emptySectionFallback;
 
   return (
-    <div className="mx-auto max-w-[1440px]">
+    <div className="w-full">
       <InfiniteCinematicCarousel
         id={id}
         title={title}

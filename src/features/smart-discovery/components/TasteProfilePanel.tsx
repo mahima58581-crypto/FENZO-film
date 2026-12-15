@@ -83,7 +83,7 @@ export const TasteProfilePanel: React.FC<TasteProfilePanelProps> = ({
   return (
     <section
       aria-labelledby="taste-profile-heading"
-      className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-10 sm:pt-12"
+      className="fenzo-shell pt-10 sm:pt-12"
     >
       <div className="fenzo-surface rounded-3xl p-6 sm:p-8">
         {/* Header + Multi-User Demo Profile Switcher */}

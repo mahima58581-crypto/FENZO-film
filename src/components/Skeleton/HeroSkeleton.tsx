@@ -26,7 +26,7 @@ export const HeroSkeleton: React.FC<HeroSkeletonProps> = React.memo(({ className
       />
 
       {/* Content Container Matching HeroSection Grid */}
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-20 sm:pt-24 lg:pt-28 pb-8 sm:pb-10 lg:pb-12">
+      <div className="relative z-10 fenzo-shell pt-20 sm:pt-24 lg:pt-28 pb-8 sm:pb-10 lg:pb-12">
         {/* Top Timeline Switcher Bar */}
         <div className="mb-5 lg:mb-6 flex items-center gap-4">
           <SkeletonBase rounded="sm" tone="on-dark" className="h-8 w-24" />

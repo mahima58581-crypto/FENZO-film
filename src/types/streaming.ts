@@ -55,7 +55,8 @@ export type ScreenView =
   | 'soundtracks'
   | 'soundtrack-detail'
   | 'cast-explorer'
-  | 'cast-profile';
+  | 'cast-profile'
+  | 'academy';
 
 export type ClipFeedCategory = 'for-you' | 'trending' | 'movies' | 'series' | 'new-clips';
 

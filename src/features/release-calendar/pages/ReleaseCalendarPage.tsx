@@ -100,7 +100,7 @@ export const ReleaseCalendarPage: React.FC<ReleaseCalendarPageProps> = ({
   );
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-6 sm:py-8 space-y-6 pb-24 md:pb-12">
+    <div className="fenzo-shell py-6 sm:py-8 space-y-6 pb-24 md:pb-12">
       {/* Cinematic Release Calendar Header */}
       <CalendarHeader
         language={language}

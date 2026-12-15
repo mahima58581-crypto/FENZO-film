@@ -52,7 +52,7 @@ export const MovieCardSkeleton: React.FC<MovieCardSkeletonProps> = React.memo(
       );
     }
 
-    const aspectClass = layout === 'landscape' ? 'aspect-video' : 'aspect-[3/4]';
+    const aspectClass = layout === 'landscape' ? 'aspect-video' : 'aspect-[2/3]';
 
     return (
       <div

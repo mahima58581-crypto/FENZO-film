@@ -1,15 +1,18 @@
 import React from 'react';
 import { Language, MediaItem } from '../../../types/streaming';
 import { ExpandableMovieCard } from '../../../components/MovieCard';
-import { InfiniteCinematicCarousel } from '../../../components/InfiniteCarousel';
 import { RatingSystemId } from '../../content-rating/models/contentRatingModel';
 import { HOME_REDESIGN_COPY } from '../utils/homeCopy';
+import { EditorialCarouselSection } from './EditorialCarouselSection';
 
 interface TrendingNowSectionProps {
   language: Language;
   items: MediaItem[];
   watchlist: string[];
   ratingSystem: RatingSystemId;
+  indexLabel?: string;
+  totalSectionsLabel?: string;
+  showChapterDivider?: boolean;
   onOpenDetails: (item: MediaItem) => void;
   onPlay: (item: MediaItem) => void;
   onToggleWatchlist: (id: string) => void;
@@ -20,6 +23,9 @@ export const TrendingNowSection: React.FC<TrendingNowSectionProps> = ({
   items,
   watchlist,
   ratingSystem,
+  indexLabel = '03',
+  totalSectionsLabel,
+  showChapterDivider = true,
   onOpenDetails,
   onPlay,
   onToggleWatchlist,
@@ -29,38 +35,40 @@ export const TrendingNowSection: React.FC<TrendingNowSectionProps> = ({
   if (items.length === 0) return null;
 
   return (
-    <section
+    <EditorialCarouselSection
       id="section-trending-now"
-      aria-label={copy.trendingTitle}
-      className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 scroll-mt-24"
-    >
-      <div className="mb-1">
-        <span className="text-xs font-bold font-mono-tabular text-[#4FAD00] dark:text-[#70E000]">
-          03
-        </span>
-      </div>
-
-      <InfiniteCinematicCarousel
-        title={copy.trendingTitle}
-        subtitle={copy.trendingSubtitle}
-        items={items}
-        language={language}
-        loop={items.length > 4}
-        visibleCards={{ base: 1.72, sm: 2.55, md: 3.45, lg: 4.35, xl: 4.75 }}
-        speed={1}
-        headerContainerClassName="px-0"
-        trackPaddingClassName="px-0"
-        getItemKey={(item) => `trend-${item.id}`}
-        onItemActivate={onOpenDetails}
-        renderItem={(item, logicalIndex) => (
-          <div className="relative pt-1">
-            {/* Subtle numbered rank indicator derived from catalog popularity sorting */}
-            <div className="mb-2 flex items-center justify-between text-[11px] font-mono-tabular">
-              <span className="font-black text-[#4FAD00] dark:text-[#70E000]">
+      indexLabel={indexLabel}
+      totalSectionsLabel={totalSectionsLabel}
+      showChapterDivider={showChapterDivider}
+      tone="trending"
+      title={copy.trendingTitle}
+      subtitle={copy.trendingSubtitle}
+      items={items}
+      language={language}
+      loop={false}
+      visibleCards={{ base: 2, sm: 3, md: 3, lg: 4, xl: 5, xxl: 6, xxxl: 7 }}
+      speed={1}
+      getItemKey={(item) => `trend-${item.id}`}
+      getItemImageUrl={(item) => item.poster}
+      onItemActivate={onOpenDetails}
+      renderItem={(item, logicalIndex) => {
+        const isTopThree = logicalIndex < 3;
+        return (
+          <div className="group/rank relative pt-1">
+            {/* Prominent Architectural Rank Header */}
+            <div className="mb-2 flex items-end justify-between gap-2">
+              <span
+                className={`fenzo-rank-numeral text-2xl sm:text-[28px] font-black ${
+                  isTopThree ? 'is-top' : ''
+                }`}
+              >
                 {String(logicalIndex + 1).padStart(2, '0')}
               </span>
-              <span className="h-px flex-1 mx-2 bg-black/[0.08] dark:bg-white/[0.08]" aria-hidden="true" />
-              <span className="text-[#52555E] dark:text-[#92999A]">
+              <span
+                className="mb-1.5 h-px flex-1 bg-gradient-to-r from-[#70E000]/35 via-black/10 to-transparent dark:via-white/10 rtl:bg-gradient-to-l"
+                aria-hidden="true"
+              />
+              <span className="mb-0.5 text-[10.5px] font-mono-tabular font-semibold text-[#52555E] dark:text-[#92999A]">
                 {item.type === 'series' ? copy.seriesLabel : copy.movieLabel}
               </span>
             </div>
@@ -69,7 +77,7 @@ export const TrendingNowSection: React.FC<TrendingNowSectionProps> = ({
               item={item}
               language={language}
               ratingSystem={ratingSystem}
-              variant="featured"
+              variant="compact"
               badge="trending"
               fluid
               isInWatchlist={watchlist.includes(item.id)}
@@ -78,8 +86,8 @@ export const TrendingNowSection: React.FC<TrendingNowSectionProps> = ({
               onToggleWatchlist={onToggleWatchlist}
             />
           </div>
-        )}
-      />
-    </section>
+        );
+      }}
+    />
   );
 };

@@ -179,7 +179,11 @@ export const MovieHeroSection: React.FC<MovieHeroSectionProps> = ({
           <MediaImage
             src={movie.backdrop}
             alt={localizedTitle}
+            contentId={movie.id}
+            titleFallback={localizedTitle}
             loading="eager"
+            fetchPriority="high"
+            sizes="100vw"
             className="h-full w-full [&_img]:brightness-[1.03] [&_img]:contrast-[1.06]"
           />
         ) : (
@@ -202,7 +206,7 @@ export const MovieHeroSection: React.FC<MovieHeroSectionProps> = ({
       />
 
       {/* Top Back Navigation */}
-      <div className="absolute top-4 sm:top-7 inset-x-0 z-20 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+      <div className="absolute top-4 sm:top-7 inset-x-0 z-20 fenzo-shell">
         <MagneticButton
           variant="custom"
           magneticStrength="subtle"
@@ -215,7 +219,7 @@ export const MovieHeroSection: React.FC<MovieHeroSectionProps> = ({
       </div>
 
       {/* Foreground Content */}
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-28 pb-10 sm:pb-14">
+      <div className="relative z-10 fenzo-shell pt-28 pb-10 sm:pb-14">
         <div
           className={`flex flex-col md:flex-row md:items-end justify-between gap-8 lg:gap-12 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             heroMounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
@@ -463,7 +467,11 @@ export const MovieHeroSection: React.FC<MovieHeroSectionProps> = ({
               <MediaImage
                 src={movie.poster}
                 alt={localizedTitle}
+                contentId={movie.id}
+                titleFallback={localizedTitle}
                 loading="eager"
+                fetchPriority="high"
+                sizes="(max-width: 1024px) 176px, 208px"
                 className="h-full w-full"
               />
             </div>

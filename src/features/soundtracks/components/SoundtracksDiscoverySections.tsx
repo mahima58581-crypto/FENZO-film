@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Disc3, Film, Play, Tv, Volume2 } from 'lucide-react';
 import { GenreId, Language, MediaItem, isRtlLanguage, tText } from '../../../types/streaming';
+import { MediaImage } from '../../../components/MediaImage';
 import { SoundTrackAlbum, SoundTrackTrack } from '../models/soundtrackModel';
 import { SOUNDTRACKS_COPY } from '../utils/soundtrackCopy';
 import { SoundtrackCard } from './SoundtrackCard';
@@ -115,12 +116,14 @@ export const SoundtracksDiscoverySections: React.FC<SoundtracksDiscoverySections
                     </span>
 
                     <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[10px] border border-white/10 bg-[#0B0D0E]">
-                      <img
+                      <MediaImage
                         src={album.coverImage}
                         alt={tText(album.title, language)}
+                        contentId={`soundtrack:${album.id}`}
+                        titleFallback={tText(album.title, language)}
                         loading="lazy"
-                        referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="h-full w-full"
+                        imgClassName="transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
 
@@ -196,12 +199,13 @@ export const SoundtracksDiscoverySections: React.FC<SoundtracksDiscoverySections
                     }`}
                   >
                     <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[9px] bg-[#0B0D0E]">
-                      <img
+                      <MediaImage
                         src={album.coverImage}
                         alt={tText(album.title, language)}
+                        contentId={`soundtrack:${album.id}`}
+                        titleFallback={tText(album.title, language)}
                         loading="lazy"
-                        referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover"
+                        className="h-full w-full"
                       />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -254,12 +258,14 @@ export const SoundtracksDiscoverySections: React.FC<SoundtracksDiscoverySections
                     className="group relative overflow-hidden rounded-[16px] border border-white/[0.09] bg-[#181C1E] hover:border-[#70E000]/50 transition-all cursor-pointer"
                   >
                     <div className="relative h-32 w-full overflow-hidden bg-[#0B0D0E]">
-                      <img
+                      <MediaImage
                         src={album.backdropImage || album.coverImage}
                         alt={tText(album.title, language)}
+                        contentId={`soundtrack:${album.id}`}
+                        titleFallback={tText(album.title, language)}
                         loading="lazy"
-                        referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="h-full w-full"
+                        imgClassName="transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#181C1E] via-[#0B0D0E]/45 to-transparent" />
                       {firstTrack && (
@@ -397,12 +403,14 @@ export const SoundtracksDiscoverySections: React.FC<SoundtracksDiscoverySections
               >
                 <div className="flex items-start gap-3">
                   <div className="h-14 w-14 shrink-0 overflow-hidden rounded-[10px] border border-white/10 bg-[#0B0D0E]">
-                    <img
+                    <MediaImage
                       src={album.coverImage}
                       alt={tText(album.title, language)}
+                      contentId={`soundtrack:${album.id}`}
+                      titleFallback={tText(album.title, language)}
                       loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="h-full w-full"
+                      imgClassName="transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
                   <div className="min-w-0 flex-1">

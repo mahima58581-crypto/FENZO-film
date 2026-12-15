@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { Language, tText } from '../../../types/streaming';
+import { MediaImage } from '../../../components/MediaImage';
 import { SoundTrackAlbum, SoundTrackTrack } from '../models/soundtrackModel';
 import { SOUNDTRACKS_COPY } from '../utils/soundtrackCopy';
 import '../styles/soundtracks.css';
@@ -191,7 +192,7 @@ export const SoundtrackPlayer: React.FC<SoundtrackPlayerProps> = ({
             transition={{ duration: 0.2 }}
             className="border-b border-white/[0.08] bg-[#0B0D0E]/96"
           >
-            <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-4 space-y-3">
+            <div className="fenzo-shell py-4 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-xs font-extrabold text-[#F5F7F5]">
                   <ListMusic className="h-4 w-4 text-[#70E000]" aria-hidden="true" />
@@ -241,7 +242,7 @@ export const SoundtrackPlayer: React.FC<SoundtrackPlayerProps> = ({
       </AnimatePresence>
 
       {/* Main Docked Player Bar */}
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10 py-3">
+      <div className="fenzo-shell flex items-center justify-between gap-4 py-3">
         {/* Track & Album Identity */}
         <div className="flex items-center gap-3 min-w-0 max-w-[270px] sm:max-w-[330px]">
           <button
@@ -249,11 +250,14 @@ export const SoundtrackPlayer: React.FC<SoundtrackPlayerProps> = ({
             onClick={() => onOpenAlbum(currentAlbum)}
             className="group relative h-12 w-12 shrink-0 overflow-hidden rounded-[10px] border border-white/15 bg-[#0B0D0E] cursor-pointer"
           >
-            <img
+            <MediaImage
               src={currentAlbum.coverImage}
               alt={tText(currentAlbum.title, language)}
-              referrerPolicy="no-referrer"
-              className="h-full w-full object-cover transition-transform group-hover:scale-105"
+              contentId={`soundtrack:${currentAlbum.id}`}
+              titleFallback={tText(currentAlbum.title, language)}
+              loading="eager"
+              className="h-full w-full"
+              imgClassName="transition-transform group-hover:scale-105"
             />
           </button>
 

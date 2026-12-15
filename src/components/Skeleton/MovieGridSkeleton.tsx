@@ -58,9 +58,9 @@ export const CarouselRowSkeleton: React.FC<CarouselRowSkeletonProps> = React.mem
     <section
       aria-busy="true"
       aria-label="Loading section"
-      className={`mx-auto max-w-[1440px] ${className}`}
+      className={`w-full ${className}`}
     >
-      <div className="mb-4 flex items-end justify-between gap-4 px-4 sm:px-6 lg:px-10">
+      <div className="mb-4 flex items-end justify-between gap-4 fenzo-shell">
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex items-center gap-2.5">
             <span
@@ -79,7 +79,7 @@ export const CarouselRowSkeleton: React.FC<CarouselRowSkeletonProps> = React.mem
         )}
       </div>
 
-      <div className="flex gap-4 sm:gap-5 overflow-hidden px-4 sm:px-6 lg:px-10 pt-2 pb-4">
+      <div className="flex gap-4 sm:gap-5 overflow-hidden fenzo-shell pt-2 pb-4">
         {Array.from({ length: count }).map((_, i) => (
           <MovieCardSkeleton
             key={i}

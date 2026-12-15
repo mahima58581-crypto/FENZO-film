@@ -19,7 +19,7 @@ export const PremiumBenefits: React.FC<PremiumBenefitsProps> = ({ language }) =>
       aria-labelledby="premium-benefits-heading"
       className="py-14 sm:py-20 bg-[#191A1F]/55 scroll-mt-24"
     >
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+      <div className="fenzo-shell">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#70E000]">
             {copy.benefitsKicker}
