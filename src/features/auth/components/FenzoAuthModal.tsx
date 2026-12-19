@@ -33,6 +33,7 @@ import {
   DEFAULT_COUNTRY_CODE,
   digitsOnly,
   normalizePhoneNumber,
+  maskPhoneNumber,
   validateFullName,
 } from '../utils/phoneValidation';
 import { getDaysInMonth, validateDateOfBirth } from '../utils/dateValidation';
@@ -299,6 +300,29 @@ export const FenzoAuthModal: React.FC<FenzoAuthModalProps> = ({
       setRegisterStep('verify');
     } else {
       setLoginStep('verify');
+    }
+  };
+
+  const handleTrialBypass = () => {
+    const trialAccount: AuthenticatedAccountPayload = {
+      id: `trial_${Date.now()}`,
+      name: mode === 'register' && fullName.trim() ? fullName.trim() : 'FENZO Trial Member',
+      maskedPhone: phoneValidation.valid ? maskPhoneNumber(phoneValidation.e164) : '+964 770 1234',
+      isPhoneVerified: true,
+      ageVerified: true,
+      isAdult: true,
+      contentPolicy: 'adult-allowed',
+      onboardingCompleted: true,
+      termsAcceptedAt: new Date().toISOString(),
+      privacyAcceptedAt: new Date().toISOString(),
+      planId: 'cinema',
+      createdAt: new Date().toISOString(),
+    };
+    setVerifiedAccount(trialAccount);
+    if (mode === 'register') {
+      setRegisterStep('welcome');
+    } else {
+      onAuthComplete(trialAccount, { isNewRegistration: false });
     }
   };
 
@@ -703,6 +727,14 @@ export const FenzoAuthModal: React.FC<FenzoAuthModalProps> = ({
                     )}
                   </button>
 
+                  <button
+                    type="button"
+                    onClick={handleTrialBypass}
+                    className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#70E000]/40 bg-[#70E000]/10 px-5 text-xs font-bold text-[#3F8000] transition-all hover:bg-[#70E000]/20 dark:text-[#70E000]"
+                  >
+                    <span>⚡ نسخه آزمایشی: ورود سریع بدون نیاز به کد پیامک</span>
+                  </button>
+
                   <div className="pt-1 text-center">
                     <button
                       type="button"
@@ -910,6 +942,14 @@ export const FenzoAuthModal: React.FC<FenzoAuthModalProps> = ({
                     ) : (
                       <span>{copy.step2.verifyCta}</span>
                     )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleTrialBypass}
+                    className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#70E000]/40 bg-[#70E000]/10 px-5 text-xs font-bold text-[#3F8000] transition-all hover:bg-[#70E000]/20 dark:text-[#70E000]"
+                  >
+                    <span>⚡ نسخه آزمایشی: ورود مستقیم بدون کد پیامک</span>
                   </button>
 
                   <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#101114]/10 pt-4 text-xs dark:border-white/10">

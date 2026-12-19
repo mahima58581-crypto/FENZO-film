@@ -214,12 +214,7 @@ export default function App() {
     }
     return null;
   });
-  const [showSplash, setShowSplash] = useState(
-    initialRoute.screen !== 'details' &&
-      initialRoute.screen !== 'watch-party' &&
-      initialRoute.screen !== 'cast-explorer' &&
-      initialRoute.screen !== 'cast-profile'
-  );
+  const [showSplash, setShowSplash] = useState(false);
   const [activeScreen, setActiveScreen] = useState<ScreenView>(initialRoute.screen);
   const [previousScreen, setPreviousScreen] = useState<ScreenView>('home');
   const [selectedCategorySlug, setSelectedCategorySlug] = useState<string | null>(
