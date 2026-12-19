@@ -183,6 +183,34 @@ export interface WatchPartyCopy {
     syncPlaybackNow: string;
     endedBanner: string;
     hostReconnectingNotice: string;
+    syncStates: {
+      synced: string;
+      connecting: string;
+      reconnecting: string;
+      outOfSync: string;
+    };
+    privacyLabels: {
+      private: string;
+      'invite-only': string;
+      public: string;
+    };
+    requestControl: string;
+    controlRequested: string;
+    grantControl: string;
+    requestControlMessage: string;
+    outOfSyncBanner: string;
+    backToSyncCta: string;
+    hostMenuLabel: string;
+    leaveConfirmTitle: string;
+    leaveConfirmBody: string;
+    endConfirmTitle: string;
+    endConfirmBody: string;
+    confirmLeave: string;
+    confirmEnd: string;
+    membersLabel: string;
+    inviteShort: string;
+    settingsLabel: string;
+    fullscreenLabel: string;
   };
   chat: {
     title: string;
@@ -459,6 +487,34 @@ export const WATCH_PARTY_COPY: Record<Language, WatchPartyCopy> = {
       syncPlaybackNow: 'Resync Frame',
       endedBanner: 'Screening completed. The host can replay or select the next episode.',
       hostReconnectingNotice: 'Host connection interrupted — room preserved while reconnecting.',
+      syncStates: {
+        synced: 'Synced',
+        connecting: 'Connecting',
+        reconnecting: 'Reconnecting',
+        outOfSync: 'Out of Sync',
+      },
+      privacyLabels: {
+        private: 'Private',
+        'invite-only': 'Private',
+        public: 'Public',
+      },
+      requestControl: 'Request Control',
+      controlRequested: 'Control Requested',
+      grantControl: 'Allow All Control',
+      requestControlMessage: 'requested playback control',
+      outOfSyncBanner: 'Playback is slightly out of sync with the room.',
+      backToSyncCta: 'Sync Now',
+      hostMenuLabel: 'Host Controls',
+      leaveConfirmTitle: 'Leave Watch Party?',
+      leaveConfirmBody: 'You will exit the screening room. You can rejoin later with the invite link.',
+      endConfirmTitle: 'End Session for Everyone?',
+      endConfirmBody: 'Playback will stop and the screening room will be closed for all members.',
+      confirmLeave: 'Leave Room',
+      confirmEnd: 'End Session',
+      membersLabel: 'Members',
+      inviteShort: 'Invite',
+      settingsLabel: 'Settings',
+      fullscreenLabel: 'Fullscreen',
     },
     chat: {
       title: 'Live Room Chat',
@@ -735,6 +791,34 @@ export const WATCH_PARTY_COPY: Record<Language, WatchPartyCopy> = {
       syncPlaybackNow: 'همگام‌سازی لحظه',
       endedBanner: 'پخش به پایان رسید. میزبان می‌تواند دوباره پخش کند یا قسمت بعد را انتخاب نماید.',
       hostReconnectingNotice: 'اتصال میزبان موقتاً قطع شد — سالن تا اتصال مجدد حفظ می‌شود.',
+      syncStates: {
+        synced: 'همگام',
+        connecting: 'در حال اتصال',
+        reconnecting: 'اتصال مجدد',
+        outOfSync: 'خارج از همگامی',
+      },
+      privacyLabels: {
+        private: 'خصوصی',
+        'invite-only': 'خصوصی',
+        public: 'عمومی',
+      },
+      requestControl: 'درخواست کنترل پخش',
+      controlRequested: 'درخواست ارسال شد',
+      grantControl: 'اجازه کنترل به اعضا',
+      requestControlMessage: 'درخواست کنترل پخش داد',
+      outOfSyncBanner: 'زمان پخش شما با سالن اختلاف دارد.',
+      backToSyncCta: 'بازگشت به همگامی',
+      hostMenuLabel: 'مدیریت میزبان',
+      leaveConfirmTitle: 'خروج از اتاق تماشا؟',
+      leaveConfirmBody: 'با خروج، پخش برای شما متوقف می‌شود و می‌توانید با کد دعوت دوباره برگردید.',
+      endConfirmTitle: 'پایان جلسه برای همه؟',
+      endConfirmBody: 'پخش متوقف شده و این اتاق تماشا برای تمامی اعضا بسته می‌شود.',
+      confirmLeave: 'خروج از اتاق',
+      confirmEnd: 'پایان جلسه',
+      membersLabel: 'اعضا',
+      inviteShort: 'دعوت دوستان',
+      settingsLabel: 'تنظیمات',
+      fullscreenLabel: 'تمام‌صفحه',
     },
     chat: {
       title: 'گفت‌وگوی زنده سالن',
@@ -1011,6 +1095,34 @@ export const WATCH_PARTY_COPY: Record<Language, WatchPartyCopy> = {
       syncPlaybackNow: 'ضبط الإطار',
       endedBanner: 'انتهى العرض. يمكن للمضيف إعادة التشغيل أو اختيار الحلقة التالية.',
       hostReconnectingNotice: 'انقطع اتصال المضيف مؤقتاً — تم حفظ الغرفة لحين عودته.',
+      syncStates: {
+        synced: 'متزامن',
+        connecting: 'جارٍ الاتصال',
+        reconnecting: 'إعادة الاتصال',
+        outOfSync: 'خارج التزامن',
+      },
+      privacyLabels: {
+        private: 'خاصة',
+        'invite-only': 'خاصة',
+        public: 'عامة',
+      },
+      requestControl: 'طلب التحكم',
+      controlRequested: 'تم إرسال الطلب',
+      grantControl: 'السماح بالتحكم للجميع',
+      requestControlMessage: 'طلب التحكم في التشغيل',
+      outOfSyncBanner: 'وقت التشغيل مختلف عن الغرفة.',
+      backToSyncCta: 'مزامنة الآن',
+      hostMenuLabel: 'إدارة المضيف',
+      leaveConfirmTitle: 'مغادرة غرفة المشاهدة؟',
+      leaveConfirmBody: 'ستخرج من صالة العرض ويمكنك العودة لاحقاً عبر رمز الدعوة.',
+      endConfirmTitle: 'إنهاء الجلسة للجميع؟',
+      endConfirmBody: 'سيتوقف التشغيل وتُغلق الغرفة لجميع الأعضاء.',
+      confirmLeave: 'مغادرة',
+      confirmEnd: 'إنهاء الجلسة',
+      membersLabel: 'الأعضاء',
+      inviteShort: 'دعوة أصدقاء',
+      settingsLabel: 'الإعدادات',
+      fullscreenLabel: 'ملء الشاشة',
     },
     chat: {
       title: 'الدردشة المباشرة',

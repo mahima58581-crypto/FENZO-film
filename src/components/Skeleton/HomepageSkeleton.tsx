@@ -24,7 +24,7 @@ export const HomepageSkeleton: React.FC<HomepageSkeletonProps> = React.memo(
         <div className="fenzo-shell">
           <div className="mb-4 flex items-center justify-between gap-4">
             <div className="flex items-center gap-2.5">
-              <span aria-hidden="true" className="h-5 w-1 rounded-full bg-[#292D32]" />
+              <span aria-hidden="true" className="h-5 w-1 rounded-full bg-[#E5E9E6] dark:bg-[#292D32]" />
               <SkeletonBase rounded="sm" className="h-5 w-48" />
             </div>
             <SkeletonBase rounded="sm" stagger={1} className="h-8 w-20" />
@@ -43,7 +43,7 @@ export const HomepageSkeleton: React.FC<HomepageSkeletonProps> = React.memo(
       </div>
 
       {/* Exclusive Originals Spotlight Placeholder */}
-      <div className="border-y border-white/10 py-10 sm:py-12">
+      <div className="border-y border-[#111412]/10 dark:border-white/10 py-10 sm:py-12">
         <div className="fenzo-shell">
           <ShimmerEffect onDark className="overflow-hidden rounded-3xl">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
@@ -82,16 +82,16 @@ export const HomepageSkeleton: React.FC<HomepageSkeletonProps> = React.memo(
       </div>
 
       {/* Most Popular Horizontal Carousel */}
-      <div className="border-y border-white/10 py-10 sm:py-12">
+      <div className="border-y border-[#111412]/10 dark:border-white/10 py-10 sm:py-12">
         <CarouselRowSkeleton count={5} variant="featured" />
       </div>
 
       {/* Popular TV Series 4-Col Grid */}
-      <div className="border-b border-white/10 py-10 sm:py-12">
+      <div className="border-b border-[#111412]/10 dark:border-white/10 py-10 sm:py-12">
         <div className="fenzo-shell">
           <div className="mb-4 flex items-center justify-between gap-4">
             <div className="flex items-center gap-2.5">
-              <span aria-hidden="true" className="h-5 w-1 rounded-full bg-[#292D32]" />
+              <span aria-hidden="true" className="h-5 w-1 rounded-full bg-[#E5E9E6] dark:bg-[#292D32]" />
               <SkeletonBase rounded="sm" className="h-5 sm:h-6 w-44" />
             </div>
             <SkeletonBase rounded="sm" stagger={1} className="h-8 w-20" />
@@ -114,7 +114,7 @@ export const HomepageSkeleton: React.FC<HomepageSkeletonProps> = React.memo(
         <div className="fenzo-shell">
           <div className="mb-5 space-y-2">
             <div className="flex items-center gap-2.5">
-              <span aria-hidden="true" className="h-5 w-1 rounded-full bg-[#292D32]" />
+              <span aria-hidden="true" className="h-5 w-1 rounded-full bg-[#E5E9E6] dark:bg-[#292D32]" />
               <SkeletonBase rounded="sm" className="h-5 sm:h-6 w-48" />
             </div>
             <SkeletonBase rounded="xs" stagger={1} className="h-3.5 w-72 max-w-full" />

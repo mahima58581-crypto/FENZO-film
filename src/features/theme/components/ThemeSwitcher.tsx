@@ -1,5 +1,5 @@
 import React from 'react';
-import { Monitor, Moon, Sun } from 'lucide-react';
+import { AppIcon, FenzoIconName } from '../../../components/icons';
 import { Language, tText } from '../../../types/streaming';
 import { ResolvedTheme, THEME_OPTIONS, ThemePreference } from '../models/themeModel';
 import { MagneticButton } from '../../../components/ui/MagneticButton';
@@ -55,9 +55,9 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
         className="fenzo-btn fenzo-btn-icon fenzo-btn-icon-gold h-10 w-10"
       >
         {resolvedTheme === 'dark' ? (
-          <Sun className="h-4 w-4" aria-hidden="true" />
+          <AppIcon name="ui.themeLight" size="xs" />
         ) : (
-          <Moon className="h-4 w-4" aria-hidden="true" />
+          <AppIcon name="ui.themeDark" size="xs" />
         )}
       </MagneticButton>
     );
@@ -67,11 +67,16 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
     <div
       role="radiogroup"
       aria-label={copy.aria}
-      className="inline-flex flex-wrap gap-1 rounded-[10px] bg-[#191A1F]/10 dark:bg-[#101114] p-1 border border-[#9D9FA8]/30"
+      className="inline-flex flex-wrap gap-1 rounded-[10px] bg-[#111412]/10 dark:bg-[#101114] p-1 border border-[#9D9FA8]/30"
     >
       {THEME_OPTIONS.map((opt) => {
         const selected = preference === opt.id;
-        const Icon = opt.id === 'system' ? Monitor : opt.id === 'dark' ? Moon : Sun;
+        const iconName: FenzoIconName =
+          opt.id === 'system'
+            ? 'ui.themeSystem'
+            : opt.id === 'dark'
+              ? 'ui.themeDark'
+              : 'ui.themeLight';
         return (
           <MagneticButton
             key={opt.id}
@@ -88,7 +93,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
                 : 'border-transparent bg-transparent'
             }`}
           >
-            <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+            <AppIcon name={iconName} size={14} />
             <span>{tText(opt.label, language)}</span>
           </MagneticButton>
         );

@@ -1,6 +1,6 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { isRtlLanguage, Language, tText } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { MovieCreditMember } from '../models/castModel';
 import { castService } from '../services/castService';
 import { CAST_EXPLORER_COPY } from '../utils/castCopy';
@@ -16,7 +16,6 @@ export const CrewList: React.FC<CrewListProps> = ({ movieId, language, onSelectP
   const fullCredits = castService.getMovieFullCredits(movieId);
   const copy = CAST_EXPLORER_COPY[language].movieDetailCredits;
   const isRtl = isRtlLanguage(language);
-  const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
   const groupedCrew: { categoryLabel: string; members: MovieCreditMember[] }[] = [
     { categoryLabel: copy.director, members: fullCredits.directors },
@@ -52,7 +51,7 @@ export const CrewList: React.FC<CrewListProps> = ({ movieId, language, onSelectP
                 className="fenzo-surface fenzo-surface-interactive flex items-center justify-between gap-3 rounded-2xl p-3 text-start cursor-pointer group"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="h-12 w-10 shrink-0 overflow-hidden rounded-xl bg-[#191D1F]">
+                  <div className="h-12 w-10 shrink-0 overflow-hidden rounded-xl bg-white dark:bg-[#191D1F]">
                     <PersonPortrait
                       src={crew.profileImage}
                       alt={name}
@@ -62,10 +61,10 @@ export const CrewList: React.FC<CrewListProps> = ({ movieId, language, onSelectP
                     />
                   </div>
                   <div className="min-w-0">
-                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#70E000]">
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#2D6200] dark:text-[#70E000]">
                       {group.categoryLabel}
                     </span>
-                    <h4 className="mt-0.5 font-bold text-xs sm:text-sm text-[#101114] dark:text-[#F5F7F5] group-hover:text-[#70E000] transition-colors truncate">
+                    <h4 className="mt-0.5 font-bold text-xs sm:text-sm text-[#101114] dark:text-[#F5F7F5] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors truncate">
                       {name}
                     </h4>
                     <p className="text-[11px] text-[#52555E] dark:text-[#92999A] truncate">
@@ -73,9 +72,10 @@ export const CrewList: React.FC<CrewListProps> = ({ movieId, language, onSelectP
                     </p>
                   </div>
                 </div>
-                <ArrowIcon
-                  className="h-4 w-4 shrink-0 text-[#92999A] group-hover:text-[#70E000] transition-colors"
-                  aria-hidden="true"
+                <AppIcon
+                  name={isRtl ? 'ui.back' : 'ui.forward'}
+                  size="xs"
+                  className="shrink-0 text-[#555E58] dark:text-[#92999A] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors"
                 />
               </button>
             );

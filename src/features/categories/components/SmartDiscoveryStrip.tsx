@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language, MediaItem, tText } from '../../../types/streaming';
 import { CarouselRow } from '../../../components/CarouselRow';
 import { PosterCard } from '../../../components/PosterCard';
@@ -71,7 +71,7 @@ export const SmartDiscoveryStrip: React.FC<SmartDiscoveryStripProps> = ({
               onToggleWatchlist={onToggleWatchlist}
             />
             {entry.explanation?.primary && (
-              <p className="mt-1 text-[11px] text-[#9D9FA8] truncate">
+              <p className="mt-1 text-[11px] text-[#555E58] dark:text-[#9D9FA8] truncate">
                 {tText(entry.explanation.primary, language)}
               </p>
             )}
@@ -85,7 +85,7 @@ export const SmartDiscoveryStrip: React.FC<SmartDiscoveryStripProps> = ({
     <section aria-labelledby="fenzo-smart-discovery-heading" className="space-y-8 pt-4">
       <div className="fenzo-shell">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3E414A] dark:text-[#70E000]">
-          <Sparkles className="h-4 w-4 text-[#3E414A] dark:text-[#70E000]" />
+          <AppIcon name="ui.ai" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
           <span>FENZO Discovery</span>
         </div>
         <h2

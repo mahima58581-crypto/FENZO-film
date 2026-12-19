@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, ChevronUp, Film } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language, tText } from '../../../types/streaming';
 import { MOOD_LABELS, STORY_CHARACTERISTIC_LABELS } from '../../recommendations/utils/metadataNormalizer';
 import { MovieDetailRecord } from '../models/movieDetailModel';
@@ -28,7 +28,7 @@ export const MovieStorySection: React.FC<MovieStorySectionProps> = ({
   }
 
   return (
-    <section className="px-4 sm:px-6 lg:px-10">
+    <section className="w-full px-3 sm:px-5 lg:px-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Editorial Synopsis Column */}
         <div className="lg:col-span-8">
@@ -48,7 +48,7 @@ export const MovieStorySection: React.FC<MovieStorySectionProps> = ({
           {synopsisText && (
             <div className="mt-4">
               <p
-                className={`max-w-3xl text-sm sm:text-base text-[#191A1F]/85 dark:text-[#F5F5F7]/85 leading-[1.82] transition-opacity duration-200 ${
+                className={`w-full text-sm sm:text-base text-[#191A1F]/85 dark:text-[#F5F5F7]/85 leading-[1.82] transition-opacity duration-200 ${
                   expanded ? '' : 'line-clamp-3'
                 }`}
               >
@@ -64,9 +64,9 @@ export const MovieStorySection: React.FC<MovieStorySectionProps> = ({
                 >
                   <span>{expanded ? copy.showLess : copy.readMore}</span>
                   {expanded ? (
-                    <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                    <AppIcon name="ui.chevronUp" size={14} />
                   ) : (
-                    <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                    <AppIcon name="ui.chevronDown" size={14} />
                   )}
                 </button>
               )}
@@ -116,7 +116,7 @@ export const MovieStorySection: React.FC<MovieStorySectionProps> = ({
                 onClick={onOpenTrailer}
                 className="fenzo-btn fenzo-btn-secondary mt-2.5 min-h-[40px] px-4 py-2 text-xs"
               >
-                <Film className="h-4 w-4 text-[#3E414A] dark:text-[#70E000]" aria-hidden="true" />
+                <AppIcon name="nav.movies" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
                 <span>{heroCopy.watchTrailer}</span>
               </button>
             ) : (

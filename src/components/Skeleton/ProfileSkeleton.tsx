@@ -27,7 +27,7 @@ export const ProfileSkeleton: React.FC<{ className?: string }> = React.memo(
       </ShimmerEffect>
 
       {/* Navigation Tabs Strip */}
-      <div className="mt-10 border-b border-white/10 pb-3 flex items-center gap-2 overflow-hidden">
+      <div className="mt-10 border-b border-[#111412]/10 dark:border-white/10 pb-3 flex items-center gap-2 overflow-hidden">
         {[1, 2, 3, 4, 5, 6].map((idx) => (
           <SkeletonBase
             key={idx}
@@ -57,7 +57,7 @@ export const WatchlistSkeleton: React.FC<{ count?: number; className?: string }>
       aria-label="Loading watchlist"
       className={`fenzo-shell pt-8 pb-28 md:pb-16 pointer-events-none select-none ${className}`}
     >
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#111412]/10 dark:border-white/10 pb-6">
         <div className="space-y-2">
           <SkeletonBase rounded="sm" className="h-7 sm:h-8 w-44" />
           <SkeletonBase rounded="xs" stagger={1} className="h-4 w-72 max-w-full" />
@@ -83,7 +83,7 @@ export const WatchHistorySkeleton: React.FC<{ count?: number; className?: string
       aria-label="Loading watch history"
       className={`fenzo-shell pt-8 pb-28 md:pb-16 pointer-events-none select-none ${className}`}
     >
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#111412]/10 dark:border-white/10 pb-6">
         <div className="space-y-2">
           <SkeletonBase rounded="xs" className="h-3 w-24" />
           <SkeletonBase rounded="sm" stagger={1} className="h-7 sm:h-8 w-48" />
@@ -171,7 +171,7 @@ export const SubscriptionSkeleton: React.FC<{ className?: string }> = React.memo
           <SkeletonBase rounded="sm" className="h-5 w-52" />
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
             {[1, 2, 3, 4].map((idx) => (
-              <div key={idx} className="rounded-2xl border border-white/10 p-4 space-y-2">
+              <div key={idx} className="rounded-2xl border border-[#111412]/10 dark:border-white/10 p-4 space-y-2">
                 <SkeletonBase rounded="sm" stagger={idx as SkeletonStagger} className="h-8 w-16" />
                 <SkeletonBase rounded="xs" stagger={idx as SkeletonStagger} className="h-3 w-20" />
               </div>

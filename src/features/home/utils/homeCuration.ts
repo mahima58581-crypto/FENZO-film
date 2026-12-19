@@ -28,6 +28,9 @@ export interface CuratedHomepageData {
   personalizedItems: RecommendedMovieItem[];
   fallbackDiscoveryItems: MediaItem[];
   trendingItems: MediaItem[];
+  trendingMovies: MediaItem[];
+  trendingSeries: MediaItem[];
+  classicMovies: MediaItem[];
   newReleasesItems: MediaItem[];
   exclusiveItems: MediaItem[];
   popularMovies: MediaItem[];
@@ -119,10 +122,26 @@ export function buildHomepageCuration(options: {
     .slice(0, 10);
 
   // 3. Trending Now (uses real catalog `trending` flags sorted by popularity/score)
-  const trendingItems = catalog
+  const allTrendingSorted = catalog
     .filter((item) => Boolean(item.trending))
+    .sort((a, b) => getPopularityMetric(b) - getPopularityMetric(a));
+  const trendingItems = allTrendingSorted.slice(0, 12);
+
+  // 3b. Trending Movies & Trending Series
+  const trendingMovies = catalog
+    .filter((item) => item.type === 'movie' && Boolean(item.trending))
     .sort((a, b) => getPopularityMetric(b) - getPopularityMetric(a))
-    .slice(0, 12);
+    .slice(0, 14);
+  const trendingSeries = catalog
+    .filter((item) => item.type === 'series' && Boolean(item.trending))
+    .sort((a, b) => getPopularityMetric(b) - getPopularityMetric(a))
+    .slice(0, 14);
+
+  // 3c. Classic Movies (pre-2000 acclaimed feature films sorted by verified IMDb score)
+  const classicMovies = catalog
+    .filter((item) => item.type === 'movie' && item.year <= 1999)
+    .sort((a, b) => parseScore(b) - parseScore(a))
+    .slice(0, 14);
 
   // 4. New Releases (strictly items flagged `recentlyAdded` or released >= 2023; never labels old content new)
   const newReleasesItems = catalog
@@ -131,7 +150,7 @@ export function buildHomepageCuration(options: {
       if (b.year !== a.year) return b.year - a.year;
       return (b.recentlyAdded ? 1 : 0) - (a.recentlyAdded ? 1 : 0) || parseScore(b) - parseScore(a);
     })
-    .slice(0, 12);
+    .slice(0, 14);
   const newReleaseIds = new Set(newReleasesItems.map((i) => i.id));
 
   // 5. FENZO Originals & Exclusives
@@ -147,13 +166,13 @@ export function buildHomepageCuration(options: {
       if (aLead !== bLead) return aLead - bLead;
       return parseScore(b) - parseScore(a);
     });
-  const popularMovies = allMoviesSorted.slice(0, 12);
+  const popularMovies = allMoviesSorted.slice(0, 14);
 
   // 7. Popular Series
   const popularSeries = catalog
     .filter((item) => item.type === 'series')
     .sort((a, b) => getPopularityMetric(b) - getPopularityMetric(a))
-    .slice(0, 12);
+    .slice(0, 14);
 
   // 8. Because You Watched (real recommendation bundle anchor OR direct watched history metadata match)
   let becauseWatched: BecauseYouWatchedModel | null = null;
@@ -198,14 +217,14 @@ export function buildHomepageCuration(options: {
     }
   }
 
-  // 9. Genre Worlds (15 unique genres with non-repeating artwork and real counts)
+  // 9. Genre Worlds (16 unique genres with non-repeating artwork and real counts)
   const genreCategories = categoryDiscoveryService.getGenreCategories(catalog, ratingSystem);
 
   // 10. Top Rated (strictly sorted by verified IMDb score; excludes empty scores)
   const topRatedItems = catalog
     .filter((item) => parseScore(item) > 0)
     .sort((a, b) => parseScore(b) - parseScore(a))
-    .slice(0, 12);
+    .slice(0, 14);
 
   // 11. Hidden Gems (uses real categoryDiscoveryService hidden-gems predicate, preferring non-trending/non-lead)
   const curatedCollections = categoryDiscoveryService.getCuratedCollections(catalog, ratingSystem);
@@ -224,13 +243,16 @@ export function buildHomepageCuration(options: {
       if (aOverlap !== bOverlap) return aOverlap - bOverlap;
       return parseScore(b) - parseScore(a);
     })
-    .slice(0, 8);
+    .slice(0, 10);
 
   return {
     continueItems,
     personalizedItems,
     fallbackDiscoveryItems,
     trendingItems,
+    trendingMovies,
+    trendingSeries,
+    classicMovies,
     newReleasesItems,
     exclusiveItems,
     popularMovies,

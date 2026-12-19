@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AlertTriangle, Play, X } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language, MediaItem, tText } from '../../../types/streaming';
 import { RatingSystemId } from '../models/contentRatingModel';
 import { WARNING_CATEGORY_LABELS, WARNING_SEVERITY_LABELS } from '../data/ratingSystems';
@@ -86,7 +86,7 @@ export const ContentWarningModal: React.FC<ContentWarningModalProps> = ({
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#70E000]/15 text-[#101114] dark:text-[#70E000] ring-1 ring-[#70E000]/50">
-              <AlertTriangle className="h-5 w-5" aria-hidden="true" />
+              <AppIcon name="ui.warning" size="md" />
             </span>
             <div>
               <p className="text-[11px] font-bold uppercase tracking-wider text-[#3E414A] dark:text-[#70E000]">
@@ -109,11 +109,11 @@ export const ContentWarningModal: React.FC<ContentWarningModalProps> = ({
             aria-label={copy.cancel}
             className="fenzo-btn fenzo-btn-icon h-9 w-9 shrink-0"
           >
-            <X className="h-4 w-4" aria-hidden="true" />
+            <AppIcon name="ui.close" size="xs" />
           </MagneticButton>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-2.5 rounded-2xl bg-[#191A1F]/8 dark:bg-[#101114]/80 px-4 py-3 border border-[#9D9FA8]/22">
+        <div className="mt-4 flex flex-wrap items-center gap-2.5 rounded-2xl bg-[#111412]/8 dark:bg-[#101114]/80 px-4 py-3 border border-[#9D9FA8]/22">
           <span className="text-sm font-bold text-[#101114] dark:text-[#F5F5F7]">
             {tText(media.title, language)}
           </span>
@@ -181,7 +181,7 @@ export const ContentWarningModal: React.FC<ContentWarningModalProps> = ({
             onClick={() => onConfirm(dontAskAgain)}
             className="fenzo-btn fenzo-btn-primary min-h-[42px] px-5 py-2 text-xs sm:text-sm"
           >
-            <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+            <AppIcon name="media.play" size={14} filled stateMotion="play" />
             <span>{copy.continuePlayback}</span>
           </MagneticButton>
         </div>

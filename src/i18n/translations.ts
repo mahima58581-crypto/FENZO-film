@@ -124,6 +124,14 @@ export const GENRE_LABELS: Record<
     descriptionAr: 'شيفرات سرية وألغاز محيرة وتكشّف الحقائق في الظلام.',
     descriptionFa: 'معماهای سر‌به‌مهر، رمزگشایی‌ها و کشف حقیقت در نیمه‌شب.',
   },
+  war: {
+    en: 'War',
+    ar: 'حرب',
+    fa: 'جنگی',
+    descriptionEn: 'Monumental historical fronts, survival, and human resilience.',
+    descriptionAr: 'ملاحم تاريخية وصراعات إنسانية خالدة في جبهات القتال.',
+    descriptionFa: 'حماسه‌های تاریخی، نبردهای ماندگار و پایداری انسان در دل جنگ.',
+  },
 };
 
 export const UI_COPY: Record<

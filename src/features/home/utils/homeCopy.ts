@@ -14,6 +14,12 @@ export interface HomeSectionCopy {
   openDiscoveryCta: string;
   trendingTitle: string;
   trendingSubtitle: string;
+  trendingMoviesTitle: string;
+  trendingMoviesSubtitle: string;
+  trendingSeriesTitle: string;
+  trendingSeriesSubtitle: string;
+  classicMoviesTitle: string;
+  classicMoviesSubtitle: string;
   newReleasesTitle: string;
   newReleasesSubtitle: string;
   newLabel: string;
@@ -77,6 +83,12 @@ export const HOME_REDESIGN_COPY: Record<Language, HomeSectionCopy> = {
     openDiscoveryCta: 'کشف هوشمند',
     trendingTitle: 'داغ‌ترین‌های امروز',
     trendingSubtitle: 'پربازدیدترین فیلم‌ها و سریال‌های این روزهای FENZO.',
+    trendingMoviesTitle: 'فیلم‌های ترند',
+    trendingMoviesSubtitle: 'فیلم‌های داغ و پربازدید هفته با بالاترین توجه مخاطبان.',
+    trendingSeriesTitle: 'سریال‌های ترند',
+    trendingSeriesSubtitle: 'سریال‌ها و انیمه‌های پرمخاطب که الان بیشترین توجه را دارند.',
+    classicMoviesTitle: 'کلاسیک‌های ماندگار',
+    classicMoviesSubtitle: 'شاهکارهای جاودانه تاریخ سینما از دهه‌های طلایی تا پایان قرن بیستم.',
     newReleasesTitle: 'تازه‌ترین انتشارها',
     newReleasesSubtitle: 'جدیدترین آثار اضافه‌شده و اکران‌های متاخر کاتالوگ.',
     newLabel: 'تازه',
@@ -138,6 +150,12 @@ export const HOME_REDESIGN_COPY: Record<Language, HomeSectionCopy> = {
     openDiscoveryCta: 'الاستكشاف الذكي',
     trendingTitle: 'الأكثر رواجاً الآن',
     trendingSubtitle: 'الأفلام والمسلسلات الأعلى شعبية وتفاعلاً في المنصة.',
+    trendingMoviesTitle: 'أفلام رائجة الآن',
+    trendingMoviesSubtitle: 'أبرز الأفلام الأعلى مشاهدة وتفاعلاً هذا الأسبوع.',
+    trendingSeriesTitle: 'مسلسلات رائجة الآن',
+    trendingSeriesSubtitle: 'أكثر المسلسلات والأنمي طلباً ومتابعة في المنصة.',
+    classicMoviesTitle: 'كلاسيكيات خالدة',
+    classicMoviesSubtitle: 'روائع السينما العالمية التي صمدت أمام الزمن حتى نهاية القرن العشرين.',
     newReleasesTitle: 'أحدث الإصدارات',
     newReleasesSubtitle: 'أحدث الإضافات والإصدارات المعاصرة في دليل FENZO.',
     newLabel: 'جديد',
@@ -199,6 +217,12 @@ export const HOME_REDESIGN_COPY: Record<Language, HomeSectionCopy> = {
     openDiscoveryCta: 'Smart Discovery',
     trendingTitle: 'Trending Now',
     trendingSubtitle: 'Titles drawing the highest audience momentum on FENZO.',
+    trendingMoviesTitle: 'Trending Movies',
+    trendingMoviesSubtitle: 'High-momentum feature films leading viewer attention this week.',
+    trendingSeriesTitle: 'Trending Series',
+    trendingSeriesSubtitle: 'Most-watched series and anime capturing audiences right now.',
+    classicMoviesTitle: 'Classic Movies',
+    classicMoviesSubtitle: 'Timeless cinema landmarks spanning Hollywood and world film through 1999.',
     newReleasesTitle: 'New Releases',
     newReleasesSubtitle: 'Recently added titles and contemporary cinema arrivals.',
     newLabel: 'New',

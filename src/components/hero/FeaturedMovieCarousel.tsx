@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { Language, tText } from '../../types/streaming';
 import { MediaImage } from '../MediaImage';
+import { AppIcon } from '../icons';
 import {
   HeroEntry,
   HeroScheduleDay,
@@ -84,7 +85,7 @@ export const FeaturedMovieCarousel: React.FC<FeaturedMovieCarouselProps> = ({
         {/* Sequence Number above Card */}
         <span
           className={`font-mono-tabular text-[11px] font-semibold tracking-wider transition-colors duration-200 ${
-            isSelected ? 'text-[#70E000]' : 'text-[#A0A4AB]/80'
+            isSelected ? 'text-[#2D6200] dark:text-[#70E000]' : 'text-[#555E58]/80 dark:text-[#A0A4AB]/80'
           }`}
         >
           {formatPadIndex(entry.dayIndex)}
@@ -99,10 +100,10 @@ export const FeaturedMovieCarousel: React.FC<FeaturedMovieCarouselProps> = ({
           onClick={() => onSelectEntry(entry)}
           aria-pressed={isSelected}
           aria-label={titleText}
-          className={`group relative w-[124px] sm:w-[138px] xl:w-[152px] aspect-[2/3] overflow-hidden rounded-[8px] bg-[#24272D] text-start transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000] ${
+          className={`group relative w-[124px] sm:w-[138px] xl:w-[152px] aspect-[2/3] overflow-hidden rounded-[8px] bg-[#E5E9E6] dark:bg-[#24272D] text-start transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000] ${
             isSelected
               ? '-translate-y-1.5 scale-[1.03] ring-[1.5px] ring-[#70E000] shadow-[0_18px_36px_-10px_rgba(112,224,0,0.38)]'
-              : 'border border-white/10 opacity-82 hover:opacity-100 hover:-translate-y-1 hover:scale-[1.02] hover:border-[#70E000]/60 shadow-[0_14px_30px_-14px_rgba(16,17,20,0.9)]'
+              : 'border border-[#111412]/10 dark:border-white/10 opacity-82 hover:opacity-100 hover:-translate-y-1 hover:scale-[1.02] hover:border-[#70E000]/60 shadow-[0_14px_30px_-14px_rgba(16,17,20,0.9)]'
           }`}
         >
           <MediaImage
@@ -122,7 +123,7 @@ export const FeaturedMovieCarousel: React.FC<FeaturedMovieCarouselProps> = ({
             className={`absolute inset-0 transition-opacity duration-300 ${
               isSelected
                 ? 'bg-gradient-to-t from-[#17191D] via-[#17191D]/35 to-transparent opacity-92'
-                : 'bg-gradient-to-t from-[#17191D] via-[#17191D]/45 to-[#17191D]/15 opacity-95 group-hover:opacity-85'
+                : 'bg-gradient-to-t from-white dark:from-[#17191D] via-[#17191D]/45 to-[#17191D]/15 opacity-95 group-hover:opacity-85'
             }`}
           />
 
@@ -139,16 +140,17 @@ export const FeaturedMovieCarousel: React.FC<FeaturedMovieCarouselProps> = ({
             <h3
               className={`text-xs sm:text-[13px] font-bold leading-snug line-clamp-2 transition-colors duration-200 ${
                 isSelected
-                  ? 'text-[#F5F5F5]'
-                  : 'text-[#F5F5F5]/90 group-hover:text-[#F5F5F5]'
+                  ? 'text-[#141815] dark:text-[#F5F5F5]'
+                  : 'text-[#141815]/90 dark:text-[#F5F5F5]/90 group-hover:text-[#141815] dark:group-hover:text-[#F5F5F5]'
               }`}
             >
               {titleText}
             </h3>
-            <div className="mt-1 flex items-center justify-between gap-1 text-[10px] font-mono-tabular text-[#A0A4AB]">
+            <div className="mt-1 flex items-center justify-between gap-1 text-[10px] font-mono-tabular text-[#555E58] dark:text-[#A0A4AB]">
               <span>{subLabel}</span>
-              <span className={isSelected ? 'text-[#70E000] font-semibold' : ''}>
-                ★ {entry.media.imdbScore}
+              <span className={`inline-flex items-center gap-1 ${isSelected ? 'text-[#2D6200] dark:text-[#70E000] font-semibold' : ''}`}>
+                <AppIcon name="media.rating" size={10} filled />
+                <span>{entry.media.imdbScore}</span>
               </span>
             </div>
           </div>
@@ -179,8 +181,8 @@ export const FeaturedMovieCarousel: React.FC<FeaturedMovieCarouselProps> = ({
           <span
             className={`text-xs font-semibold tracking-wide transition-colors ${
               activeDay === 'today'
-                ? 'text-[#F5F5F5]'
-                : 'text-[#A0A4AB] group-hover:text-[#F5F5F5]'
+                ? 'text-[#141815] dark:text-[#F5F5F5]'
+                : 'text-[#555E58] dark:text-[#A0A4AB] group-hover:text-[#141815] dark:group-hover:text-[#F5F5F5]'
             }`}
           >
             {copy.today}
@@ -224,8 +226,8 @@ export const FeaturedMovieCarousel: React.FC<FeaturedMovieCarouselProps> = ({
           <span
             className={`text-xs font-semibold tracking-wide transition-colors ${
               activeDay === 'tomorrow'
-                ? 'text-[#F5F5F5]'
-                : 'text-[#A0A4AB] group-hover:text-[#F5F5F5]'
+                ? 'text-[#141815] dark:text-[#F5F5F5]'
+                : 'text-[#555E58] dark:text-[#A0A4AB] group-hover:text-[#141815] dark:group-hover:text-[#F5F5F5]'
             }`}
           >
             {copy.tomorrow}

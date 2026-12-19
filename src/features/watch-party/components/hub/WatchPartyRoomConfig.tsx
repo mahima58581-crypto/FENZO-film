@@ -1,15 +1,5 @@
 import React from 'react';
-import {
-  ChevronRight,
-  Crown,
-  Lock,
-  MessageSquare,
-  Play,
-  ShieldCheck,
-  SlidersHorizontal,
-  UserPlus,
-  Users,
-} from 'lucide-react';
+import { AppIcon } from '../../../../components/icons';
 import { Language } from '../../../../types/streaming';
 import { HostControlMode, RoomPrivacy } from '../../types/watchParty';
 import { WATCH_PARTY_COPY } from '../../utils/watchPartyCopy';
@@ -56,11 +46,11 @@ export const WatchPartyRoomConfig: React.FC<WatchPartyRoomConfigProps> = ({
   const createCopy = copy.create;
 
   return (
-    <div className="pt-6 border-t border-white/[0.08] space-y-5">
+    <div className="pt-6 border-t border-[#111412]/[0.08] dark:border-white/[0.08] space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-base sm:text-lg font-extrabold text-[#F5F7F5] flex items-center gap-2">
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-[8px] bg-[#70E000]/12 border border-[#70E000]/30 text-[#70E000]">
-            <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+        <h2 className="text-base sm:text-lg font-extrabold text-[#141815] dark:text-[#F5F7F5] flex items-center gap-2">
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-[8px] bg-[#70E000]/12 border border-[#70E000]/30 text-[#2D6200] dark:text-[#70E000]">
+            <AppIcon name="ui.filter" size={14} />
           </span>
           <span>{hubCopy.step3Title}</span>
         </h2>
@@ -71,7 +61,7 @@ export const WatchPartyRoomConfig: React.FC<WatchPartyRoomConfigProps> = ({
         <div className="sm:col-span-7">
           <label
             htmlFor="wp-quick-room-name"
-            className="block text-xs font-bold text-[#F5F7F5] mb-1.5"
+            className="block text-xs font-bold text-[#141815] dark:text-[#F5F7F5] mb-1.5"
           >
             {createCopy.roomNameLabel}
           </label>
@@ -88,12 +78,12 @@ export const WatchPartyRoomConfig: React.FC<WatchPartyRoomConfigProps> = ({
 
         <div className="sm:col-span-5">
           <div className="flex items-center justify-between mb-1.5">
-            <span className="text-xs font-bold text-[#F5F7F5]">{createCopy.capacityLabel}</span>
-            <span className="font-mono-tabular text-[11px] font-bold text-[#70E000]">
+            <span className="text-xs font-bold text-[#141815] dark:text-[#F5F7F5]">{createCopy.capacityLabel}</span>
+            <span className="font-mono-tabular text-[11px] font-bold text-[#2D6200] dark:text-[#70E000]">
               {maxCapacity} {createCopy.capacityUnit}
             </span>
           </div>
-          <div className="grid grid-cols-4 gap-1.5 rounded-[12px] bg-[#0B0D0E] p-1 border border-white/10">
+          <div className="grid grid-cols-4 gap-1.5 rounded-[12px] bg-[#F4F6F5] dark:bg-[#0B0D0E] p-1 border border-[#111412]/10 dark:border-white/10">
             {[4, 6, 8, 12].map((cap) => {
               const active = maxCapacity === cap;
               return (
@@ -104,8 +94,8 @@ export const WatchPartyRoomConfig: React.FC<WatchPartyRoomConfigProps> = ({
                   aria-pressed={active}
                   className={`rounded-[8px] py-2 font-mono-tabular text-xs font-bold transition-all cursor-pointer ${
                     active
-                      ? 'bg-[#202527] text-[#70E000] border border-[#70E000]/45'
-                      : 'text-[#92999A] border border-transparent hover:text-[#F5F7F5]'
+                      ? 'bg-[#ECEFED] dark:bg-[#202527] text-[#2D6200] dark:text-[#70E000] border border-[#70E000]/45'
+                      : 'text-[#555E58] dark:text-[#92999A] border border-transparent hover:text-[#141815] dark:hover:text-[#F5F7F5]'
                   }`}
                 >
                   {cap}
@@ -119,23 +109,22 @@ export const WatchPartyRoomConfig: React.FC<WatchPartyRoomConfigProps> = ({
       {/* Privacy & Playback Control Segmented Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-2">
-          <p className="text-xs font-bold text-[#F5F7F5]">{createCopy.controlModeLabel}</p>
+          <p className="text-xs font-bold text-[#141815] dark:text-[#F5F7F5]">{createCopy.controlModeLabel}</p>
           <div className="grid grid-cols-2 gap-2">
             {(
               [
                 {
                   id: 'shared',
                   label: createCopy.sharedControlsLabel,
-                  icon: Users,
+                  icon: 'party.participants',
                 },
                 {
                   id: 'host-only',
                   label: createCopy.hostOnlyLabel,
-                  icon: Crown,
+                  icon: 'party.host',
                 },
               ] as const
             ).map((opt) => {
-              const Icon = opt.icon;
               const active = controlMode === opt.id;
               return (
                 <button
@@ -145,13 +134,14 @@ export const WatchPartyRoomConfig: React.FC<WatchPartyRoomConfigProps> = ({
                   aria-pressed={active}
                   className={`flex items-center gap-2 rounded-[12px] border px-3 py-2.5 text-start text-xs font-bold transition-all cursor-pointer ${
                     active
-                      ? 'border-[#70E000]/65 bg-[#70E000]/10 text-[#F5F7F5] shadow-[0_0_18px_-8px_rgba(112,224,0,0.5)]'
-                      : 'border-white/10 bg-[#111416] text-[#92999A] hover:border-white/25 hover:text-[#F5F7F5]'
+                      ? 'border-[#70E000]/65 bg-[#70E000]/10 text-[#141815] dark:text-[#F5F7F5] shadow-[0_0_18px_-8px_rgba(112,224,0,0.5)]'
+                      : 'border-[#111412]/10 dark:border-white/10 bg-[#F4F6F5] dark:bg-[#111416] text-[#555E58] dark:text-[#92999A] hover:border-[#111412]/25 dark:hover:border-white/25 hover:text-[#141815] dark:hover:text-[#F5F7F5]'
                   }`}
                 >
-                  <Icon
-                    className={`h-3.5 w-3.5 shrink-0 ${active ? 'text-[#70E000]' : ''}`}
-                    aria-hidden="true"
+                  <AppIcon
+                    name={opt.icon}
+                    size={14}
+                    className={`shrink-0 ${active ? 'text-[#2D6200] dark:text-[#70E000]' : ''}`}
                   />
                   <span className="truncate">{opt.label}</span>
                 </button>
@@ -161,23 +151,22 @@ export const WatchPartyRoomConfig: React.FC<WatchPartyRoomConfigProps> = ({
         </div>
 
         <div className="space-y-2">
-          <p className="text-xs font-bold text-[#F5F7F5]">{createCopy.privacyLabel}</p>
+          <p className="text-xs font-bold text-[#141815] dark:text-[#F5F7F5]">{createCopy.privacyLabel}</p>
           <div className="grid grid-cols-2 gap-2">
             {(
               [
                 {
                   id: 'private',
                   label: createCopy.privacyPrivate,
-                  icon: Lock,
+                  icon: 'party.private',
                 },
                 {
                   id: 'invite-only',
                   label: createCopy.privacyInviteOnly,
-                  icon: ShieldCheck,
+                  icon: 'sub.shield',
                 },
               ] as const
             ).map((opt) => {
-              const Icon = opt.icon;
               const active = privacy === opt.id;
               return (
                 <button
@@ -187,13 +176,14 @@ export const WatchPartyRoomConfig: React.FC<WatchPartyRoomConfigProps> = ({
                   aria-pressed={active}
                   className={`flex items-center gap-2 rounded-[12px] border px-3 py-2.5 text-start text-xs font-bold transition-all cursor-pointer ${
                     active
-                      ? 'border-[#70E000]/65 bg-[#70E000]/10 text-[#F5F7F5] shadow-[0_0_18px_-8px_rgba(112,224,0,0.5)]'
-                      : 'border-white/10 bg-[#111416] text-[#92999A] hover:border-white/25 hover:text-[#F5F7F5]'
+                      ? 'border-[#70E000]/65 bg-[#70E000]/10 text-[#141815] dark:text-[#F5F7F5] shadow-[0_0_18px_-8px_rgba(112,224,0,0.5)]'
+                      : 'border-[#111412]/10 dark:border-white/10 bg-[#F4F6F5] dark:bg-[#111416] text-[#555E58] dark:text-[#92999A] hover:border-[#111412]/25 dark:hover:border-white/25 hover:text-[#141815] dark:hover:text-[#F5F7F5]'
                   }`}
                 >
-                  <Icon
-                    className={`h-3.5 w-3.5 shrink-0 ${active ? 'text-[#70E000]' : ''}`}
-                    aria-hidden="true"
+                  <AppIcon
+                    name={opt.icon}
+                    size={14}
+                    className={`shrink-0 ${active ? 'text-[#2D6200] dark:text-[#70E000]' : ''}`}
                   />
                   <span className="truncate">{opt.label}</span>
                 </button>
@@ -209,25 +199,26 @@ export const WatchPartyRoomConfig: React.FC<WatchPartyRoomConfigProps> = ({
           type="button"
           onClick={onToggleChat}
           aria-pressed={chatEnabled}
-          className="flex items-center justify-between gap-3 rounded-[12px] border border-white/10 bg-[#111416] px-3.5 py-2.5 text-xs transition-colors hover:border-white/20 cursor-pointer"
+          className="flex items-center justify-between gap-3 rounded-[12px] border border-[#111412]/10 dark:border-white/10 bg-[#F4F6F5] dark:bg-[#111416] px-3.5 py-2.5 text-xs transition-colors hover:border-[#111412]/20 dark:hover:border-white/20 cursor-pointer"
         >
-          <span className="flex items-center gap-2 font-semibold text-[#F5F7F5]">
-            <MessageSquare
-              className={`h-4 w-4 ${chatEnabled ? 'text-[#70E000]' : 'text-[#92999A]'}`}
-              aria-hidden="true"
+          <span className="flex items-center gap-2 font-semibold text-[#141815] dark:text-[#F5F7F5]">
+            <AppIcon
+              name="party.chat"
+              size="xs"
+              className={chatEnabled ? 'text-[#2D6200] dark:text-[#70E000]' : 'text-[#555E58] dark:text-[#92999A]'}
             />
             <span>{createCopy.chatAvailabilityLabel}</span>
           </span>
           <span
             aria-hidden="true"
             className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors ${
-              chatEnabled ? 'bg-[#70E000]' : 'bg-[#202527]'
+              chatEnabled ? 'bg-[#70E000]' : 'bg-[#ECEFED] dark:bg-[#202527]'
             }`}
           >
             <span
               className={`h-4 w-4 rounded-full transition-transform ${
                 chatEnabled
-                  ? 'translate-x-4 rtl:-translate-x-4 bg-[#0B0D0E]'
+                  ? 'translate-x-4 rtl:-translate-x-4 bg-[#F4F6F5] dark:bg-[#0B0D0E]'
                   : 'translate-x-0 bg-[#92999A]'
               }`}
             />
@@ -238,25 +229,26 @@ export const WatchPartyRoomConfig: React.FC<WatchPartyRoomConfigProps> = ({
           type="button"
           onClick={onToggleParticipantInvites}
           aria-pressed={allowParticipantInvites}
-          className="flex items-center justify-between gap-3 rounded-[12px] border border-white/10 bg-[#111416] px-3.5 py-2.5 text-xs transition-colors hover:border-white/20 cursor-pointer"
+          className="flex items-center justify-between gap-3 rounded-[12px] border border-[#111412]/10 dark:border-white/10 bg-[#F4F6F5] dark:bg-[#111416] px-3.5 py-2.5 text-xs transition-colors hover:border-[#111412]/20 dark:hover:border-white/20 cursor-pointer"
         >
-          <span className="flex items-center gap-2 font-semibold text-[#F5F7F5]">
-            <UserPlus
-              className={`h-4 w-4 ${allowParticipantInvites ? 'text-[#70E000]' : 'text-[#92999A]'}`}
-              aria-hidden="true"
+          <span className="flex items-center gap-2 font-semibold text-[#141815] dark:text-[#F5F7F5]">
+            <AppIcon
+              name="party.invite"
+              size="xs"
+              className={allowParticipantInvites ? 'text-[#2D6200] dark:text-[#70E000]' : 'text-[#555E58] dark:text-[#92999A]'}
             />
             <span>{createCopy.invitePermissionsLabel}</span>
           </span>
           <span
             aria-hidden="true"
             className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors ${
-              allowParticipantInvites ? 'bg-[#70E000]' : 'bg-[#202527]'
+              allowParticipantInvites ? 'bg-[#70E000]' : 'bg-[#ECEFED] dark:bg-[#202527]'
             }`}
           >
             <span
               className={`h-4 w-4 rounded-full transition-transform ${
                 allowParticipantInvites
-                  ? 'translate-x-4 rtl:-translate-x-4 bg-[#0B0D0E]'
+                  ? 'translate-x-4 rtl:-translate-x-4 bg-[#F4F6F5] dark:bg-[#0B0D0E]'
                   : 'translate-x-0 bg-[#92999A]'
               }`}
             />
@@ -272,14 +264,14 @@ export const WatchPartyRoomConfig: React.FC<WatchPartyRoomConfigProps> = ({
           className="fenzo-wp-launch-btn group flex w-full items-center justify-center gap-3 rounded-[14px] px-6 py-4 text-sm sm:text-base font-black cursor-pointer"
         >
           {submitting ? (
-            <span
-              className="h-4 w-4 animate-spin rounded-full border-2 border-[#0B0D0E]/35 border-t-[#0B0D0E]"
-              aria-hidden="true"
-            />
+            <AppIcon name="ui.loading" size="xs" className="animate-spin" />
           ) : (
-            <Play
-              className="h-4 w-4 fill-current transition-transform duration-200 group-hover:scale-110"
-              aria-hidden="true"
+            <AppIcon
+              name="media.play"
+              size="xs"
+              filled
+              stateMotion="play"
+              className="transition-transform duration-200 group-hover:scale-110"
             />
           )}
 
@@ -291,9 +283,10 @@ export const WatchPartyRoomConfig: React.FC<WatchPartyRoomConfigProps> = ({
               : hubCopy.launchSoloCta}
           </span>
 
-          <ChevronRight
-            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
-            aria-hidden="true"
+          <AppIcon
+            name="ui.chevronRight"
+            size="xs"
+            className="transition-transform duration-200 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
           />
         </button>
       </div>

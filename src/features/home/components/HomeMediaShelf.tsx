@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play, Star } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { GENRE_LABELS } from '../../../i18n/translations';
 import { Language, MediaItem, tText } from '../../../types/streaming';
 import { MediaImage } from '../../../components/MediaImage';
@@ -14,6 +14,8 @@ interface HomeMediaShelfProps {
   indexLabel: string;
   totalSectionsLabel?: string;
   showChapterDivider?: boolean;
+  showSignature?: boolean;
+  showCount?: boolean;
   tone?: EditorialSectionTone;
   eyebrow?: string;
   title: string;
@@ -37,6 +39,8 @@ export const HomeMediaShelf: React.FC<HomeMediaShelfProps> = ({
   indexLabel,
   totalSectionsLabel,
   showChapterDivider = true,
+  showSignature = true,
+  showCount = true,
   tone = 'editorial',
   eyebrow,
   title,
@@ -62,6 +66,8 @@ export const HomeMediaShelf: React.FC<HomeMediaShelfProps> = ({
       indexLabel={indexLabel}
       totalSectionsLabel={totalSectionsLabel}
       showChapterDivider={showChapterDivider}
+      showSignature={showSignature}
+      showCount={showCount}
       tone={tone}
       eyebrow={eyebrow}
       title={title}
@@ -98,7 +104,7 @@ export const HomeMediaShelf: React.FC<HomeMediaShelfProps> = ({
           <div className="space-y-1.5">
             <div className="flex items-center justify-between gap-2 text-[11px] font-mono-tabular px-0.5">
               <span className="inline-flex items-center gap-1 font-bold text-[#101114] dark:text-[#F5F7F5]">
-                <Star className="h-3 w-3 fill-[#70E000] text-[#70E000]" aria-hidden="true" />
+                <AppIcon name="media.rating" size={12} filled tone="active" />
                 <span>{item.imdbScore}</span>
               </span>
               <span
@@ -135,7 +141,7 @@ export const HiddenGemsEditorialSection: React.FC<HiddenGemsEditorialSectionProp
   items,
   indexLabel = '11',
   totalSectionsLabel,
-  showChapterDivider = true,
+  showChapterDivider = false,
   onOpenDetails,
   onPlay,
 }) => {
@@ -149,10 +155,11 @@ export const HiddenGemsEditorialSection: React.FC<HiddenGemsEditorialSectionProp
       indexLabel={indexLabel}
       totalSectionsLabel={totalSectionsLabel}
       showChapterDivider={showChapterDivider}
+      showSignature={false}
+      showCount={false}
       tone="hiddenGems"
       eyebrow={copy.hiddenGemsNote}
       title={copy.hiddenGemsTitle}
-      subtitle={copy.hiddenGemsSubtitle}
       items={items}
       language={language}
       loop={false}
@@ -173,7 +180,7 @@ export const HiddenGemsEditorialSection: React.FC<HiddenGemsEditorialSectionProp
             <button
               type="button"
               onClick={() => onOpenDetails(gem)}
-              className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B0D0E] text-start cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000]"
+              className="relative aspect-[16/10] w-full overflow-hidden bg-[#F4F6F5] dark:bg-[#0B0D0E] text-start cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000]"
             >
               <MediaImage
                 src={gem.backdrop || gem.poster}
@@ -193,8 +200,8 @@ export const HiddenGemsEditorialSection: React.FC<HiddenGemsEditorialSectionProp
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_0%,rgba(112,224,0,0.12),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
               />
-              <div className="absolute bottom-2.5 start-3 flex items-center gap-1.5 text-[11px] font-mono-tabular font-bold text-[#F5F7F5]">
-                <Star className="h-3.5 w-3.5 fill-[#70E000] text-[#70E000]" aria-hidden="true" />
+              <div className="absolute bottom-2.5 start-3 flex items-center gap-1.5 text-[11px] font-mono-tabular font-bold text-[#141815] dark:text-[#F5F7F5]">
+                <AppIcon name="media.rating" size={14} filled tone="active" />
                 <span>{gem.imdbScore}</span>
                 <span aria-hidden="true" className="text-white/35">·</span>
                 <span className="text-[#B6BCBE]">{gem.year}</span>
@@ -226,7 +233,7 @@ export const HiddenGemsEditorialSection: React.FC<HiddenGemsEditorialSectionProp
                   onClick={() => onPlay(gem)}
                   className="fenzo-home-cta inline-flex min-h-[34px] flex-1 items-center justify-center gap-1.5 rounded-[10px] px-3 text-xs font-black cursor-pointer"
                 >
-                  <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                  <AppIcon name="media.play" size={14} filled stateMotion="play" />
                   <span>{copy.watchAction}</span>
                 </button>
                 <button

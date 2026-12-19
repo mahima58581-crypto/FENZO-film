@@ -1,14 +1,5 @@
 import React from 'react';
-import {
-  Bell,
-  BellOff,
-  BookmarkCheck,
-  Info,
-  Sliders,
-  Trash2,
-  Tv,
-  X,
-} from 'lucide-react';
+import { AppIcon } from '../../../../components/icons';
 import { Language, MediaItem, tText } from '../../../../types/streaming';
 import { MediaImage } from '../../../../components/MediaImage';
 import { SeriesFollowState } from '../../../notifications/models/notificationModel';
@@ -107,8 +98,8 @@ export const MyReleases: React.FC<MyReleasesProps> = ({
   return (
     <div className="space-y-8">
       {/* Prototype Sync Disclosure */}
-      <div className="flex items-start gap-3 rounded-2xl border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25 bg-[#191A1F]/6 dark:bg-[#191A1F]/88 p-4 text-xs sm:text-sm text-[#101114] dark:text-[#F5F5F7]/90">
-        <Info className="h-4 w-4 text-[#3E414A] dark:text-[#70E000] shrink-0 mt-0.5" />
+      <div className="flex items-start gap-3 rounded-2xl border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25 bg-[#111412]/6 dark:bg-[#191A1F]/88 p-4 text-xs sm:text-sm text-[#101114] dark:text-[#F5F5F7]/90">
+        <AppIcon name="ui.info" size="xs" className="text-[#3E414A] dark:text-[#70E000] shrink-0 mt-0.5" />
         <p className="leading-relaxed">{copy.sections.localPrototypeNotice}</p>
       </div>
 
@@ -117,10 +108,10 @@ export const MyReleases: React.FC<MyReleasesProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="flex items-center gap-2 text-base font-bold text-[#101114] dark:text-[#F5F5F7]">
-              <Sliders className="h-4 w-4 text-[#3E414A] dark:text-[#70E000]" />
+              <AppIcon name="ui.filter" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
               <span>{copy.reminderPrefs.title}</span>
             </h3>
-            <p className="mt-0.5 text-xs text-[#9D9FA8]">
+            <p className="mt-0.5 text-xs text-[#555E58] dark:text-[#9D9FA8]">
               {copy.reminderPrefs.subtitle}
             </p>
           </div>
@@ -128,7 +119,7 @@ export const MyReleases: React.FC<MyReleasesProps> = ({
           <div className="flex items-center gap-2">
             <label
               htmlFor="fenzo-lead-time"
-              className="text-xs font-medium text-[#9D9FA8]"
+              className="text-xs font-medium text-[#555E58] dark:text-[#9D9FA8]"
             >
               {copy.reminderPrefs.leadTimeLabel}:
             </label>
@@ -140,7 +131,7 @@ export const MyReleases: React.FC<MyReleasesProps> = ({
                   leadTimeHours: Number(e.target.value) as 0 | 24 | 72,
                 })
               }
-              className="h-9 rounded-xl bg-[#191A1F]/6 dark:bg-[#101114] px-3 text-xs font-semibold text-[#101114] dark:text-[#F5F5F7] ring-1 ring-[#9D9FA8]/25 dark:ring-[#9D9FA8]/25 focus:outline-none focus:ring-2 focus:ring-[#9D9FA8] cursor-pointer"
+              className="h-9 rounded-xl bg-[#111412]/6 dark:bg-[#101114] px-3 text-xs font-semibold text-[#101114] dark:text-[#F5F5F7] ring-1 ring-[#9D9FA8]/25 dark:ring-[#9D9FA8]/25 focus:outline-none focus:ring-2 focus:ring-[#9D9FA8] cursor-pointer"
             >
               <option value={0}>{copy.reminderPrefs.leadDayOf}</option>
               <option value={24}>{copy.reminderPrefs.lead24h}</option>
@@ -197,7 +188,7 @@ export const MyReleases: React.FC<MyReleasesProps> = ({
           <h3 className="text-base sm:text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">
             {copy.sections.myReleasesEmptyTitle}
           </h3>
-          <p className="text-xs sm:text-sm text-[#9D9FA8] max-w-lg mx-auto">
+          <p className="text-xs sm:text-sm text-[#555E58] dark:text-[#9D9FA8] max-w-lg mx-auto">
             {copy.sections.myReleasesEmptyDesc}
           </p>
         </div>
@@ -207,7 +198,7 @@ export const MyReleases: React.FC<MyReleasesProps> = ({
           {reminderEntries.length > 0 && (
             <section className="space-y-3">
               <h3 className="flex items-center gap-2 text-base sm:text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">
-                <Bell className="h-4 w-4 text-[#3E414A] dark:text-[#70E000]" />
+                <AppIcon name="nav.notifications" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
                 <span>
                   {copy.sections.myActiveReminders} (
                   {formatLocalizedNumber(reminderEntries.length, language)})
@@ -228,7 +219,7 @@ export const MyReleases: React.FC<MyReleasesProps> = ({
                       <p className="text-sm font-bold text-[#101114] dark:text-[#F5F5F7] truncate hover:text-[#3E414A] dark:hover:text-[#70E000]">
                         {tText(release.localizedTitle, language)}
                       </p>
-                      <p className="mt-0.5 font-mono-tabular text-xs text-[#9D9FA8]">
+                      <p className="mt-0.5 font-mono-tabular text-xs text-[#555E58] dark:text-[#9D9FA8]">
                         {release.releaseDate ?? copy.verification.dateTba}
                         {release.seasonNumber !== null && release.episodeNumber !== null
                           ? ` · S${release.seasonNumber} E${release.episodeNumber}`
@@ -251,11 +242,7 @@ export const MyReleases: React.FC<MyReleasesProps> = ({
                           reminder.enabled ? 'is-active' : ''
                         }`}
                       >
-                        {reminder.enabled ? (
-                          <Bell className="h-3.5 w-3.5" />
-                        ) : (
-                          <BellOff className="h-3.5 w-3.5" />
-                        )}
+                        <AppIcon name={reminder.enabled ? 'nav.notifications' : 'nav.notificationsOff'} size={14} />
                         <span>
                           {reminder.enabled
                             ? copy.actions.reminderOn
@@ -269,7 +256,7 @@ export const MyReleases: React.FC<MyReleasesProps> = ({
                         aria-label={copy.actions.removeReminder}
                         className="fenzo-btn fenzo-btn-destructive h-9 w-9 p-0"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        <AppIcon name="ui.trash" size={14} />
                       </button>
                     </div>
                   </div>
@@ -282,7 +269,7 @@ export const MyReleases: React.FC<MyReleasesProps> = ({
           {followedSeriesItems.length > 0 && (
             <section className="space-y-3">
               <h3 className="flex items-center gap-2 text-base sm:text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">
-                <Tv className="h-4 w-4 text-[#3E414A] dark:text-[#70E000]" />
+                <AppIcon name="nav.series" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
                 <span>{copy.sections.myFollowedSeries}</span>
               </h3>
 
@@ -317,11 +304,7 @@ export const MyReleases: React.FC<MyReleasesProps> = ({
                               alertsOn ? 'is-active' : ''
                             }`}
                           >
-                            {alertsOn ? (
-                              <Bell className="h-3 w-3" />
-                            ) : (
-                              <BellOff className="h-3 w-3" />
-                            )}
+                            <AppIcon name={alertsOn ? 'nav.notifications' : 'nav.notificationsOff'} size={12} />
                             <span>
                               {alertsOn ? copy.actions.alertsOn : copy.actions.alertsOff}
                             </span>
@@ -333,7 +316,7 @@ export const MyReleases: React.FC<MyReleasesProps> = ({
                             aria-label="Unfollow"
                             className="fenzo-btn fenzo-btn-icon h-7 w-7"
                           >
-                            <X className="h-3.5 w-3.5" />
+                            <AppIcon name="ui.close" size={14} />
                           </button>
                         </div>
                       </div>
@@ -371,7 +354,7 @@ export const MyReleases: React.FC<MyReleasesProps> = ({
           {watchlistMovies.length > 0 && (
             <section className="space-y-3">
               <h3 className="flex items-center gap-2 text-base sm:text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">
-                <BookmarkCheck className="h-4 w-4 text-[#3E414A] dark:text-[#70E000]" />
+                <AppIcon name="media.watchlistAdded" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
                 <span>{copy.sections.myWatchlistMovies}</span>
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">

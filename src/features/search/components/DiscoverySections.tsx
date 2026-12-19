@@ -73,7 +73,7 @@ export const DiscoverySections: React.FC<DiscoverySectionsProps> = ({
               onToggleWatchlist={onToggleWatchlist}
             />
             {entry.explanation?.primary && (
-              <p className="mt-1 text-[11px] text-[#9D9FA8] truncate">
+              <p className="mt-1 text-[11px] text-[#555E58] dark:text-[#9D9FA8] truncate">
                 {tText(entry.explanation.primary, language)}
               </p>
             )}

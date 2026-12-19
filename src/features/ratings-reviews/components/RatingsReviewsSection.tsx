@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import { AlertCircle, Filter, Loader2, MessageSquareText, RefreshCw, SlidersHorizontal } from 'lucide-react';
 import { Language, UserAccount } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { MovieReviewRecord, ReviewFilterOption } from '../models/ratingReviewModel';
 import { useRatingsReviews } from '../hooks/useRatingsReviews';
 import { RATINGS_REVIEWS_COPY } from '../utils/ratingsReviewsCopy';
@@ -74,7 +74,7 @@ export const RatingsReviewsSection: React.FC<RatingsReviewsSectionProps> = ({
   ];
 
   return (
-    <section aria-labelledby="ratings-reviews-heading" className="px-4 sm:px-6 lg:px-10 space-y-8">
+    <section aria-labelledby="ratings-reviews-heading" className="w-full px-3 sm:px-5 lg:px-6 space-y-8">
       <div className="border-b border-[#9D9FA8]/22 pb-6">
         <div className="flex items-center gap-2.5">
           <span aria-hidden="true" className="h-5 w-1 rounded-full bg-[#3E414A] dark:bg-[#70E000]" />
@@ -85,7 +85,7 @@ export const RatingsReviewsSection: React.FC<RatingsReviewsSectionProps> = ({
             {copy.reviewsHeading}
           </h2>
         </div>
-        <p className="mt-1.5 text-xs sm:text-sm text-[#191A1F]/75 dark:text-[#9D9FA8] max-w-2xl">
+        <p className="mt-1.5 text-xs sm:text-sm text-[#191A1F]/75 dark:text-[#9D9FA8] w-full">
           {copy.sectionSubtitle}
         </p>
       </div>
@@ -93,10 +93,10 @@ export const RatingsReviewsSection: React.FC<RatingsReviewsSectionProps> = ({
       {actionError && (
         <div
           role="alert"
-          className="flex items-center justify-between gap-3 rounded-2xl bg-[#191A1F] px-4 py-3 text-xs sm:text-sm text-[#F5F5F7] ring-1 ring-[#70E000]/60"
+          className="flex items-center justify-between gap-3 rounded-2xl bg-white dark:bg-[#191A1F] px-4 py-3 text-xs sm:text-sm text-[#141815] dark:text-[#F5F5F7] ring-1 ring-[#70E000]/60"
         >
           <div className="flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 shrink-0 text-[#70E000]" aria-hidden="true" />
+            <AppIcon name="ui.error" size="xs" className="shrink-0 text-[#2D6200] dark:text-[#70E000]" />
             <span>{actionError}</span>
           </div>
           <button
@@ -111,12 +111,12 @@ export const RatingsReviewsSection: React.FC<RatingsReviewsSectionProps> = ({
 
       {loading ? (
         <div className="fenzo-surface rounded-3xl p-12 flex flex-col items-center justify-center gap-3 text-sm text-[#191A1F]/75 dark:text-[#9D9FA8]">
-          <Loader2 className="h-6 w-6 animate-spin text-[#3E414A] dark:text-[#70E000]" aria-hidden="true" />
+          <AppIcon name="ui.loading" size="xl" className="animate-spin text-[#3E414A] dark:text-[#70E000]" />
           <span>{copy.loadingText}</span>
         </div>
       ) : error ? (
         <div className="fenzo-surface rounded-3xl p-10 text-center space-y-3">
-          <AlertCircle className="mx-auto h-7 w-7 text-[#70E000]" aria-hidden="true" />
+          <AppIcon name="ui.error" size={28} className="mx-auto text-[#2D6200] dark:text-[#70E000]" />
           <h3 className="text-base font-bold text-[#101114] dark:text-[#F5F5F7]">
             {copy.errorTitle}
           </h3>
@@ -126,7 +126,7 @@ export const RatingsReviewsSection: React.FC<RatingsReviewsSectionProps> = ({
             onClick={() => void reload()}
             className="fenzo-btn fenzo-btn-primary min-h-[40px] px-4 py-2 text-xs"
           >
-            <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+            <AppIcon name="party.sync" size={14} />
             <span>{copy.retryButton}</span>
           </button>
         </div>
@@ -170,7 +170,7 @@ export const RatingsReviewsSection: React.FC<RatingsReviewsSectionProps> = ({
           <div className="space-y-4 pt-4">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#9D9FA8]/22 pb-4">
               <div className="flex items-center gap-2">
-                <MessageSquareText className="h-5 w-5 text-[#3E414A] dark:text-[#70E000]" />
+                <AppIcon name="academy.tutor" size="md" className="text-[#3E414A] dark:text-[#70E000]" />
                 <h3 className="text-base sm:text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">
                   {copy.reviewsHeading} ({reviews.length})
                 </h3>
@@ -178,7 +178,7 @@ export const RatingsReviewsSection: React.FC<RatingsReviewsSectionProps> = ({
 
               {/* Filter Bar */}
               <div className="flex flex-wrap items-center gap-3">
-                <div className="flex items-center gap-1 rounded-[6px] bg-[#191A1F]/10 dark:bg-[#101114] p-1 border border-[#9D9FA8]/28">
+                <div className="flex items-center gap-1 rounded-[6px] bg-[#111412]/10 dark:bg-[#101114] p-1 border border-[#9D9FA8]/28">
                   {filterOptions.map((opt) => (
                     <button
                       key={opt.id}

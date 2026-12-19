@@ -1,5 +1,5 @@
 import React from 'react';
-import { Download, Pause, Play, X } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { MediaImage } from '../../../components/MediaImage';
 import { Language, tText } from '../../../types/streaming';
 import {
@@ -48,13 +48,13 @@ export const ActiveDownloadsSection: React.FC<ActiveDownloadsSectionProps> = ({
 
       {records.length === 0 ? (
         <div className="fenzo-downloads-surface rounded-2xl p-6 text-center">
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#191A1F]/8 dark:bg-[#101114] text-[#3E414A] dark:text-[#70E000] border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25">
-            <Download className="h-5 w-5" aria-hidden="true" />
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#111412]/8 dark:bg-[#101114] text-[#3E414A] dark:text-[#70E000] border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25">
+            <AppIcon name="ui.download" size="md" stateMotion="download" />
           </div>
           <p className="mt-3 text-sm font-semibold text-[#101114] dark:text-[#F5F5F7]">
             {copy.sections.activeEmptyTitle}
           </p>
-          <p className="mt-1 text-xs sm:text-sm text-[#9D9FA8]">
+          <p className="mt-1 text-xs sm:text-sm text-[#555E58] dark:text-[#9D9FA8]">
             {copy.sections.activeEmptyDesc}
           </p>
         </div>
@@ -82,7 +82,7 @@ export const ActiveDownloadsSection: React.FC<ActiveDownloadsSectionProps> = ({
                 key={rec.id}
                 className="fenzo-downloads-surface rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4"
               >
-                <div className="relative h-20 w-32 sm:w-36 shrink-0 overflow-hidden rounded-xl bg-[#101114]">
+                <div className="relative h-20 w-32 sm:w-36 shrink-0 overflow-hidden rounded-xl bg-[#F4F6F5] dark:bg-[#101114]">
                   <MediaImage
                     src={rec.posterUrl}
                     alt={tText(rec.title, language)}
@@ -100,7 +100,7 @@ export const ActiveDownloadsSection: React.FC<ActiveDownloadsSectionProps> = ({
                           : ''}
                       </h3>
                       {rec.episodeTitle && (
-                        <p className="text-xs text-[#9D9FA8] truncate">
+                        <p className="text-xs text-[#555E58] dark:text-[#9D9FA8] truncate">
                           {tText(rec.episodeTitle, language)}
                         </p>
                       )}
@@ -112,7 +112,7 @@ export const ActiveDownloadsSection: React.FC<ActiveDownloadsSectionProps> = ({
                   </div>
 
                   {/* Progress Track */}
-                  <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[#191A1F]/15 dark:bg-[#101114]">
+                  <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[#111412]/15 dark:bg-[#101114]">
                     <div
                       className="h-full rounded-full fenzo-downloads-progress-bar transition-[width] duration-200"
                       style={{ width: `${Math.max(3, pct)}%` }}
@@ -120,7 +120,7 @@ export const ActiveDownloadsSection: React.FC<ActiveDownloadsSectionProps> = ({
                   </div>
 
                   {/* Grounded Metrics Row */}
-                  <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#9D9FA8]">
+                  <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#555E58] dark:text-[#9D9FA8]">
                     <span className="font-semibold text-[#101114] dark:text-[#F5F5F7]">
                       {rec.status === 'queued'
                         ? copy.states.queued
@@ -162,7 +162,7 @@ export const ActiveDownloadsSection: React.FC<ActiveDownloadsSectionProps> = ({
                       onClick={() => onResume(rec.id)}
                       className="fenzo-btn fenzo-btn-primary min-h-[38px] px-3.5 py-1.5 text-xs whitespace-nowrap shrink-0"
                     >
-                      <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                      <AppIcon name="media.play" size="xs" filled stateMotion="play" />
                       <span>{copy.actions.resume}</span>
                     </button>
                   ) : (
@@ -171,7 +171,7 @@ export const ActiveDownloadsSection: React.FC<ActiveDownloadsSectionProps> = ({
                       onClick={() => onPause(rec.id)}
                       className="fenzo-btn fenzo-btn-secondary min-h-[38px] px-3.5 py-1.5 text-xs whitespace-nowrap shrink-0"
                     >
-                      <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                      <AppIcon name="media.pause" size="xs" stateMotion={rec.status === 'downloading' ? 'download' : undefined} />
                       <span>{copy.actions.pause}</span>
                     </button>
                   )}
@@ -182,7 +182,7 @@ export const ActiveDownloadsSection: React.FC<ActiveDownloadsSectionProps> = ({
                     aria-label={copy.actions.cancel}
                     className="fenzo-btn fenzo-btn-destructive min-h-[38px] px-3 py-1.5 text-xs whitespace-nowrap shrink-0"
                   >
-                    <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    <AppIcon name="ui.close" size="xs" />
                     <span>{copy.actions.cancel}</span>
                   </button>
                 </div>

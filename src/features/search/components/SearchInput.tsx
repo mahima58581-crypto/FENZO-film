@@ -1,6 +1,6 @@
 import React from 'react';
-import { Loader2, Search, X } from 'lucide-react';
 import { Language } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { SEARCH_DISCOVERY_COPY } from '../utils/searchCopy';
 import { MagneticButton } from '../../../components/ui/MagneticButton';
 
@@ -68,17 +68,17 @@ export const SearchInput: React.FC<SearchInputProps> = ({
       className="relative"
     >
       <div
-        className={`relative flex items-center rounded-2xl bg-[#191A1F]/95 backdrop-blur-xl transition-all duration-200 ${
+        className={`relative flex items-center rounded-2xl bg-white/95 dark:bg-[#191A1F]/95 backdrop-blur-xl transition-all duration-200 ${
           isFocused
             ? 'ring-2 ring-[#9D9FA8] shadow-[0_20px_48px_-14px_rgba(157,159,168,0.42)] scale-[1.005]'
             : 'ring-1 ring-[#9D9FA8]/30 hover:ring-[#9D9FA8]/70 shadow-[0_14px_34px_-12px_rgba(16,17,20,0.85)]'
         }`}
       >
-        <span className="pointer-events-none flex items-center ps-4 sm:ps-5 text-[#F5F5F7]">
+        <span className="pointer-events-none flex items-center ps-4 sm:ps-5 text-[#141815] dark:text-[#F5F5F7]">
           {isLoading ? (
-            <Loader2 className="h-5 w-5 animate-spin text-[#70E000]" aria-hidden="true" />
+            <AppIcon name="ui.loading" size="md" className="animate-spin text-[#2D6200] dark:text-[#70E000]" />
           ) : (
-            <Search className="h-5 w-5" aria-hidden="true" />
+            <AppIcon name="nav.search" size="md" stateMotion="search" />
           )}
         </span>
 
@@ -94,7 +94,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({
           aria-autocomplete="list"
           aria-expanded={isFocused && suggestionsCount > 0}
           aria-controls="fenzo-search-suggestions-list"
-          className="h-14 sm:h-16 min-w-0 flex-1 bg-transparent px-3.5 sm:px-4 text-sm sm:text-base text-[#F5F5F7] placeholder:text-[#9D9FA8] focus:outline-none"
+          className="h-14 sm:h-16 min-w-0 flex-1 bg-transparent px-3.5 sm:px-4 text-sm sm:text-base text-[#141815] dark:text-[#F5F5F7] placeholder:text-[#555E58] dark:placeholder:text-[#9D9FA8] focus:outline-none"
         />
 
         <div className="flex items-center gap-1.5 pe-2.5 sm:pe-3">
@@ -108,7 +108,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({
               aria-label={copy.clearAria}
               className="fenzo-btn fenzo-btn-icon h-10 w-10"
             >
-              <X className="h-4 w-4" />
+              <AppIcon name="ui.close" size="xs" />
             </MagneticButton>
           )}
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AlertTriangle, ChevronDown, ChevronUp, ShieldCheck } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language, tText } from '../../../types/streaming';
 import { GENRE_LABELS } from '../../../i18n/translations';
 import {
@@ -124,7 +124,7 @@ export const MovieInformationSection: React.FC<MovieInformationSectionProps> = (
   }
 
   return (
-    <section className="px-4 sm:px-6 lg:px-10">
+    <section className="w-full px-3 sm:px-5 lg:px-6">
       <div className="border-b border-[#9D9FA8]/22 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <span aria-hidden="true" className="h-5 w-1 rounded-full bg-[#3E414A] dark:bg-[#70E000]" />
@@ -180,9 +180,9 @@ export const MovieInformationSection: React.FC<MovieInformationSectionProps> = (
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[#191A1F]/80 dark:text-[#9D9FA8]">
               {movie.contentWarnings.length > 0 ? (
-                <AlertTriangle className="h-4 w-4 text-[#3E414A] dark:text-[#70E000]" aria-hidden="true" />
+                <AppIcon name="ui.warning" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
               ) : (
-                <ShieldCheck className="h-4 w-4 text-[#3E414A] dark:text-[#70E000]" aria-hidden="true" />
+                <AppIcon name="sub.shield" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
               )}
               <span className="font-semibold text-[#101114] dark:text-[#F5F5F7]">
                 {copy.contentWarningsTitle}
@@ -208,9 +208,9 @@ export const MovieInformationSection: React.FC<MovieInformationSectionProps> = (
               >
                 <span>{warningsExpanded ? copy.hideWarnings : copy.showWarnings}</span>
                 {warningsExpanded ? (
-                  <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                  <AppIcon name="ui.chevronUp" size={14} />
                 ) : (
-                  <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                  <AppIcon name="ui.chevronDown" size={14} />
                 )}
               </button>
             )}

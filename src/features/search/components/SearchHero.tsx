@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Sparkles } from 'lucide-react';
 import { Language, MediaItem, tText } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { SearchSuggestionItem } from '../models/searchModel';
 import { SEARCH_DISCOVERY_COPY } from '../utils/searchCopy';
 import { SearchInput } from './SearchInput';
@@ -54,7 +54,7 @@ export const SearchHero: React.FC<SearchHeroProps> = ({
   };
 
   return (
-    <section className="relative overflow-hidden border-b border-[#9D9FA8]/22 bg-[#101114]">
+    <section className="relative overflow-hidden border-b border-[#9D9FA8]/22 bg-[#F4F6F5] dark:bg-[#101114]">
       {/* Controlled Cinematic Electric Blue Atmospheric Backdrop */}
       <div
         aria-hidden="true"
@@ -72,15 +72,15 @@ export const SearchHero: React.FC<SearchHeroProps> = ({
           transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
           className="mx-auto max-w-4xl text-center space-y-5"
         >
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#70E000]">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2D6200] dark:text-[#70E000]">
             {copy.kicker}
           </p>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.12] text-[#F5F5F7] mx-auto">
+          <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.12] text-[#141815] dark:text-[#F5F5F7] mx-auto">
             {copy.title}
           </h1>
 
-          <p className="mx-auto max-w-2xl text-sm sm:text-base lg:text-lg text-[#9D9FA8] leading-relaxed">
+          <p className="mx-auto max-w-2xl text-sm sm:text-base lg:text-lg text-[#555E58] dark:text-[#9D9FA8] leading-relaxed">
             {copy.subtitle}
           </p>
 
@@ -126,7 +126,7 @@ export const SearchHero: React.FC<SearchHeroProps> = ({
               onClick={onJumpToAi}
               className="fenzo-btn fenzo-btn-secondary fenzo-btn-on-dark min-h-[40px] px-4 py-2 text-xs sm:text-sm font-semibold"
             >
-              <Sparkles className="h-4 w-4 text-[#70E000]" aria-hidden="true" />
+              <AppIcon name="ui.ai" size="xs" className="text-[#2D6200] dark:text-[#70E000]" />
               <span>{copy.aiJumpCta}</span>
             </MagneticButton>
           </div>

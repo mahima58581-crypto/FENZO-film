@@ -116,6 +116,8 @@ class LocalWatchPartyService implements IWatchPartyService {
       joinedAt: now,
     };
 
+    const startNow = Boolean(input.startImmediately);
+
     const newRoom: WatchPartyRoom = {
       id: roomId,
       code,
@@ -125,7 +127,7 @@ class LocalWatchPartyService implements IWatchPartyService {
       mediaId: input.mediaId,
       episodeId: input.episodeId,
       seasonNumber: input.seasonNumber,
-      status: 'lobby',
+      status: startNow ? 'playing' : 'lobby',
       hostId: viewer.userId,
       hostName: viewer.name,
       hostAvatar: viewer.avatarUrl,
@@ -145,14 +147,14 @@ class LocalWatchPartyService implements IWatchPartyService {
       },
       playback: {
         positionSeconds: 0,
-        isPlaying: false,
+        isPlaying: startNow,
         playbackRate: 1,
         episodeId: input.episodeId,
         seasonNumber: input.seasonNumber,
         serverTimestamp: now,
         controllerId: viewer.userId,
         sequenceNumber: 1,
-        lastEventType: 'SYNC_STATE',
+        lastEventType: startNow ? 'PLAY' : 'SYNC_STATE',
       },
       participants: [hostParticipant],
       activityFeed: [

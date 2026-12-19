@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Star, X } from 'lucide-react';
 import { Language } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { RATING_SCORES } from '../utils/ratingReviewValidation';
 import { RATINGS_REVIEWS_COPY } from '../utils/ratingsReviewsCopy';
 
@@ -44,7 +44,7 @@ export const RatingSelector: React.FC<RatingSelectorProps> = ({
             onClick={onRemoveScore}
             className="fenzo-btn fenzo-btn-ghost min-h-[34px] px-3 py-1.5 text-xs"
           >
-            <X className="h-3.5 w-3.5" aria-hidden="true" />
+            <AppIcon name="ui.close" size={14} />
             <span>{copy.removeRating}</span>
           </button>
         )}
@@ -79,13 +79,15 @@ export const RatingSelector: React.FC<RatingSelectorProps> = ({
                   : ''
               }`}
             >
-              <Star
-                className={`h-3 w-3 ${
+              <AppIcon
+                name="media.rating"
+                size={12}
+                filled={isSelected || isHighlighted}
+                className={
                   isSelected || isHighlighted
-                    ? 'fill-[#70E000] text-[#70E000] stroke-[#101114]/40 dark:stroke-none'
+                    ? 'text-[#2D6200] dark:text-[#70E000]'
                     : 'text-current'
-                }`}
-                aria-hidden="true"
+                }
               />
               <span>{score}</span>
             </button>

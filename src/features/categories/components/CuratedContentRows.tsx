@@ -186,8 +186,8 @@ export const CuratedContentRows: React.FC<CuratedContentRowsProps> = ({
   if (shelves.length === 0) return null;
 
   return (
-    <div className="space-y-12 pt-4 border-t border-white/[0.08]">
-      <div className="flex items-center gap-2 text-xs font-bold text-[#70E000]">
+    <div className="space-y-12 pt-4 border-t border-[#111412]/[0.08] dark:border-white/[0.08]">
+      <div className="flex items-center gap-2 text-xs font-bold text-[#2D6200] dark:text-[#70E000]">
         <span className="font-mono-tabular">03</span>
         <span aria-hidden="true" className="h-px w-5 bg-[#70E000]/50" />
         <span>{copy.rowsHeadingKicker}</span>
@@ -195,7 +195,7 @@ export const CuratedContentRows: React.FC<CuratedContentRowsProps> = ({
 
       {shelves.map((shelf) => (
         <div key={shelf.id} className="space-y-1.5">
-          <p className="text-xs sm:text-sm text-[#92999A]">{shelf.subtitle}</p>
+          <p className="text-xs sm:text-sm text-[#555E58] dark:text-[#92999A]">{shelf.subtitle}</p>
           <InfiniteCinematicCarousel
             id={shelf.id}
             title={shelf.title}

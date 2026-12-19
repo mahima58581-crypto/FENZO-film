@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Language, tText } from '../../types/streaming';
 import { MediaImage } from '../MediaImage';
+import { AppIcon } from '../icons';
 import {
   HeroEntry,
   formatPadIndex,
@@ -144,7 +145,10 @@ export const SingleCardHeroSlot: React.FC<SingleCardHeroSlotProps> = ({
               </h3>
               <div className="mt-1 flex items-center justify-between gap-1 text-[11px] font-mono-tabular text-[#A0A4AB]">
                 <span>{subLabel}</span>
-                <span className="text-[#70E000] font-bold">★ {activeEntry.media.imdbScore}</span>
+                <span className="inline-flex items-center gap-1 text-[#70E000] font-bold">
+                  <AppIcon name="media.rating" size={11} filled />
+                  <span>{activeEntry.media.imdbScore}</span>
+                </span>
               </div>
             </motion.div>
           </div>

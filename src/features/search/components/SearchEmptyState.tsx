@@ -1,6 +1,6 @@
 import React from 'react';
-import { AlertTriangle, Database, Film, RotateCcw } from 'lucide-react';
 import { Language } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { SEARCH_DISCOVERY_COPY } from '../utils/searchCopy';
 import { MagneticButton } from '../../../components/ui/MagneticButton';
 
@@ -21,11 +21,11 @@ export const SearchEmptyState: React.FC<SearchEmptyStateProps> = ({
 
   const icon =
     variant === 'error' ? (
-      <AlertTriangle className="h-6 w-6 text-[#3E414A] dark:text-[#70E000]" />
+      <AppIcon name="ui.warning" size="xl" className="text-[#3E414A] dark:text-[#70E000]" />
     ) : variant === 'empty-catalog' ? (
-      <Database className="h-6 w-6 text-[#3E414A] dark:text-[#70E000]" />
+      <AppIcon name="ui.database" size="xl" className="text-[#3E414A] dark:text-[#70E000]" />
     ) : (
-      <Film className="h-6 w-6 text-[#3E414A] dark:text-[#70E000]" />
+      <AppIcon name="nav.movies" size="xl" className="text-[#3E414A] dark:text-[#70E000]" />
     );
 
   const title =
@@ -63,7 +63,7 @@ export const SearchEmptyState: React.FC<SearchEmptyStateProps> = ({
           onClick={onResetFilters}
           className="fenzo-btn fenzo-btn-primary mt-6 min-h-[44px] px-6 text-xs sm:text-sm"
         >
-          <RotateCcw className="h-4 w-4" />
+          <AppIcon name="ui.reset" size="xs" />
           <span>{copy.resetAction}</span>
         </MagneticButton>
       )}
@@ -76,7 +76,7 @@ export const SearchEmptyState: React.FC<SearchEmptyStateProps> = ({
           onClick={onRetry}
           className="fenzo-btn fenzo-btn-primary mt-6 min-h-[44px] px-6 text-xs sm:text-sm"
         >
-          <RotateCcw className="h-4 w-4" />
+          <AppIcon name="ui.reset" size="xs" />
           <span>{copy.retryAction}</span>
         </MagneticButton>
       )}

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Film } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { MediaImage } from '../../../components/MediaImage';
 
 interface SpotlightCategoryTileProps {
@@ -42,7 +42,7 @@ export const SpotlightCategoryTile: React.FC<SpotlightCategoryTileProps> = ({
       }`}
     >
       {/* Background artwork */}
-      <div className="absolute inset-0 overflow-hidden bg-[#101114]">
+      <div className="absolute inset-0 overflow-hidden bg-[#F4F6F5] dark:bg-[#101114]">
         {artwork ? (
           <MediaImage
             src={artwork}
@@ -50,8 +50,8 @@ export const SpotlightCategoryTile: React.FC<SpotlightCategoryTileProps> = ({
             className="h-full w-full object-cover opacity-60 transition-transform duration-500 ease-out group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-[#191A1F] text-[#9D9FA8]">
-            <Film className="h-8 w-8 opacity-40" />
+          <div className="flex h-full w-full items-center justify-center bg-white dark:bg-[#191A1F] text-[#555E58] dark:text-[#9D9FA8]">
+            <AppIcon name="nav.movies" size={32} className="opacity-40" />
           </div>
         )}
         <div
@@ -66,10 +66,10 @@ export const SpotlightCategoryTile: React.FC<SpotlightCategoryTileProps> = ({
 
       {/* Content Layer */}
       <div className="relative z-10 flex flex-col justify-end">
-        <span className="text-[11px] font-mono-tabular font-semibold tracking-wider uppercase text-[#70E000] mb-1">
+        <span className="text-[11px] font-mono-tabular font-semibold tracking-wider uppercase text-[#2D6200] dark:text-[#70E000] mb-1">
           {count} {countLabel}
         </span>
-        <h3 className="text-base sm:text-lg font-bold tracking-tight text-[#F5F5F7] group-hover:text-white transition-colors">
+        <h3 className="text-base sm:text-lg font-bold tracking-tight text-[#141815] dark:text-[#F5F5F7] group-hover:text-white transition-colors">
           {title}
         </h3>
       </div>

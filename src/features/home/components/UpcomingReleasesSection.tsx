@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Bell, BellRing, Calendar } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language, MediaItem, tText } from '../../../types/streaming';
 import { MediaImage } from '../../../components/MediaImage';
 import { SeriesFollowState } from '../../notifications/models/notificationModel';
@@ -90,9 +90,10 @@ export const UpcomingReleasesSection: React.FC<UpcomingReleasesSectionProps> = (
       actionLabel={onOpenReleaseCalendar ? copy.upcomingViewCalendar : undefined}
       actionIcon={
         onOpenReleaseCalendar ? (
-          <Calendar
-            className="h-3.5 w-3.5 text-[#4FAD00] dark:text-[#70E000]"
-            aria-hidden="true"
+          <AppIcon
+            name="nav.calendar"
+            size="xs"
+            className="text-[#4FAD00] dark:text-[#70E000]"
           />
         ) : undefined
       }
@@ -126,7 +127,7 @@ export const UpcomingReleasesSection: React.FC<UpcomingReleasesSectionProps> = (
             <button
               type="button"
               onClick={() => media && onOpenDetails(media)}
-              className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B0D0E] text-start cursor-pointer"
+              className="relative aspect-[16/10] w-full overflow-hidden bg-[#F4F6F5] dark:bg-[#0B0D0E] text-start cursor-pointer"
             >
               <MediaImage
                 src={record.backdrop || record.poster || media?.backdrop || media?.poster || ''}
@@ -171,11 +172,11 @@ export const UpcomingReleasesSection: React.FC<UpcomingReleasesSectionProps> = (
                       : 'border-black/10 dark:border-white/14 text-[#101114] dark:text-[#F5F7F5] hover:border-[#70E000]/60'
                   }`}
                 >
-                  {isFollowed ? (
-                    <BellRing className="h-3.5 w-3.5" aria-hidden="true" />
-                  ) : (
-                    <Bell className="h-3.5 w-3.5" aria-hidden="true" />
-                  )}
+                  <AppIcon
+                    name={isFollowed ? 'nav.notificationsActive' : 'nav.notifications'}
+                    size="xs"
+                    stateMotion="notify"
+                  />
                   <span>{isFollowed ? copy.reminderSet : copy.remindMe}</span>
                 </button>
               )}

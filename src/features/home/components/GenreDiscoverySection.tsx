@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { AppIcon, FenzoIconName } from '../../../components/icons';
 import { GenreId, isRtlLanguage, Language, tText } from '../../../types/streaming';
 import { MediaImage } from '../../../components/MediaImage';
 import { CategoryDefinition } from '../../categories/models/categoryModel';
@@ -25,13 +25,13 @@ export const GenreDiscoverySection: React.FC<GenreDiscoverySectionProps> = ({
   genres,
   indexLabel = '09',
   totalSectionsLabel,
-  showChapterDivider = true,
+  showChapterDivider = false,
   onSelectGenre,
   onOpenAllGenres,
 }) => {
   const copy = HOME_REDESIGN_COPY[language];
   const isRtl = isRtlLanguage(language);
-  const DirectionalArrow = isRtl ? ArrowLeft : ArrowRight;
+  const directionalArrowName: FenzoIconName = isRtl ? 'ui.back' : 'ui.forward';
 
   if (genres.length === 0) return null;
 
@@ -41,9 +41,9 @@ export const GenreDiscoverySection: React.FC<GenreDiscoverySectionProps> = ({
       indexLabel={indexLabel}
       totalSectionsLabel={totalSectionsLabel}
       showChapterDivider={showChapterDivider}
+      showSignature={false}
       tone="genres"
       title={copy.genresTitle}
-      subtitle={copy.genresSubtitle}
       count={0}
       items={genres}
       language={language}
@@ -65,10 +65,10 @@ export const GenreDiscoverySection: React.FC<GenreDiscoverySectionProps> = ({
             type="button"
             onClick={() => onSelectGenre(genreId)}
             style={{ borderColor: mood.accentRim }}
-            className="fenzo-home-card fenzo-home-sweep group relative flex min-h-[132px] sm:min-h-[146px] w-full flex-col justify-between overflow-hidden rounded-[16px] border bg-[#111416] p-3.5 text-start cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000]"
+            className="fenzo-home-card fenzo-home-sweep group relative flex min-h-[132px] sm:min-h-[146px] w-full flex-col justify-between overflow-hidden rounded-[16px] border bg-[#F4F6F5] dark:bg-[#111416] p-3.5 text-start cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000]"
           >
             {/* Unique Per-Genre Backdrop */}
-            <div className="pointer-events-none absolute inset-0 bg-[#111416]">
+            <div className="pointer-events-none absolute inset-0 bg-[#F4F6F5] dark:bg-[#111416]">
               <MediaImage
                 src={genre.artwork || ''}
                 alt={title}
@@ -88,21 +88,22 @@ export const GenreDiscoverySection: React.FC<GenreDiscoverySectionProps> = ({
             </div>
 
             <div className="relative z-10 flex items-center justify-between gap-2 text-[11px] font-mono-tabular">
-              <span className="text-[#92999A] font-semibold">
+              <span className="text-[#555E58] dark:text-[#92999A] font-semibold">
                 {String(idx + 1).padStart(2, '0')}
               </span>
-              <span className="font-bold text-[#F5F7F5]/85 group-hover:text-[#70E000] transition-colors">
+              <span className="font-bold text-[#141815]/85 dark:text-[#F5F7F5]/85 group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors">
                 {genre.count} {copy.titlesUnit}
               </span>
             </div>
 
             <div className="relative z-10 mt-auto pt-6 flex items-end justify-between gap-2">
-              <h3 className="text-base sm:text-lg font-black tracking-tight text-[#F5F7F5] group-hover:text-[#70E000] transition-colors truncate">
+              <h3 className="text-base sm:text-lg font-black tracking-tight text-[#141815] dark:text-[#F5F7F5] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors truncate">
                 {title}
               </h3>
-              <DirectionalArrow
-                className="h-4 w-4 shrink-0 text-[#92999A] group-hover:text-[#70E000] transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
-                aria-hidden="true"
+              <AppIcon
+                name={directionalArrowName}
+                size="xs"
+                className="shrink-0 text-[#555E58] dark:text-[#92999A] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
               />
             </div>
           </button>

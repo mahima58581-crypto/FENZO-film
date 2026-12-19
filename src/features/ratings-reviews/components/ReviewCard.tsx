@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { AlertTriangle, Eye, EyeOff, Flag, Pencil, Star, ThumbsUp, Trash2 } from 'lucide-react';
 import { Language } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { MovieReviewRecord, ReviewReportReason } from '../models/ratingReviewModel';
 import { RATINGS_REVIEWS_COPY } from '../utils/ratingsReviewsCopy';
 
@@ -106,7 +106,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
         </div>
 
         <div className="inline-flex items-center gap-1.5 font-mono-tabular text-sm font-bold text-[#101114] dark:text-[#70E000] shrink-0">
-          <Star className="h-4 w-4 fill-[#70E000] text-[#70E000] stroke-[#101114]/40 dark:stroke-none" aria-hidden="true" />
+          <AppIcon name="media.rating" size="xs" filled className="text-[#2D6200] dark:text-[#70E000]" />
           <span>
             {review.rating}
             {copy.outOfTen}
@@ -116,9 +116,9 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
 
       {/* Spoiler Protection Box */}
       {review.containsSpoilers && !spoilerRevealed ? (
-        <div className="rounded-2xl bg-[#191A1F]/8 dark:bg-[#101114]/85 p-5 text-center ring-1 ring-[#70E000]/45 space-y-3">
+        <div className="rounded-2xl bg-[#111412]/8 dark:bg-[#101114]/85 p-5 text-center ring-1 ring-[#70E000]/45 space-y-3">
           <div className="flex items-center justify-center gap-2 text-[#101114] dark:text-[#70E000] font-semibold text-xs sm:text-sm">
-            <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <AppIcon name="ui.warning" size="xs" className="shrink-0" />
             <span>{copy.spoilerWarningTitle}</span>
           </div>
           <button
@@ -126,7 +126,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
             onClick={() => setSpoilerRevealed(true)}
             className="fenzo-btn fenzo-btn-primary min-h-[38px] px-4 py-2 text-xs"
           >
-            <Eye className="h-4 w-4" aria-hidden="true" />
+            <AppIcon name="ui.eye" size="xs" />
             <span>{copy.revealSpoiler}</span>
           </button>
         </div>
@@ -141,7 +141,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
               onClick={() => setSpoilerRevealed(false)}
               className="fenzo-btn fenzo-btn-ghost min-h-[28px] px-2 text-[11px]"
             >
-              <EyeOff className="h-3 w-3" />
+              <AppIcon name="ui.eyeOff" size={12} />
               <span>{copy.hideSpoiler}</span>
             </button>
           )}
@@ -160,7 +160,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
               hasVotedHelpful ? 'is-active' : ''
             }`}
           >
-            <ThumbsUp className="h-3.5 w-3.5" aria-hidden="true" />
+            <AppIcon name="media.thumbsUp" size={14} />
             <span>{hasVotedHelpful ? copy.helpfulActive : copy.helpful}</span>
             <span className="font-mono-tabular">({review.helpfulCount})</span>
           </button>
@@ -172,7 +172,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
               onClick={() => setReportingOpen((prev) => !prev)}
               className="fenzo-btn fenzo-btn-secondary min-h-[36px] px-3 py-1.5 text-xs"
             >
-              <Flag className="h-3.5 w-3.5" aria-hidden="true" />
+              <AppIcon name="ui.flag" size={14} />
               <span>{hasReported ? copy.reported : copy.report}</span>
             </button>
           )}
@@ -186,7 +186,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
               onClick={() => onEdit(review)}
               className="fenzo-btn fenzo-btn-secondary min-h-[36px] px-3 py-1.5 text-xs"
             >
-              <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+              <AppIcon name="profile.edit" size={14} />
               <span>{copy.edit}</span>
             </button>
 
@@ -196,7 +196,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
               onClick={() => setConfirmingDelete(true)}
               className="fenzo-btn fenzo-btn-destructive min-h-[36px] px-3 py-1.5 text-xs"
             >
-              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <AppIcon name="ui.trash" size={14} />
               <span>{copy.delete}</span>
             </button>
           </div>
@@ -205,8 +205,8 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
 
       {/* Delete Confirmation Modal / Prompt */}
       {confirmingDelete && (
-        <div className="rounded-2xl bg-[#191A1F] p-4 ring-1 ring-[#70E000]/50 space-y-3">
-          <p className="text-xs font-semibold text-[#F5F5F7]">
+        <div className="rounded-2xl bg-white dark:bg-[#191A1F] p-4 ring-1 ring-[#70E000]/50 space-y-3">
+          <p className="text-xs font-semibold text-[#141815] dark:text-[#F5F5F7]">
             {copy.confirmDeletePrompt}
           </p>
           <div className="flex items-center gap-2">

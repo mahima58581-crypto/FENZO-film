@@ -76,7 +76,7 @@ export const MoodDiscoverySection: React.FC<MoodDiscoverySectionProps> = ({
 
           {/* Refinement Filter Bar */}
           <div
-            className="inline-flex items-center gap-1 rounded-[6px] bg-[#191A1F] p-1 border border-[#9D9FA8]/30 self-start md:self-auto"
+            className="inline-flex items-center gap-1 rounded-[6px] bg-white dark:bg-[#191A1F] p-1 border border-[#9D9FA8]/30 self-start md:self-auto"
             role="group"
             aria-label="Mood refinement filter"
           >
@@ -132,19 +132,19 @@ export const MoodDiscoverySection: React.FC<MoodDiscoverySectionProps> = ({
                   aria-hidden="true"
                   className={`absolute inset-0 transition-opacity ${
                     isSelected
-                      ? 'bg-gradient-to-t from-[#101114] via-[#191A1F]/72 to-[#3E414A]/28'
-                      : 'bg-gradient-to-t from-[#101114]/95 via-[#191A1F]/72 to-[#101114]/45'
+                      ? 'bg-gradient-to-t from-[#101114] via-white/72 dark:via-[#191A1F]/72 to-[#3E414A]/28'
+                      : 'bg-gradient-to-t from-[#101114]/95 via-white/72 dark:via-[#191A1F]/72 to-[#F4F6F5]/45 dark:to-[#101114]/45'
                   }`}
                 />
                 <div className="relative flex h-full flex-col justify-end p-3.5 sm:p-4">
                   <span
                     className={`text-xs sm:text-sm font-bold leading-snug ${
-                      isSelected ? 'text-[#70E000]' : 'text-[#F5F5F7]'
+                      isSelected ? 'text-[#2D6200] dark:text-[#70E000]' : 'text-[#141815] dark:text-[#F5F5F7]'
                     }`}
                   >
                     {tText(mood.title, language)}
                   </span>
-                  <span className="mt-1 text-[11px] text-[#9D9FA8] truncate">
+                  <span className="mt-1 text-[11px] text-[#555E58] dark:text-[#9D9FA8] truncate">
                     {mood.genres
                       .slice(0, 2)
                       .map((g) => GENRE_LABELS[g][language])
@@ -166,11 +166,11 @@ export const MoodDiscoverySection: React.FC<MoodDiscoverySectionProps> = ({
                   {tText(activeMoodDef.title, language)}
                 </span>
               </h3>
-              <p className="mt-0.5 text-xs text-[#9D9FA8]">
+              <p className="mt-0.5 text-xs text-[#555E58] dark:text-[#9D9FA8]">
                 {tText(activeMoodDef.subtitle, language)}
               </p>
             </div>
-            <span className="text-xs font-mono-tabular text-[#9D9FA8]">
+            <span className="text-xs font-mono-tabular text-[#555E58] dark:text-[#9D9FA8]">
               {results.length} {results.length === 1 ? 'title' : 'titles'}
             </span>
           </div>

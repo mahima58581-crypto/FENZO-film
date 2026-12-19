@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { AlertCircle, RotateCcw } from 'lucide-react';
+import { AppIcon } from './icons';
 import {
   GenreId,
   Language,
@@ -160,8 +160,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     return (
       <div className="fenzo-shell py-20">
         <div className="fenzo-surface mx-auto max-w-lg rounded-3xl p-8 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3E414A]/15 dark:bg-[#202329] text-[#70E000] ring-1 ring-white/10">
-            <AlertCircle className="h-6 w-6" aria-hidden="true" />
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3E414A]/15 dark:bg-[#202329] text-[#2D6200] dark:text-[#70E000] ring-1 ring-[#111412]/10 dark:ring-white/10">
+            <AppIcon name="ui.error" size="xl" />
           </div>
           <h2 className="mt-4 text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">{errorTitle}</h2>
           <p className="mt-2 text-sm text-[#191A1F]/75 dark:text-[#9D9FA8]">{error}</p>
@@ -172,7 +172,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               onClick={onRetry}
               className="fenzo-btn fenzo-btn-primary mt-6 min-h-[42px] px-5 text-xs sm:text-sm"
             >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              <AppIcon name="ui.reset" size="xs" />
               <span>{retryText}</span>
             </MagneticButton>
           )}
@@ -195,10 +195,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     (hasContinue ? 1 : 0) +
     1 + // Personalized / Discovery
     (curated.trendingItems.length > 0 ? 1 : 0) +
+    (curated.trendingMovies.length > 0 ? 1 : 0) +
+    (curated.trendingSeries.length > 0 ? 1 : 0) +
     (curated.newReleasesItems.length > 0 ? 1 : 0) +
     (curated.exclusiveItems.length > 0 ? 1 : 0) +
     (curated.popularMovies.length > 0 ? 1 : 0) +
     (curated.popularSeries.length > 0 ? 1 : 0) +
+    (curated.classicMovies.length > 0 ? 1 : 0) +
     (hasBecauseWatched ? 1 : 0) +
     (curated.genreCategories.length > 0 ? 1 : 0) +
     (curated.topRatedItems.length > 0 ? 1 : 0) +
@@ -223,7 +226,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       />
 
       {/* REDESIGNED HOMEPAGE CONTENT BELOW HERO */}
-      <div className="fenzo-home-body space-y-12 sm:space-y-14 lg:space-y-16">
+      <div className="fenzo-home-body space-y-6 sm:space-y-7 lg:space-y-8">
         {/* CONTINUE WATCHING */}
         {hasContinue && (
           <ScrollReveal distance="sm">
@@ -242,7 +245,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
         {/* PERSONALIZED FOR YOU (or Curated Discovery) */}
         <ScrollReveal distance="sm">
-          <div className={!hasContinue ? 'pt-8 sm:pt-10' : ''}>
+          <div className={!hasContinue ? 'pt-5 sm:pt-6' : ''}>
             <PersonalizedDiscoverySection
               language={language}
               ratingSystem={ratingSystem}
@@ -254,7 +257,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               error={recommendationsError}
               indexLabel={nextChapter()}
               totalSectionsLabel={totalSectionsLabel}
-              showChapterDivider={hasContinue}
+              showChapterDivider={false}
               onRetry={onRetryRecommendations}
               onOpenDetails={onOpenDetails}
               onPlay={onPlay}
@@ -281,6 +284,61 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </ScrollReveal>
         )}
 
+        {/* TRENDING MOVIES */}
+        {curated.trendingMovies.length > 0 && (
+          <ScrollReveal>
+            <HomeMediaShelf
+              id="section-trending-movies"
+              indexLabel={nextChapter()}
+              totalSectionsLabel={totalSectionsLabel}
+              showChapterDivider={false}
+              showSignature={false}
+              showCount={false}
+              tone="editorial"
+              title={copy.trendingMoviesTitle}
+              subtitle={copy.trendingMoviesSubtitle}
+              items={curated.trendingMovies}
+              language={language}
+              watchlist={watchlist}
+              ratingSystem={ratingSystem}
+              badge="trending"
+              actionLabel={copy.viewAllMovies}
+              onActionClick={onOpenMovies ?? onOpenLibrary}
+              onOpenDetails={onOpenDetails}
+              onPlay={onPlay}
+              onToggleWatchlist={onToggleWatchlist}
+            />
+          </ScrollReveal>
+        )}
+
+        {/* TRENDING SERIES */}
+        {curated.trendingSeries.length > 0 && (
+          <ScrollReveal>
+            <HomeMediaShelf
+              id="section-trending-series"
+              indexLabel={nextChapter()}
+              totalSectionsLabel={totalSectionsLabel}
+              showChapterDivider={false}
+              showSignature={false}
+              showCount={false}
+              tone="series"
+              title={copy.trendingSeriesTitle}
+              subtitle={copy.trendingSeriesSubtitle}
+              items={curated.trendingSeries}
+              language={language}
+              watchlist={watchlist}
+              ratingSystem={ratingSystem}
+              cardVariant="series"
+              badge="trending"
+              actionLabel={copy.viewAllSeries}
+              onActionClick={onOpenSeries}
+              onOpenDetails={onOpenDetails}
+              onPlay={onPlay}
+              onToggleWatchlist={onToggleWatchlist}
+            />
+          </ScrollReveal>
+        )}
+
         {/* NEW RELEASES */}
         {curated.newReleasesItems.length > 0 && (
           <ScrollReveal>
@@ -288,9 +346,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               id="section-latest-releases"
               indexLabel={nextChapter()}
               totalSectionsLabel={totalSectionsLabel}
+              showChapterDivider={false}
+              showSignature={false}
+              showCount={false}
               tone="releases"
               title={copy.newReleasesTitle}
-              subtitle={copy.newReleasesSubtitle}
               items={curated.newReleasesItems}
               language={language}
               watchlist={watchlist}
@@ -326,9 +386,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               id="section-popular-movies"
               indexLabel={nextChapter()}
               totalSectionsLabel={totalSectionsLabel}
+              showChapterDivider={false}
+              showSignature={false}
+              showCount={false}
               tone="editorial"
               title={copy.popularMoviesTitle}
-              subtitle={copy.popularMoviesSubtitle}
               items={curated.popularMovies}
               language={language}
               watchlist={watchlist}
@@ -349,6 +411,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               id="section-popular-series"
               indexLabel={nextChapter()}
               totalSectionsLabel={totalSectionsLabel}
+              showChapterDivider={false}
+              showSignature={false}
+              showCount={false}
               tone="series"
               title={copy.popularSeriesTitle}
               subtitle={copy.popularSeriesSubtitle}
@@ -367,6 +432,32 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </ScrollReveal>
         )}
 
+        {/* CLASSIC MOVIES */}
+        {curated.classicMovies.length > 0 && (
+          <ScrollReveal>
+            <HomeMediaShelf
+              id="section-classic-movies"
+              indexLabel={nextChapter()}
+              totalSectionsLabel={totalSectionsLabel}
+              showChapterDivider={false}
+              showSignature={false}
+              showCount={false}
+              tone="editorial"
+              title={copy.classicMoviesTitle}
+              subtitle={copy.classicMoviesSubtitle}
+              items={curated.classicMovies}
+              language={language}
+              watchlist={watchlist}
+              ratingSystem={ratingSystem}
+              actionLabel={copy.viewAllMovies}
+              onActionClick={onOpenMovies ?? onOpenLibrary}
+              onOpenDetails={onOpenDetails}
+              onPlay={onPlay}
+              onToggleWatchlist={onToggleWatchlist}
+            />
+          </ScrollReveal>
+        )}
+
         {/* BECAUSE YOU WATCHED */}
         {hasBecauseWatched && curated.becauseWatched && (
           <ScrollReveal>
@@ -374,9 +465,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               id="section-because-watched"
               indexLabel={nextChapter()}
               totalSectionsLabel={totalSectionsLabel}
+              showChapterDivider={false}
+              showSignature={false}
+              showCount={false}
               tone="editorial"
               title={copy.becauseWatchedTitle}
-              subtitle={becauseWatchedSubtitle}
               items={curated.becauseWatched.items}
               language={language}
               watchlist={watchlist}
@@ -409,9 +502,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               id="section-top-rated"
               indexLabel={nextChapter()}
               totalSectionsLabel={totalSectionsLabel}
+              showChapterDivider={false}
+              showSignature={false}
+              showCount={false}
               tone="topRated"
               title={copy.topRatedTitle}
-              subtitle={copy.topRatedSubtitle}
               items={curated.topRatedItems}
               language={language}
               watchlist={watchlist}

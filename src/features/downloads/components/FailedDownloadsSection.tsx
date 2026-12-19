@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertCircle, RotateCcw, Trash2 } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { MediaImage } from '../../../components/MediaImage';
 import { Language, tText } from '../../../types/streaming';
 import { DownloadRecord } from '../models/downloadModels';
@@ -28,20 +28,20 @@ export const FailedDownloadsSection: React.FC<FailedDownloadsSectionProps> = ({
         className="text-lg sm:text-xl font-bold text-[#101114] dark:text-[#F5F5F7]"
       >
         {copy.sections.failedTitle}
-        <span className="ms-2 font-mono-tabular text-sm font-semibold text-[#9D9FA8]">
+        <span className="ms-2 font-mono-tabular text-sm font-semibold text-[#555E58] dark:text-[#9D9FA8]">
           ({records.length})
         </span>
       </h2>
 
       {records.length === 0 ? (
         <div className="fenzo-downloads-surface rounded-2xl p-6 text-center">
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#191A1F]/8 dark:bg-[#101114] text-[#3E414A] dark:text-[#70E000] border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25">
-            <AlertCircle className="h-5 w-5" aria-hidden="true" />
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#111412]/8 dark:bg-[#101114] text-[#3E414A] dark:text-[#70E000] border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25">
+            <AppIcon name="ui.error" size="md" />
           </div>
           <p className="mt-3 text-sm font-semibold text-[#101114] dark:text-[#F5F5F7]">
             {copy.sections.failedEmptyTitle}
           </p>
-          <p className="mt-1 text-xs sm:text-sm text-[#9D9FA8]">
+          <p className="mt-1 text-xs sm:text-sm text-[#555E58] dark:text-[#9D9FA8]">
             {copy.sections.failedEmptyDesc}
           </p>
         </div>
@@ -52,7 +52,7 @@ export const FailedDownloadsSection: React.FC<FailedDownloadsSectionProps> = ({
               key={rec.id}
               className="fenzo-downloads-surface rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-4 border-[#9D9FA8]/35"
             >
-              <div className="relative h-20 w-32 shrink-0 overflow-hidden rounded-xl bg-[#101114]">
+              <div className="relative h-20 w-32 shrink-0 overflow-hidden rounded-xl bg-[#F4F6F5] dark:bg-[#101114]">
                 <MediaImage
                   src={rec.posterUrl}
                   alt={tText(rec.title, language)}
@@ -70,7 +70,7 @@ export const FailedDownloadsSection: React.FC<FailedDownloadsSectionProps> = ({
                 <p className="mt-1 text-xs font-medium text-[#3E414A] dark:text-[#70E000]">
                   {rec.errorMessage || copy.states.failed}
                 </p>
-                <p className="mt-1 text-[11px] font-mono-tabular text-[#9D9FA8]">
+                <p className="mt-1 text-[11px] font-mono-tabular text-[#555E58] dark:text-[#9D9FA8]">
                   {tText(rec.qualityLabel, language)} · {formatDownloadDate(rec.updatedAt, language)}
                 </p>
               </div>
@@ -81,7 +81,7 @@ export const FailedDownloadsSection: React.FC<FailedDownloadsSectionProps> = ({
                   onClick={() => onRetry(rec.id)}
                   className="fenzo-btn fenzo-btn-primary min-h-[38px] px-4 py-1.5 text-xs whitespace-nowrap shrink-0"
                 >
-                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                  <AppIcon name="ui.reset" size={14} />
                   <span>{copy.actions.retry}</span>
                 </button>
                 <button
@@ -90,7 +90,7 @@ export const FailedDownloadsSection: React.FC<FailedDownloadsSectionProps> = ({
                   aria-label={copy.actions.remove}
                   className="fenzo-btn fenzo-btn-destructive min-h-[38px] px-3 py-1.5 text-xs whitespace-nowrap shrink-0"
                 >
-                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <AppIcon name="ui.trash" size={14} />
                   <span>{copy.actions.remove}</span>
                 </button>
               </div>

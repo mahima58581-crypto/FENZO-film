@@ -1,11 +1,11 @@
 import React from 'react';
-import { ShieldCheck } from 'lucide-react';
 import { Language } from '../../../types/streaming';
 import { UserSubscriptionRecord } from '../models/membershipModel';
 import { getTierStyle } from '../utils/membershipTierStyles';
 import { MEMBERSHIP_COPY } from '../utils/membershipCopy';
 import { formatMembershipDate } from '../utils/membershipTiming';
 import { FenzoWordmark } from '../../../components/FenzoWordmark';
+import { AppIcon } from '../../../components/icons';
 import { useInteractivePlanCard } from './plans/useInteractivePlanCard';
 
 interface MembershipCardProps {
@@ -86,7 +86,7 @@ export const MembershipCard: React.FC<MembershipCardProps> = ({
             }}
             className="pointer-events-none absolute -top-24 -end-20 h-64 w-64 rounded-full border border-[#70E000]/[0.14]"
           >
-            <div className="absolute inset-6 rounded-full border border-white/[0.06]" />
+            <div className="absolute inset-6 rounded-full border border-[#111412]/[0.06] dark:border-white/[0.06]" />
             <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(112,224,0,0.14)_0%,transparent_66%)]" />
           </div>
 
@@ -114,10 +114,10 @@ export const MembershipCard: React.FC<MembershipCardProps> = ({
             <div className="flex items-center gap-3 min-w-0">
               <FenzoWordmark variant="mark" size="sm" className="shrink-0" />
               <div className="min-w-0">
-                <span className="block text-[10px] font-semibold tracking-[0.18em] uppercase text-[#70E000] truncate">
+                <span className="block text-[10px] font-semibold tracking-[0.18em] uppercase text-[#2D6200] dark:text-[#70E000] truncate">
                   {style.badgeName[language]}
                 </span>
-                <span className="block text-xs sm:text-sm font-bold text-[#F5F7F5] truncate">
+                <span className="block text-xs sm:text-sm font-bold text-[#141815] dark:text-[#F5F7F5] truncate">
                   {style.displayName[language]}
                 </span>
               </div>
@@ -125,44 +125,36 @@ export const MembershipCard: React.FC<MembershipCardProps> = ({
 
             {/* Exclusive Vector Emblem */}
             <div className="flex items-center gap-2 shrink-0">
-              <span className="hidden sm:inline text-[10px] tracking-[0.14em] uppercase text-[#92999A]">
+              <span className="hidden sm:inline text-[10px] tracking-[0.14em] uppercase text-[#555E58] dark:text-[#92999A]">
                 {labels.edition}
               </span>
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0B0D0E]/90 border border-[#70E000]/35 shadow-[0_0_16px_-6px_rgba(112,224,0,0.45)]">
-                <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" aria-hidden="true">
-                  <polygon
-                    points="12,2 21,7 21,17 12,22 3,17 3,7"
-                    stroke="#70E000"
-                    strokeWidth="1.4"
-                    fill="rgba(112,224,0,0.08)"
-                  />
-                  <circle cx="12" cy="12" r="2.5" fill="#F5F7F5" />
-                </svg>
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F4F6F5]/90 dark:bg-[#0B0D0E]/90 border border-[#70E000]/35 text-[#2D6200] dark:text-[#70E000]">
+                <AppIcon name="sub.premium" size={18} />
               </div>
             </div>
           </div>
 
           {/* Middle Stage: Metallic Chip + Membership ID + Live Status */}
-          <div className="relative z-10 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#0B0D0E]/80 border border-white/[0.08] px-4 py-3">
+          <div className="relative z-10 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#F4F6F5]/80 dark:bg-[#0B0D0E]/80 border border-[#111412]/[0.08] dark:border-white/[0.08] px-4 py-3">
             <div className="flex items-center gap-3 min-w-0">
               {/* Sleek Metallic EMV Seal */}
               <div
                 aria-hidden="true"
-                className="relative h-8 w-11 rounded-md border border-[#70E000]/35 bg-gradient-to-br from-[#202527] via-[#181C1E] to-[#0B0D0E] overflow-hidden shrink-0"
+                className="relative h-8 w-11 rounded-md border border-[#70E000]/35 bg-gradient-to-br from-[#F8FAF8] dark:from-[#202527] via-white dark:via-[#181C1E] to-[#F4F6F5] dark:to-[#0B0D0E] overflow-hidden shrink-0"
               >
-                <div className="absolute inset-x-0 top-1/2 h-px bg-white/15" />
-                <div className="absolute inset-y-0 left-1/3 w-px bg-white/15" />
-                <div className="absolute inset-y-0 right-1/3 w-px bg-white/15" />
+                <div className="absolute inset-x-0 top-1/2 h-px bg-[#111412]/15 dark:bg-white/15" />
+                <div className="absolute inset-y-0 left-1/3 w-px bg-[#111412]/15 dark:bg-white/15" />
+                <div className="absolute inset-y-0 right-1/3 w-px bg-[#111412]/15 dark:bg-white/15" />
                 <div className="absolute inset-2 rounded-[2px] border border-[#70E000]/45" />
               </div>
 
               <div className="min-w-0">
-                <span className="block text-[10px] tracking-[0.14em] uppercase text-[#92999A]">
+                <span className="block text-[10px] tracking-[0.14em] uppercase text-[#555E58] dark:text-[#92999A]">
                   {copy.membershipIdLabel}
                 </span>
                 <span
                   dir="ltr"
-                  className="block font-mono-tabular text-sm sm:text-base font-bold tracking-[0.14em] text-[#F5F7F5] truncate"
+                  className="block font-mono-tabular text-sm sm:text-base font-bold tracking-[0.14em] text-[#141815] dark:text-[#F5F7F5] truncate"
                 >
                   {subscription.membershipId || 'FNZ-8492-GLD'}
                 </span>
@@ -171,30 +163,30 @@ export const MembershipCard: React.FC<MembershipCardProps> = ({
 
             <span
               className={`inline-flex items-center gap-1.5 text-[11px] font-semibold ${
-                isExpired ? 'text-[#92999A]' : 'text-[#70E000]'
+                isExpired ? 'text-[#555E58] dark:text-[#92999A]' : 'text-[#2D6200] dark:text-[#70E000]'
               }`}
             >
-              <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <AppIcon name="sub.shield" size={14} className="shrink-0" />
               <span>{statusCopy.badge}</span>
             </span>
           </div>
 
           {/* Bottom Credential Grid: Holder, Start Date, Expiration Date */}
-          <div className="relative z-10 mt-5 pt-4 border-t border-white/[0.08] grid grid-cols-3 gap-3 text-start">
+          <div className="relative z-10 mt-5 pt-4 border-t border-[#111412]/[0.08] dark:border-white/[0.08] grid grid-cols-3 gap-3 text-start">
             <div className="min-w-0 col-span-3 sm:col-span-1">
-              <span className="block text-[10px] uppercase tracking-wider text-[#92999A]">
+              <span className="block text-[10px] uppercase tracking-wider text-[#555E58] dark:text-[#92999A]">
                 {labels.holder}
               </span>
-              <span className="mt-0.5 block text-xs sm:text-sm font-bold text-[#F5F7F5] truncate">
+              <span className="mt-0.5 block text-xs sm:text-sm font-bold text-[#141815] dark:text-[#F5F7F5] truncate">
                 {memberName || 'FENZO Member'}
               </span>
             </div>
 
             <div className="min-w-0">
-              <span className="block text-[10px] uppercase tracking-wider text-[#92999A]">
+              <span className="block text-[10px] uppercase tracking-wider text-[#555E58] dark:text-[#92999A]">
                 {copy.startDateLabel}
               </span>
-              <span className="mt-0.5 block font-mono-tabular text-xs font-semibold text-[#F5F7F5]/90 truncate">
+              <span className="mt-0.5 block font-mono-tabular text-xs font-semibold text-[#141815]/90 dark:text-[#F5F7F5]/90 truncate">
                 {subscription.status === 'none'
                   ? '—'
                   : formatMembershipDate(subscription.startsAt, language)}
@@ -202,10 +194,10 @@ export const MembershipCard: React.FC<MembershipCardProps> = ({
             </div>
 
             <div className="min-w-0 text-end">
-              <span className="block text-[10px] uppercase tracking-wider text-[#92999A]">
+              <span className="block text-[10px] uppercase tracking-wider text-[#555E58] dark:text-[#92999A]">
                 {copy.expirationDateLabel}
               </span>
-              <span className="mt-0.5 block font-mono-tabular text-xs font-semibold text-[#70E000] truncate">
+              <span className="mt-0.5 block font-mono-tabular text-xs font-semibold text-[#2D6200] dark:text-[#70E000] truncate">
                 {subscription.status === 'none'
                   ? '—'
                   : formatMembershipDate(subscription.expiresAt, language)}

@@ -196,6 +196,14 @@ export const GENRE_MOODS: Record<GenreId, MoodVisualSpec> = {
     accentRim: 'rgba(112, 224, 0, 0.28)',
     imageFilterClass: 'saturate-[1.06]',
   },
+  war: {
+    tintGradient:
+      'linear-gradient(170deg, rgba(118,124,104,0.14) 0%, rgba(17,20,22,0.34) 54%, rgba(11,13,14,0.92) 100%)',
+    hoverTintGradient:
+      'linear-gradient(170deg, rgba(112,224,0,0.12) 0%, rgba(17,20,22,0.24) 54%, rgba(11,13,14,0.86) 100%)',
+    accentRim: 'rgba(154, 164, 134, 0.34)',
+    imageFilterClass: 'contrast-[1.08] saturate-[0.86]',
+  },
 };
 
 export interface CollectionsEditorialCopy {

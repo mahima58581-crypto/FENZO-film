@@ -1,6 +1,6 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight, Star } from 'lucide-react';
 import { isRtlLanguage, Language, MediaItem, tText } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { CATALOG } from '../../../data/catalog';
 import { MediaImage } from '../../../components/MediaImage';
 import { FilmographyCredit } from '../models/castModel';
@@ -19,7 +19,6 @@ export const KnownForShowcase: React.FC<KnownForShowcaseProps> = ({
 }) => {
   const copy = CAST_EXPLORER_COPY[language].profile;
   const isRtl = isRtlLanguage(language);
-  const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
   if (credits.length === 0) return null;
 
@@ -56,9 +55,9 @@ export const KnownForShowcase: React.FC<KnownForShowcaseProps> = ({
               key={`${credit.movieId}-${credit.department}`}
               type="button"
               onClick={() => onOpenDetails(media)}
-              className="group relative overflow-hidden rounded-2xl bg-[#202426] border border-[#191A1F]/12 dark:border-white/[0.08] text-start shadow-[0_18px_46px_-18px_rgba(0,0,0,0.65)] transition-all duration-300 hover:-translate-y-1 hover:border-[#70E000]/60 cursor-pointer flex flex-col"
+              className="group relative overflow-hidden rounded-2xl bg-[#ECEFED] dark:bg-[#202426] border border-[#191A1F]/12 dark:border-white/[0.08] text-start shadow-[0_18px_46px_-18px_rgba(0,0,0,0.65)] transition-all duration-300 hover:-translate-y-1 hover:border-[#70E000]/60 cursor-pointer flex flex-col"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#101213]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F4F6F5] dark:bg-[#101213]">
                 <MediaImage
                   src={credit.backdrop || credit.poster}
                   alt={title}
@@ -68,8 +67,8 @@ export const KnownForShowcase: React.FC<KnownForShowcaseProps> = ({
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-t from-[#202426] via-[#101213]/35 to-transparent"
                 />
-                <div className="absolute top-3 end-3 inline-flex items-center gap-1 rounded-lg bg-[#101213]/80 backdrop-blur-md px-2 py-1 text-xs font-bold font-mono-tabular text-[#70E000] border border-white/10">
-                  <Star className="h-3 w-3 fill-current" aria-hidden="true" />
+                <div className="absolute top-3 end-3 inline-flex items-center gap-1 rounded-lg bg-[#F4F6F5]/80 dark:bg-[#101213]/80 backdrop-blur-md px-2 py-1 text-xs font-bold font-mono-tabular text-[#2D6200] dark:text-[#70E000] border border-[#111412]/10 dark:border-white/10">
+                  <AppIcon name="media.rating" size={12} filled />
                   <span>{credit.imdbScore}</span>
                 </div>
               </div>
@@ -79,7 +78,7 @@ export const KnownForShowcase: React.FC<KnownForShowcaseProps> = ({
                   <div className="text-[11px] font-mono-tabular text-[#52555E] dark:text-[#92999A]">
                     {credit.year}
                   </div>
-                  <h3 className="mt-1 text-base font-bold text-[#101114] dark:text-[#F5F7F5] group-hover:text-[#70E000] transition-colors line-clamp-1">
+                  <h3 className="mt-1 text-base font-bold text-[#101114] dark:text-[#F5F7F5] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors line-clamp-1">
                     {title}
                   </h3>
                   {roleText && (
@@ -90,7 +89,7 @@ export const KnownForShowcase: React.FC<KnownForShowcaseProps> = ({
                 </div>
 
                 <div className="mt-4 flex items-center justify-end text-xs font-semibold text-[#101114] dark:text-[#70E000]">
-                  <ArrowIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" aria-hidden="true" />
+                  <AppIcon name={isRtl ? 'ui.back' : 'ui.forward'} size="xs" className="transition-transform duration-200 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
                 </div>
               </div>
             </button>

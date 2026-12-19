@@ -65,7 +65,7 @@ export const CarouselRowSkeleton: React.FC<CarouselRowSkeletonProps> = React.mem
           <div className="flex items-center gap-2.5">
             <span
               aria-hidden="true"
-              className="h-5 w-1 rounded-full bg-[#292D32] shrink-0"
+              className="h-5 w-1 rounded-full bg-[#E5E9E6] dark:bg-[#292D32] shrink-0"
             />
             <SkeletonBase rounded="sm" className="h-5 sm:h-6 w-44 sm:w-56" />
           </div>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bell, BellOff, BellRing, Check, Plus } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language, MediaItem } from '../../../types/streaming';
 import { MagneticButton } from '../../../components/ui/MagneticButton';
 import { SeriesFollowState } from '../models/notificationModel';
@@ -70,12 +70,12 @@ export const FollowSeriesButton: React.FC<FollowSeriesButtonProps> = ({
         title={isFollowed ? copy.unfollowHint : copy.follow}
         className={`fenzo-btn ${
           isFollowed ? 'fenzo-btn-primary' : 'fenzo-btn-secondary fenzo-btn-on-dark'
-        } min-h-[48px] px-4 py-2.5 text-sm font-medium whitespace-nowrap shrink-0 rounded-[14px]`}
+        } min-h-[48px] px-4 py-2.5 text-sm font-medium whitespace-nowrap shrink-0 rounded-[12px]`}
       >
         {isFollowed ? (
-          <Check className="h-4 w-4" aria-hidden="true" />
+          <AppIcon name="ui.check" size="xs" />
         ) : (
-          <Plus className="h-4 w-4" aria-hidden="true" />
+          <AppIcon name="ui.plus" size="xs" />
         )}
         <span>{isFollowed ? copy.following : copy.follow}</span>
       </MagneticButton>
@@ -93,9 +93,9 @@ export const FollowSeriesButton: React.FC<FollowSeriesButtonProps> = ({
           } h-12 w-12`}
         >
           {alertsEnabled ? (
-            <BellRing className="h-4 w-4" aria-hidden="true" />
+            <AppIcon name="nav.notificationsActive" size="xs" stateMotion="notify" />
           ) : (
-            <BellOff className="h-4 w-4" aria-hidden="true" />
+            <AppIcon name="nav.notificationsOff" size="xs" />
           )}
         </MagneticButton>
       )}

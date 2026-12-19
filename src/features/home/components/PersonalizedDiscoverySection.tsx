@@ -1,5 +1,5 @@
 import React from 'react';
-import { Compass, RotateCcw } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language, MediaItem, tText } from '../../../types/streaming';
 import { ExpandableMovieCard } from '../../../components/MovieCard';
 import { CarouselRowSkeleton, useDelayedLoading } from '../../../components/Skeleton';
@@ -110,7 +110,7 @@ export const PersonalizedDiscoverySection: React.FC<PersonalizedDiscoverySection
                 onClick={onRetry}
                 className="inline-flex min-h-[38px] items-center gap-2 rounded-xl border border-black/10 dark:border-white/15 px-4 text-xs font-bold text-[#101114] dark:text-[#F5F7F5] hover:border-[#70E000] cursor-pointer"
               >
-                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                <AppIcon name="ui.reset" size={14} />
                 <span>
                   {language === 'fa' ? 'تلاش مجدد' : language === 'ar' ? 'إعادة المحاولة' : 'Retry'}
                 </span>
@@ -130,9 +130,10 @@ export const PersonalizedDiscoverySection: React.FC<PersonalizedDiscoverySection
       indexLabel={indexLabel}
       totalSectionsLabel={totalSectionsLabel}
       showChapterDivider={showChapterDivider}
+      showSignature={false}
+      showCount={false}
       tone="personalized"
       title={sectionTitle}
-      subtitle={sectionSubtitle}
       items={normalizedPicks}
       language={language}
       loop={false}
@@ -141,9 +142,10 @@ export const PersonalizedDiscoverySection: React.FC<PersonalizedDiscoverySection
       actionLabel={onOpenSmartDiscovery ? copy.openDiscoveryCta : undefined}
       actionIcon={
         onOpenSmartDiscovery ? (
-          <Compass
-            className="h-3.5 w-3.5 text-[#4FAD00] dark:text-[#70E000]"
-            aria-hidden="true"
+          <AppIcon
+            name="nav.explore"
+            size={14}
+            className="text-[#4FAD00] dark:text-[#70E000]"
           />
         ) : undefined
       }
@@ -153,11 +155,6 @@ export const PersonalizedDiscoverySection: React.FC<PersonalizedDiscoverySection
       onItemActivate={(pick) => onOpenDetails(pick.item)}
       renderItem={(pick, logicalIndex) => (
         <div className="space-y-2">
-          {pick.explanation && (
-            <p className="text-[11px] font-semibold text-[#4FAD00] dark:text-[#70E000] truncate px-0.5">
-              {pick.explanation}
-            </p>
-          )}
           <ExpandableMovieCard
             item={pick.item}
             language={language}

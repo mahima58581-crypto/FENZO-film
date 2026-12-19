@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { GenreId, isRtlLanguage, Language, tText } from '../../../types/streaming';
 import { MediaImage } from '../../../components/MediaImage';
 import { useInteractivePlanCard } from '../../membership/components/plans/useInteractivePlanCard';
@@ -37,7 +37,6 @@ export const GenreWorldCard: React.FC<GenreWorldCardProps> = ({
   const editorialCopy = COLLECTIONS_EDITORIAL_COPY[language];
   const prefersReducedMotion = useReducedMotion();
   const isRtl = isRtlLanguage(language);
-  const DirectionalArrow = isRtl ? ArrowLeft : ArrowRight;
 
   const { cardRef, canHoverDesktop, isHovered, glareX, glareY, rotateX, rotateY, bind } =
     useInteractivePlanCard({ tiltStrength: 2.4, parallaxStrength: 4 });
@@ -81,7 +80,7 @@ export const GenreWorldCard: React.FC<GenreWorldCardProps> = ({
         }`}
       >
         {/* Background Cinema Frame + Subtle Zoom on Hover */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#111416]">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#F4F6F5] dark:bg-[#111416]">
           <MediaImage
             src={artwork || ''}
             alt={title}
@@ -122,15 +121,15 @@ export const GenreWorldCard: React.FC<GenreWorldCardProps> = ({
 
         {/* Top Bar: Prominent Count Readout & Subtle Index */}
         <div className="relative z-10 flex items-center justify-between gap-2">
-          <span className="font-mono-tabular text-[11px] font-bold text-[#92999A]/80 group-hover:text-[#F5F7F5] transition-colors">
+          <span className="font-mono-tabular text-[11px] font-bold text-[#555E58]/80 dark:text-[#92999A]/80 group-hover:text-[#141815] dark:group-hover:text-[#F5F7F5] transition-colors">
             {String(index + 1).padStart(2, '0')}
           </span>
 
           <span
             className={`font-mono-tabular text-xs font-extrabold transition-all duration-200 ${
               isSelected
-                ? 'text-[#70E000]'
-                : 'text-[#F5F7F5]/85 group-hover:text-[#70E000] group-hover:scale-105'
+                ? 'text-[#2D6200] dark:text-[#70E000]'
+                : 'text-[#141815]/85 dark:text-[#F5F7F5]/85 group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] group-hover:scale-105'
             }`}
           >
             {genre.count} {countLabel}
@@ -139,21 +138,22 @@ export const GenreWorldCard: React.FC<GenreWorldCardProps> = ({
 
         {/* Bottom Typography: Smooth Title Reveal & Hover Action */}
         <div className="relative z-10 mt-auto pt-8 space-y-1.5">
-          <h3 className="text-lg sm:text-xl font-black tracking-tight text-[#F5F7F5] transition-transform duration-300 group-hover:-translate-y-1 text-balance">
+          <h3 className="text-lg sm:text-xl font-black tracking-tight text-[#141815] dark:text-[#F5F7F5] transition-transform duration-300 group-hover:-translate-y-1 text-balance">
             {title}
           </h3>
 
           {featuredSpan && subtitle && (
-            <p className="text-xs text-[#F5F7F5]/78 line-clamp-2 max-w-md leading-relaxed">
+            <p className="text-xs text-[#141815]/78 dark:text-[#F5F7F5]/78 line-clamp-2 max-w-md leading-relaxed">
               {subtitle}
             </p>
           )}
 
-          <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#92999A] opacity-85 group-hover:opacity-100 group-hover:text-[#70E000] transition-all duration-200">
+          <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#555E58] dark:text-[#92999A] opacity-85 group-hover:opacity-100 group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-all duration-200">
             <span>{editorialCopy.exploreAction}</span>
-            <DirectionalArrow
-              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
-              aria-hidden="true"
+            <AppIcon
+              name={isRtl ? 'ui.back' : 'ui.forward'}
+              size={14}
+              className="transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
             />
           </div>
         </div>

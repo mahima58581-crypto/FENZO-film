@@ -1,5 +1,5 @@
 import React from 'react';
-import { Film, Tv } from 'lucide-react';
+import { AppIcon } from '../../../../components/icons';
 import { Language, tText } from '../../../../types/streaming';
 import { ReleaseRecord } from '../../models/releaseModel';
 import {
@@ -60,11 +60,11 @@ export const MonthlyCalendar: React.FC<MonthlyCalendarProps> = ({
   return (
     <div className="rounded-2xl border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/20 bg-[#F5F5F7] dark:bg-[#191A1F]/88 overflow-hidden">
       {/* Weekday Header */}
-      <div className="grid grid-cols-7 border-b border-[#9D9FA8]/25 dark:border-[#9D9FA8]/20 bg-[#191A1F]/6 dark:bg-[#101114]/85">
+      <div className="grid grid-cols-7 border-b border-[#9D9FA8]/25 dark:border-[#9D9FA8]/20 bg-[#111412]/6 dark:bg-[#101114]/85">
         {weekdayLabels.map((label) => (
           <div
             key={label}
-            className="py-2.5 text-center text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#9D9FA8]"
+            className="py-2.5 text-center text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#555E58] dark:text-[#9D9FA8]"
           >
             {label}
           </div>
@@ -95,10 +95,10 @@ export const MonthlyCalendar: React.FC<MonthlyCalendarProps> = ({
               aria-pressed={isSelected}
               className={`min-h-[84px] sm:min-h-[108px] p-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#9D9FA8] ${
                 !cell.inCurrentMonth
-                  ? 'bg-[#191A1F]/5 dark:bg-[#101114]/50 text-[#9D9FA8]/50'
+                  ? 'bg-[#111412]/5 dark:bg-[#101114]/50 text-[#555E58]/50 dark:text-[#9D9FA8]/50'
                   : isSelected
                   ? 'bg-[#3E414A]/12 dark:bg-[#3E414A]/24'
-                  : 'hover:bg-[#191A1F]/5 dark:hover:bg-[#3E414A]/14'
+                  : 'hover:bg-[#111412]/5 dark:hover:bg-[#3E414A]/14'
               }`}
             >
               <div className="flex items-center justify-between gap-1">
@@ -107,7 +107,7 @@ export const MonthlyCalendar: React.FC<MonthlyCalendarProps> = ({
                     isToday
                       ? 'bg-[#70E000] text-[#101114] font-bold'
                       : isSelected
-                      ? 'bg-[#3E414A] text-[#F5F5F7]'
+                      ? 'bg-[#141815] text-white dark:bg-[#3E414A] dark:text-[#F5F5F7]'
                       : 'text-[#101114] dark:text-[#F5F5F7]'
                   }`}
                 >
@@ -121,7 +121,7 @@ export const MonthlyCalendar: React.FC<MonthlyCalendarProps> = ({
                         title={`${movieCount} movies`}
                         className="inline-flex items-center gap-0.5 text-[10px] font-mono-tabular font-bold text-[#3E414A] dark:text-[#70E000]"
                       >
-                        <Film className="h-3 w-3" />
+                        <AppIcon name="nav.movies" size={12} />
                         {movieCount > 1 ? formatLocalizedNumber(movieCount, language) : null}
                       </span>
                     )}
@@ -130,7 +130,7 @@ export const MonthlyCalendar: React.FC<MonthlyCalendarProps> = ({
                         title={`${seriesCount} episodes`}
                         className="inline-flex items-center gap-0.5 text-[10px] font-mono-tabular font-bold text-[#101114] dark:text-[#F5F5F7]/85"
                       >
-                        <Tv className="h-3 w-3" />
+                        <AppIcon name="nav.series" size={12} />
                         {seriesCount > 1 ? formatLocalizedNumber(seriesCount, language) : null}
                       </span>
                     )}
@@ -156,7 +156,7 @@ export const MonthlyCalendar: React.FC<MonthlyCalendarProps> = ({
                     </button>
                   ))}
                   {dayReleases.length > 2 && (
-                    <span className="block px-1 text-[10px] font-mono-tabular text-[#9D9FA8]">
+                    <span className="block px-1 text-[10px] font-mono-tabular text-[#555E58] dark:text-[#9D9FA8]">
                       +{formatLocalizedNumber(dayReleases.length - 2, language)}
                     </span>
                   )}

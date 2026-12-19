@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Check, ChevronDown, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
 import { Language } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { SoundtrackGenre } from '../models/soundtrackModel';
 import { SOUNDTRACKS_COPY } from '../utils/soundtrackCopy';
 
@@ -60,18 +60,19 @@ function CustomFilterDropdown<T extends string>({
         aria-expanded={open}
         className={`inline-flex h-11 w-full sm:w-auto items-center justify-between gap-2.5 rounded-[12px] border px-3.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
           isFiltered
-            ? 'border-[#70E000]/55 bg-[#70E000]/10 text-[#F5F7F5]'
-            : 'border-white/12 bg-[#0B0D0E]/90 text-[#F5F7F5] hover:border-white/25'
+            ? 'border-[#70E000]/55 bg-[#70E000]/10 text-[#141815] dark:text-[#F5F7F5]'
+            : 'border-[#111412]/12 dark:border-white/12 bg-[#F4F6F5]/90 dark:bg-[#0B0D0E]/90 text-[#141815] dark:text-[#F5F7F5] hover:border-[#111412]/25 dark:hover:border-white/25'
         }`}
       >
         <span className="truncate max-w-[160px]">
           {activeOption?.label ?? label}
         </span>
-        <ChevronDown
-          className={`h-3.5 w-3.5 shrink-0 text-[#92999A] transition-transform duration-200 ${
-            open ? 'rotate-180 text-[#70E000]' : ''
+        <AppIcon
+          name="ui.chevronDown"
+          size={14}
+          className={`shrink-0 text-[#555E58] dark:text-[#92999A] transition-transform duration-200 ${
+            open ? 'rotate-180 text-[#2D6200] dark:text-[#70E000]' : ''
           }`}
-          aria-hidden="true"
         />
       </button>
 
@@ -84,7 +85,7 @@ function CustomFilterDropdown<T extends string>({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 4, scale: 0.98 }}
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute start-0 z-30 mt-2 min-w-[210px] max-h-64 overflow-y-auto no-scrollbar rounded-[13px] border border-white/12 bg-[#181C1E]/98 p-1.5 shadow-[0_22px_50px_rgba(0,0,0,0.88)] backdrop-blur-xl"
+            className="absolute start-0 z-30 mt-2 min-w-[210px] max-h-64 overflow-y-auto no-scrollbar rounded-[13px] border border-[#111412]/12 dark:border-white/12 bg-white/98 dark:bg-[#181C1E]/98 p-1.5 shadow-[0_22px_50px_rgba(0,0,0,0.88)] backdrop-blur-xl"
           >
             {options.map((opt) => {
               const selected = opt.value === value;
@@ -100,12 +101,12 @@ function CustomFilterDropdown<T extends string>({
                   }}
                   className={`flex w-full items-center justify-between gap-3 rounded-[9px] px-3 py-2 text-start text-xs font-semibold transition-colors cursor-pointer ${
                     selected
-                      ? 'bg-[#70E000]/15 text-[#70E000]'
-                      : 'text-[#F5F7F5] hover:bg-white/[0.06]'
+                      ? 'bg-[#70E000]/15 text-[#2D6200] dark:text-[#70E000]'
+                      : 'text-[#141815] dark:text-[#F5F7F5] hover:bg-[#111412]/[0.06] dark:hover:bg-white/[0.06]'
                   }`}
                 >
                   <span className="truncate">{opt.label}</span>
-                  {selected && <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
+                  {selected && <AppIcon name="ui.check" size={14} className="shrink-0" />}
                 </button>
               );
             })}
@@ -198,9 +199,10 @@ export const SoundtracksFilterBar: React.FC<SoundtracksFilterBarProps> = ({
       <div className="flex flex-col xl:flex-row items-stretch xl:items-center gap-3">
         {/* Search Input */}
         <div className="relative flex-1 min-w-[240px]">
-          <Search
-            className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#92999A]"
-            aria-hidden="true"
+          <AppIcon
+            name="nav.search"
+            size="xs"
+            className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-[#555E58] dark:text-[#92999A]"
           />
           <input
             type="search"
@@ -215,9 +217,9 @@ export const SoundtracksFilterBar: React.FC<SoundtracksFilterBarProps> = ({
               type="button"
               onClick={() => onSearchChange('')}
               aria-label={copy.resetFilters}
-              className="absolute end-2.5 top-1/2 -translate-y-1/2 rounded-[7px] p-1 text-[#92999A] hover:bg-white/10 hover:text-[#F5F7F5] cursor-pointer"
+              className="absolute end-2.5 top-1/2 -translate-y-1/2 rounded-[7px] p-1 text-[#555E58] dark:text-[#92999A] hover:bg-[#111412]/10 dark:hover:bg-white/10 hover:text-[#141815] dark:hover:text-[#F5F7F5] cursor-pointer"
             >
-              <X className="h-3.5 w-3.5" aria-hidden="true" />
+              <AppIcon name="ui.close" size={14} />
             </button>
           )}
         </div>
@@ -259,19 +261,19 @@ export const SoundtracksFilterBar: React.FC<SoundtracksFilterBarProps> = ({
 
       {/* Active Filter Status & Reset Strip */}
       {hasActiveFilters && (
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/[0.08] text-xs">
-          <div className="flex items-center gap-2 text-[#92999A]">
-            <SlidersHorizontal className="h-3.5 w-3.5 text-[#70E000]" aria-hidden="true" />
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#111412]/[0.08] dark:border-white/[0.08] text-xs">
+          <div className="flex items-center gap-2 text-[#555E58] dark:text-[#92999A]">
+            <AppIcon name="ui.filter" size={14} className="text-[#2D6200] dark:text-[#70E000]" />
             <span>{copy.activeResultsLabel}:</span>
-            <span className="font-mono-tabular font-bold text-[#F5F7F5]">{filteredCount}</span>
+            <span className="font-mono-tabular font-bold text-[#141815] dark:text-[#F5F7F5]">{filteredCount}</span>
           </div>
 
           <button
             type="button"
             onClick={onResetFilters}
-            className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#70E000]/35 bg-[#70E000]/10 px-3 py-1.5 text-[11px] font-bold text-[#70E000] hover:bg-[#70E000]/20 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#70E000]/35 bg-[#70E000]/10 px-3 py-1.5 text-[11px] font-bold text-[#2D6200] dark:text-[#70E000] hover:bg-[#70E000]/20 transition-colors cursor-pointer"
           >
-            <RotateCcw className="h-3 w-3" aria-hidden="true" />
+            <AppIcon name="ui.reset" size={12} />
             <span>{copy.resetFilters}</span>
           </button>
         </div>

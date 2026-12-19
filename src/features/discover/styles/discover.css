@@ -4,6 +4,13 @@
    ========================================================================== */
 
 .fenzo-discover-canvas {
+  background-color: #f4f6f5;
+  background-image:
+    radial-gradient(ellipse 68% 48% at 50% 8%, rgba(112, 224, 0, 0.08) 0%, rgba(244, 246, 245, 0) 68%),
+    radial-gradient(ellipse 52% 44% at 80% 88%, rgba(255, 255, 255, 0.72) 0%, rgba(244, 246, 245, 0) 65%);
+}
+
+html.dark .fenzo-discover-canvas {
   background-color: #0b0d0e;
   background-image:
     radial-gradient(ellipse 68% 48% at 50% 8%, rgba(112, 224, 0, 0.055) 0%, rgba(11, 13, 14, 0) 68%),
@@ -11,6 +18,14 @@
 }
 
 .fenzo-discover-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(17, 20, 18, 0.09);
+  box-shadow:
+    0 24px 64px -22px rgba(17, 20, 18, 0.2),
+    0 2px 6px rgba(17, 20, 18, 0.05);
+}
+
+html.dark .fenzo-discover-card {
   background-color: #111416;
   border: 1px solid rgba(245, 247, 245, 0.11);
   box-shadow:
@@ -20,9 +35,17 @@
 }
 
 .fenzo-discover-glass {
-  background: rgba(24, 28, 30, 0.78);
+  background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(18px) saturate(1.18);
   -webkit-backdrop-filter: blur(18px) saturate(1.18);
+  border: 1px solid rgba(17, 20, 18, 0.1);
+  box-shadow:
+    0 12px 28px -14px rgba(17, 20, 18, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+html.dark .fenzo-discover-glass {
+  background: rgba(24, 28, 30, 0.78);
   border: 1px solid rgba(245, 247, 245, 0.12);
   box-shadow:
     0 14px 36px -12px rgba(0, 0, 0, 0.8),
@@ -30,6 +53,14 @@
 }
 
 .fenzo-discover-surface {
+  background: #ffffff;
+  border: 1px solid rgba(17, 20, 18, 0.09);
+  box-shadow:
+    0 16px 40px -20px rgba(17, 20, 18, 0.15),
+    0 1px 2px rgba(17, 20, 18, 0.04);
+}
+
+html.dark .fenzo-discover-surface {
   background: linear-gradient(164deg, #181c1e 0%, #111416 100%);
   border: 1px solid rgba(245, 247, 245, 0.1);
   box-shadow:
@@ -42,9 +73,9 @@
   overflow: hidden;
   isolation: isolate;
   background-color: #70e000;
-  color: #0b0d0e;
+  color: #101411;
   box-shadow:
-    0 14px 32px -10px rgba(112, 224, 0, 0.45),
+    0 12px 28px -10px rgba(112, 224, 0, 0.44),
     inset 0 1px 0 rgba(255, 255, 255, 0.42);
   transition:
     transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
@@ -53,9 +84,9 @@
 }
 
 .fenzo-discover-cta:hover {
-  background-color: #7ef20c;
+  background-color: #9ef01a;
   box-shadow:
-    0 18px 38px -10px rgba(112, 224, 0, 0.62),
+    0 16px 34px -10px rgba(112, 224, 0, 0.58),
     inset 0 1px 0 rgba(255, 255, 255, 0.52);
 }
 
@@ -96,6 +127,10 @@
 .fenzo-discover-skeleton {
   position: relative;
   overflow: hidden;
+  background-color: #e6eae7;
+}
+
+html.dark .fenzo-discover-skeleton {
   background-color: #181c1e;
 }
 
@@ -106,10 +141,19 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(245, 247, 245, 0.06) 50%,
+    rgba(255, 255, 255, 0.72) 50%,
     transparent 100%
   );
   animation: fenzo-discover-shimmer 1.6s ease-in-out infinite;
+}
+
+html.dark .fenzo-discover-skeleton::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 247, 245, 0.06) 50%,
+    transparent 100%
+  );
 }
 
 @keyframes fenzo-discover-heart-burst {

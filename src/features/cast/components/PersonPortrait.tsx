@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Clapperboard } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import {
   hasImageFailed,
   isImageCached,
@@ -70,14 +70,14 @@ export const PersonPortrait: React.FC<PersonPortraitProps> = ({
   if (errored || !cleanSrc) {
     return (
       <div
-        className={`relative flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#202426] via-[#191D1F] to-[#101213] text-[#F5F7F5] select-none ${className}`}
+        className={`relative flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#F8FAF8] dark:from-[#202426] via-[#191D1F] to-[#101213] text-[#141815] dark:text-[#F5F7F5] select-none ${className}`}
       >
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-[radial-gradient(circle_at_30%_22%,rgba(112,224,0,0.16),transparent_62%)]"
         />
-        <Clapperboard className="relative h-6 w-6 text-[#70E000]/80 mb-2" aria-hidden="true" />
-        <span className="relative text-xl sm:text-2xl font-bold tracking-wider text-[#F5F7F5]">
+        <AppIcon name="media.trailer" size="xl" className="relative text-[#2D6200]/80 dark:text-[#70E000]/80 mb-2" />
+        <span className="relative text-xl sm:text-2xl font-bold tracking-wider text-[#141815] dark:text-[#F5F7F5]">
           {getInitials(nameFallback)}
         </span>
       </div>
@@ -85,7 +85,7 @@ export const PersonPortrait: React.FC<PersonPortraitProps> = ({
   }
 
   return (
-    <div className={`relative overflow-hidden bg-[#191D1F] ${className}`}>
+    <div className={`relative overflow-hidden bg-white dark:bg-[#191D1F] ${className}`}>
       {!loaded && (
         <div
           aria-hidden="true"

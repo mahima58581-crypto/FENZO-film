@@ -1,23 +1,5 @@
 import React, { useState } from 'react';
-import {
-  UserRound,
-  Heart,
-  History,
-  Download,
-  CreditCard,
-  Bell,
-  Moon,
-  Sun,
-  Settings,
-  LogOut,
-  ChevronDown,
-  Crown,
-  Sparkles,
-  ShieldCheck,
-  ArrowUpLeft,
-  ArrowUpRight,
-  Clapperboard,
-} from 'lucide-react';
+import { AppIcon, FenzoIconName } from '../icons';
 import './ProfileMenu.css';
 
 export interface ProfileMenuUser {
@@ -74,7 +56,7 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({
   };
 
   const isRtl = language === 'fa' || language === 'ar';
-  const ArrowIcon = isRtl ? ArrowUpLeft : ArrowUpRight;
+  const arrowIconName: FenzoIconName = isRtl ? 'ui.upLeft' : 'ui.upRight';
 
   const labels =
     language === 'fa'
@@ -137,55 +119,34 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({
           vip: 'VIP',
         };
 
-  const menuItems = [
+  const menuItems: { label: string; iconName: FenzoIconName; action: string }[] = [
     {
       label: labels.myProfile,
-      icon: UserRound,
+      iconName: 'nav.profile',
       action: 'profile',
     },
     {
       label: labels.watchlist,
-      icon: Heart,
+      iconName: 'profile.favorites',
       action: 'watchlist',
     },
     {
       label: labels.history,
-      icon: History,
+      iconName: 'profile.history',
       action: 'history',
     },
     {
       label: labels.downloads,
-      icon: Download,
+      iconName: 'nav.downloads',
       action: 'downloads',
-    },
-  ];
-
-  const subscriptionItem = {
-    label: labels.mySubscription,
-    icon: CreditCard,
-    action: 'subscription',
-  };
-
-  const settingsItems = [
-    {
-      label: labels.notifications,
-      icon: Bell,
-      action: 'notifications',
-    },
-    {
-      label: labels.settings,
-      icon: Settings,
-      action: 'settings',
     },
   ];
 
   const renderItem = (item: {
     label: string;
-    icon: React.ComponentType<{ size?: number; strokeWidth?: number; className?: string }>;
+    iconName: FenzoIconName;
     action: string;
   }) => {
-    const Icon = item.icon;
-
     return (
       <button
         key={item.action}
@@ -194,12 +155,12 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({
         onClick={() => onNavigate(item.action)}
       >
         <span className="fenzo-item-icon">
-          <Icon size={16} strokeWidth={1.8} />
+          <AppIcon name={item.iconName} size={16} interactive />
         </span>
 
         <span className="fenzo-item-label">{item.label}</span>
 
-        <ArrowIcon className="fenzo-item-arrow" size={13} />
+        <AppIcon name={arrowIconName} className="fenzo-item-arrow" size={13} />
       </button>
     );
   };
@@ -231,13 +192,13 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({
         <div className="fenzo-user-info">
           <div className="fenzo-user-name">
             <span>{user.name}</span>
-            <ShieldCheck size={13} aria-label="Verified Member" />
+            <AppIcon name="profile.security" size={13} tone="active" label="Verified Member" />
           </div>
 
           <div className="fenzo-user-email">{user.email}</div>
 
           <div className="fenzo-user-plan">
-            <Crown size={11} aria-hidden="true" />
+            <AppIcon name="sub.premium" size={12} />
             <span>{user.plan || 'ویژه سالانه'}</span>
           </div>
         </div>
@@ -251,7 +212,7 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({
       >
         <div className="fenzo-premium-content">
           <div className="fenzo-premium-icon">
-            <Crown size={17} aria-hidden="true" />
+            <AppIcon name="sub.premium" size={18} />
           </div>
 
           <div>
@@ -261,10 +222,10 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({
         </div>
 
         <div className="fenzo-premium-arrow">
-          <ArrowIcon size={14} aria-hidden="true" />
+          <AppIcon name={arrowIconName} size={14} />
         </div>
 
-        <Sparkles className="fenzo-premium-sparkle" size={12} aria-hidden="true" />
+        <AppIcon name="ui.ai" className="fenzo-premium-sparkle" size={12} />
       </button>
 
       {/* Main Menu */}
@@ -279,10 +240,10 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({
         <button
           type="button"
           className="fenzo-menu-item fenzo-subscription-item"
-          onClick={() => onNavigate(subscriptionItem.action)}
+          onClick={() => onNavigate('subscription')}
         >
           <span className="fenzo-item-icon">
-            <CreditCard size={16} />
+            <AppIcon name="sub.payment" size={16} interactive />
           </span>
 
           <span className="fenzo-item-label">{labels.mySubscription}</span>
@@ -305,17 +266,22 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({
           aria-expanded={notificationsOpen}
         >
           <span className="fenzo-item-icon">
-            <Bell size={16} />
+            <AppIcon
+              name={notificationsCount > 0 ? 'nav.notificationsActive' : 'nav.notifications'}
+              size={16}
+              stateMotion={notificationsCount > 0 ? 'notify' : undefined}
+              interactive
+            />
           </span>
 
           <span className="fenzo-item-label">{labels.notifications}</span>
 
           {notificationsCount > 0 && <span className="fenzo-notification-dot" />}
 
-          <ChevronDown
-            size={13}
+          <AppIcon
+            name="ui.chevronDown"
+            size={14}
             className={`fenzo-chevron ${notificationsOpen ? 'rotated' : ''}`}
-            aria-hidden="true"
           />
         </button>
 
@@ -327,10 +293,10 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({
                   <div
                     key={item.id}
                     onClick={() => onNotificationClick?.(item.id)}
-                    className="p-1.5 rounded bg-white/5 border border-white/5 cursor-pointer text-[10.5px] text-[#F5F7F5] hover:border-[#70E000]/40 transition-colors"
+                    className="p-1.5 rounded bg-[#111412]/5 dark:bg-white/5 border border-[#111412]/5 dark:border-white/5 cursor-pointer text-[10.5px] text-[#141815] dark:text-[#F5F7F5] hover:border-[#70E000]/40 transition-colors"
                   >
-                    <div className="font-bold text-[#70E000]">{item.title}</div>
-                    <div className="text-[9.5px] text-[#92999A] line-clamp-1">{item.message}</div>
+                    <div className="font-bold text-[#2D6200] dark:text-[#70E000]">{item.title}</div>
+                    <div className="text-[9.5px] text-[#555E58] dark:text-[#92999A] line-clamp-1">{item.message}</div>
                   </div>
                 ))}
               </div>
@@ -341,7 +307,7 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({
               </div>
             )}
 
-            <div className="flex items-center justify-between gap-2 pt-1 border-t border-white/5">
+            <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#111412]/5 dark:border-white/5">
               <button
                 type="button"
                 onClick={() => onNavigate('notifications')}
@@ -369,7 +335,7 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({
           aria-label={labels.appearance}
         >
           <span className="fenzo-item-icon">
-            {theme === 'dark' ? <Moon size={16} /> : <Sun size={16} />}
+            <AppIcon name={theme === 'dark' ? 'ui.themeDark' : 'ui.themeLight'} size={16} interactive />
           </span>
 
           <span className="fenzo-item-label">{labels.appearance}</span>
@@ -381,12 +347,12 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({
                 transform: theme === 'dark' ? 'translateX(0)' : isRtl ? 'translateX(-13px)' : 'translateX(13px)',
               }}
             >
-              {theme === 'dark' ? <Moon size={8.5} /> : <Sun size={8.5} />}
+              <AppIcon name={theme === 'dark' ? 'ui.themeDark' : 'ui.themeLight'} size={9} />
             </span>
           </span>
         </button>
 
-        {renderItem(settingsItems[1])}
+        {renderItem({ label: labels.settings, iconName: 'nav.settings', action: 'settings' })}
       </div>
 
       {/* Logout */}
@@ -396,15 +362,15 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({
           className="fenzo-logout-button"
           onClick={onLogout}
         >
-          <LogOut size={15} />
+          <AppIcon name="profile.logout" size={16} interactive />
           <span>{labels.logout}</span>
-          <ArrowIcon className="fenzo-logout-arrow" size={13} />
+          <AppIcon name={arrowIconName} className="fenzo-logout-arrow" size={13} />
         </button>
       </div>
 
       {/* Footer */}
       <div className="fenzo-panel-footer">
-        <Clapperboard size={12} aria-hidden="true" />
+        <AppIcon name="nav.clips" size={13} />
         <span>FENZO</span>
         <span className="fenzo-footer-version">YOUR CINEMA WORLD</span>
       </div>

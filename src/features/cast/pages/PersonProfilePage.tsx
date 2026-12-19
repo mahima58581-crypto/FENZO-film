@@ -1,21 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import {
-  ArrowLeft,
-  ArrowRight,
-  BookmarkCheck,
-  BookmarkPlus,
-  Calendar,
-  Clapperboard,
-  Film,
-  Globe2,
-  Heart,
-  MapPin,
-  Share2,
-  Sparkles,
-} from 'lucide-react';
 import { isRtlLanguage, Language, MediaItem, tText } from '../../../types/streaming';
 import { CATALOG } from '../../../data/catalog';
 import { MediaImage } from '../../../components/MediaImage';
+import { AppIcon, FenzoIconName } from '../../../components/icons';
 import { ScrollReveal } from '../../../components/ScrollReveal';
 import { MagneticButton } from '../../../components/ui/MagneticButton';
 import { castService } from '../services/castService';
@@ -55,7 +42,6 @@ export const PersonProfilePage: React.FC<PersonProfilePageProps> = ({
 }) => {
   const copy = CAST_EXPLORER_COPY[language];
   const isRtl = isRtlLanguage(language);
-  const BackArrow = isRtl ? ArrowRight : ArrowLeft;
   const [parallaxOffset, setParallaxOffset] = useState(0);
 
   const person = useMemo(() => castService.getPersonById(personId), [personId]);
@@ -109,7 +95,7 @@ export const PersonProfilePage: React.FC<PersonProfilePageProps> = ({
             onClick={onOpenCastExplorer}
             className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#70E000] px-5 py-2.5 text-sm font-bold text-[#101213] cursor-pointer"
           >
-            <Clapperboard className="h-4 w-4" aria-hidden="true" />
+            <AppIcon name="media.trailer" size="xs" />
             <span>{copy.backToCastExplorer}</span>
           </button>
         </div>
@@ -149,7 +135,7 @@ export const PersonProfilePage: React.FC<PersonProfilePageProps> = ({
   const personalInfoRows = [
     person.birthDate
       ? {
-          icon: Calendar,
+          iconName: 'nav.calendar' as FenzoIconName,
           label: copy.profile.bornLabel,
           value: person.birthDate,
           mono: true,
@@ -157,27 +143,27 @@ export const PersonProfilePage: React.FC<PersonProfilePageProps> = ({
       : null,
     person.birthPlace
       ? {
-          icon: MapPin,
+          iconName: 'ui.location' as FenzoIconName,
           label: copy.profile.birthPlaceLabel,
           value: tText(person.birthPlace, language),
         }
       : null,
     person.nationality
       ? {
-          icon: Globe2,
+          iconName: 'ui.globeAlt' as FenzoIconName,
           label: copy.profile.nationalityLabel,
           value: tText(person.nationality, language),
         }
       : null,
     person.alternateNames && person.alternateNames.length > 0
       ? {
-          icon: Sparkles,
+          iconName: 'ui.ai' as FenzoIconName,
           label: copy.profile.alternateNamesLabel,
           value: person.alternateNames.join(' · '),
         }
       : null,
   ].filter(Boolean) as {
-    icon: React.ComponentType<{ className?: string }>;
+    iconName: FenzoIconName;
     label: string;
     value: string;
     mono?: boolean;
@@ -186,7 +172,7 @@ export const PersonProfilePage: React.FC<PersonProfilePageProps> = ({
   return (
     <article className="min-h-screen bg-[#F5F5F7] dark:bg-[#101213] text-[#101114] dark:text-[#F5F7F5] pb-24 md:pb-16 fenzo-loaded-reveal">
       {/* 1. EDITORIAL CINEMATIC HERO SECTION */}
-      <header className="relative overflow-hidden bg-[#101213] text-[#F5F7F5] border-b border-white/[0.08]">
+      <header className="relative overflow-hidden bg-[#F4F6F5] dark:bg-[#101213] text-[#141815] dark:text-[#F5F7F5] border-b border-[#111412]/[0.08] dark:border-white/[0.08]">
         {/* Atmospheric Parallax Backdrop */}
         {person.heroBackdrop && (
           <div
@@ -221,18 +207,18 @@ export const PersonProfilePage: React.FC<PersonProfilePageProps> = ({
               <button
                 type="button"
                 onClick={onBack}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#191D1F] px-3.5 py-2 font-semibold text-[#F5F7F5] border border-white/10 hover:border-[#70E000] hover:text-[#70E000] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-[#191D1F] px-3.5 py-2 font-semibold text-[#141815] dark:text-[#F5F7F5] border border-[#111412]/10 dark:border-white/10 hover:border-[#70E000] hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
               >
-                <BackArrow className="h-4 w-4" aria-hidden="true" />
+                <AppIcon name={isRtl ? 'ui.forward' : 'ui.back'} size="xs" />
                 <span>{copy.backLabel}</span>
               </button>
-              <span aria-hidden="true" className="text-[#92999A]">
+              <span aria-hidden="true" className="text-[#555E58] dark:text-[#92999A]">
                 /
               </span>
               <button
                 type="button"
                 onClick={onOpenCastExplorer}
-                className="font-semibold text-[#92999A] hover:text-[#70E000] transition-colors cursor-pointer"
+                className="font-semibold text-[#555E58] dark:text-[#92999A] hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
               >
                 {copy.backToCastExplorer}
               </button>
@@ -242,7 +228,7 @@ export const PersonProfilePage: React.FC<PersonProfilePageProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* High-Resolution Portrait with Image Reveal */}
             <div className="lg:col-span-4 flex justify-center lg:justify-start">
-              <div className="relative w-56 sm:w-64 lg:w-full max-w-[310px] aspect-[3/4] overflow-hidden rounded-3xl bg-[#191D1F] border border-white/15 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]">
+              <div className="relative w-56 sm:w-64 lg:w-full max-w-[310px] aspect-[3/4] overflow-hidden rounded-3xl bg-white dark:bg-[#191D1F] border border-[#111412]/15 dark:border-white/15 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]">
                 <PersonPortrait
                   src={person.profileImage}
                   alt={displayName}
@@ -260,23 +246,23 @@ export const PersonProfilePage: React.FC<PersonProfilePageProps> = ({
             {/* Artist Identity & Actions */}
             <div className="lg:col-span-8 space-y-5">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#70E000]">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2D6200] dark:text-[#70E000]">
                   {departments.map((d) => getDepartmentLabel(d, language)).join(' · ')}
                 </p>
 
-                <h1 className="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight text-[#F5F7F5] leading-[1.1]">
+                <h1 className="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight text-[#141815] dark:text-[#F5F7F5] leading-[1.1]">
                   {displayName}
                 </h1>
 
                 {person.originalName && person.originalName !== displayName && (
-                  <p className="mt-1.5 text-sm sm:text-base font-medium text-[#92999A]">
+                  <p className="mt-1.5 text-sm sm:text-base font-medium text-[#555E58] dark:text-[#92999A]">
                     {person.originalName}
                   </p>
                 )}
               </div>
 
               {/* Clean Unboxed Metadata Strip */}
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-sm text-[#92999A]">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-sm text-[#555E58] dark:text-[#92999A]">
                 {person.nationality && (
                   <span>{tText(person.nationality, language)}</span>
                 )}
@@ -291,13 +277,13 @@ export const PersonProfilePage: React.FC<PersonProfilePageProps> = ({
                   </>
                 )}
                 <span aria-hidden="true">·</span>
-                <span className="font-mono-tabular font-semibold text-[#F5F7F5]">
+                <span className="font-mono-tabular font-semibold text-[#141815] dark:text-[#F5F7F5]">
                   {worksCount} {worksCount === 1 ? copy.singleWorkSuffix : copy.worksCountSuffix}
                 </span>
               </div>
 
               {/* Concise Editorial Bio */}
-              <p className="max-w-3xl text-sm sm:text-base text-[#F5F7F5]/88 leading-relaxed">
+              <p className="max-w-3xl text-sm sm:text-base text-[#141815]/88 dark:text-[#F5F7F5]/88 leading-relaxed">
                 {person.biography ? tText(person.biography, language) : copy.profile.noBiographyNote}
               </p>
 
@@ -313,9 +299,11 @@ export const PersonProfilePage: React.FC<PersonProfilePageProps> = ({
                       : 'bg-[#70E000] text-[#101213] hover:brightness-105'
                   }`}
                 >
-                  <Heart
-                    className={`h-4 w-4 ${isFavorite ? 'fill-current' : ''}`}
-                    aria-hidden="true"
+                  <AppIcon
+                    name="media.like"
+                    size="xs"
+                    filled={isFavorite}
+                    stateMotion="favorite"
                   />
                   <span>{isFavorite ? copy.profile.favorited : copy.profile.addToFavorites}</span>
                 </MagneticButton>
@@ -326,14 +314,14 @@ export const PersonProfilePage: React.FC<PersonProfilePageProps> = ({
                   onClick={() => onToggleFollowPerson(person.id)}
                   className={`min-h-[46px] px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-2 border transition-all cursor-pointer ${
                     isFollowing
-                      ? 'bg-[#202426] text-[#70E000] border-[#70E000]/60'
-                      : 'bg-[#191D1F] text-[#F5F7F5] border-white/15 hover:border-[#70E000]/55'
+                      ? 'bg-[#ECEFED] dark:bg-[#202426] text-[#2D6200] dark:text-[#70E000] border-[#70E000]/60'
+                      : 'bg-white dark:bg-[#191D1F] text-[#141815] dark:text-[#F5F7F5] border-[#111412]/15 dark:border-white/15 hover:border-[#70E000]/55'
                   }`}
                 >
                   {isFollowing ? (
-                    <BookmarkCheck className="h-4 w-4 text-[#70E000]" aria-hidden="true" />
+                    <AppIcon name="media.watchlistAdded" size="xs" className="text-[#2D6200] dark:text-[#70E000]" />
                   ) : (
-                    <BookmarkPlus className="h-4 w-4" aria-hidden="true" />
+                    <AppIcon name="media.watchlistAdd" size="xs" />
                   )}
                   <span>{isFollowing ? copy.profile.following : copy.profile.followArtist}</span>
                 </MagneticButton>
@@ -342,9 +330,9 @@ export const PersonProfilePage: React.FC<PersonProfilePageProps> = ({
                   variant="custom"
                   magneticStrength="subtle"
                   onClick={() => void handleShare()}
-                  className="min-h-[46px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-2 bg-[#191D1F] text-[#F5F7F5] border border-white/15 hover:border-[#70E000]/55 transition-all cursor-pointer"
+                  className="min-h-[46px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-2 bg-white dark:bg-[#191D1F] text-[#141815] dark:text-[#F5F7F5] border border-[#111412]/15 dark:border-white/15 hover:border-[#70E000]/55 transition-all cursor-pointer"
                 >
-                  <Share2 className="h-4 w-4" aria-hidden="true" />
+                  <AppIcon name="media.share" size="xs" />
                   <span>{copy.profile.shareProfile}</span>
                 </MagneticButton>
               </div>
@@ -372,7 +360,7 @@ export const PersonProfilePage: React.FC<PersonProfilePageProps> = ({
 
               {person.careerSummary && (
                 <div className="pt-4 border-t border-[#191A1F]/10 dark:border-white/[0.08]">
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-[#70E000]">
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-[#2D6200] dark:text-[#70E000]">
                     {copy.profile.careerSummaryTitle}
                   </h3>
                   <p className="mt-2 text-sm text-[#191A1F]/85 dark:text-[#F5F7F5]/85 leading-relaxed">
@@ -390,7 +378,7 @@ export const PersonProfilePage: React.FC<PersonProfilePageProps> = ({
               <dl className="space-y-3.5 text-sm">
                 <div className="flex items-start justify-between gap-4 pb-3 border-b border-[#191A1F]/8 dark:border-white/[0.06]">
                   <dt className="text-[#52555E] dark:text-[#92999A] flex items-center gap-2 shrink-0">
-                    <Film className="h-4 w-4 text-[#70E000]" aria-hidden="true" />
+                    <AppIcon name="nav.movies" size="xs" className="text-[#2D6200] dark:text-[#70E000]" />
                     <span>{copy.profile.rolesLabel}</span>
                   </dt>
                   <dd className="font-semibold text-end text-[#101114] dark:text-[#F5F7F5]">
@@ -400,23 +388,21 @@ export const PersonProfilePage: React.FC<PersonProfilePageProps> = ({
 
                 <div className="flex items-start justify-between gap-4 pb-3 border-b border-[#191A1F]/8 dark:border-white/[0.06]">
                   <dt className="text-[#52555E] dark:text-[#92999A] flex items-center gap-2 shrink-0">
-                    <Clapperboard className="h-4 w-4 text-[#70E000]" aria-hidden="true" />
+                    <AppIcon name="media.trailer" size="xs" className="text-[#2D6200] dark:text-[#70E000]" />
                     <span>{copy.profile.worksInFenzoLabel}</span>
                   </dt>
-                  <dd className="font-mono-tabular font-bold text-end text-[#70E000]">
+                  <dd className="font-mono-tabular font-bold text-end text-[#2D6200] dark:text-[#70E000]">
                     {worksCount}
                   </dd>
                 </div>
 
-                {personalInfoRows.map((row) => {
-                  const Icon = row.icon;
-                  return (
+                {personalInfoRows.map((row) => (
                     <div
                       key={row.label}
                       className="flex items-start justify-between gap-4 pb-3 border-b border-[#191A1F]/8 dark:border-white/[0.06] last:border-b-0 last:pb-0"
                     >
                       <dt className="text-[#52555E] dark:text-[#92999A] flex items-center gap-2 shrink-0">
-                        <Icon className="h-4 w-4 text-[#70E000]" aria-hidden="true" />
+                        <AppIcon name={row.iconName} size="xs" className="text-[#2D6200] dark:text-[#70E000]" />
                         <span>{row.label}</span>
                       </dt>
                       <dd
@@ -427,14 +413,13 @@ export const PersonProfilePage: React.FC<PersonProfilePageProps> = ({
                         {row.value}
                       </dd>
                     </div>
-                  );
-                })}
+                ))}
               </dl>
 
               {/* Latest Additions in FENZO */}
               {latestAdditions.length > 0 && (
                 <div className="pt-3 border-t border-[#191A1F]/10 dark:border-white/[0.08]">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#92999A] mb-3">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#555E58] dark:text-[#92999A] mb-3">
                     {copy.profile.latestAdditionsTitle}
                   </h3>
                   <div className="space-y-2">
@@ -446,9 +431,9 @@ export const PersonProfilePage: React.FC<PersonProfilePageProps> = ({
                           key={credit.movieId}
                           type="button"
                           onClick={() => onOpenDetails(media)}
-                          className="flex w-full items-center gap-3 rounded-xl bg-[#191A1F]/[0.04] dark:bg-[#202426] p-2 text-start hover:border-[#70E000]/45 border border-transparent transition-all cursor-pointer group"
+                          className="flex w-full items-center gap-3 rounded-xl bg-[#111412]/[0.04] dark:bg-[#202426] p-2 text-start hover:border-[#70E000]/45 border border-transparent transition-all cursor-pointer group"
                         >
-                          <div className="h-12 w-9 shrink-0 overflow-hidden rounded-lg bg-[#101213]">
+                          <div className="h-12 w-9 shrink-0 overflow-hidden rounded-lg bg-[#F4F6F5] dark:bg-[#101213]">
                             <MediaImage
                               src={credit.poster}
                               alt={tText(credit.title, language)}
@@ -456,11 +441,14 @@ export const PersonProfilePage: React.FC<PersonProfilePageProps> = ({
                             />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className="text-xs sm:text-sm font-bold text-[#101114] dark:text-[#F5F7F5] group-hover:text-[#70E000] truncate transition-colors">
+                            <p className="text-xs sm:text-sm font-bold text-[#101114] dark:text-[#F5F7F5] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] truncate transition-colors">
                               {tText(credit.title, language)}
                             </p>
-                            <p className="text-[11px] font-mono-tabular text-[#52555E] dark:text-[#92999A]">
-                              {credit.year} · ★ {credit.imdbScore}
+                            <p className="inline-flex items-center gap-1.5 text-[11px] font-mono-tabular text-[#52555E] dark:text-[#92999A]">
+                              <span>{credit.year}</span>
+                              <span aria-hidden="true">·</span>
+                              <AppIcon name="media.rating" size={11} filled className="text-[#2D6200] dark:text-[#70E000]" />
+                              <span>{credit.imdbScore}</span>
                             </p>
                           </div>
                         </button>

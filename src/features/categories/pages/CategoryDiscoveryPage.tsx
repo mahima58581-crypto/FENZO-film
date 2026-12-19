@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { AlertCircle, Compass, RotateCcw } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language, MediaItem, tText } from '../../../types/streaming';
 import { CategoryPageSkeleton, useDelayedLoading } from '../../../components/Skeleton';
 import { RatingSystemId } from '../../content-rating/models/contentRatingModel';
@@ -8,7 +8,6 @@ import {
   UserTasteProfileModel,
 } from '../../recommendations/models/recommendationModel';
 import { CategoryDefinition } from '../models/categoryModel';
-import { CategoryHero } from '../components/CategoryHero';
 import {
   CollectionsDiscoveryToolbar,
   OverviewContentFilter,
@@ -231,11 +230,11 @@ export const CategoryDiscoveryPage: React.FC<CategoryDiscoveryPageProps> = ({
     return (
       <div className="fenzo-collections-canvas min-h-screen fenzo-shell py-20">
         <div className="fenzo-collections-surface mx-auto max-w-lg rounded-3xl p-8 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#202426] text-[#70E000] border border-white/10">
-            <AlertCircle className="h-6 w-6" aria-hidden="true" />
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#ECEFED] dark:bg-[#202426] text-[#2D6200] dark:text-[#70E000] border border-[#111412]/10 dark:border-white/10">
+            <AppIcon name="ui.error" size="xl" />
           </div>
-          <h2 className="mt-4 text-lg font-bold text-[#F5F7F5]">{errorTitle}</h2>
-          <p className="mt-2 text-sm text-[#92999A]">{error}</p>
+          <h2 className="mt-4 text-lg font-bold text-[#141815] dark:text-[#F5F7F5]">{errorTitle}</h2>
+          <p className="mt-2 text-sm text-[#555E58] dark:text-[#92999A]">{error}</p>
           {onRetry && (
             <MagneticButton
               type="button"
@@ -244,7 +243,7 @@ export const CategoryDiscoveryPage: React.FC<CategoryDiscoveryPageProps> = ({
               onClick={onRetry}
               className="fenzo-collections-cta mt-6 inline-flex min-h-[42px] items-center gap-2 rounded-[12px] px-5 text-xs sm:text-sm font-black"
             >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              <AppIcon name="ui.reset" size="xs" />
               <span>{retryLabel}</span>
             </MagneticButton>
           )}
@@ -259,7 +258,7 @@ export const CategoryDiscoveryPage: React.FC<CategoryDiscoveryPageProps> = ({
     filteredOverviewGenres.length === 0;
 
   return (
-    <div className="fenzo-collections-canvas min-h-screen pb-28 md:pb-20 text-[#F5F7F5] fenzo-loaded-reveal">
+    <div className="fenzo-collections-canvas min-h-screen pb-28 md:pb-20 text-[#141815] dark:text-[#F5F7F5] fenzo-loaded-reveal">
       {/* Subtle Film Grain Ambient Texture Overlay */}
       <div
         aria-hidden="true"
@@ -267,8 +266,8 @@ export const CategoryDiscoveryPage: React.FC<CategoryDiscoveryPageProps> = ({
       />
 
       <div className="relative z-10">
-        {/* 1A. Cinematic Collections Hero (Overview Root) */}
-        {isOverviewRoot ? (
+        {/* 1. Cinematic Collections Hero (Overview Root) */}
+        {isOverviewRoot && (
           <CollectionsHero
             language={language}
             hoveredBackdrop={hoveredBackdrop}
@@ -278,18 +277,6 @@ export const CategoryDiscoveryPage: React.FC<CategoryDiscoveryPageProps> = ({
             onJumpToCollections={() => scrollToElement('fenzo-collections')}
             onJumpToGenres={() => scrollToElement('fenzo-genre-explorer')}
             onSelectCollection={(slug) => selectCategory(slug)}
-          />
-        ) : (
-          /* 1B. Collection / Genre / Movies / Series Detail Cinematic Hero */
-          <CategoryHero
-            language={language}
-            mode={mode}
-            activeCategory={activeCategoryMeta}
-            allCatalogItems={enrichedCatalog}
-            onBackToAll={() => selectCategory(null)}
-            onExploreGrid={() => scrollToElement('fenzo-discovery-catalog')}
-            onPlay={onPlay}
-            onOpenDetails={onOpenDetails}
           />
         )}
 
@@ -313,13 +300,13 @@ export const CategoryDiscoveryPage: React.FC<CategoryDiscoveryPageProps> = ({
           {/* Overview Empty Filter State */}
           {noOverviewResults && (
             <div className="fenzo-collections-surface rounded-[22px] px-6 py-14 text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#111416] text-[#70E000] border border-white/10">
-                <Compass className="h-6 w-6" aria-hidden="true" />
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F4F6F5] dark:bg-[#111416] text-[#2D6200] dark:text-[#70E000] border border-[#111412]/10 dark:border-white/10">
+                <AppIcon name="nav.explore" size="xl" />
               </div>
-              <h3 className="mt-4 text-lg font-black text-[#F5F7F5]">
+              <h3 className="mt-4 text-lg font-black text-[#141815] dark:text-[#F5F7F5]">
                 {editorialCopy.toolbarEmptyTitle}
               </h3>
-              <p className="mt-1.5 text-sm text-[#92999A] max-w-md mx-auto">
+              <p className="mt-1.5 text-sm text-[#555E58] dark:text-[#92999A] max-w-md mx-auto">
                 {editorialCopy.toolbarEmptySubtitle}
               </p>
               <button
@@ -327,7 +314,7 @@ export const CategoryDiscoveryPage: React.FC<CategoryDiscoveryPageProps> = ({
                 onClick={resetOverviewFilters}
                 className="fenzo-collections-cta mt-6 inline-flex min-h-[42px] items-center gap-2 rounded-[12px] px-5 text-xs sm:text-sm font-black cursor-pointer"
               >
-                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                <AppIcon name="ui.reset" size="xs" />
                 <span>{editorialCopy.toolbarReset}</span>
               </button>
             </div>
@@ -430,7 +417,7 @@ export const CategoryDiscoveryPage: React.FC<CategoryDiscoveryPageProps> = ({
 
         {/* 8. Quick Cross-Genre Switcher inside a specific category page */}
         {mode === 'categories' && activeCategoryMeta && (
-          <div className="fenzo-shell mt-14 pt-10 border-t border-white/[0.08]">
+          <div className="fenzo-shell mt-14 pt-10 border-t border-[#111412]/[0.08] dark:border-white/[0.08]">
             <GenreExplorer
               language={language}
               genres={genreCategories}

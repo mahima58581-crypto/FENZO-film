@@ -1,13 +1,5 @@
 import React, { useState } from 'react';
-import {
-  AlertCircle,
-  CheckCircle2,
-  Download,
-  HardDrive,
-  Smartphone,
-  Wifi,
-  WifiOff,
-} from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language } from '../../../types/streaming';
 import {
   ActiveTransferMetrics,
@@ -111,14 +103,14 @@ export const DownloadsPage: React.FC<DownloadsPageProps> = ({
               <span
                 className={`inline-flex items-center gap-2 min-h-[38px] px-3.5 rounded-xl text-xs font-semibold border ${
                   isOffline
-                    ? 'bg-[#191A1F]/10 dark:bg-[#101114] text-[#101114] dark:text-[#70E000] border-[#9D9FA8]/40 dark:border-[#70E000]/40'
+                    ? 'bg-[#111412]/10 dark:bg-[#101114] text-[#101114] dark:text-[#70E000] border-[#9D9FA8]/40 dark:border-[#70E000]/40'
                     : 'bg-[#3E414A]/12 text-[#3E414A] dark:text-[#70E000] border-[#9D9FA8]/35 dark:border-[#70E000]/35'
                 }`}
               >
                 {isOffline ? (
-                  <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
+                  <AppIcon name="player.offline" size={14} />
                 ) : (
-                  <Wifi className="h-3.5 w-3.5" aria-hidden="true" />
+                  <AppIcon name="player.online" size={14} />
                 )}
                 <span>{isOffline ? copy.offlineStatus : copy.onlineStatus}</span>
               </span>
@@ -131,7 +123,7 @@ export const DownloadsPage: React.FC<DownloadsPageProps> = ({
                   onClick={() => void onInstallPwa()}
                   className="fenzo-btn fenzo-btn-primary min-h-[38px] px-4 text-xs"
                 >
-                  <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
+                  <AppIcon name="sub.mobile" size={14} />
                   <span>{copy.installApp}</span>
                 </MagneticButton>
               )}
@@ -141,9 +133,9 @@ export const DownloadsPage: React.FC<DownloadsPageProps> = ({
           {/* Summary Telemetry Row */}
           <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <div className="fenzo-downloads-surface rounded-xl px-4 py-3">
-              <div className="flex items-center justify-between text-xs text-[#9D9FA8]">
+              <div className="flex items-center justify-between text-xs text-[#555E58] dark:text-[#9D9FA8]">
                 <span>{copy.summary.activeCount}</span>
-                <Download className="h-3.5 w-3.5 text-[#3E414A] dark:text-[#70E000]" />
+                <AppIcon name="ui.download" size={14} stateMotion="download" className="text-[#3E414A] dark:text-[#70E000]" />
               </div>
               <p className="mt-1 font-mono-tabular text-xl font-bold text-[#101114] dark:text-[#F5F5F7]">
                 {activeDownloads.length}
@@ -151,9 +143,9 @@ export const DownloadsPage: React.FC<DownloadsPageProps> = ({
             </div>
 
             <div className="fenzo-downloads-surface rounded-xl px-4 py-3">
-              <div className="flex items-center justify-between text-xs text-[#9D9FA8]">
+              <div className="flex items-center justify-between text-xs text-[#555E58] dark:text-[#9D9FA8]">
                 <span>{copy.summary.downloadedCount}</span>
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#3E414A] dark:text-[#70E000]" />
+                <AppIcon name="ui.success" size={14} className="text-[#3E414A] dark:text-[#70E000]" />
               </div>
               <p className="mt-1 font-mono-tabular text-xl font-bold text-[#101114] dark:text-[#F5F5F7]">
                 {completedDownloads.length}
@@ -161,9 +153,9 @@ export const DownloadsPage: React.FC<DownloadsPageProps> = ({
             </div>
 
             <div className="fenzo-downloads-surface rounded-xl px-4 py-3">
-              <div className="flex items-center justify-between text-xs text-[#9D9FA8]">
+              <div className="flex items-center justify-between text-xs text-[#555E58] dark:text-[#9D9FA8]">
                 <span>{copy.summary.failedCount}</span>
-                <AlertCircle className="h-3.5 w-3.5 text-[#9D9FA8]" />
+                <AppIcon name="ui.error" size={14} tone="default" />
               </div>
               <p className="mt-1 font-mono-tabular text-xl font-bold text-[#101114] dark:text-[#F5F5F7]">
                 {failedDownloads.length}
@@ -171,9 +163,9 @@ export const DownloadsPage: React.FC<DownloadsPageProps> = ({
             </div>
 
             <div className="fenzo-downloads-surface rounded-xl px-4 py-3">
-              <div className="flex items-center justify-between text-xs text-[#9D9FA8]">
+              <div className="flex items-center justify-between text-xs text-[#555E58] dark:text-[#9D9FA8]">
                 <span>{copy.summary.usedStorage}</span>
-                <HardDrive className="h-3.5 w-3.5 text-[#3E414A] dark:text-[#70E000]" />
+                <AppIcon name="ui.drive" size={14} className="text-[#3E414A] dark:text-[#70E000]" />
               </div>
               <p className="mt-1 font-mono-tabular text-xl font-bold text-[#3E414A] dark:text-[#70E000]">
                 {formatBytes(storageSummary.fenzoUsedBytes, language)}

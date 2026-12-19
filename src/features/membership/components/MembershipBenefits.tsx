@@ -1,18 +1,5 @@
 import React from 'react';
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  Download,
-  Film,
-  Minus,
-  Monitor,
-  ShieldCheck,
-  Subtitles,
-  Tv,
-  Users,
-  Volume2,
-} from 'lucide-react';
+import { AppIcon, FenzoIconName } from '../../../components/icons';
 import { isRtlLanguage, Language } from '../../../types/streaming';
 import { MembershipTier } from '../models/membershipModel';
 import { MEMBERSHIP_COPY } from '../utils/membershipCopy';
@@ -27,7 +14,7 @@ interface MembershipBenefitsProps {
 interface BenefitItemDef {
   id: string;
   category: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: FenzoIconName;
   title: string;
   accentStyle: 'luminance' | 'acoustic' | 'grid' | 'cinematic';
   spec: Record<MembershipTier, { value: string; isIncluded: boolean }>;
@@ -46,13 +33,13 @@ export const MembershipBenefits: React.FC<MembershipBenefitsProps> = ({
 }) => {
   const copy = MEMBERSHIP_COPY[language];
   const isRtl = isRtlLanguage(language);
-  const DirectionalArrow = isRtl ? ArrowLeft : ArrowRight;
+  const directionalArrow: FenzoIconName = isRtl ? 'ui.back' : 'ui.forward';
 
   const benefits: BenefitItemDef[] = [
     {
       id: 'resolution',
       category: copy.benefitsList.videoQuality.title,
-      icon: Tv,
+      icon: 'nav.series',
       title: copy.benefitsList.videoQuality.desc,
       accentStyle: 'luminance',
       spec: {
@@ -64,7 +51,7 @@ export const MembershipBenefits: React.FC<MembershipBenefitsProps> = ({
     {
       id: 'concurrency',
       category: copy.benefitsList.concurrency.title,
-      icon: Users,
+      icon: 'party.participants',
       title: copy.benefitsList.concurrency.desc,
       accentStyle: 'grid',
       spec: {
@@ -76,7 +63,7 @@ export const MembershipBenefits: React.FC<MembershipBenefitsProps> = ({
     {
       id: 'audio',
       category: copy.benefitsList.audio.title,
-      icon: Volume2,
+      icon: 'player.volumeHigh',
       title: copy.benefitsList.audio.desc,
       accentStyle: 'acoustic',
       spec: {
@@ -88,7 +75,7 @@ export const MembershipBenefits: React.FC<MembershipBenefitsProps> = ({
     {
       id: 'devices',
       category: copy.benefitsList.devices.title,
-      icon: Monitor,
+      icon: 'sub.device',
       title: copy.benefitsList.devices.desc,
       accentStyle: 'cinematic',
       spec: {
@@ -100,7 +87,7 @@ export const MembershipBenefits: React.FC<MembershipBenefitsProps> = ({
     {
       id: 'library',
       category: copy.benefitsList.library.title,
-      icon: Film,
+      icon: 'nav.movies',
       title: copy.benefitsList.library.desc,
       accentStyle: 'luminance',
       spec: {
@@ -112,7 +99,7 @@ export const MembershipBenefits: React.FC<MembershipBenefitsProps> = ({
     {
       id: 'adFree',
       category: copy.benefitsList.adFree.title,
-      icon: ShieldCheck,
+      icon: 'sub.shield',
       title: copy.benefitsList.adFree.desc,
       accentStyle: 'cinematic',
       spec: {
@@ -124,7 +111,7 @@ export const MembershipBenefits: React.FC<MembershipBenefitsProps> = ({
     {
       id: 'offline',
       category: copy.benefitsList.offline.title,
-      icon: Download,
+      icon: 'nav.downloads',
       title: copy.benefitsList.offline.desc,
       accentStyle: 'grid',
       spec: {
@@ -136,7 +123,7 @@ export const MembershipBenefits: React.FC<MembershipBenefitsProps> = ({
     {
       id: 'subtitles',
       category: copy.benefitsList.subtitles.title,
-      icon: Subtitles,
+      icon: 'player.subtitles',
       title: copy.benefitsList.subtitles.desc,
       accentStyle: 'acoustic',
       spec: {
@@ -160,10 +147,10 @@ export const MembershipBenefits: React.FC<MembershipBenefitsProps> = ({
               <button
                 type="button"
                 onClick={onComparePlans}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#181C1E] px-4 py-2 text-xs font-semibold text-[#F5F7F5] border border-white/[0.1] hover:border-[#70E000]/55 hover:text-[#70E000] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-[#181C1E] px-4 py-2 text-xs font-semibold text-[#141815] dark:text-[#F5F7F5] border border-[#111412]/[0.1] dark:border-white/[0.1] hover:border-[#70E000]/55 hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
               >
                 <span>{copy.compareAllPlansCta}</span>
-                <DirectionalArrow className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <AppIcon name={directionalArrow} size={14} className="shrink-0" />
               </button>
             ) : undefined
           }
@@ -172,7 +159,6 @@ export const MembershipBenefits: React.FC<MembershipBenefitsProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {benefits.map((item, idx) => {
             const currentSpec = item.spec[tier];
-            const Icon = item.icon;
             const isHeroFeature = idx === 0 || idx === 4;
 
             return (
@@ -181,9 +167,9 @@ export const MembershipBenefits: React.FC<MembershipBenefitsProps> = ({
                 className={`group relative rounded-2xl p-5 border transition-all duration-300 flex flex-col justify-between gap-4 overflow-hidden ${
                   currentSpec.isIncluded
                     ? isHeroFeature
-                      ? 'bg-gradient-to-br from-[#202527] via-[#181C1E] to-[#111416] border-[#70E000]/25 hover:border-[#70E000]/60 hover:-translate-y-0.5'
+                      ? 'bg-gradient-to-br from-[#F8FAF8] dark:from-[#202527] via-white dark:via-[#181C1E] to-[#F4F6F5] dark:to-[#111416] border-[#70E000]/25 hover:border-[#70E000]/60 hover:-translate-y-0.5'
                       : 'fenzo-mc-surface hover:border-[#70E000]/45 hover:-translate-y-0.5'
-                    : 'bg-[#111416]/75 border-white/[0.06] opacity-75'
+                    : 'bg-[#F4F6F5]/75 dark:bg-[#111416]/75 border-[#111412]/[0.06] dark:border-white/[0.06] opacity-75'
                 }`}
               >
                 {/* Subtle Visual Variation Motif per Card Type */}
@@ -209,29 +195,29 @@ export const MembershipBenefits: React.FC<MembershipBenefitsProps> = ({
                     <div
                       className={`flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
                         currentSpec.isIncluded
-                          ? 'bg-[#0B0D0E] border-[#70E000]/35 text-[#70E000] group-hover:border-[#70E000]'
-                          : 'bg-[#0B0D0E] border-white/[0.08] text-[#92999A]'
+                          ? 'bg-[#F4F6F5] dark:bg-[#0B0D0E] border-[#70E000]/35 text-[#2D6200] dark:text-[#70E000] group-hover:border-[#70E000]'
+                          : 'bg-[#F4F6F5] dark:bg-[#0B0D0E] border-[#111412]/[0.08] dark:border-white/[0.08] text-[#555E58] dark:text-[#92999A]'
                       }`}
                     >
-                      <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                      <AppIcon name={item.icon} size="sm" />
                     </div>
 
                     {currentSpec.isIncluded ? (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#70E000]">
-                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2D6200] dark:text-[#70E000]">
+                        <AppIcon name="ui.check" size={14} />
                         <span>{copy.includedInPlan}</span>
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#92999A]">
-                        <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#555E58] dark:text-[#92999A]">
+                        <AppIcon name="ui.minus" size={14} />
                         <span>{copy.notIncluded}</span>
                       </span>
                     )}
                   </div>
 
                   <div>
-                    <h4 className="text-sm font-bold text-[#F5F7F5]">{item.category}</h4>
-                    <p className="mt-1 text-xs text-[#92999A] leading-relaxed line-clamp-2">
+                    <h4 className="text-sm font-bold text-[#141815] dark:text-[#F5F7F5]">{item.category}</h4>
+                    <p className="mt-1 text-xs text-[#555E58] dark:text-[#92999A] leading-relaxed line-clamp-2">
                       {item.title}
                     </p>
                   </div>
@@ -239,8 +225,8 @@ export const MembershipBenefits: React.FC<MembershipBenefitsProps> = ({
 
                 {/* Spec Footer */}
                 <div
-                  className={`relative z-10 pt-3 border-t border-white/[0.08] text-xs font-semibold ${
-                    currentSpec.isIncluded ? 'text-[#F5F7F5]' : 'text-[#92999A]'
+                  className={`relative z-10 pt-3 border-t border-[#111412]/[0.08] dark:border-white/[0.08] text-xs font-semibold ${
+                    currentSpec.isIncluded ? 'text-[#141815] dark:text-[#F5F7F5]' : 'text-[#555E58] dark:text-[#92999A]'
                   }`}
                 >
                   {currentSpec.value}

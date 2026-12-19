@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Disc3, Film, Play, Tv, Volume2 } from 'lucide-react';
 import { GenreId, Language, MediaItem, isRtlLanguage, tText } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { MediaImage } from '../../../components/MediaImage';
 import { SoundTrackAlbum, SoundTrackTrack } from '../models/soundtrackModel';
 import { SOUNDTRACKS_COPY } from '../utils/soundtrackCopy';
@@ -45,7 +45,6 @@ export const SoundtracksDiscoverySections: React.FC<SoundtracksDiscoverySections
   const copy = SOUNDTRACKS_COPY[language];
   const prefersReduced = useReducedMotion();
   const isRtl = isRtlLanguage(language);
-  const DirectionalArrow = isRtl ? ArrowLeft : ArrowRight;
 
   const [activeMood, setActiveMood] = useState<MoodTabId>('sci-fi');
 
@@ -81,10 +80,10 @@ export const SoundtracksDiscoverySections: React.FC<SoundtracksDiscoverySections
         <section className="space-y-5">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#F5F7F5]">
+              <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#141815] dark:text-[#F5F7F5]">
                 {copy.popularHeading}
               </h2>
-              <p className="mt-1 text-xs sm:text-sm text-[#92999A]">{copy.mostPlayedHeading}</p>
+              <p className="mt-1 text-xs sm:text-sm text-[#555E58] dark:text-[#92999A]">{copy.mostPlayedHeading}</p>
             </div>
           </div>
 
@@ -106,16 +105,16 @@ export const SoundtracksDiscoverySections: React.FC<SoundtracksDiscoverySections
                   onClick={() => onOpenAlbum(album)}
                   className={`group flex items-center justify-between gap-4 rounded-[15px] border p-3.5 transition-all cursor-pointer ${
                     currentAlbum?.id === album.id
-                      ? 'border-[#70E000]/55 bg-[#181C1E]'
-                      : 'border-white/[0.08] bg-[#111416] hover:border-[#70E000]/45 hover:bg-[#181C1E]'
+                      ? 'border-[#70E000]/55 bg-white dark:bg-[#181C1E]'
+                      : 'border-[#111412]/[0.08] dark:border-white/[0.08] bg-[#F4F6F5] dark:bg-[#111416] hover:border-[#70E000]/45 hover:bg-white dark:hover:bg-[#181C1E]'
                   }`}
                 >
                   <div className="flex items-center gap-3.5 min-w-0 flex-1">
-                    <span className="w-6 shrink-0 text-center font-mono-tabular text-sm font-black text-[#70E000]">
+                    <span className="w-6 shrink-0 text-center font-mono-tabular text-sm font-black text-[#2D6200] dark:text-[#70E000]">
                       {String(index + 1).padStart(2, '0')}
                     </span>
 
-                    <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[10px] border border-white/10 bg-[#0B0D0E]">
+                    <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[10px] border border-[#111412]/10 dark:border-white/10 bg-[#F4F6F5] dark:bg-[#0B0D0E]">
                       <MediaImage
                         src={album.coverImage}
                         alt={tText(album.title, language)}
@@ -128,14 +127,14 @@ export const SoundtracksDiscoverySections: React.FC<SoundtracksDiscoverySections
                     </div>
 
                     <div className="min-w-0 flex-1 space-y-1">
-                      <h3 className="text-sm font-extrabold text-[#F5F7F5] group-hover:text-[#70E000] transition-colors truncate">
+                      <h3 className="text-sm font-extrabold text-[#141815] dark:text-[#F5F7F5] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors truncate">
                         {tText(album.title, language)}
                       </h3>
-                      <p className="text-xs text-[#92999A] truncate">
+                      <p className="text-xs text-[#555E58] dark:text-[#92999A] truncate">
                         {tText(album.composer, language)}
                         {media ? ` · ${tText(media.title, language)}` : ''}
                       </p>
-                      <div className="flex items-center gap-2 text-[11px] font-mono-tabular text-[#92999A]">
+                      <div className="flex items-center gap-2 text-[11px] font-mono-tabular text-[#555E58] dark:text-[#92999A]">
                         <span>{album.releaseYear}</span>
                         <span aria-hidden="true">·</span>
                         <span>
@@ -158,13 +157,13 @@ export const SoundtracksDiscoverySections: React.FC<SoundtracksDiscoverySections
                       className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] border transition-all cursor-pointer ${
                         isPlayingThis
                           ? 'border-[#70E000] bg-[#70E000] text-[#0B0D0E]'
-                          : 'border-white/12 bg-[#181C1E] text-[#F5F7F5] group-hover:border-[#70E000]/60 group-hover:bg-[#70E000] group-hover:text-[#0B0D0E]'
+                          : 'border-[#111412]/12 dark:border-white/12 bg-white dark:bg-[#181C1E] text-[#141815] dark:text-[#F5F7F5] group-hover:border-[#70E000]/60 group-hover:bg-[#70E000] group-hover:text-[#0B0D0E]'
                       }`}
                     >
                       {isPlayingThis ? (
-                        <Volume2 className="h-4 w-4" aria-hidden="true" />
+                        <AppIcon name="player.volumeHigh" size="xs" />
                       ) : (
-                        <Play className="h-4 w-4 fill-current ms-0.5" aria-hidden="true" />
+                        <AppIcon name="media.play" size="xs" filled stateMotion="play" className="ms-0.5" />
                       )}
                     </button>
                   )}
@@ -180,7 +179,7 @@ export const SoundtracksDiscoverySections: React.FC<SoundtracksDiscoverySections
         {/* Recently Added */}
         {latestAlbums.length > 0 && (
           <section className="xl:col-span-5 space-y-4">
-            <h2 className="text-lg sm:text-xl font-black tracking-tight text-[#F5F7F5]">
+            <h2 className="text-lg sm:text-xl font-black tracking-tight text-[#141815] dark:text-[#F5F7F5]">
               {copy.latestHeading}
             </h2>
             <div className="space-y-3">
@@ -194,11 +193,11 @@ export const SoundtracksDiscoverySections: React.FC<SoundtracksDiscoverySections
                     onClick={() => onOpenAlbum(album)}
                     className={`group flex items-center gap-3.5 rounded-[14px] border p-3 transition-colors cursor-pointer ${
                       isSelected
-                        ? 'border-[#70E000]/55 bg-[#181C1E]'
-                        : 'border-white/[0.08] bg-[#111416] hover:border-white/25 hover:bg-[#181C1E]'
+                        ? 'border-[#70E000]/55 bg-white dark:bg-[#181C1E]'
+                        : 'border-[#111412]/[0.08] dark:border-white/[0.08] bg-[#F4F6F5] dark:bg-[#111416] hover:border-[#111412]/25 dark:hover:border-white/25 hover:bg-white dark:hover:bg-[#181C1E]'
                     }`}
                   >
-                    <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[9px] bg-[#0B0D0E]">
+                    <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[9px] bg-[#F4F6F5] dark:bg-[#0B0D0E]">
                       <MediaImage
                         src={album.coverImage}
                         alt={tText(album.title, language)}
@@ -209,10 +208,10 @@ export const SoundtracksDiscoverySections: React.FC<SoundtracksDiscoverySections
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs sm:text-sm font-bold text-[#F5F7F5] group-hover:text-[#70E000] transition-colors truncate">
+                      <p className="text-xs sm:text-sm font-bold text-[#141815] dark:text-[#F5F7F5] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors truncate">
                         {tText(album.title, language)}
                       </p>
-                      <p className="mt-0.5 text-[11px] text-[#92999A] truncate">
+                      <p className="mt-0.5 text-[11px] text-[#555E58] dark:text-[#92999A] truncate">
                         {tText(album.composer, language)} · {album.releaseYear}
                         {media ? ` · ${tText(media.title, language)}` : ''}
                       </p>
@@ -225,9 +224,9 @@ export const SoundtracksDiscoverySections: React.FC<SoundtracksDiscoverySections
                           onPlayTrack(album, firstTrack);
                         }}
                         aria-label={copy.playTrack}
-                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] border border-white/10 bg-[#181C1E] text-[#F5F7F5] hover:border-[#70E000] hover:text-[#70E000] cursor-pointer"
+                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] border border-[#111412]/10 dark:border-white/10 bg-white dark:bg-[#181C1E] text-[#141815] dark:text-[#F5F7F5] hover:border-[#70E000] hover:text-[#2D6200] dark:hover:text-[#70E000] cursor-pointer"
                       >
-                        <Play className="h-3.5 w-3.5 fill-current ms-0.5" aria-hidden="true" />
+                        <AppIcon name="media.play" size={14} filled stateMotion="play" className="ms-0.5" />
                       </button>
                     )}
                   </div>
@@ -241,8 +240,8 @@ export const SoundtracksDiscoverySections: React.FC<SoundtracksDiscoverySections
         {tvScores.length > 0 && (
           <section className="xl:col-span-7 space-y-4">
             <div className="flex items-center gap-2.5">
-              <Tv className="h-5 w-5 text-[#70E000]" aria-hidden="true" />
-              <h2 className="text-lg sm:text-xl font-black tracking-tight text-[#F5F7F5]">
+              <AppIcon name="nav.series" size="md" className="text-[#2D6200] dark:text-[#70E000]" />
+              <h2 className="text-lg sm:text-xl font-black tracking-tight text-[#141815] dark:text-[#F5F7F5]">
                 {copy.tvScoresHeading}
               </h2>
             </div>
@@ -255,9 +254,9 @@ export const SoundtracksDiscoverySections: React.FC<SoundtracksDiscoverySections
                   <div
                     key={album.id}
                     onClick={() => onOpenAlbum(album)}
-                    className="group relative overflow-hidden rounded-[16px] border border-white/[0.09] bg-[#181C1E] hover:border-[#70E000]/50 transition-all cursor-pointer"
+                    className="group relative overflow-hidden rounded-[16px] border border-[#111412]/[0.09] dark:border-white/[0.09] bg-white dark:bg-[#181C1E] hover:border-[#70E000]/50 transition-all cursor-pointer"
                   >
-                    <div className="relative h-32 w-full overflow-hidden bg-[#0B0D0E]">
+                    <div className="relative h-32 w-full overflow-hidden bg-[#F4F6F5] dark:bg-[#0B0D0E]">
                       <MediaImage
                         src={album.backdropImage || album.coverImage}
                         alt={tText(album.title, language)}
@@ -278,14 +277,14 @@ export const SoundtracksDiscoverySections: React.FC<SoundtracksDiscoverySections
                           aria-label={copy.playTrack}
                           className="absolute bottom-3 start-3 flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#70E000] text-[#0B0D0E] shadow-lg transition-transform hover:scale-105 cursor-pointer"
                         >
-                          <Play className="h-3.5 w-3.5 fill-current ms-0.5" aria-hidden="true" />
+                          <AppIcon name="media.play" size={14} filled stateMotion="play" className="ms-0.5" />
                         </button>
                       )}
                     </div>
 
                     <div className="p-4 space-y-1.5">
-                      <div className="flex items-center gap-2 text-[11px] font-mono-tabular text-[#92999A]">
-                        <span className="text-[#70E000] font-bold">{copy.genres[album.genre]}</span>
+                      <div className="flex items-center gap-2 text-[11px] font-mono-tabular text-[#555E58] dark:text-[#92999A]">
+                        <span className="text-[#2D6200] dark:text-[#70E000] font-bold">{copy.genres[album.genre]}</span>
                         <span aria-hidden="true">·</span>
                         <span>{album.releaseYear}</span>
                         {media?.seasons && (
@@ -295,10 +294,10 @@ export const SoundtracksDiscoverySections: React.FC<SoundtracksDiscoverySections
                           </>
                         )}
                       </div>
-                      <h3 className="text-sm font-extrabold text-[#F5F7F5] group-hover:text-[#70E000] transition-colors truncate">
+                      <h3 className="text-sm font-extrabold text-[#141815] dark:text-[#F5F7F5] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors truncate">
                         {tText(album.title, language)}
                       </h3>
-                      <p className="text-xs text-[#92999A] truncate">
+                      <p className="text-xs text-[#555E58] dark:text-[#92999A] truncate">
                         {tText(album.composer, language)}
                       </p>
                     </div>
@@ -315,12 +314,12 @@ export const SoundtracksDiscoverySections: React.FC<SoundtracksDiscoverySections
         <section className="space-y-5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
-              <Film className="h-5 w-5 text-[#70E000]" aria-hidden="true" />
-              <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#F5F7F5]">
+              <AppIcon name="nav.movies" size="md" className="text-[#2D6200] dark:text-[#70E000]" />
+              <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#141815] dark:text-[#F5F7F5]">
                 {copy.legendaryScoresHeading}
               </h2>
             </div>
-            <span className="font-mono-tabular text-xs font-semibold text-[#92999A]">
+            <span className="font-mono-tabular text-xs font-semibold text-[#555E58] dark:text-[#92999A]">
               {filmScores.length} {copy.albumsCountLabel}
             </span>
           </div>
@@ -349,10 +348,10 @@ export const SoundtracksDiscoverySections: React.FC<SoundtracksDiscoverySections
       <section className="fenzo-st-surface rounded-[20px] p-5 sm:p-7 space-y-6">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
-            <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#F5F7F5]">
+            <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#141815] dark:text-[#F5F7F5]">
               {copy.moodCollectionsHeading}
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-[#92999A]">
+            <p className="mt-1 text-xs sm:text-sm text-[#555E58] dark:text-[#92999A]">
               {copy.moodCollectionsSubtitle}
             </p>
           </div>
@@ -360,7 +359,7 @@ export const SoundtracksDiscoverySections: React.FC<SoundtracksDiscoverySections
           <div
             role="tablist"
             aria-label={copy.moodCollectionsHeading}
-            className="flex flex-wrap items-center gap-1.5 rounded-[12px] border border-white/10 bg-[#0B0D0E] p-1"
+            className="flex flex-wrap items-center gap-1.5 rounded-[12px] border border-[#111412]/10 dark:border-white/10 bg-[#F4F6F5] dark:bg-[#0B0D0E] p-1"
           >
             {(
               [
@@ -381,7 +380,7 @@ export const SoundtracksDiscoverySections: React.FC<SoundtracksDiscoverySections
                   className={`rounded-[9px] px-3.5 py-2 text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
                     active
                       ? 'bg-[#70E000] text-[#0B0D0E]'
-                      : 'text-[#92999A] hover:text-[#F5F7F5]'
+                      : 'text-[#555E58] dark:text-[#92999A] hover:text-[#141815] dark:hover:text-[#F5F7F5]'
                   }`}
                 >
                   {copy.moodTabs[moodId]}
@@ -399,10 +398,10 @@ export const SoundtracksDiscoverySections: React.FC<SoundtracksDiscoverySections
               <div
                 key={album.id}
                 onClick={() => onOpenAlbum(album)}
-                className="group flex flex-col justify-between gap-3 rounded-[14px] border border-white/[0.08] bg-[#111416] p-4 hover:border-[#70E000]/45 transition-all cursor-pointer"
+                className="group flex flex-col justify-between gap-3 rounded-[14px] border border-[#111412]/[0.08] dark:border-white/[0.08] bg-[#F4F6F5] dark:bg-[#111416] p-4 hover:border-[#70E000]/45 transition-all cursor-pointer"
               >
                 <div className="flex items-start gap-3">
-                  <div className="h-14 w-14 shrink-0 overflow-hidden rounded-[10px] border border-white/10 bg-[#0B0D0E]">
+                  <div className="h-14 w-14 shrink-0 overflow-hidden rounded-[10px] border border-[#111412]/10 dark:border-white/10 bg-[#F4F6F5] dark:bg-[#0B0D0E]">
                     <MediaImage
                       src={album.coverImage}
                       alt={tText(album.title, language)}
@@ -414,17 +413,17 @@ export const SoundtracksDiscoverySections: React.FC<SoundtracksDiscoverySections
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-extrabold text-[#F5F7F5] group-hover:text-[#70E000] transition-colors line-clamp-2">
+                    <p className="text-xs font-extrabold text-[#141815] dark:text-[#F5F7F5] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors line-clamp-2">
                       {tText(album.title, language)}
                     </p>
-                    <p className="mt-1 text-[11px] text-[#92999A] truncate">
+                    <p className="mt-1 text-[11px] text-[#555E58] dark:text-[#92999A] truncate">
                       {tText(album.composer, language)}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/[0.06] text-[11px]">
-                  <span className="text-[#92999A] truncate">
+                <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#111412]/[0.06] dark:border-white/[0.06] text-[11px]">
+                  <span className="text-[#555E58] dark:text-[#92999A] truncate">
                     {media ? tText(media.title, language) : album.releaseYear}
                   </span>
 
@@ -437,14 +436,15 @@ export const SoundtracksDiscoverySections: React.FC<SoundtracksDiscoverySections
                           onPlayTrack(album, firstTrack);
                         }}
                         aria-label={copy.playTrack}
-                        className="inline-flex h-7 w-7 items-center justify-center rounded-[8px] bg-[#70E000]/15 text-[#70E000] hover:bg-[#70E000] hover:text-[#0B0D0E] transition-colors cursor-pointer"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-[8px] bg-[#70E000]/15 text-[#2D6200] dark:text-[#70E000] hover:bg-[#70E000] hover:text-[#0B0D0E] transition-colors cursor-pointer"
                       >
-                        <Play className="h-3 w-3 fill-current ms-0.5" aria-hidden="true" />
+                        <AppIcon name="media.play" size={12} filled stateMotion="play" className="ms-0.5" />
                       </button>
                     )}
-                    <DirectionalArrow
-                      className="h-3.5 w-3.5 text-[#92999A] group-hover:text-[#70E000] transition-colors"
-                      aria-hidden="true"
+                    <AppIcon
+                      name={isRtl ? 'ui.back' : 'ui.forward'}
+                      size={14}
+                      className="text-[#555E58] dark:text-[#92999A] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors"
                     />
                   </div>
                 </div>

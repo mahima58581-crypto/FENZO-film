@@ -1,15 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import {
-  Bookmark,
-  BookmarkCheck,
-  Heart,
-  Info,
-  MessageSquare,
-  Share2,
-  Volume2,
-  VolumeX,
-} from 'lucide-react';
+import { AppIcon } from './icons';
 import { Language } from '../types/streaming';
 import { UI_COPY } from '../i18n/translations';
 import { DISCOVER_COPY } from '../features/discover/utils/discoverCopy';
@@ -100,10 +91,10 @@ const MagneticRailButton: React.FC<MagneticRailButtonProps> = ({
       <span
         className={`relative flex h-11 w-11 md:h-12 md:w-12 items-center justify-center rounded-[15px] border backdrop-blur-xl transition-all duration-200 ${
           active
-            ? 'border-[#70E000]/70 bg-[#70E000]/16 text-[#70E000] shadow-[0_10px_28px_-8px_rgba(112,224,0,0.45)]'
+            ? 'border-[#70E000]/70 bg-[#70E000]/16 text-[#2D6200] dark:text-[#70E000] shadow-[0_10px_28px_-8px_rgba(112,224,0,0.45)]'
             : accent
-              ? 'border-[#70E000]/35 bg-[#181C1E]/88 text-[#70E000] hover:border-[#70E000]/75 hover:bg-[#202426]'
-              : 'border-white/12 bg-[#181C1E]/86 text-[#F5F7F5] hover:border-[#70E000]/55 hover:bg-[#202426] hover:text-[#70E000]'
+              ? 'border-[#70E000]/35 bg-white/88 dark:bg-[#181C1E]/88 text-[#2D6200] dark:text-[#70E000] hover:border-[#70E000]/75 hover:bg-[#ECEFED] dark:hover:bg-[#202426]'
+              : 'border-[#111412]/12 dark:border-white/12 bg-white/86 dark:bg-[#181C1E]/86 text-[#141815] dark:text-[#F5F7F5] hover:border-[#70E000]/55 hover:bg-[#ECEFED] dark:hover:bg-[#202426] hover:text-[#2D6200] dark:hover:text-[#70E000]'
         }`}
       >
         {children}
@@ -111,10 +102,10 @@ const MagneticRailButton: React.FC<MagneticRailButtonProps> = ({
       <span
         className={`text-[10.5px] font-medium leading-tight tracking-tight drop-shadow transition-colors ${
           active
-            ? 'text-[#70E000] font-semibold'
+            ? 'text-[#2D6200] dark:text-[#70E000] font-semibold'
             : accent
-              ? 'text-[#70E000] font-semibold'
-              : 'text-[#F5F7F5]/90 group-hover:text-[#F5F7F5]'
+              ? 'text-[#2D6200] dark:text-[#70E000] font-semibold'
+              : 'text-[#141815]/90 dark:text-[#F5F7F5]/90 group-hover:text-[#141815] dark:group-hover:text-[#F5F7F5]'
         } ${labelClassName}`}
       >
         {label}
@@ -191,7 +182,14 @@ export const VideoControls: React.FC<VideoControlsProps> = ({
           }
           transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
         >
-          <Heart className={`h-5 w-5 ${isLiked ? 'fill-current' : ''}`} />
+          <AppIcon
+            name="media.like"
+            size="md"
+            filled={isLiked}
+            active={isLiked}
+            interactive
+            stateMotion={isLiked ? 'favorite' : undefined}
+          />
         </motion.span>
       </MagneticRailButton>
 
@@ -214,11 +212,13 @@ export const VideoControls: React.FC<VideoControlsProps> = ({
           }
           transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
         >
-          {isInWatchlist ? (
-            <BookmarkCheck className="h-5 w-5" />
-          ) : (
-            <Bookmark className="h-5 w-5" />
-          )}
+          <AppIcon
+            name={isInWatchlist ? 'media.watchlistAdded' : 'media.watchlist'}
+            size="md"
+            active={isInWatchlist}
+            interactive
+            stateMotion={isInWatchlist ? 'favorite' : undefined}
+          />
         </motion.span>
       </MagneticRailButton>
 
@@ -229,7 +229,7 @@ export const VideoControls: React.FC<VideoControlsProps> = ({
         label={commentsCount > 0 ? formatCompactCount(commentsCount) : copy.comments}
         labelClassName={commentsCount > 0 ? 'font-mono-tabular' : ''}
       >
-        <MessageSquare className="h-5 w-5" />
+        <AppIcon name="party.chat" size="md" interactive />
       </MagneticRailButton>
 
       {/* 4. Share */}
@@ -238,7 +238,7 @@ export const VideoControls: React.FC<VideoControlsProps> = ({
         ariaLabel={copy.share}
         label={copy.share}
       >
-        <Share2 className="h-5 w-5" />
+        <AppIcon name="media.share" size="md" interactive />
       </MagneticRailButton>
 
       {/* 5. More Information */}
@@ -248,7 +248,7 @@ export const VideoControls: React.FC<VideoControlsProps> = ({
         accent
         label={copy.details}
       >
-        <Info className="h-5 w-5" />
+        <AppIcon name="media.info" size="md" interactive />
       </MagneticRailButton>
 
       {/* 6. Sound On / Off */}
@@ -260,11 +260,7 @@ export const VideoControls: React.FC<VideoControlsProps> = ({
         active={!isMuted && hasVideoAudio}
         label={isMuted ? copy.unmute : copy.mute}
       >
-        {isMuted ? (
-          <VolumeX className="h-5 w-5" />
-        ) : (
-          <Volume2 className="h-5 w-5" />
-        )}
+        <AppIcon name={isMuted ? 'player.mute' : 'player.volumeHigh'} size="md" interactive />
       </MagneticRailButton>
     </div>
   );

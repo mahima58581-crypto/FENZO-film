@@ -1,16 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import {
-  Bookmark,
-  ChevronDown,
-  ChevronRight,
-  Clapperboard,
-  Crown,
-  Home,
-  Search,
-  Sparkles,
-  User,
-} from 'lucide-react';
+import { AppIcon, FenzoIconName } from './icons';
 import { RatingSystemId } from '../features/content-rating/models/contentRatingModel';
 import {
   EpisodeNotification,
@@ -20,7 +10,7 @@ import { Profile } from '../features/profiles/models/profileModel';
 import { ResolvedTheme, ThemePreference } from '../features/theme/models/themeModel';
 import { UI_COPY } from '../i18n/translations';
 import { Language, MediaItem, ScreenView, tText, UserAccount } from '../types/streaming';
-import { FenzoWordmark } from './FenzoWordmark';
+import { FenzoNavbarBrand } from './navbar/FenzoNavbarBrand';
 import {
   MegaMenuId,
   NAVBAR_COPY,
@@ -198,21 +188,21 @@ export const Navbar: React.FC<NavbarProps> = ({
   const mobileTabs: {
     id: ScreenView;
     label: string;
-    icon: React.ComponentType<{ className?: string }>;
+    iconName: FenzoIconName;
   }[] = [
-    { id: 'home', label: navCopy.home, icon: Home },
-    { id: 'fenzo-ai', label: 'FENZO AI', icon: Sparkles },
-    { id: 'clips', label: navCopy.clips, icon: Clapperboard },
-    { id: 'watchlist', label: navCopy.watchlist, icon: Bookmark },
-    { id: 'profile', label: navCopy.profile, icon: User },
+    { id: 'home', label: navCopy.home, iconName: 'nav.home' },
+    { id: 'fenzo-ai', label: 'FENZO AI', iconName: 'ui.ai' },
+    { id: 'clips', label: navCopy.clips, iconName: 'nav.clips' },
+    { id: 'watchlist', label: navCopy.watchlist, iconName: 'nav.watchlist' },
+    { id: 'profile', label: navCopy.profile, iconName: 'nav.profile' },
   ];
 
   const surfaceClass = useHeroOverlay
     ? 'bg-transparent border-b border-transparent'
     : activeMegaMenu
-    ? 'bg-[#F5F5F7]/90 dark:bg-[#101114]/90 backdrop-blur-2xl border-b border-[#9D9FA8]/25 shadow-[var(--fenzo-nav-shadow)]'
+    ? 'bg-white/94 dark:bg-[#101114]/90 backdrop-blur-2xl border-b border-[#111412]/10 dark:border-[#9D9FA8]/25 shadow-[var(--fenzo-nav-shadow)]'
     : scrolled
-    ? 'bg-[var(--fenzo-nav-bg-scrolled)] backdrop-blur-xl border-b border-[#9D9FA8]/22 shadow-[var(--fenzo-nav-shadow)]'
+    ? 'bg-[var(--fenzo-nav-bg-scrolled)] backdrop-blur-xl border-b border-[#111412]/10 dark:border-[#9D9FA8]/22 shadow-[var(--fenzo-nav-shadow)]'
     : 'bg-transparent border-b border-transparent';
 
   return (
@@ -243,12 +233,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -inset-1.5 rounded-xl bg-[radial-gradient(circle_at_35%_50%,rgba(157,159,168,0.28),transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  className="pointer-events-none absolute -inset-1.5 rounded-xl bg-[radial-gradient(circle_at_28%_50%,rgba(112,224,0,0.16),transparent_68%)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                 />
-                <FenzoWordmark
-                  variant="mark"
+                <FenzoNavbarBrand
                   size={scrolled ? 'sm' : 'md'}
-                  className="relative transition-transform duration-200"
+                  onHeroOverlay={useHeroOverlay}
+                  className="relative"
                 />
               </button>
 
@@ -289,10 +279,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                         }}
                         aria-current={active ? 'page' : undefined}
                         aria-expanded={link.megaMenu ? Boolean(megaOpen) : undefined}
-                        className={`group relative inline-flex items-center gap-2 h-10 px-3 xl:px-3.5 text-[13px] xl:text-sm whitespace-nowrap shrink-0 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000] ${
+                        className={`group relative inline-flex items-center gap-2 h-10 px-3 xl:px-3.5 text-[13px] xl:text-sm whitespace-nowrap shrink-0 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000] transition-all duration-180 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 ${
                           active
-                            ? 'text-[#F5F5F7] font-bold'
-                            : 'text-[#A0A4AB] font-medium'
+                            ? useHeroOverlay
+                              ? 'text-[#F5F5F7] font-bold fenzo-nav-link-active'
+                              : 'text-[#141815] dark:text-[#F5F5F7] font-bold fenzo-nav-link-active'
+                            : useHeroOverlay
+                            ? 'text-[#E4E7EB] font-medium hover:text-white'
+                            : 'text-[#555E58] dark:text-[#A0A4AB] font-medium hover:text-[#141815] dark:hover:text-[#F5F5F7]'
                         }`}
                       >
                         {/* Ambient Live Glowing Beacon for the Active Link */}
@@ -321,53 +315,44 @@ export const Navbar: React.FC<NavbarProps> = ({
                             }}
                             className="shrink-0"
                           >
-                            <Sparkles className="h-3.5 w-3.5 text-[#70E000] drop-shadow-[0_0_6px_rgba(112,224,0,0.7)]" />
+                            <AppIcon
+                              name="ui.ai"
+                              size={16}
+                              tone="active"
+                              className="drop-shadow-[0_0_6px_rgba(112,224,0,0.7)]"
+                            />
                           </motion.div>
                         )}
 
                         <span>{tText(link.label, language)}</span>
 
                         {link.isAi && (
-                          <span className="relative hidden xl:inline-flex items-center px-1.5 py-0.5 rounded-[5px] bg-[#191A1F] text-[#70E000] border border-[#70E000]/40 text-[10px] font-bold tracking-wide leading-none shadow-[0_0_8px_rgba(112,224,0,0.25)]">
+                          <span
+                            className={`relative hidden xl:inline-flex items-center px-1.5 py-0.5 rounded-[5px] text-[10px] font-bold tracking-wide leading-none ${
+                              useHeroOverlay
+                                ? 'bg-[#191A1F]/90 text-[#70E000] border border-[#70E000]/45 shadow-[0_0_8px_rgba(112,224,0,0.25)]'
+                                : 'bg-[#70E000]/15 dark:bg-[#191A1F] text-[#2D6200] dark:text-[#70E000] border border-[#4FAD00]/35 dark:border-[#70E000]/40 dark:shadow-[0_0_8px_rgba(112,224,0,0.25)]'
+                            }`}
+                          >
                             AI
                           </span>
                         )}
 
                         {link.megaMenu && (
-                          <ChevronDown
-                            className={`h-3 w-3 shrink-0 transition-transform duration-200 ${
-                              megaOpen ? 'rotate-180 text-[#70E000]' : 'text-[#A0A4AB]/70'
+                          <AppIcon
+                            name="ui.chevronDown"
+                            size={16}
+                            active={Boolean(megaOpen)}
+                            className={`shrink-0 transition-transform duration-200 ${
+                              megaOpen ? 'rotate-180' : 'opacity-80'
                             }`}
                           />
                         )}
 
-                        {/* Active Underline with Continuous Laser Sweep Animation (no hover needed) */}
-                        {active && (
-                          <motion.div
-                            layoutId="fenzo-navbar-active-underline"
-                            transition={
-                              prefersReducedMotion
-                                ? { duration: 0.01 }
-                                : { type: 'spring', stiffness: 420, damping: 34 }
-                            }
-                            className="absolute inset-x-2.5 bottom-0.5 h-[2.5px] rounded-full overflow-hidden bg-[#70E000] shadow-[0_0_12px_rgba(112,224,0,0.95)] z-20"
-                          >
-                            {!prefersReducedMotion && (
-                              <motion.span
-                                animate={{
-                                  x: ['-100%', '200%'],
-                                }}
-                                transition={{
-                                  repeat: Infinity,
-                                  duration: 2.4,
-                                  ease: 'easeInOut',
-                                  repeatDelay: 1.2,
-                                }}
-                                className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white to-transparent opacity-90 blur-[0.5px]"
-                              />
-                            )}
-                          </motion.div>
-                        )}
+                        {/* FENZO Emerald Trace Hover & Active Underline */}
+                        <span aria-hidden="true" className={`fenzo-emerald-trace ${active ? 'fenzo-nav-link-active' : ''}`}>
+                          <span className="fenzo-emerald-trace-dot" />
+                        </span>
                       </button>
                     </div>
                   );
@@ -388,7 +373,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                       : `fenzo-btn-secondary ${useHeroOverlay ? 'fenzo-btn-on-dark' : ''}`
                   }`}
                 >
-                  <Search className="h-4 w-4 shrink-0" />
+                  <AppIcon
+                    name="nav.search"
+                    size="md"
+                    interactive
+                    stateMotion={activeScreen === 'search' ? 'search' : undefined}
+                    className="shrink-0"
+                  />
                   <span className="hidden sm:inline">{copy.searchLabel}</span>
                 </button>
               </div>
@@ -409,7 +400,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     : ''
                 }`}
               >
-                <Crown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <AppIcon name="sub.premium" size="sm" className="shrink-0" />
                 <span>
                   {hasActiveSubscription
                     ? language === 'fa'
@@ -419,7 +410,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                       : 'Membership'
                     : navCopy.subscribe}
                 </span>
-                <ChevronRight className="fenzo-btn-arrow h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />
+                <AppIcon
+                  name="ui.chevronRight"
+                  size="xs"
+                  className="fenzo-btn-arrow rtl:rotate-180"
+                />
               </button>
 
               <NavbarProfileMenu
@@ -470,11 +465,10 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Mobile Fixed Bottom Navigation Dock */}
       <nav
         aria-label="Mobile Navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 h-16 bg-[#F5F5F7]/95 dark:bg-[#101114]/96 backdrop-blur-2xl border-t border-[#9D9FA8]/25 pb-safe shadow-[0_-12px_34px_rgba(16,17,20,0.16)] dark:shadow-[0_-12px_36px_rgba(16,17,20,0.94)]"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 h-16 bg-white/95 dark:bg-[#101114]/96 backdrop-blur-2xl border-t border-[#111412]/10 dark:border-[#9D9FA8]/25 pb-safe shadow-[0_-10px_30px_rgba(17,20,18,0.10)] dark:shadow-[0_-12px_36px_rgba(16,17,20,0.94)]"
       >
         <div className="grid h-full grid-cols-5 items-center px-1.5">
           {mobileTabs.map((tab) => {
-            const Icon = tab.icon;
             const isActive =
               activeScreen === tab.id || (tab.id === 'profile' && activeScreen === 'settings');
             return (
@@ -484,8 +478,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => handleScreenRoute(tab.id)}
                 className={`relative flex flex-col items-center justify-center min-h-[46px] py-1 rounded-[10px] transition-colors cursor-pointer ${
                   isActive
-                    ? 'text-[#F5F5F7]'
-                    : 'text-[#191A1F] dark:text-[#9D9FA8] hover:text-[#101114] dark:hover:text-[#F5F5F7]'
+                    ? 'text-[#2D6200] dark:text-[#F5F5F7]'
+                    : 'text-[#555E58] dark:text-[#9D9FA8] hover:text-[#141815] dark:hover:text-[#F5F5F7]'
                 }`}
               >
                 {isActive && (
@@ -496,17 +490,21 @@ export const Navbar: React.FC<NavbarProps> = ({
                         ? { duration: 0.01 }
                         : { type: 'spring', stiffness: 420, damping: 32 }
                     }
-                    className="absolute inset-x-1.5 inset-y-1 rounded-[10px] bg-[#191A1F] ring-1 ring-[#70E000]/65"
+                    className="absolute inset-x-1.5 inset-y-1 rounded-[10px] bg-[#70E000]/14 dark:bg-[#191A1F] ring-1 ring-[#4FAD00]/45 dark:ring-[#70E000]/65"
                   />
                 )}
-                <Icon
-                  className={`relative z-10 h-5 w-5 transition-transform ${
-                    isActive ? 'text-[#70E000] scale-105' : ''
+                <AppIcon
+                  name={tab.iconName}
+                  size="md"
+                  active={isActive}
+                  interactive
+                  className={`relative z-10 transition-transform ${
+                    isActive ? 'scale-105' : ''
                   }`}
                 />
                 <span
                   className={`relative z-10 mt-1 text-[10px] font-semibold tracking-tight whitespace-nowrap truncate max-w-[64px] ${
-                    isActive ? 'text-[#F5F5F7]' : ''
+                    isActive ? 'text-[#2D6200] dark:text-[#F5F5F7]' : ''
                   }`}
                 >
                   {tab.label}

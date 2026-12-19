@@ -1,6 +1,6 @@
 import React from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Star } from 'lucide-react';
+import { AppIcon } from '../icons';
 import { Language, MediaItem, tText } from '../../types/streaming';
 import { RatingSystemId } from '../../features/content-rating/models/contentRatingModel';
 import {
@@ -83,29 +83,7 @@ export const FeaturedMovieInfo: React.FC<FeaturedMovieInfoProps> = ({
         }}
         className="space-y-4"
       >
-        {/* 1. Large Sequence Number + Main Title */}
-        <motion.div variants={itemVariants} className="flex items-baseline gap-3.5 sm:gap-4">
-          <motion.span
-            aria-hidden="true"
-            initial={
-              prefersReducedMotion
-                ? { opacity: 1 }
-                : { opacity: 0, y: 26, scale: 0.78, filter: 'blur(10px)' }
-            }
-            animate={{
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              filter: 'blur(0px)',
-              transition: {
-                duration: prefersReducedMotion ? 0.01 : 0.58,
-                ease: [0.16, 1, 0.3, 1],
-              },
-            }}
-            className="font-mono-tabular text-4xl sm:text-5xl lg:text-[56px] font-light leading-none tracking-tighter text-[#70E000] drop-shadow-[0_0_22px_rgba(112,224,0,0.65)] select-none shrink-0"
-          >
-            {formatPadIndex(dayIndex)}
-          </motion.span>
+        <motion.div variants={itemVariants}>
           <h1
             onClick={onSelectTitle}
             className="text-2xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight text-[#F5F5F5] hover:text-[#70E000] transition-colors duration-200 cursor-pointer leading-[1.16] text-balance drop-shadow-[0_4px_20px_rgba(16,17,20,0.9)]"
@@ -124,14 +102,12 @@ export const FeaturedMovieInfo: React.FC<FeaturedMovieInfoProps> = ({
             aria-label={`${copy.imdbLabel} ${media.imdbScore}`}
           >
             {[1, 2, 3, 4, 5].map((starIdx) => (
-              <Star
+              <AppIcon
                 key={starIdx}
-                className={`h-3.5 w-3.5 ${
-                  starIdx <= starCount
-                    ? 'fill-[#70E000] text-[#70E000]'
-                    : 'text-[#A0A4AB]/35'
-                }`}
-                aria-hidden="true"
+                name="media.rating"
+                size={14}
+                filled={starIdx <= starCount}
+                className={starIdx <= starCount ? 'text-[#70E000]' : 'text-[#A0A4AB]/35'}
               />
             ))}
             <span className="ms-1.5 font-mono-tabular font-bold text-[#F5F5F5]">

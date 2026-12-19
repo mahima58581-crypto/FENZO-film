@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Star } from 'lucide-react';
 import { Language } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { RatingSummary } from '../models/ratingReviewModel';
 import { RATING_SCORES } from '../utils/ratingReviewValidation';
 import { RATINGS_REVIEWS_COPY } from '../utils/ratingsReviewsCopy';
@@ -33,7 +33,7 @@ export const RatingSummaryPanel: React.FC<RatingSummaryPanelProps> = ({ summary,
           {summary.averageRating !== null ? (
             <div className="mt-1.5 flex items-baseline gap-2">
               <span className="inline-flex items-center gap-1.5 text-3xl sm:text-4xl font-extrabold text-[#101114] dark:text-[#F5F5F7] font-mono-tabular">
-                <Star className="h-6 w-6 fill-[#70E000] text-[#70E000] stroke-[#101114]/40 dark:stroke-none" aria-hidden="true" />
+                <AppIcon name="media.rating" size="xl" filled className="text-[#2D6200] dark:text-[#70E000]" />
                 {summary.averageRating.toFixed(1)}
               </span>
               <span className="text-sm font-medium text-[#191A1F]/75 dark:text-[#9D9FA8] font-mono-tabular">
@@ -71,7 +71,7 @@ export const RatingSummaryPanel: React.FC<RatingSummaryPanelProps> = ({ summary,
                 <span className="w-6 text-end font-mono-tabular font-semibold text-[#101114] dark:text-[#F5F5F7]">
                   {score}
                 </span>
-                <div className="flex-1 h-2 overflow-hidden rounded-full bg-[#191A1F]/15 dark:bg-[#101114]">
+                <div className="flex-1 h-2 overflow-hidden rounded-full bg-[#111412]/15 dark:bg-[#101114]">
                   <motion.div
                     initial={prefersReducedMotion ? false : { scaleX: 0 }}
                     animate={{ scaleX: ratio }}

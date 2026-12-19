@@ -1,11 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  AlertTriangle,
-  HardDrive,
-  Laptop,
-  Smartphone,
-  Trash2,
-} from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language } from '../../../types/streaming';
 import {
   RegisteredOfflineDevice,
@@ -59,7 +53,7 @@ export const StorageManagerSection: React.FC<StorageManagerSectionProps> = ({
           >
             {copy.sections.storageTitle}
           </h2>
-          <p className="text-xs sm:text-sm text-[#9D9FA8]">
+          <p className="text-xs sm:text-sm text-[#555E58] dark:text-[#9D9FA8]">
             {copy.sections.storageSubtitle}
           </p>
         </div>
@@ -70,7 +64,7 @@ export const StorageManagerSection: React.FC<StorageManagerSectionProps> = ({
             onClick={() => setConfirmOpen(true)}
             className="fenzo-btn fenzo-btn-destructive min-h-[40px] px-4 py-2 text-xs font-bold whitespace-nowrap shrink-0"
           >
-            <Trash2 className="h-4 w-4" aria-hidden="true" />
+            <AppIcon name="ui.trash" size="xs" />
             <span>{copy.actions.deleteAll}</span>
           </button>
         )}
@@ -80,14 +74,14 @@ export const StorageManagerSection: React.FC<StorageManagerSectionProps> = ({
       <div className="fenzo-downloads-surface rounded-2xl p-5 space-y-5">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="space-y-1">
-            <p className="text-xs text-[#9D9FA8]">{copy.storage.fenzoUsed}</p>
+            <p className="text-xs text-[#555E58] dark:text-[#9D9FA8]">{copy.storage.fenzoUsed}</p>
             <p className="font-mono-tabular text-xl font-bold text-[#3E414A] dark:text-[#70E000]">
               {formatBytes(summary.fenzoUsedBytes, language)}
             </p>
           </div>
 
           <div className="space-y-1">
-            <p className="text-xs text-[#9D9FA8]">{copy.storage.deviceFree}</p>
+            <p className="text-xs text-[#555E58] dark:text-[#9D9FA8]">{copy.storage.deviceFree}</p>
             <p className="font-mono-tabular text-xl font-bold text-[#101114] dark:text-[#F5F5F7]">
               {summary.estimate.estimateSupported &&
               summary.estimate.browserAvailableBytes !== null
@@ -95,14 +89,14 @@ export const StorageManagerSection: React.FC<StorageManagerSectionProps> = ({
                 : '—'}
             </p>
             {!summary.estimate.estimateSupported && (
-              <p className="text-[11px] text-[#9D9FA8]">
+              <p className="text-[11px] text-[#555E58] dark:text-[#9D9FA8]">
                 {copy.storage.estimateUnavailable}
               </p>
             )}
           </div>
 
           <div className="space-y-1">
-            <p className="text-xs text-[#9D9FA8]">{copy.storage.deviceQuota}</p>
+            <p className="text-xs text-[#555E58] dark:text-[#9D9FA8]">{copy.storage.deviceQuota}</p>
             <p className="font-mono-tabular text-xl font-bold text-[#101114] dark:text-[#F5F5F7]">
               {summary.estimate.estimateSupported &&
               summary.estimate.browserQuotaBytes !== null
@@ -112,7 +106,7 @@ export const StorageManagerSection: React.FC<StorageManagerSectionProps> = ({
           </div>
 
           <div className="space-y-1">
-            <p className="text-xs text-[#9D9FA8]">{copy.storage.totalFiles}</p>
+            <p className="text-xs text-[#555E58] dark:text-[#9D9FA8]">{copy.storage.totalFiles}</p>
             <p className="font-mono-tabular text-xl font-bold text-[#101114] dark:text-[#F5F5F7]">
               {summary.itemCount}
             </p>
@@ -145,7 +139,7 @@ export const StorageManagerSection: React.FC<StorageManagerSectionProps> = ({
             </span>
           </div>
 
-          <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#191A1F]/15 dark:bg-[#101114] flex">
+          <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#111412]/15 dark:bg-[#101114] flex">
             {summary.fenzoUsedBytes > 0 && (
               <>
                 <div
@@ -168,12 +162,12 @@ export const StorageManagerSection: React.FC<StorageManagerSectionProps> = ({
               <h3 className="text-sm font-bold text-[#101114] dark:text-[#F5F5F7]">
                 {copy.storage.devicesTitle}
               </h3>
-              <p className="text-xs text-[#9D9FA8]">
+              <p className="text-xs text-[#555E58] dark:text-[#9D9FA8]">
                 {copy.storage.devicesSubtitle}
               </p>
             </div>
 
-            <div className="divide-y divide-[#9D9FA8]/20 rounded-xl border border-[#9D9FA8]/25 bg-[#191A1F]/5 dark:bg-[#101114]/75">
+            <div className="divide-y divide-[#9D9FA8]/20 rounded-xl border border-[#9D9FA8]/25 bg-[#111412]/5 dark:bg-[#101114]/75">
               {devices.map((dev) => {
                 const isCurrent = dev.deviceId === currentDeviceId;
                 return (
@@ -183,9 +177,9 @@ export const StorageManagerSection: React.FC<StorageManagerSectionProps> = ({
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       {dev.platform.toLowerCase().includes('mobile') ? (
-                        <Smartphone className="h-4 w-4 text-[#3E414A] dark:text-[#70E000] shrink-0" />
+                        <AppIcon name="sub.mobile" size="xs" className="text-[#3E414A] dark:text-[#70E000] shrink-0" />
                       ) : (
-                        <Laptop className="h-4 w-4 text-[#3E414A] dark:text-[#70E000] shrink-0" />
+                        <AppIcon name="sub.laptop" size="xs" className="text-[#3E414A] dark:text-[#70E000] shrink-0" />
                       )}
                       <div className="min-w-0">
                         <p className="font-semibold text-[#101114] dark:text-[#F5F5F7] truncate">
@@ -196,7 +190,7 @@ export const StorageManagerSection: React.FC<StorageManagerSectionProps> = ({
                             </span>
                           )}
                         </p>
-                        <p className="font-mono-tabular text-[11px] text-[#9D9FA8]">
+                        <p className="font-mono-tabular text-[11px] text-[#555E58] dark:text-[#9D9FA8]">
                           {formatDownloadDate(dev.lastActiveAt, language)}
                         </p>
                       </div>
@@ -231,7 +225,7 @@ export const StorageManagerSection: React.FC<StorageManagerSectionProps> = ({
           >
             <div className="flex items-start gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#3E414A]/15 text-[#3E414A] dark:text-[#70E000]">
-                <AlertTriangle className="h-5 w-5" aria-hidden="true" />
+                <AppIcon name="ui.warning" size="md" />
               </span>
               <div>
                 <h3 className="text-base font-bold text-[#101114] dark:text-[#F5F5F7]">
@@ -259,7 +253,7 @@ export const StorageManagerSection: React.FC<StorageManagerSectionProps> = ({
                 }}
                 className="fenzo-btn fenzo-btn-destructive min-h-[40px] px-4 py-2 text-xs font-bold"
               >
-                <HardDrive className="h-3.5 w-3.5" aria-hidden="true" />
+                <AppIcon name="ui.drive" size={14} />
                 <span>{copy.actions.confirmDeleteAll}</span>
               </button>
             </div>

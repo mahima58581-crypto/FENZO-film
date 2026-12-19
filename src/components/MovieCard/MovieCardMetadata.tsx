@@ -1,5 +1,5 @@
 import React from 'react';
-import { Star } from 'lucide-react';
+import { AppIcon } from '../icons';
 import { GENRE_LABELS } from '../../i18n/translations';
 import { Language, MediaItem, tText } from '../../types/streaming';
 import { contentRatingService } from '../../features/content-rating/services/contentRatingService';
@@ -141,8 +141,8 @@ export const MovieCardMetadata: React.FC<MovieCardMetadataProps> = React.memo(
       metaTokens.push({
         key: 'imdb',
         node: (
-          <span className="inline-flex items-center gap-1 font-bold text-[#F5F7F5]">
-            <Star className="h-2.5 w-2.5 fill-[#70E000] text-[#70E000]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1 font-bold text-[#141815] dark:text-[#F5F7F5]">
+            <AppIcon name="media.rating" size={12} filled className="text-[#2D6200] dark:text-[#70E000]" />
             {item.imdbScore}
           </span>
         ),
@@ -159,43 +159,12 @@ export const MovieCardMetadata: React.FC<MovieCardMetadataProps> = React.memo(
     if (resolvedAge && layout === 'portrait' && variant !== 'compact') {
       metaTokens.push({
         key: 'age',
-        node: <span className="text-[#70E000] font-semibold">{resolvedAge.code}</span>,
+        node: <span className="text-[#2D6200] dark:text-[#70E000] font-semibold">{resolvedAge.code}</span>,
       });
     }
 
     return (
       <div className={layout === 'landscape' || variant === 'compact' ? 'space-y-1' : 'space-y-1.5'}>
-        {/* Step 1: Unboxed Kicker + Crisp Title */}
-        <div className="fenzo-card-reveal fenzo-card-reveal-1">
-          <div className="mb-0.5 flex items-center gap-1.5 text-[10px] font-bold tracking-wide text-[#70E000]">
-            <span>{typeLabel}</span>
-            {item.quality && (
-              <>
-                <span aria-hidden="true" className="text-white/30">·</span>
-                <span className="font-mono-tabular text-[#F5F7F5]/80">{item.quality}</span>
-              </>
-            )}
-          </div>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onOpenDetails(item);
-            }}
-            className="text-start w-full cursor-pointer focus-visible:outline-none focus-visible:underline"
-          >
-            <h4
-              className={`font-extrabold leading-snug text-[#F5F7F5] hover:text-[#70E000] transition-colors ${
-                variant === 'featured'
-                  ? 'text-sm sm:text-base line-clamp-2'
-                  : 'text-xs sm:text-sm line-clamp-1'
-              }`}
-            >
-              {localizedTitle}
-            </h4>
-          </button>
-        </div>
-
         {/* Step 2: Clean Unboxed Typographic Metadata Line (Zero Pill Soup) */}
         {metaTokens.length > 0 && (
           <div className="fenzo-card-reveal fenzo-card-reveal-2 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] font-mono-tabular text-[#B6BCBE]">
@@ -214,17 +183,11 @@ export const MovieCardMetadata: React.FC<MovieCardMetadataProps> = React.memo(
 
         {/* Step 3: Clean Unboxed Genres */}
         {genresLine && (
-          <p className="fenzo-card-reveal fenzo-card-reveal-3 truncate text-[10.5px] font-medium text-[#92999A]">
+          <p className="fenzo-card-reveal fenzo-card-reveal-3 truncate text-[10.5px] font-medium text-[#555E58] dark:text-[#92999A]">
             {genresLine}
           </p>
         )}
 
-        {/* Step 4: Bounded Synopsis (Never Overflows Poster Bounds) */}
-        {localizedSynopsis && layout !== 'landscape' && variant !== 'compact' && (
-          <p className="fenzo-card-reveal fenzo-card-reveal-4 hidden sm:block text-[11px] text-[#C8CECE]/85 line-clamp-2 leading-relaxed">
-            {localizedSynopsis}
-          </p>
-        )}
       </div>
     );
   }

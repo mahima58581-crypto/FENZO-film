@@ -1,9 +1,10 @@
 import { Language, LocalizedText, MediaItem } from '../../../types/streaming';
 
-export type RoomPrivacy = 'private' | 'invite-only';
+export type RoomPrivacy = 'private' | 'invite-only' | 'public';
 export type HostControlMode = 'host-only' | 'shared';
 export type RoomStatus = 'lobby' | 'countdown' | 'playing' | 'paused' | 'ended';
 export type ConnectionQuality = 'excellent' | 'good' | 'fair' | 'reconnecting';
+export type SyncConnectionStatus = 'synced' | 'connecting' | 'reconnecting' | 'out-of-sync';
 
 export type SyncEventType =
   | 'PLAY'
@@ -209,6 +210,7 @@ export interface CreateRoomInput {
   chatEnabled: boolean;
   allowParticipantInvites: boolean;
   invitedUserIds?: string[];
+  startImmediately?: boolean;
 }
 
 export interface SyncDriftDiagnostics {
@@ -218,6 +220,7 @@ export interface SyncDriftDiagnostics {
   correctionApplied: 'none' | 'rate' | 'seek';
   lastSequence: number;
   connectionState: 'connected' | 'reconnecting' | 'synced';
+  syncStatus?: SyncConnectionStatus;
 }
 
 export interface WatchPartyViewerIdentity {

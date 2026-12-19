@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowRight, ShieldCheck } from 'lucide-react';
+import { AppIcon, FenzoIconName } from '../../../components/icons';
 import { isRtlLanguage, Language, UserAccount } from '../../../types/streaming';
 import { TimingBreakdown, UserSubscriptionRecord } from '../models/membershipModel';
 import { MEMBERSHIP_COPY } from '../utils/membershipCopy';
@@ -29,7 +29,7 @@ export const MembershipHero: React.FC<MembershipHeroProps> = ({
   const style = getTierStyle(subscription.tier);
   const statusInfo = copy.statuses[subscription.status] || copy.statuses.active;
   const isRtl = isRtlLanguage(language);
-  const DirectionalArrow = isRtl ? ArrowLeft : ArrowRight;
+  const directionalArrow: FenzoIconName = isRtl ? 'ui.back' : 'ui.forward';
   const prefersReducedMotion = useReducedMotion();
 
   const displayName = account.isSignedIn ? account.name : 'Guest Member';
@@ -46,7 +46,7 @@ export const MembershipHero: React.FC<MembershipHeroProps> = ({
       initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
-      className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#181C1E] via-[#111416] to-[#0B0D0E] p-6 sm:p-9 lg:p-11 border border-white/[0.09] shadow-[0_32px_90px_-32px_rgba(0,0,0,0.98)]"
+      className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-white dark:from-[#181C1E] via-[#F4F6F5] dark:via-[#111416] to-[#F4F6F5] dark:to-[#0B0D0E] p-6 sm:p-9 lg:p-11 border border-[#111412]/[0.09] dark:border-white/[0.09] shadow-[0_32px_90px_-32px_rgba(0,0,0,0.98)]"
     >
       {/* Top Specular Hairline */}
       <div
@@ -77,29 +77,29 @@ export const MembershipHero: React.FC<MembershipHeroProps> = ({
           <div className="flex flex-wrap items-center gap-3 text-xs">
             <span
               dir="ltr"
-              className="inline-flex items-center gap-2 font-bold tracking-[0.2em] uppercase text-[#70E000]"
+              className="inline-flex items-center gap-2 font-bold tracking-[0.2em] uppercase text-[#2D6200] dark:text-[#70E000]"
             >
               <span className="h-[2px] w-4 bg-[#70E000]" aria-hidden="true" />
               <span>{heroHeadingLabel}</span>
             </span>
 
-            <span aria-hidden="true" className="text-[#92999A]/45">
+            <span aria-hidden="true" className="text-[#555E58]/45 dark:text-[#92999A]/45">
               /
             </span>
 
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#F5F7F5]/90">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#70E000]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#141815]/90 dark:text-[#F5F7F5]/90">
+              <AppIcon name="sub.shield" size={14} tone="active" />
               <span>{statusInfo.badge}</span>
             </span>
           </div>
 
           {/* Large Display Heading & Description */}
           <div className="space-y-3">
-            <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-black tracking-tight leading-[1.12] text-[#F5F7F5] text-balance">
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-black tracking-tight leading-[1.12] text-[#141815] dark:text-[#F5F7F5] text-balance">
               {style.displayName[language]}
             </h1>
-            <p className="text-sm sm:text-base text-[#92999A] leading-relaxed max-w-xl">
-              <span className="font-semibold text-[#F5F7F5]">
+            <p className="text-sm sm:text-base text-[#555E58] dark:text-[#92999A] leading-relaxed max-w-xl">
+              <span className="font-semibold text-[#141815] dark:text-[#F5F7F5]">
                 {copy.welcomeBack} {displayName}.
               </span>{' '}
               {copy.manageSubtitle}
@@ -108,34 +108,34 @@ export const MembershipHero: React.FC<MembershipHeroProps> = ({
 
           {/* Architectural 3-Slot Key Credentials Strip */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
-            <div className="rounded-2xl bg-[#0B0D0E]/85 border border-white/[0.08] p-4 space-y-1.5">
-              <span className="text-[11px] font-medium text-[#92999A] block">
+            <div className="rounded-2xl bg-[#F4F6F5]/85 dark:bg-[#0B0D0E]/85 border border-[#111412]/[0.08] dark:border-white/[0.08] p-4 space-y-1.5">
+              <span className="text-[11px] font-medium text-[#555E58] dark:text-[#92999A] block">
                 {copy.membershipIdLabel}
               </span>
               <span
                 dir="ltr"
-                className="font-mono-tabular text-xs sm:text-sm font-bold tracking-wider text-[#F5F7F5] truncate block"
+                className="font-mono-tabular text-xs sm:text-sm font-bold tracking-wider text-[#141815] dark:text-[#F5F7F5] truncate block"
               >
                 {subscription.membershipId || 'FNZ-8492-GLD'}
               </span>
             </div>
 
-            <div className="rounded-2xl bg-[#0B0D0E]/85 border border-white/[0.08] p-4 space-y-1.5">
-              <span className="text-[11px] font-medium text-[#92999A] block">
+            <div className="rounded-2xl bg-[#F4F6F5]/85 dark:bg-[#0B0D0E]/85 border border-[#111412]/[0.08] dark:border-white/[0.08] p-4 space-y-1.5">
+              <span className="text-[11px] font-medium text-[#555E58] dark:text-[#92999A] block">
                 {copy.timeRemainingLabel}
               </span>
-              <span className="font-mono-tabular text-xs sm:text-sm font-bold text-[#70E000] truncate block">
+              <span className="font-mono-tabular text-xs sm:text-sm font-bold text-[#2D6200] dark:text-[#70E000] truncate block">
                 {subscription.status === 'none'
                   ? `0 ${copy.daysUnit}`
                   : `${timing.remainingDays} ${copy.daysUnit}`}
               </span>
             </div>
 
-            <div className="col-span-2 sm:col-span-1 rounded-2xl bg-[#0B0D0E]/85 border border-white/[0.08] p-4 space-y-1.5">
-              <span className="text-[11px] font-medium text-[#92999A] block">
+            <div className="col-span-2 sm:col-span-1 rounded-2xl bg-[#F4F6F5]/85 dark:bg-[#0B0D0E]/85 border border-[#111412]/[0.08] dark:border-white/[0.08] p-4 space-y-1.5">
+              <span className="text-[11px] font-medium text-[#555E58] dark:text-[#92999A] block">
                 {copy.expirationDateLabel}
               </span>
-              <span className="font-mono-tabular text-xs sm:text-sm font-semibold text-[#F5F7F5] truncate block">
+              <span className="font-mono-tabular text-xs sm:text-sm font-semibold text-[#141815] dark:text-[#F5F7F5] truncate block">
                 {subscription.status === 'none' ? '—' : timing.formattedExpirationDate}
               </span>
             </div>
@@ -151,7 +151,7 @@ export const MembershipHero: React.FC<MembershipHeroProps> = ({
                 className="min-h-[48px] rounded-xl px-6 py-2.5 text-sm font-bold bg-[#70E000] text-[#0B0D0E] hover:brightness-105 shadow-[0_12px_32px_-10px_rgba(112,224,0,0.5)] inline-flex items-center gap-2.5 cursor-pointer transition-all"
               >
                 <span>{copy.renewCurrentPlanCta}</span>
-                <DirectionalArrow className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <AppIcon name={directionalArrow} size="xs" className="shrink-0" />
               </MagneticButton>
             )}
 
@@ -160,7 +160,7 @@ export const MembershipHero: React.FC<MembershipHeroProps> = ({
                 variant="custom"
                 magneticStrength="medium"
                 onClick={onExploreBenefits}
-                className="min-h-[48px] rounded-xl px-5 py-2.5 text-sm font-semibold bg-[#181C1E] text-[#F5F7F5] border border-white/[0.12] hover:border-[#70E000]/55 hover:text-[#70E000] inline-flex items-center gap-2 cursor-pointer transition-all"
+                className="min-h-[48px] rounded-xl px-5 py-2.5 text-sm font-semibold bg-white dark:bg-[#181C1E] text-[#141815] dark:text-[#F5F7F5] border border-[#111412]/[0.12] dark:border-white/[0.12] hover:border-[#70E000]/55 hover:text-[#2D6200] dark:hover:text-[#70E000] inline-flex items-center gap-2 cursor-pointer transition-all"
               >
                 <span>{copy.benefitsHeading}</span>
               </MagneticButton>

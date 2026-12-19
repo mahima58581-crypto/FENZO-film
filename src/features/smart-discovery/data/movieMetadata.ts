@@ -1,4 +1,5 @@
 import { CATALOG } from '../../../data/catalog';
+import { EXPANDED_MOVIE_METADATA_INDEX } from '../../../data/catalogExpansionMetadata';
 import { EnrichedMovie, EnrichedMovieMetadata } from '../types';
 
 /**
@@ -154,6 +155,7 @@ export const MOVIE_METADATA_INDEX: Record<string, EnrichedMovieMetadata> = {
     tags: ['social-satire', 'twist-ending', 'psychological', 'oscar-winner', 'dark-mystery'],
     popularityScore: 0.81,
   },
+  ...EXPANDED_MOVIE_METADATA_INDEX,
 };
 
 export const TAG_LABELS: Record<string, { en: string; ar: string; fa: string }> = {
@@ -223,6 +225,14 @@ export const LANGUAGE_LABELS: Record<string, { en: string; ar: string; fa: strin
   Arabic: { en: 'Arabic', ar: 'العربية', fa: 'عربی' },
   Korean: { en: 'Korean', ar: 'الكورية', fa: 'کره‌ای' },
   Japanese: { en: 'Japanese', ar: 'اليابانية', fa: 'ژاپنی' },
+  French: { en: 'French', ar: 'الفرنسية', fa: 'فرانسوی' },
+  German: { en: 'German', ar: 'الألمانية', fa: 'آلمانی' },
+  Italian: { en: 'Italian', ar: 'الإيطالية', fa: 'ایتالیایی' },
+  Spanish: { en: 'Spanish', ar: 'الإسبانية', fa: 'اسپانیایی' },
+  Portuguese: { en: 'Portuguese', ar: 'البرتغالية', fa: 'پرتغالی' },
+  Cantonese: { en: 'Cantonese', ar: 'الكانتونية', fa: 'کانتونی' },
+  Mandarin: { en: 'Mandarin', ar: 'الماندرين', fa: 'ماندارین' },
+  Russian: { en: 'Russian', ar: 'الروسية', fa: 'روسی' },
 };
 
 export const COUNTRY_LABELS: Record<string, { en: string; ar: string; fa: string }> = {
@@ -237,6 +247,23 @@ export const COUNTRY_LABELS: Record<string, { en: string; ar: string; fa: string
   'South Korea': { en: 'South Korea', ar: 'كوريا الجنوبية', fa: 'کره جنوبی' },
   Japan: { en: 'Japan', ar: 'اليابان', fa: 'ژاپن' },
   'New Zealand': { en: 'New Zealand', ar: 'نيوزيلندا', fa: 'نیوزیلند' },
+  Germany: { en: 'Germany', ar: 'ألمانيا', fa: 'آلمان' },
+  Italy: { en: 'Italy', ar: 'إيطاليا', fa: 'ایتالیا' },
+  Spain: { en: 'Spain', ar: 'إسبانيا', fa: 'اسپانیا' },
+  Brazil: { en: 'Brazil', ar: 'البرازيل', fa: 'برزیل' },
+  Mexico: { en: 'Mexico', ar: 'المكسيك', fa: 'مکزیک' },
+  'Hong Kong': { en: 'Hong Kong', ar: 'هونغ كونغ', fa: 'هنگ‌کنگ' },
+  Australia: { en: 'Australia', ar: 'أستراليا', fa: 'استرالیا' },
+  Poland: { en: 'Poland', ar: 'بولندا', fa: 'لهستان' },
+  Netherlands: { en: 'Netherlands', ar: 'هولندا', fa: 'هلند' },
+  Finland: { en: 'Finland', ar: 'فنلندا', fa: 'فنلاند' },
+  Ireland: { en: 'Ireland', ar: 'أيرلندا', fa: 'ایرلند' },
+  'South Africa': { en: 'South Africa', ar: 'جنوب أفريقيا', fa: 'آفریقای جنوبی' },
+  Libya: { en: 'Libya', ar: 'ليبيا', fa: 'لیبی' },
+  Kuwait: { en: 'Kuwait', ar: 'الكويت', fa: 'کویت' },
+  Morocco: { en: 'Morocco', ar: 'المغرب', fa: 'مراکش' },
+  Colombia: { en: 'Colombia', ar: 'كولومبيا', fa: 'کلمبیا' },
+  India: { en: 'India', ar: 'الهند', fa: 'هند' },
 };
 
 export function getEnrichedCatalog(): EnrichedMovie[] {

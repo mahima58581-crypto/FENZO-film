@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AlertCircle, RotateCcw } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import {
   AccountPlanId,
   SUBSCRIPTION_PLANS,
@@ -121,16 +121,16 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
     return (
       <div className="fenzo-membership-canvas min-h-[75vh] flex items-center justify-center px-4 py-16">
         <div className="fenzo-mc-surface-elevated max-w-md w-full rounded-3xl p-8 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0B0D0E] text-[#70E000] border border-[#70E000]/35">
-            <AlertCircle className="h-6 w-6" aria-hidden="true" />
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F4F6F5] dark:bg-[#0B0D0E] text-[#2D6200] dark:text-[#70E000] border border-[#70E000]/35">
+            <AppIcon name="ui.error" size="xl" />
           </div>
-          <p className="mt-4 text-sm text-[#92999A]">{error}</p>
+          <p className="mt-4 text-sm text-[#555E58] dark:text-[#92999A]">{error}</p>
           <button
             type="button"
             onClick={() => void reload()}
             className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#70E000] px-5 py-2.5 text-xs font-bold text-[#0B0D0E] hover:brightness-105 cursor-pointer"
           >
-            <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            <AppIcon name="ui.reset" size="xs" />
             <span>{language === 'fa' ? 'تلاش مجدد' : language === 'ar' ? 'إعادة المحاولة' : 'Retry'}</span>
           </button>
         </div>
@@ -139,7 +139,7 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
   }
 
   return (
-    <div className="fenzo-membership-canvas relative min-h-screen text-[#F5F7F5] pb-24 md:pb-20 selection:bg-[#70E000] selection:text-[#0B0D0E] overflow-hidden">
+    <div className="fenzo-membership-canvas relative min-h-screen text-[#141815] dark:text-[#F5F7F5] pb-24 md:pb-20 selection:bg-[#70E000] selection:text-[#0B0D0E] overflow-hidden">
       {/* Fine Architectural Grid Texture Layer */}
       <div
         aria-hidden="true"

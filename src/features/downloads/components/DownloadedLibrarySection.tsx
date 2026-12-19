@@ -1,14 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import {
-  AlertTriangle,
-  Calendar,
-  CheckSquare,
-  Film,
-  Play,
-  ShieldCheck,
-  Square,
-  Trash2,
-} from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { MediaImage } from '../../../components/MediaImage';
 import { Language, tText } from '../../../types/streaming';
 import { DownloadRecord } from '../models/downloadModels';
@@ -81,7 +72,7 @@ export const DownloadedLibrarySection: React.FC<DownloadedLibrarySectionProps> =
         {records.length > 0 && (
           <div className="flex flex-wrap items-center gap-2">
             {/* Media Type Filter */}
-            <div className="inline-flex items-center gap-1 rounded-[10px] bg-[#191A1F]/90 p-1 border border-[#9D9FA8]/30">
+            <div className="inline-flex items-center gap-1 rounded-[10px] bg-white/90 dark:bg-[#191A1F]/90 p-1 border border-[#9D9FA8]/30">
               {(
                 [
                   { id: 'all', label: copy.library.filterAll },
@@ -108,7 +99,7 @@ export const DownloadedLibrarySection: React.FC<DownloadedLibrarySectionProps> =
               aria-label="Sort downloaded items"
               value={sort}
               onChange={(e) => setSort(e.target.value as LibrarySortType)}
-              className="min-h-[38px] rounded-[10px] bg-[#191A1F] px-3 text-xs font-semibold text-[#F5F5F7] border border-[#9D9FA8]/35 focus:outline-none focus:ring-2 focus:ring-[#9D9FA8]"
+              className="min-h-[38px] rounded-[10px] bg-white dark:bg-[#191A1F] px-3 text-xs font-semibold text-[#141815] dark:text-[#F5F5F7] border border-[#9D9FA8]/35 focus:outline-none focus:ring-2 focus:ring-[#9D9FA8]"
             >
               <option value="newest">{copy.library.sortNewest}</option>
               <option value="largest">{copy.library.sortLargest}</option>
@@ -121,7 +112,7 @@ export const DownloadedLibrarySection: React.FC<DownloadedLibrarySectionProps> =
                 onClick={handleDeleteSelected}
                 className="fenzo-btn fenzo-btn-destructive min-h-[38px] px-3.5 text-xs font-bold whitespace-nowrap shrink-0"
               >
-                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <AppIcon name="ui.trash" size={14} />
                 <span>
                   {copy.actions.deleteSelected} ({selectedIds.length})
                 </span>
@@ -133,13 +124,13 @@ export const DownloadedLibrarySection: React.FC<DownloadedLibrarySectionProps> =
 
       {records.length === 0 ? (
         <div className="fenzo-downloads-surface rounded-2xl p-8 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#191A1F]/8 dark:bg-[#101114] text-[#3E414A] dark:text-[#70E000] border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25">
-            <Film className="h-5 w-5" aria-hidden="true" />
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#111412]/8 dark:bg-[#101114] text-[#3E414A] dark:text-[#70E000] border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25">
+            <AppIcon name="nav.movies" size="md" />
           </div>
           <p className="mt-3 text-base font-bold text-[#101114] dark:text-[#F5F5F7]">
             {copy.sections.downloadedEmptyTitle}
           </p>
-          <p className="mt-1.5 max-w-md mx-auto text-xs sm:text-sm text-[#9D9FA8]">
+          <p className="mt-1.5 max-w-md mx-auto text-xs sm:text-sm text-[#555E58] dark:text-[#9D9FA8]">
             {copy.sections.downloadedEmptyDesc}
           </p>
           <button
@@ -151,7 +142,7 @@ export const DownloadedLibrarySection: React.FC<DownloadedLibrarySectionProps> =
           </button>
         </div>
       ) : visibleRecords.length === 0 ? (
-        <div className="fenzo-downloads-surface rounded-2xl p-6 text-center text-sm text-[#9D9FA8]">
+        <div className="fenzo-downloads-surface rounded-2xl p-6 text-center text-sm text-[#555E58] dark:text-[#9D9FA8]">
           {copy.sections.downloadedEmptyTitle}
         </div>
       ) : (
@@ -165,7 +156,7 @@ export const DownloadedLibrarySection: React.FC<DownloadedLibrarySectionProps> =
                 key={rec.id}
                 className="fenzo-downloads-surface rounded-2xl p-4 flex flex-col sm:flex-row gap-4 transition-colors"
               >
-                <div className="relative w-full sm:w-36 aspect-video sm:aspect-[16/10] shrink-0 overflow-hidden rounded-xl bg-[#101114]">
+                <div className="relative w-full sm:w-36 aspect-video sm:aspect-[16/10] shrink-0 overflow-hidden rounded-xl bg-[#F4F6F5] dark:bg-[#101114]">
                   <MediaImage
                     src={rec.posterUrl}
                     alt={tText(rec.title, language)}
@@ -179,9 +170,9 @@ export const DownloadedLibrarySection: React.FC<DownloadedLibrarySectionProps> =
                     className={`fenzo-btn fenzo-btn-icon ${isSelected ? 'fenzo-btn-icon-gold is-active' : 'fenzo-btn-on-dark'} absolute top-2 start-2 h-7 w-7`}
                   >
                     {isSelected ? (
-                      <CheckSquare className="h-4 w-4 text-[#101114]" />
+                      <AppIcon name="ui.checkSquare" size="xs" className="text-[#101114]" />
                     ) : (
-                      <Square className="h-4 w-4" />
+                      <AppIcon name="ui.square" size="xs" />
                     )}
                   </button>
                 </div>
@@ -208,12 +199,12 @@ export const DownloadedLibrarySection: React.FC<DownloadedLibrarySectionProps> =
                     </div>
 
                     {rec.episodeTitle && (
-                      <p className="mt-0.5 text-xs text-[#9D9FA8] truncate">
+                      <p className="mt-0.5 text-xs text-[#555E58] dark:text-[#9D9FA8] truncate">
                         {tText(rec.episodeTitle, language)}
                       </p>
                     )}
 
-                    <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#9D9FA8]">
+                    <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#555E58] dark:text-[#9D9FA8]">
                       <span className="font-semibold text-[#101114] dark:text-[#F5F5F7]">
                         {tText(rec.qualityLabel, language)}
                       </span>
@@ -221,7 +212,7 @@ export const DownloadedLibrarySection: React.FC<DownloadedLibrarySectionProps> =
                       <span className="font-mono-tabular">{rec.resolution}</span>
                       <span aria-hidden="true">·</span>
                       <span className="inline-flex items-center gap-1 font-mono-tabular">
-                        <Calendar className="h-3 w-3" aria-hidden="true" />
+                        <AppIcon name="nav.calendar" size={12} />
                         <span>
                           {copy.library.downloadedOn}:{' '}
                           {formatDownloadDate(rec.completedAt ?? rec.updatedAt, language)}
@@ -232,13 +223,13 @@ export const DownloadedLibrarySection: React.FC<DownloadedLibrarySectionProps> =
                     {rec.offlineLicense?.expiresAt && (
                       <div className="mt-1.5 flex items-center gap-1.5 text-xs">
                         {expired ? (
-                          <span className="inline-flex items-center gap-1 font-semibold text-[#9D9FA8]">
-                            <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span className="inline-flex items-center gap-1 font-semibold text-[#555E58] dark:text-[#9D9FA8]">
+                            <AppIcon name="ui.warning" size={14} />
                             <span>{copy.library.licenseExpiredMsg}</span>
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1 text-[#3E414A] dark:text-[#70E000] font-mono-tabular">
-                            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                            <AppIcon name="sub.shield" size={14} />
                             <span>
                               {copy.library.licenseExpiresOn}:{' '}
                               {formatDownloadDate(rec.offlineLicense.expiresAt, language)}
@@ -258,7 +249,7 @@ export const DownloadedLibrarySection: React.FC<DownloadedLibrarySectionProps> =
                         expired ? 'fenzo-btn-secondary' : 'fenzo-btn-play'
                       } min-h-[38px] px-4 py-1.5 text-xs font-bold whitespace-nowrap shrink-0`}
                     >
-                      <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                      <AppIcon name="media.play" size={14} filled stateMotion="play" />
                       <span>{expired ? copy.states.expired : copy.actions.playOffline}</span>
                     </button>
 
@@ -267,7 +258,7 @@ export const DownloadedLibrarySection: React.FC<DownloadedLibrarySectionProps> =
                       onClick={() => onDelete(rec.id)}
                       className="fenzo-btn fenzo-btn-destructive min-h-[38px] px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0"
                     >
-                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      <AppIcon name="ui.trash" size={14} />
                       <span>{copy.actions.remove}</span>
                     </button>
                   </div>

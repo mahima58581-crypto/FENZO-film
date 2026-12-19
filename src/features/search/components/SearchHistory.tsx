@@ -1,7 +1,7 @@
 import React from 'react';
-import { Clock, TrendingUp, X } from 'lucide-react';
 import { POPULAR_SEARCHES } from '../../../data/catalog';
 import { Language } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { SEARCH_DISCOVERY_COPY } from '../utils/searchCopy';
 import { MagneticButton } from '../../../components/ui/MagneticButton';
 
@@ -34,7 +34,7 @@ export const SearchHistory: React.FC<SearchHistoryProps> = ({
         <section className="fenzo-surface rounded-2xl p-5 space-y-3.5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-sm font-bold text-[#101114] dark:text-[#F5F5F7]">
-              <Clock className="h-4 w-4 text-[#3E414A] dark:text-[#70E000]" />
+              <AppIcon name="media.duration" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
               <h2>{copy.recentTitle}</h2>
             </div>
 
@@ -54,12 +54,12 @@ export const SearchHistory: React.FC<SearchHistoryProps> = ({
             {searchHistory.map((term) => (
               <div
                 key={term}
-                className="inline-flex items-center rounded-[5px] bg-[#191A1F] border border-[#9D9FA8]/30 overflow-hidden"
+                className="inline-flex items-center rounded-[5px] bg-white dark:bg-[#191A1F] border border-[#9D9FA8]/30 overflow-hidden"
               >
                 <button
                   type="button"
                   onClick={() => onSelectTerm(term)}
-                  className="min-h-[36px] ps-3.5 pe-2 text-xs sm:text-sm font-medium text-[#F5F5F7] hover:text-[#70E000] transition-colors cursor-pointer"
+                  className="min-h-[36px] ps-3.5 pe-2 text-xs sm:text-sm font-medium text-[#141815] dark:text-[#F5F5F7] hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
                 >
                   {term}
                 </button>
@@ -67,9 +67,9 @@ export const SearchHistory: React.FC<SearchHistoryProps> = ({
                   type="button"
                   onClick={() => onRemoveTerm(term)}
                   aria-label={`${copy.removeEntryAria}: ${term}`}
-                  className="flex h-[36px] w-8 items-center justify-center text-[#9D9FA8] hover:bg-[#101114] hover:text-[#F5F5F7] border-s border-[#9D9FA8]/22 transition-colors cursor-pointer"
+                  className="flex h-[36px] w-8 items-center justify-center text-[#555E58] dark:text-[#9D9FA8] hover:bg-[#F4F6F5] dark:hover:bg-[#101114] hover:text-[#141815] dark:hover:text-[#F5F5F7] border-s border-[#9D9FA8]/22 transition-colors cursor-pointer"
                 >
-                  <X className="h-3.5 w-3.5" />
+                  <AppIcon name="ui.close" size={14} />
                 </button>
               </div>
             ))}
@@ -81,7 +81,7 @@ export const SearchHistory: React.FC<SearchHistoryProps> = ({
       {popularTerms.length > 0 && (
         <section className="fenzo-surface rounded-2xl p-5 space-y-3.5">
           <div className="flex items-center gap-2 text-sm font-bold text-[#101114] dark:text-[#F5F5F7]">
-            <TrendingUp className="h-4 w-4 text-[#3E414A] dark:text-[#70E000]" />
+            <AppIcon name="academy.progress" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
             <h2>{copy.popularTitle}</h2>
           </div>
 

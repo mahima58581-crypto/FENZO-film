@@ -35,6 +35,7 @@ export function useRoomSync({
     correctionApplied: 'none',
     lastSequence: room.playback.sequenceNumber,
     connectionState: 'synced',
+    syncStatus: 'connecting',
   });
   const [isReconnecting, setIsReconnecting] = useState(false);
 
@@ -74,6 +75,12 @@ export function useRoomSync({
         video.pause();
       }
 
+      const derivedSyncStatus = isReconnecting
+        ? 'reconnecting'
+        : Math.abs(evaluation.driftSeconds) > 1.8
+        ? 'out-of-sync'
+        : 'synced';
+
       setDiagnostics({
         localPosition: video.currentTime || 0,
         authoritativePosition: evaluation.authoritativePosition,
@@ -81,6 +88,7 @@ export function useRoomSync({
         correctionApplied: evaluation.correction,
         lastSequence: targetState.sequenceNumber,
         connectionState: isReconnecting ? 'reconnecting' : 'synced',
+        syncStatus: derivedSyncStatus,
       });
 
       window.setTimeout(() => {
@@ -158,6 +166,13 @@ export function useRoomSync({
         video.pause();
       }
 
+      const derivedSyncStatus =
+        video.readyState < 1
+          ? 'connecting'
+          : Math.abs(evalRes.driftSeconds) > 1.8
+          ? 'out-of-sync'
+          : 'synced';
+
       setDiagnostics({
         localPosition: video.currentTime || 0,
         authoritativePosition: evalRes.authoritativePosition,
@@ -165,6 +180,7 @@ export function useRoomSync({
         correctionApplied: evalRes.correction,
         lastSequence: active.playback.sequenceNumber,
         connectionState: 'synced',
+        syncStatus: derivedSyncStatus,
       });
     }, 1200);
 
@@ -203,7 +219,11 @@ export function useRoomSync({
 
   const resyncNow = useCallback(async () => {
     setIsReconnecting(true);
-    setDiagnostics((prev) => ({ ...prev, connectionState: 'reconnecting' }));
+    setDiagnostics((prev) => ({
+      ...prev,
+      connectionState: 'reconnecting',
+      syncStatus: 'reconnecting',
+    }));
     const latestState = await playbackSyncService.getLatestAuthoritativeState(room.id);
     window.setTimeout(() => {
       setIsReconnecting(false);
@@ -233,6 +253,7 @@ export function useRoomSync({
           correctionApplied: 'seek',
           lastSequence: latestState.sequenceNumber,
           connectionState: 'synced',
+          syncStatus: 'synced',
         });
       }
     }, 650);

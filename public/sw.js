@@ -1,9 +1,11 @@
-const CACHE_VERSION = 'fenzo-offline-shell-v3';
+const CACHE_VERSION = 'fenzo-offline-shell-v4';
 const APP_SHELL_URLS = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
-  '/assets/aistudio/image_31a3ef8f.png',
+  '/assets/fenzo-logo.png',
+  '/assets/fenzo-logo-192.png',
+  '/assets/fenzo-logo-512.png',
 ];
 
 self.addEventListener('install', (event) => {

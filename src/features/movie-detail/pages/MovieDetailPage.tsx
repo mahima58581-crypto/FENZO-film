@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { AlertCircle, Film, Home, Play, RotateCcw, Search } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import {
   Episode,
   Language,
@@ -228,7 +228,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({
       <div className="min-h-[75vh] bg-[#F5F5F7] dark:bg-[#101114] flex items-center justify-center px-4 py-16">
         <div className="fenzo-surface max-w-md w-full rounded-2xl p-7 text-center">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#3E414A]/12 dark:bg-[#101114] text-[#3E414A] dark:text-[#70E000] border border-[#9D9FA8]/30 dark:border-[#9D9FA8]/25">
-            <AlertCircle className="h-6 w-6" aria-hidden="true" />
+            <AppIcon name="ui.error" size="xl" />
           </div>
           <h1 className="mt-4 text-xl font-bold text-[#101114] dark:text-[#F5F5F7]">
             {copy.states.errorTitle}
@@ -242,7 +242,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({
               onClick={() => void reload()}
               className="fenzo-btn fenzo-btn-primary min-h-[44px] px-5 py-2 text-sm"
             >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              <AppIcon name="ui.reset" size="xs" />
               <span>{copy.states.retry}</span>
             </button>
             <button
@@ -250,7 +250,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({
               onClick={onGoHome}
               className="fenzo-btn fenzo-btn-secondary min-h-[44px] px-5 py-2 text-sm"
             >
-              <Home className="h-4 w-4" aria-hidden="true" />
+              <AppIcon name="nav.home" size="xs" />
               <span>{copy.states.backToHome}</span>
             </button>
           </div>
@@ -265,7 +265,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({
       <div className="min-h-[75vh] bg-[#F5F5F7] dark:bg-[#101114] flex items-center justify-center px-4 py-16">
         <div className="fenzo-surface max-w-lg w-full rounded-2xl p-8 text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#3E414A]/12 dark:bg-[#101114] text-[#3E414A] dark:text-[#70E000] border border-[#9D9FA8]/30 dark:border-[#9D9FA8]/25">
-            <Film className="h-6 w-6" aria-hidden="true" />
+            <AppIcon name="nav.movies" size="xl" />
           </div>
           <h1 className="mt-5 text-2xl font-bold text-[#101114] dark:text-[#F5F5F7]">
             {copy.states.notFoundTitle}
@@ -282,7 +282,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({
               onClick={onGoHome}
               className="fenzo-btn fenzo-btn-primary min-h-[44px] px-5 py-2.5 text-sm"
             >
-              <Home className="h-4 w-4" aria-hidden="true" />
+              <AppIcon name="nav.home" size="xs" />
               <span>{copy.states.backToHome}</span>
             </button>
             {onOpenSearch && (
@@ -291,7 +291,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({
                 onClick={onOpenSearch}
                 className="fenzo-btn fenzo-btn-secondary min-h-[44px] px-5 py-2.5 text-sm"
               >
-                <Search className="h-4 w-4" aria-hidden="true" />
+                <AppIcon name="nav.search" size="xs" stateMotion="search" />
                 <span>{copy.states.searchCatalog}</span>
               </button>
             )}
@@ -318,7 +318,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({
       : downloadRecords.find((r) => r.mediaId === movie.id && !r.episodeId);
 
   return (
-    <article className="pb-24 md:pb-16 bg-[#F5F5F7] dark:bg-[#101114] transition-colors">
+    <article className="w-full pb-24 md:pb-16 bg-[#F5F5F7] dark:bg-[#101114] transition-colors">
       {/* 1. Immersive Full-Width Cinematic Hero */}
       <MovieHeroSection
         movie={movie}
@@ -371,7 +371,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({
       />
 
       {/* Main Content Flow */}
-      <div className="w-full space-y-14 pt-10 sm:pt-12">
+      <div className="w-full max-w-none min-h-screen space-y-14 pt-10 sm:pt-12">
         {/* 2. Editorial Film Information & Content Advisories */}
         <ScrollReveal distance="sm">
           <MovieInformationSection
@@ -394,7 +394,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({
         {/* 4. Series Seasons & Episodes (preserved when viewing TV series) */}
         {movie.type === 'series' && seasons.length > 0 && activeSeason && (
           <ScrollReveal distance="sm">
-            <section className="px-4 sm:px-6 lg:px-10">
+            <section className="w-full px-3 sm:px-5 lg:px-6">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#9D9FA8]/22 pb-4">
                 <h2 className="text-lg sm:text-xl font-bold text-[#101114] dark:text-[#F5F5F7]">
                   {copy.episodes.sectionTitle}
@@ -459,7 +459,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({
                       }}
                       className="fenzo-surface fenzo-surface-interactive group flex flex-col sm:flex-row gap-4 rounded-2xl p-3.5 text-start cursor-pointer"
                     >
-                      <div className="relative w-full sm:w-44 aspect-video shrink-0 overflow-hidden rounded-xl bg-[#101114]">
+                      <div className="relative w-full sm:w-44 aspect-video shrink-0 overflow-hidden rounded-xl bg-[#F4F6F5] dark:bg-[#101114]">
                         <MediaImage
                           src={ep.thumbnail}
                           alt={epTitle}
@@ -470,13 +470,13 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({
                           className="h-full w-full"
                           imgClassName="transition-transform duration-300 group-hover:scale-105"
                         />
-                        <div className="absolute inset-0 flex items-center justify-center bg-[#101114]/35 group-hover:bg-[#101114]/55 transition-colors">
+                        <div className="absolute inset-0 flex items-center justify-center bg-[#F4F6F5]/35 dark:bg-[#101114]/35 group-hover:bg-[#F4F6F5]/55 dark:group-hover:bg-[#101114]/55 transition-colors">
                           <span className="fenzo-player-play-chamber flex h-10 w-10 items-center justify-center">
-                            <Play className="h-4 w-4 fill-current ms-0.5" aria-hidden="true" />
+                            <AppIcon name="media.play" size="xs" filled stateMotion="play" className="ms-0.5" />
                           </span>
                         </div>
                         {pct > 0 && (
-                          <div className="absolute inset-x-0 bottom-0 h-1 bg-[#191A1F]">
+                          <div className="absolute inset-x-0 bottom-0 h-1 bg-white dark:bg-[#191A1F]">
                             <div className="h-full bg-gradient-to-r from-[#9D9FA8] to-[#70E000]" style={{ width: `${pct}%` }} />
                           </div>
                         )}
@@ -524,7 +524,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({
         {/* 5. Cast & Crew Section (Structured Lead/Supporting Cast + Director/Writer/Producer/Composer) */}
         {(movie.cast.length > 0 || movie.crew.length > 0) && (
           <ScrollReveal distance="sm">
-            <section className="px-4 sm:px-6 lg:px-10">
+            <section className="w-full px-3 sm:px-5 lg:px-6">
               <CastCarousel
                 movieId={movie.id}
                 language={language}

@@ -1,13 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  AlertCircle,
-  CheckCircle2,
-  Download,
-  Lock,
-  Pause,
-  Play,
-  RotateCcw,
-} from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language, MediaItem, UserAccount } from '../../../types/streaming';
 import { MagneticButton } from '../../../components/ui/MagneticButton';
 import {
@@ -74,11 +66,11 @@ export const DownloadActionButton: React.FC<DownloadActionButtonProps> = ({
             variant="custom"
             magneticStrength="medium"
             onClick={() => onPauseDownload(existingRecord.id)}
-            className="fenzo-btn fenzo-btn-secondary fenzo-btn-on-dark min-h-[48px] px-4 py-2.5 text-sm font-semibold whitespace-nowrap shrink-0 rounded-[14px]"
+            className="fenzo-btn fenzo-btn-secondary fenzo-btn-on-dark min-h-[48px] px-4 py-2.5 text-sm font-semibold whitespace-nowrap shrink-0 rounded-[12px]"
           >
-            <Pause className="h-4 w-4" aria-hidden="true" />
+            <AppIcon name="media.pause" size="xs" />
             <span>{copy.actions.downloading}</span>
-            <span className="font-mono-tabular text-[#70E000]">
+            <span className="font-mono-tabular text-[#2D6200] dark:text-[#70E000]">
               {existingRecord.status === 'queued'
                 ? copy.states.queued
                 : `${existingRecord.progressPercent}%`}
@@ -88,7 +80,7 @@ export const DownloadActionButton: React.FC<DownloadActionButtonProps> = ({
             variant="custom"
             magneticStrength="subtle"
             onClick={onOpenDownloadsPage}
-            className="fenzo-btn fenzo-btn-outline fenzo-btn-on-dark min-h-[48px] px-3.5 py-2.5 text-xs font-semibold whitespace-nowrap shrink-0 rounded-[14px]"
+            className="fenzo-btn fenzo-btn-outline fenzo-btn-on-dark min-h-[48px] px-3.5 py-2.5 text-xs font-semibold whitespace-nowrap shrink-0 rounded-[12px]"
           >
             {copy.actions.manageDownloads}
           </MagneticButton>
@@ -102,9 +94,9 @@ export const DownloadActionButton: React.FC<DownloadActionButtonProps> = ({
           variant="custom"
           magneticStrength="strong"
           onClick={() => onResumeDownload(existingRecord.id)}
-          className="fenzo-btn fenzo-btn-primary min-h-[48px] px-4 py-2.5 text-sm font-semibold whitespace-nowrap shrink-0 rounded-[14px]"
+          className="fenzo-btn fenzo-btn-primary min-h-[48px] px-4 py-2.5 text-sm font-semibold whitespace-nowrap shrink-0 rounded-[12px]"
         >
-          <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+          <AppIcon name="media.play" size="xs" filled stateMotion="play" />
           <span>{copy.actions.resume}</span>
           <span className="font-mono-tabular text-xs text-[#101114]/75">
             ({existingRecord.progressPercent}%)
@@ -123,7 +115,7 @@ export const DownloadActionButton: React.FC<DownloadActionButtonProps> = ({
             onClick={onOpenDownloadsPage}
             className="fenzo-btn fenzo-btn-destructive min-h-[48px] px-4 py-2.5 text-sm font-semibold whitespace-nowrap shrink-0"
           >
-            <AlertCircle className="h-4 w-4 text-[#70E000]" aria-hidden="true" />
+            <AppIcon name="ui.error" size="xs" tone="active" />
             <span>{copy.states.expired}</span>
           </MagneticButton>
         );
@@ -136,7 +128,7 @@ export const DownloadActionButton: React.FC<DownloadActionButtonProps> = ({
             onClick={() => onPlayOffline(existingRecord)}
             className="fenzo-btn fenzo-btn-primary min-h-[48px] px-4 py-2.5 text-sm font-semibold whitespace-nowrap shrink-0"
           >
-            <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+            <AppIcon name="ui.success" size="xs" />
             <span>{copy.actions.playOffline}</span>
           </MagneticButton>
         </div>
@@ -151,7 +143,7 @@ export const DownloadActionButton: React.FC<DownloadActionButtonProps> = ({
           onClick={() => onRetryDownload(existingRecord.id)}
           className="fenzo-btn fenzo-btn-destructive min-h-[48px] px-4 py-2.5 text-sm font-semibold whitespace-nowrap shrink-0"
         >
-          <RotateCcw className="h-4 w-4" aria-hidden="true" />
+          <AppIcon name="ui.reset" size="xs" />
           <span>{copy.actions.retry}</span>
         </MagneticButton>
       );
@@ -171,12 +163,12 @@ export const DownloadActionButton: React.FC<DownloadActionButtonProps> = ({
           disabled
           title={reason}
           aria-disabled="true"
-          className="fenzo-btn fenzo-btn-secondary fenzo-btn-on-dark min-h-[48px] px-4 py-2.5 text-sm font-medium whitespace-nowrap shrink-0 rounded-[14px]"
+          className="fenzo-btn fenzo-btn-secondary fenzo-btn-on-dark min-h-[48px] px-4 py-2.5 text-sm font-medium whitespace-nowrap shrink-0 rounded-[12px]"
         >
-          <Lock className="h-4 w-4 text-[#9D9FA8]" aria-hidden="true" />
+          <AppIcon name="party.private" size="xs" tone="default" />
           <span>{copy.states.notLicensed}</span>
         </button>
-        <p className="text-[11px] text-[#9D9FA8] max-w-xs leading-snug">{reason}</p>
+        <p className="text-[11px] text-[#555E58] dark:text-[#9D9FA8] max-w-xs leading-snug">{reason}</p>
       </div>
     );
   }
@@ -187,9 +179,9 @@ export const DownloadActionButton: React.FC<DownloadActionButtonProps> = ({
       variant="custom"
       magneticStrength="medium"
       onClick={onRequestDownloadModal}
-      className="fenzo-btn fenzo-btn-secondary fenzo-btn-on-dark min-h-[50px] px-4 py-2.5 text-sm font-medium whitespace-nowrap shrink-0 rounded-[14px]"
+      className="fenzo-btn fenzo-btn-secondary fenzo-btn-on-dark min-h-[50px] px-4 py-2.5 text-sm font-medium whitespace-nowrap shrink-0 rounded-[12px]"
     >
-      <Download className="h-4 w-4" aria-hidden="true" />
+      <AppIcon name="ui.download" size="xs" stateMotion="download" />
       <span>{copy.actions.download}</span>
     </MagneticButton>
   );

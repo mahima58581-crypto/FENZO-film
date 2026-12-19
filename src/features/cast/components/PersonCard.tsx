@@ -1,6 +1,6 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight, Heart } from 'lucide-react';
 import { isRtlLanguage, Language, tText } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { Person } from '../models/castModel';
 import { castService } from '../services/castService';
 import { CAST_EXPLORER_COPY, getDepartmentLabel } from '../utils/castCopy';
@@ -25,7 +25,6 @@ export const PersonCard: React.FC<PersonCardProps> = ({
 }) => {
   const copy = CAST_EXPLORER_COPY[language];
   const isRtl = isRtlLanguage(language);
-  const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
   const displayName = tText(person.name, language);
   const worksCount = castService.getUniqueWorksCount(person);
   const professionLabel = getDepartmentLabel(person.knownForDepartment, language);
@@ -48,7 +47,7 @@ export const PersonCard: React.FC<PersonCardProps> = ({
             onSelectPerson(person.id);
           }
         }}
-        className="relative aspect-[3/4] w-full overflow-hidden bg-[#191D1F] cursor-pointer"
+        className="relative aspect-[3/4] w-full overflow-hidden bg-white dark:bg-[#191D1F] cursor-pointer"
       >
         <PersonPortrait
           src={person.profileImage}
@@ -77,19 +76,19 @@ export const PersonCard: React.FC<PersonCardProps> = ({
             className={`absolute top-2.5 end-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-xl backdrop-blur-md transition-all cursor-pointer ${
               isFavorite
                 ? 'bg-[#70E000] text-[#101213] shadow-[0_8px_20px_-6px_rgba(112,224,0,0.65)]'
-                : 'bg-[#101213]/70 text-[#F5F7F5]/85 border border-white/15 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 hover:bg-[#191D1F] hover:text-[#70E000]'
+                : 'bg-[#F4F6F5]/70 dark:bg-[#101213]/70 text-[#141815]/85 dark:text-[#F5F7F5]/85 border border-[#111412]/15 dark:border-white/15 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 hover:bg-white dark:hover:bg-[#191D1F] hover:text-[#2D6200] dark:hover:text-[#70E000]'
             }`}
           >
-            <Heart className={`h-3.5 w-3.5 ${isFavorite ? 'fill-current' : ''}`} aria-hidden="true" />
+            <AppIcon name="media.like" size={14} filled={isFavorite} stateMotion="favorite" />
           </button>
         )}
 
         {/* Bottom Portrait Caption Overlay */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3.5">
-          <p className="text-[11px] font-semibold tracking-wider uppercase text-[#70E000]">
+          <p className="text-[11px] font-semibold tracking-wider uppercase text-[#2D6200] dark:text-[#70E000]">
             {professionLabel}
           </p>
-          <h3 className="mt-0.5 text-sm sm:text-base font-bold leading-snug text-[#F5F7F5] line-clamp-1 group-hover:text-[#70E000] transition-colors">
+          <h3 className="mt-0.5 text-sm sm:text-base font-bold leading-snug text-[#141815] dark:text-[#F5F7F5] line-clamp-1 group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors">
             {displayName}
           </h3>
         </div>
@@ -112,10 +111,10 @@ export const PersonCard: React.FC<PersonCardProps> = ({
         <button
           type="button"
           onClick={() => onSelectPerson(person.id)}
-          className="inline-flex w-full items-center justify-between gap-2 rounded-xl bg-[#191A1F]/[0.06] dark:bg-[#191D1F] px-3 py-2 text-xs font-semibold text-[#101114] dark:text-[#F5F7F5] border border-[#191A1F]/10 dark:border-white/[0.08] transition-all group-hover:bg-[#70E000] group-hover:text-[#101213] group-hover:border-[#70E000] cursor-pointer"
+          className="inline-flex w-full items-center justify-between gap-2 rounded-xl bg-[#111412]/[0.06] dark:bg-[#191D1F] px-3 py-2 text-xs font-semibold text-[#101114] dark:text-[#F5F7F5] border border-[#191A1F]/10 dark:border-white/[0.08] transition-all group-hover:bg-[#70E000] group-hover:text-[#101213] group-hover:border-[#70E000] cursor-pointer"
         >
           <span>{copy.viewProfile}</span>
-          <ArrowIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
+          <AppIcon name={isRtl ? 'ui.back' : 'ui.forward'} size={14} className="transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
         </button>
       </div>
     </article>

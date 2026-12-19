@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { AppIcon } from './icons';
 import {
   ClipFeedCategory,
   FenzoClip,
@@ -362,7 +362,7 @@ export const FENZOClipsPage: React.FC<FENZOClipsPageProps> = ({
           aria-label={copy.prevClip}
           className="fenzo-discover-glass pointer-events-auto flex h-11 w-11 items-center justify-center rounded-[14px] text-[#F5F7F5] transition-all duration-200 hover:border-[#70E000]/65 hover:text-[#70E000] active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
         >
-          <ChevronUp className="h-5 w-5" />
+          <AppIcon name="ui.chevronUp" size="md" />
         </button>
 
         {/* Animated Numeric Position Indicator */}
@@ -416,7 +416,7 @@ export const FENZOClipsPage: React.FC<FENZOClipsPageProps> = ({
           aria-label={copy.nextClip}
           className="fenzo-discover-glass pointer-events-auto flex h-11 w-11 items-center justify-center rounded-[14px] text-[#F5F7F5] transition-all duration-200 hover:border-[#70E000]/65 hover:text-[#70E000] active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
         >
-          <ChevronDown className="h-5 w-5" />
+          <AppIcon name="ui.chevronDown" size="md" />
         </button>
       </div>
 

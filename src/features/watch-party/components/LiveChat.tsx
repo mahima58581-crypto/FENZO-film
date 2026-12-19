@@ -1,12 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  ArrowDown,
-  EyeOff,
-  Send,
-  ShieldAlert,
-  Smile,
-  X,
-} from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language } from '../../../types/streaming';
 import {
   ChatReplyReference,
@@ -59,7 +52,6 @@ export const LiveChat: React.FC<LiveChatProps> = ({
   const chatDisabled = !room.settings.chatEnabled;
 
   const [draft, setDraft] = useState('');
-  const [isSpoiler, setIsSpoiler] = useState(false);
   const [emojiPickerOpen, setEmojiPickerOpen] = useState(false);
   const [isNearBottom, setIsNearBottom] = useState(true);
   const [unreadWhileScrolled, setUnreadWhileScrolled] = useState(false);
@@ -97,32 +89,30 @@ export const LiveChat: React.FC<LiveChatProps> = ({
     e.preventDefault();
     if (!draft.trim() || chatDisabled || isMuted) return;
     const text = draft;
-    const spoiler = isSpoiler;
     setDraft('');
-    setIsSpoiler(false);
     setEmojiPickerOpen(false);
-    await onSendMessage(text, spoiler);
+    await onSendMessage(text, false);
     setIsNearBottom(true);
     window.requestAnimationFrame(() => scrollToBottom(true));
   };
 
   return (
     <div className="flex h-full flex-col min-h-0">
-      {/* Blocked User Filter Banner */}
-      {blockedCount > 0 && (
-        <div className="mb-2 flex items-center justify-between gap-2 rounded-[4px] bg-[#101114] border border-[#9D9FA8]/28 px-2.5 py-1.5 text-[11px] text-[#9D9FA8]">
-          <span>{copy.blockedNotice}</span>
+      {/* Subtle Chat Header */}
+      <div className="flex items-center justify-between px-1 pb-2.5">
+        <span className="text-xs font-semibold text-[#555E58] dark:text-[#A0A4AB]">{copy.title}</span>
+        {blockedCount > 0 && (
           <button
             type="button"
             onClick={onUnblockAll}
-            className="font-bold text-[#C4C8D0] hover:text-[#70E000] cursor-pointer"
+            className="text-[11px] text-[#555E58] dark:text-[#A0A4AB] hover:text-[#2D6200] dark:hover:text-[#70E000] cursor-pointer"
           >
             {copy.unblockAll}
           </button>
-        </div>
-      )}
+        )}
+      </div>
 
-      {/* Messages Feed */}
+      {/* Independent Scrollable Message Feed */}
       <div className="relative flex-1 min-h-0">
         <div
           ref={listRef}
@@ -130,7 +120,7 @@ export const LiveChat: React.FC<LiveChatProps> = ({
           className="h-full overflow-y-auto no-scrollbar space-y-2 pe-0.5 pb-2"
         >
           {messages.length === 0 ? (
-            <p className="py-10 text-center text-xs text-[#9D9FA8]">{copy.emptyState}</p>
+            <p className="py-12 text-center text-xs text-[#555E58]/80 dark:text-[#A0A4AB]/80">{copy.emptyState}</p>
           ) : (
             messages.map((msg) => (
               <ChatMessage
@@ -155,68 +145,69 @@ export const LiveChat: React.FC<LiveChatProps> = ({
           )}
         </div>
 
-        {/* Jump to Latest Button when user scrolled up reading history */}
+        {/* Jump to Latest Button */}
         {unreadWhileScrolled && (
           <button
             type="button"
             onClick={() => scrollToBottom(true)}
-            className="fenzo-btn fenzo-btn-secondary fenzo-btn-on-dark absolute bottom-2 inset-x-auto end-2 min-h-[30px] px-2.5 py-1 text-[11px] shadow-xl"
+            className="absolute bottom-2 end-2 inline-flex items-center gap-1 rounded-full bg-[#E5E9E6] dark:bg-[#24272D] border border-[#111412]/10 dark:border-white/10 px-3 py-1 text-[11px] font-medium text-[#141815] dark:text-[#F5F5F5] shadow-lg hover:border-[#70E000]/50 cursor-pointer"
           >
-            <ArrowDown className="h-3 w-3" />
+            <AppIcon name="ui.chevronDown" size={14} tone="active" />
             <span>{copy.jumpToLatest}</span>
           </button>
         )}
       </div>
 
-      {/* Subtle Typing Indicator */}
+      {/* Typing Indicator */}
       {typingUsers.length > 0 && (
-        <p className="mt-1 px-1 text-[11px] text-[#C4C8D0] truncate">
+        <p className="mt-1 px-1 text-[11px] text-[#555E58] dark:text-[#A0A4AB] truncate">
           {typingUsers[0]} {copy.typingSuffix}
         </p>
       )}
 
-      {/* Reply Banner */}
+      {/* Reply Reference Banner */}
       {replyTarget && (
-        <div className="mt-2 flex items-center justify-between gap-2 rounded-[4px] bg-[#101114] border border-[#9D9FA8]/40 px-2.5 py-1.5 text-[11px]">
-          <div className="min-w-0">
-            <span className="font-bold text-[#F5F5F7]">
-              {copy.replyingTo} {replyTarget.senderName}:{' '}
-            </span>
-            <span className="text-[#9D9FA8] truncate">{replyTarget.preview}</span>
+        <div className="mt-2 flex items-center justify-between gap-2 rounded-lg bg-[#ECEFED] dark:bg-[#202329] border border-[#111412]/10 dark:border-white/10 px-2.5 py-1.5 text-[11px]">
+          <div className="min-w-0 truncate">
+            <span className="font-medium text-[#2D6200] dark:text-[#70E000]">{replyTarget.senderName}: </span>
+            <span className="text-[#555E58] dark:text-[#A0A4AB]">{replyTarget.preview}</span>
           </div>
           <button
             type="button"
             onClick={() => onSetReplyTarget(null)}
             aria-label={copy.cancelReply}
-            className="text-[#9D9FA8] hover:text-[#70E000] cursor-pointer"
+            className="text-[#555E58] dark:text-[#A0A4AB] hover:text-[#141815] dark:hover:text-[#F5F5F5] cursor-pointer shrink-0"
           >
-            <X className="h-3.5 w-3.5" />
+            <AppIcon name="ui.close" size={14} interactive />
           </button>
         </div>
       )}
 
-      {/* Composer */}
-      <div className="mt-2.5 pt-2.5 border-t border-[#9D9FA8]/20">
+      {/* Fixed Bottom Composer */}
+      <div className="mt-2.5 pt-2.5 border-t border-[#111412]/10 dark:border-white/10">
         {chatDisabled ? (
-          <div className="rounded-[5px] bg-[#101114] border border-[#70E000]/35 px-3 py-2.5 text-center text-xs font-semibold text-[#70E000]">
+          <div className="rounded-lg bg-[#ECEFED] dark:bg-[#202329] px-3 py-2.5 text-center text-xs text-[#555E58] dark:text-[#A0A4AB]">
             {copy.disabledBanner}
           </div>
         ) : isMuted ? (
-          <div className="flex items-center justify-center gap-2 rounded-[5px] bg-[#101114] border border-[#70E000]/40 px-3 py-2.5 text-xs font-semibold text-[#70E000]">
-            <EyeOff className="h-3.5 w-3.5" />
+          <div className="flex items-center justify-center gap-2 rounded-lg bg-[#ECEFED] dark:bg-[#202329] px-3 py-2.5 text-xs text-[#555E58] dark:text-[#A0A4AB]">
+            <AppIcon name="ui.eyeOff" size={15} />
             <span>{copy.mutedBanner}</span>
           </div>
         ) : (
-          <form onSubmit={(e) => void handleSubmit(e)} className="space-y-2 relative">
-            {/* Emoji Picker Popover */}
+          <form onSubmit={(e) => void handleSubmit(e)} className="relative">
+            {/* Compact Emoji Picker Popover */}
             {emojiPickerOpen && (
-              <div className="absolute bottom-full mb-2 start-0 z-20 flex flex-wrap gap-1 rounded-[5px] bg-[#191A1F] border border-[#9D9FA8]/45 p-2 shadow-2xl">
+              <div className="absolute bottom-full mb-2 start-0 z-20 flex flex-wrap gap-1 rounded-xl bg-[#E5E9E6] dark:bg-[#24272D] border border-[#111412]/10 dark:border-white/10 p-2 shadow-xl">
                 {PICKER_EMOJIS.map((em) => (
                   <button
                     key={em}
                     type="button"
-                    onClick={() => setDraft((prev) => `${prev}${em}`)}
-                    className="h-8 w-8 rounded-[4px] hover:bg-[#101114] text-base flex items-center justify-center cursor-pointer"
+                    onClick={() => {
+                      setDraft((prev) => `${prev}${em}`);
+                      setEmojiPickerOpen(false);
+                    }}
+                    className="h-8 w-8 rounded-lg hover:bg-white dark:hover:bg-[#17191D] text-base flex items-center justify-center cursor-pointer transition-colors"
                   >
                     {em}
                   </button>
@@ -224,55 +215,38 @@ export const LiveChat: React.FC<LiveChatProps> = ({
               </div>
             )}
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 rounded-xl bg-[#ECEFED] dark:bg-[#202329] border border-[#111412]/10 dark:border-white/10 focus-within:border-[#70E000]/60 px-2 py-1.5 transition-colors">
+              <button
+                type="button"
+                onClick={() => setEmojiPickerOpen((v) => !v)}
+                aria-label={copy.emojiTitle}
+                title={copy.emojiTitle}
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors cursor-pointer shrink-0 ${
+                  emojiPickerOpen
+                    ? 'text-[#2D6200] dark:text-[#70E000] bg-white dark:bg-[#17191D]'
+                    : 'text-[#555E58] dark:text-[#A0A4AB] hover:text-[#141815] dark:hover:text-[#F5F5F5]'
+                }`}
+              >
+                <AppIcon name="party.emoji" size="sm" active={emojiPickerOpen} interactive />
+              </button>
+
               <input
                 type="text"
                 maxLength={320}
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 placeholder={copy.inputPlaceholder}
-                className="flex-1 min-w-0 rounded-[5px] bg-[#101114] border border-[#9D9FA8]/35 px-3 py-2 text-xs text-[#F5F5F7] placeholder-[#9D9FA8]/75 focus:outline-none focus:border-[#9D9FA8]"
+                className="flex-1 min-w-0 bg-transparent text-xs sm:text-[13px] text-[#141815] dark:text-[#F5F5F5] placeholder-[#707A73]/65 dark:placeholder-[#A0A4AB]/65 focus:outline-none"
               />
+
               <button
                 type="submit"
                 disabled={!draft.trim()}
                 aria-label={copy.send}
-                className="fenzo-btn fenzo-btn-primary h-9 w-9 !p-0 shrink-0"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#70E000] text-[#080A09] disabled:bg-transparent disabled:text-[#555E58]/40 dark:disabled:text-[#A0A4AB]/40 hover:bg-[#7ef20c] transition-colors cursor-pointer disabled:cursor-default shrink-0"
               >
-                <Send className="h-3.5 w-3.5" />
+                <AppIcon name="party.send" size={15} interactive={!(!draft.trim())} />
               </button>
-            </div>
-
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setEmojiPickerOpen((v) => !v)}
-                  aria-label={copy.emojiTitle}
-                  className={`inline-flex items-center gap-1 rounded-[4px] border px-2 py-1 text-[10px] font-semibold cursor-pointer ${
-                    emojiPickerOpen
-                      ? 'bg-[#191A1F] border-[#9D9FA8] text-[#F5F5F7]'
-                      : 'bg-[#101114] border-[#9D9FA8]/25 text-[#9D9FA8] hover:text-[#F5F5F7]'
-                  }`}
-                >
-                  <Smile className="h-3 w-3" />
-                  <span>{copy.emojiTitle}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setIsSpoiler((v) => !v)}
-                  aria-pressed={isSpoiler}
-                  className={`inline-flex items-center gap-1 rounded-[4px] border px-2 py-1 text-[10px] font-semibold cursor-pointer ${
-                    isSpoiler
-                      ? 'bg-[#191A1F] border-[#70E000] text-[#70E000]'
-                      : 'bg-[#101114] border-[#9D9FA8]/25 text-[#9D9FA8] hover:text-[#F5F5F7]'
-                  }`}
-                >
-                  <ShieldAlert className="h-3 w-3" />
-                  <span>{copy.spoilerToggle}</span>
-                </button>
-              </div>
             </div>
           </form>
         )}

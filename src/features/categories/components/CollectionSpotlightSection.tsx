@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Film, Play, Sparkles } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { isRtlLanguage, Language, MediaItem, tText } from '../../../types/streaming';
 import { FenzoWordmark } from '../../../components/FenzoWordmark';
 import { MediaImage } from '../../../components/MediaImage';
@@ -45,7 +45,6 @@ export const CollectionSpotlightSection: React.FC<CollectionSpotlightSectionProp
   const copy = COLLECTIONS_EDITORIAL_COPY[language];
   const prefersReducedMotion = useReducedMotion();
   const isRtl = isRtlLanguage(language);
-  const DirectionalArrow = isRtl ? ArrowLeft : ArrowRight;
 
   const spotlightCandidates = useMemo(() => {
     const populated = collections.filter((c) => c.count > 0);
@@ -92,9 +91,9 @@ export const CollectionSpotlightSection: React.FC<CollectionSpotlightSectionProp
 
         {/* Editorial Top Switcher for Curated Spotlight Worlds */}
         {spotlightCandidates.length > 1 && (
-          <div className="relative z-10 mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#70E000]">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+          <div className="relative z-10 mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#111412]/[0.08] dark:border-white/[0.08] pb-4">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#2D6200] dark:text-[#70E000]">
+              <AppIcon name="ui.ai" size={14} />
               <span>{copy.spotlightKicker}</span>
             </div>
 
@@ -110,7 +109,7 @@ export const CollectionSpotlightSection: React.FC<CollectionSpotlightSectionProp
                     className={`min-h-[34px] rounded-[10px] px-3 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                       active
                         ? 'bg-[#70E000] text-[#0B0D0E]'
-                        : 'border border-white/10 bg-[#0B0D0E]/75 text-[#92999A] hover:text-[#F5F7F5] hover:border-white/25'
+                        : 'border border-[#111412]/10 dark:border-white/10 bg-[#F4F6F5]/75 dark:bg-[#0B0D0E]/75 text-[#555E58] dark:text-[#92999A] hover:text-[#141815] dark:hover:text-[#F5F7F5] hover:border-[#111412]/25 dark:hover:border-white/25'
                     }`}
                   >
                     {tText(col.title, language)}
@@ -124,7 +123,7 @@ export const CollectionSpotlightSection: React.FC<CollectionSpotlightSectionProp
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
           {/* Large 16:9 Editorial Artwork */}
           <div className="lg:col-span-7">
-            <div className="group relative aspect-[16/9] w-full overflow-hidden rounded-[20px] border border-white/12 bg-[#0B0D0E]">
+            <div className="group relative aspect-[16/9] w-full overflow-hidden rounded-[20px] border border-[#111412]/12 dark:border-white/12 bg-[#F4F6F5] dark:bg-[#0B0D0E]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeCollection.id}
@@ -142,8 +141,8 @@ export const CollectionSpotlightSection: React.FC<CollectionSpotlightSectionProp
                       className="h-full w-full [&_img]:object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-[#181C1E] text-[#92999A]">
-                      <Film className="h-12 w-12 opacity-40" />
+                    <div className="flex h-full w-full items-center justify-center bg-white dark:bg-[#181C1E] text-[#555E58] dark:text-[#92999A]">
+                      <AppIcon name="nav.movies" size={48} className="opacity-40" />
                     </div>
                   )}
                 </motion.div>
@@ -157,7 +156,7 @@ export const CollectionSpotlightSection: React.FC<CollectionSpotlightSectionProp
               {/* Subtle Top Brand Overlay + Bottom Featured Title Link */}
               <div className="absolute top-4 start-4 flex items-center gap-2">
                 <FenzoWordmark variant="icon" size="sm" />
-                <span className="text-xs font-bold tracking-wide text-[#70E000]">
+                <span className="text-xs font-bold tracking-wide text-[#2D6200] dark:text-[#70E000]">
                   {tText(activeCollection.kicker, language)}
                 </span>
               </div>
@@ -166,18 +165,18 @@ export const CollectionSpotlightSection: React.FC<CollectionSpotlightSectionProp
                 <button
                   type="button"
                   onClick={() => onOpenDetails(activeCollection.featuredItem!)}
-                  className="absolute bottom-4 inset-x-4 flex items-center justify-between gap-3 rounded-[14px] border border-white/12 bg-[#0B0D0E]/82 backdrop-blur-md px-4 py-2.5 text-start transition-colors hover:border-[#70E000]/60 cursor-pointer"
+                  className="absolute bottom-4 inset-x-4 flex items-center justify-between gap-3 rounded-[14px] border border-[#111412]/12 dark:border-white/12 bg-[#F4F6F5]/82 dark:bg-[#0B0D0E]/82 backdrop-blur-md px-4 py-2.5 text-start transition-colors hover:border-[#70E000]/60 cursor-pointer"
                 >
                   <div className="min-w-0">
-                    <p className="text-[11px] font-semibold text-[#70E000]">
+                    <p className="text-[11px] font-semibold text-[#2D6200] dark:text-[#70E000]">
                       IMDb {activeCollection.featuredItem.imdbScore} · {activeCollection.featuredItem.year}
                     </p>
-                    <p className="text-sm font-extrabold text-[#F5F7F5] truncate">
+                    <p className="text-sm font-extrabold text-[#141815] dark:text-[#F5F7F5] truncate">
                       {tText(activeCollection.featuredItem.title, language)}
                     </p>
                   </div>
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#70E000] text-[#0B0D0E]">
-                    <Play className="h-3.5 w-3.5 fill-current" />
+                    <AppIcon name="media.play" size={14} filled stateMotion="play" />
                   </span>
                 </button>
               )}
@@ -187,21 +186,21 @@ export const CollectionSpotlightSection: React.FC<CollectionSpotlightSectionProp
           {/* Right Editorial Narrative, Stats & CTA */}
           <div className="lg:col-span-5 space-y-5 text-start">
             <div className="space-y-2.5">
-              <p className="text-xs font-bold tracking-wide text-[#70E000]">
+              <p className="text-xs font-bold tracking-wide text-[#2D6200] dark:text-[#70E000]">
                 {tText(activeCollection.kicker, language)}
               </p>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#F5F7F5] text-balance leading-[1.15]">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#141815] dark:text-[#F5F7F5] text-balance leading-[1.15]">
                 {tText(activeCollection.title, language)}
               </h2>
-              <p className="text-sm sm:text-base text-[#92999A] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#555E58] dark:text-[#92999A] leading-relaxed">
                 {tText(activeCollection.description, language)}
               </p>
             </div>
 
             {/* Real Tabular Breakdown: Total / Movies / Series */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-white/[0.08] py-3.5 text-xs text-[#92999A]">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-[#111412]/[0.08] dark:border-white/[0.08] py-3.5 text-xs text-[#555E58] dark:text-[#92999A]">
               <div className="flex items-baseline gap-1.5">
-                <span className="text-lg font-black font-mono-tabular text-[#70E000]">
+                <span className="text-lg font-black font-mono-tabular text-[#2D6200] dark:text-[#70E000]">
                   {activeCollection.count}
                 </span>
                 <span>{copy.titlesCountLabel}</span>
@@ -210,7 +209,7 @@ export const CollectionSpotlightSection: React.FC<CollectionSpotlightSectionProp
                 <>
                   <span aria-hidden="true" className="text-white/20">·</span>
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-base font-extrabold font-mono-tabular text-[#F5F7F5]">
+                    <span className="text-base font-extrabold font-mono-tabular text-[#141815] dark:text-[#F5F7F5]">
                       {movieCount}
                     </span>
                     <span>{copy.moviesUnit}</span>
@@ -221,7 +220,7 @@ export const CollectionSpotlightSection: React.FC<CollectionSpotlightSectionProp
                 <>
                   <span aria-hidden="true" className="text-white/20">·</span>
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-base font-extrabold font-mono-tabular text-[#F5F7F5]">
+                    <span className="text-base font-extrabold font-mono-tabular text-[#141815] dark:text-[#F5F7F5]">
                       {seriesCount}
                     </span>
                     <span>{copy.seriesUnit}</span>
@@ -239,7 +238,7 @@ export const CollectionSpotlightSection: React.FC<CollectionSpotlightSectionProp
                     type="button"
                     onClick={() => onOpenDetails(item)}
                     aria-label={tText(item.title, language)}
-                    className="group relative h-20 w-14 shrink-0 overflow-hidden rounded-[10px] border border-white/14 bg-[#0B0D0E] hover:border-[#70E000] transition-colors cursor-pointer"
+                    className="group relative h-20 w-14 shrink-0 overflow-hidden rounded-[10px] border border-[#111412]/14 dark:border-white/14 bg-[#F4F6F5] dark:bg-[#0B0D0E] hover:border-[#70E000] transition-colors cursor-pointer"
                   >
                     <MediaImage
                       src={item.poster}
@@ -258,7 +257,7 @@ export const CollectionSpotlightSection: React.FC<CollectionSpotlightSectionProp
                 className="fenzo-collections-cta inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-[13px] px-6 text-xs sm:text-sm font-black cursor-pointer whitespace-nowrap"
               >
                 <span>{copy.spotlightExploreCta}</span>
-                <DirectionalArrow className="h-4 w-4" aria-hidden="true" />
+                <AppIcon name={isRtl ? 'ui.back' : 'ui.forward'} size="xs" />
               </button>
             </div>
           </div>

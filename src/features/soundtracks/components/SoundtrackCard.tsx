@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pause, Play } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language, MediaItem, tText } from '../../../types/streaming';
 import { MediaImage } from '../../../components/MediaImage';
 import { useInteractivePlanCard } from '../../membership/components/plans/useInteractivePlanCard';
@@ -55,8 +55,8 @@ export const SoundtrackCard: React.FC<SoundtrackCardProps> = ({
       }
       className={`group relative flex flex-col overflow-hidden rounded-[16px] border transition-colors duration-250 cursor-pointer text-start ${
         isActiveAlbum
-          ? 'border-[#70E000]/70 bg-[#181C1E] shadow-[0_18px_40px_-14px_rgba(112,224,0,0.28)]'
-          : 'border-white/[0.09] bg-[#181C1E] hover:border-[#70E000]/50 shadow-[0_16px_38px_-20px_rgba(0,0,0,0.9)]'
+          ? 'border-[#70E000]/70 bg-white dark:bg-[#181C1E] shadow-[0_18px_40px_-14px_rgba(112,224,0,0.28)]'
+          : 'border-[#111412]/[0.09] dark:border-white/[0.09] bg-white dark:bg-[#181C1E] hover:border-[#70E000]/50 shadow-[0_16px_38px_-20px_rgba(0,0,0,0.9)]'
       }`}
     >
       {/* Desktop Cursor-Following Emerald Spotlight */}
@@ -71,7 +71,7 @@ export const SoundtrackCard: React.FC<SoundtrackCardProps> = ({
       )}
 
       {/* Large Cinematic Artwork Container */}
-      <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#0B0D0E]">
+      <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#F4F6F5] dark:bg-[#0B0D0E]">
         <MediaImage
           src={album.backdropImage || album.coverImage}
           alt={albumTitle}
@@ -113,14 +113,14 @@ export const SoundtrackCard: React.FC<SoundtrackCardProps> = ({
           }`}
         >
           {isPlayingThis ? (
-            <Pause className="h-4 w-4 fill-current" aria-hidden="true" />
+            <AppIcon name="media.pause" size="xs" filled />
           ) : (
-            <Play className="h-4 w-4 fill-current ms-0.5" aria-hidden="true" />
+            <AppIcon name="media.play" size="xs" filled stateMotion="play" className="ms-0.5" />
           )}
         </button>
 
         {/* Track Count & Duration Text Strip */}
-        <div className="absolute bottom-3 end-3 z-20 rounded-[8px] border border-white/10 bg-[#0B0D0E]/82 px-2.5 py-1 text-[11px] font-mono-tabular font-semibold text-[#F5F7F5] backdrop-blur-md">
+        <div className="absolute bottom-3 end-3 z-20 rounded-[8px] border border-[#111412]/10 dark:border-white/10 bg-[#F4F6F5]/82 dark:bg-[#0B0D0E]/82 px-2.5 py-1 text-[11px] font-mono-tabular font-semibold text-[#141815] dark:text-[#F5F7F5] backdrop-blur-md">
           {album.trackCount} {copy.tracksCount}
         </div>
       </div>
@@ -128,8 +128,8 @@ export const SoundtrackCard: React.FC<SoundtrackCardProps> = ({
       {/* Card Body with Zero-Pill Unboxed Metadata */}
       <div className="relative z-10 flex flex-1 flex-col justify-between p-4 sm:p-5 space-y-3">
         <div>
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[#92999A]">
-            <span className="font-bold text-[#70E000]">{genreLabel}</span>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[#555E58] dark:text-[#92999A]">
+            <span className="font-bold text-[#2D6200] dark:text-[#70E000]">{genreLabel}</span>
             <span aria-hidden="true">·</span>
             <span className="font-mono-tabular">{album.releaseYear}</span>
             {mediaTitle && (
@@ -140,13 +140,13 @@ export const SoundtrackCard: React.FC<SoundtrackCardProps> = ({
             )}
           </div>
 
-          <h3 className="mt-1.5 text-sm sm:text-[15px] font-extrabold text-[#F5F7F5] group-hover:text-[#70E000] transition-colors line-clamp-1">
+          <h3 className="mt-1.5 text-sm sm:text-[15px] font-extrabold text-[#141815] dark:text-[#F5F7F5] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors line-clamp-1">
             {albumTitle}
           </h3>
         </div>
 
-        <p className="text-xs text-[#92999A] truncate">
-          <span className="text-[#F5F7F5]/80">{copy.composerLabel}:</span> {composerName}
+        <p className="text-xs text-[#555E58] dark:text-[#92999A] truncate">
+          <span className="text-[#141815]/80 dark:text-[#F5F7F5]/80">{copy.composerLabel}:</span> {composerName}
         </p>
       </div>
     </div>

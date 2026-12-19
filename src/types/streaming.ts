@@ -19,7 +19,8 @@ export type GenreId =
   | 'crime'
   | 'historical'
   | 'family'
-  | 'mystery';
+  | 'mystery'
+  | 'war';
 
 export type SpecialCollectionId =
   | 'iranian-movies'
@@ -216,9 +217,16 @@ export interface UserPreferences {
 }
 
 export interface UserAccount {
+  id?: string;
   name: string;
   email: string;
   isSignedIn: boolean;
+  maskedPhone?: string;
+  isPhoneVerified?: boolean;
+  ageVerified?: boolean;
+  isAdult?: boolean;
+  contentPolicy?: 'adult-allowed' | 'teen-restricted';
+  onboardingCompleted?: boolean;
   planId?: 'standard' | 'cinema' | 'signature';
   avatarUrl?: string;
   coverUrl?: string;

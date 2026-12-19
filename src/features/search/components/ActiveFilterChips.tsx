@@ -1,6 +1,6 @@
 import React from 'react';
-import { RotateCcw, X } from 'lucide-react';
 import { GENRE_LABELS } from '../../../i18n/translations';
+import { AppIcon } from '../../../components/icons';
 import { Language, tText } from '../../../types/streaming';
 import { RatingSystemId } from '../../content-rating/models/contentRatingModel';
 import { RATING_SYSTEMS } from '../../content-rating/data/ratingSystems';
@@ -111,7 +111,7 @@ export const ActiveFilterChips: React.FC<ActiveFilterChipsProps> = ({
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="text-xs font-semibold text-[#9D9FA8]">
+      <span className="text-xs font-semibold text-[#555E58] dark:text-[#9D9FA8]">
         {copy.activePrefix}
       </span>
       {chips.map((chip) => (
@@ -125,7 +125,7 @@ export const ActiveFilterChips: React.FC<ActiveFilterChipsProps> = ({
           className="fenzo-btn fenzo-btn-chip is-active min-h-[32px] px-2.5 text-xs font-medium"
         >
           <span>{chip.label}</span>
-          <X className="h-3 w-3 text-[#F5F5F7]" />
+          <AppIcon name="ui.close" size={12} className="text-[#141815] dark:text-[#F5F5F7]" />
         </MagneticButton>
       ))}
       <MagneticButton
@@ -136,7 +136,7 @@ export const ActiveFilterChips: React.FC<ActiveFilterChipsProps> = ({
         onClick={onClearAll}
         className="fenzo-btn fenzo-btn-ghost min-h-[32px] px-2.5 text-xs font-semibold text-[#3E414A] dark:text-[#70E000]"
       >
-        <RotateCcw className="h-3 w-3" />
+        <AppIcon name="ui.reset" size={12} />
         <span>{copy.clearAll}</span>
       </MagneticButton>
     </div>

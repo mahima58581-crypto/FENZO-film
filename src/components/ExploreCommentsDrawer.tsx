@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { MessageSquareText, Star, X } from 'lucide-react';
+import { AppIcon } from './icons';
 import { Language, MediaItem, UserAccount, isRtlLanguage, tText } from '../types/streaming';
 import { USER_AVATAR_URL } from '../data/catalog';
 import { MediaImage } from './MediaImage';
@@ -102,7 +102,7 @@ export const ExploreCommentsDrawer: React.FC<ExploreCommentsDrawerProps> = ({
           animate={{ opacity: 1 }}
           exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
           transition={{ duration: 0.22 }}
-          className="fixed inset-0 z-50 flex items-end md:items-stretch md:justify-end bg-[#0B0D0E]/78 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-end md:items-stretch md:justify-end bg-[#141815]/35 dark:bg-[#0B0D0E]/78 backdrop-blur-md"
           onClick={onClose}
         >
           <motion.div
@@ -120,7 +120,7 @@ export const ExploreCommentsDrawer: React.FC<ExploreCommentsDrawerProps> = ({
                 : { opacity: 0, x: isRtl ? -28 : 28, y: 14 }
             }
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="relative flex h-[84dvh] md:h-full w-full md:max-w-[470px] flex-col rounded-t-[26px] md:rounded-none md:border-s border-t md:border-t-0 border-white/12 bg-[#111416] text-[#F5F7F5] shadow-[0_-20px_60px_rgba(0,0,0,0.92)]"
+            className="relative flex h-[84dvh] md:h-full w-full md:max-w-[470px] flex-col rounded-t-[26px] md:rounded-none md:border-s border-t md:border-t-0 border-[#111412]/12 dark:border-white/12 bg-[#F4F6F5] dark:bg-[#111416] text-[#141815] dark:text-[#F5F7F5] shadow-[0_-20px_60px_rgba(0,0,0,0.92)]"
           >
             {/* Mobile Sheet Drag Indicator */}
             <div className="flex justify-center pt-2.5 pb-1 md:hidden" aria-hidden="true">
@@ -128,9 +128,9 @@ export const ExploreCommentsDrawer: React.FC<ExploreCommentsDrawerProps> = ({
             </div>
 
             {/* Header with Movie Poster & Clear Hierarchy */}
-            <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] bg-[#181C1E]/75 px-5 py-4">
+            <div className="flex items-center justify-between gap-3 border-b border-[#111412]/[0.08] dark:border-white/[0.08] bg-white/75 dark:bg-[#181C1E]/75 px-5 py-4">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="h-12 w-8.5 shrink-0 overflow-hidden rounded-[7px] border border-white/12 bg-[#0B0D0E]">
+                <div className="h-12 w-8.5 shrink-0 overflow-hidden rounded-[7px] border border-[#111412]/12 dark:border-white/12 bg-[#F4F6F5] dark:bg-[#0B0D0E]">
                   <MediaImage
                     src={media.poster}
                     alt={tText(media.title, language)}
@@ -143,18 +143,18 @@ export const ExploreCommentsDrawer: React.FC<ExploreCommentsDrawerProps> = ({
 
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <MessageSquareText className="h-4 w-4 text-[#70E000] shrink-0" aria-hidden="true" />
-                    <h2 className="text-sm sm:text-base font-black text-[#F5F7F5] truncate">
+                    <AppIcon name="academy.tutor" size="xs" className="text-[#2D6200] dark:text-[#70E000] shrink-0" />
+                    <h2 className="text-sm sm:text-base font-black text-[#141815] dark:text-[#F5F7F5] truncate">
                       {copy.reviewsHeading} ({reviews.length})
                     </h2>
                   </div>
-                  <div className="mt-0.5 flex items-center gap-1.5 text-xs text-[#92999A] truncate">
+                  <div className="mt-0.5 flex items-center gap-1.5 text-xs text-[#555E58] dark:text-[#92999A] truncate">
                     <span className="truncate">{tText(media.title, language)}</span>
                     <span aria-hidden="true">·</span>
                     <span className="font-mono-tabular">{media.year}</span>
                     <span aria-hidden="true">·</span>
-                    <span className="inline-flex items-center gap-0.5 font-mono-tabular font-bold text-[#70E000]">
-                      <Star className="h-3 w-3 fill-[#70E000]" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-0.5 font-mono-tabular font-bold text-[#2D6200] dark:text-[#70E000]">
+                      <AppIcon name="media.rating" size={12} filled className="text-[#2D6200] dark:text-[#70E000]" />
                       {media.imdbScore}
                     </span>
                   </div>
@@ -165,9 +165,9 @@ export const ExploreCommentsDrawer: React.FC<ExploreCommentsDrawerProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label={discoverCopy.closeLabel}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] border border-white/12 bg-[#202426] text-[#F5F7F5] hover:border-[#70E000]/55 hover:text-[#70E000] transition-colors cursor-pointer"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] border border-[#111412]/12 dark:border-white/12 bg-[#ECEFED] dark:bg-[#202426] text-[#141815] dark:text-[#F5F7F5] hover:border-[#70E000]/55 hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
               >
-                <X className="h-4 w-4" />
+                <AppIcon name="ui.close" size="xs" />
               </button>
             </div>
 
@@ -176,13 +176,13 @@ export const ExploreCommentsDrawer: React.FC<ExploreCommentsDrawerProps> = ({
               {actionError && (
                 <div
                   role="alert"
-                  className="flex items-center justify-between gap-2 rounded-[14px] bg-[#181C1E] px-3.5 py-2.5 text-xs text-[#F5F7F5] border border-[#70E000]/45"
+                  className="flex items-center justify-between gap-2 rounded-[14px] bg-white dark:bg-[#181C1E] px-3.5 py-2.5 text-xs text-[#141815] dark:text-[#F5F7F5] border border-[#70E000]/45"
                 >
                   <span>{actionError}</span>
                   <button
                     type="button"
                     onClick={clearActionError}
-                    className="text-[#70E000] font-semibold hover:underline cursor-pointer"
+                    className="text-[#2D6200] dark:text-[#70E000] font-semibold hover:underline cursor-pointer"
                   >
                     {copy.cancelEdit}
                   </button>
@@ -194,9 +194,9 @@ export const ExploreCommentsDrawer: React.FC<ExploreCommentsDrawerProps> = ({
                 <button
                   type="button"
                   onClick={() => setComposerOpen(true)}
-                  className="flex w-full items-center gap-3 rounded-[16px] border border-white/10 bg-[#181C1E] p-3.5 text-start transition-colors hover:border-[#70E000]/50 hover:bg-[#202426] cursor-pointer"
+                  className="flex w-full items-center gap-3 rounded-[16px] border border-[#111412]/10 dark:border-white/10 bg-white dark:bg-[#181C1E] p-3.5 text-start transition-colors hover:border-[#70E000]/50 hover:bg-[#ECEFED] dark:hover:bg-[#202426] cursor-pointer"
                 >
-                  <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[#70E000]/40 bg-[#0B0D0E] flex items-center justify-center text-xs font-bold text-[#70E000]">
+                  <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[#70E000]/40 bg-[#F4F6F5] dark:bg-[#0B0D0E] flex items-center justify-center text-xs font-bold text-[#2D6200] dark:text-[#70E000]">
                     {account.isSignedIn ? (
                       <MediaImage
                         src={USER_AVATAR_URL}
@@ -211,10 +211,10 @@ export const ExploreCommentsDrawer: React.FC<ExploreCommentsDrawerProps> = ({
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-bold text-[#F5F7F5]">
+                    <p className="text-xs font-bold text-[#141815] dark:text-[#F5F7F5]">
                       {userReview ? copy.editReviewTitle : copy.writeReviewTitle}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-[#92999A] truncate">
+                    <p className="mt-0.5 text-[11px] text-[#555E58] dark:text-[#92999A] truncate">
                       {authorName}
                     </p>
                   </div>
@@ -260,7 +260,7 @@ export const ExploreCommentsDrawer: React.FC<ExploreCommentsDrawerProps> = ({
                   {[0, 1, 2].map((i) => (
                     <div
                       key={i}
-                      className="rounded-[18px] bg-[#181C1E] border border-white/[0.07] p-4 space-y-2.5"
+                      className="rounded-[18px] bg-white dark:bg-[#181C1E] border border-[#111412]/[0.07] dark:border-white/[0.07] p-4 space-y-2.5"
                     >
                       <div className="fenzo-discover-skeleton h-3.5 w-2/5 rounded" />
                       <div className="fenzo-discover-skeleton h-3 w-4/5 rounded" />
@@ -269,20 +269,20 @@ export const ExploreCommentsDrawer: React.FC<ExploreCommentsDrawerProps> = ({
                   ))}
                 </div>
               ) : error ? (
-                <div className="rounded-[18px] bg-[#181C1E] border border-white/10 p-5 text-center space-y-3">
-                  <p className="text-xs text-[#92999A]">{error}</p>
+                <div className="rounded-[18px] bg-white dark:bg-[#181C1E] border border-[#111412]/10 dark:border-white/10 p-5 text-center space-y-3">
+                  <p className="text-xs text-[#555E58] dark:text-[#92999A]">{error}</p>
                   <button
                     type="button"
                     onClick={() => void reload()}
-                    className="inline-flex min-h-[38px] items-center justify-center rounded-[10px] border border-white/15 bg-[#202426] px-4 text-xs font-bold text-[#F5F7F5] hover:border-[#70E000]/55 cursor-pointer"
+                    className="inline-flex min-h-[38px] items-center justify-center rounded-[10px] border border-[#111412]/15 dark:border-white/15 bg-[#ECEFED] dark:bg-[#202426] px-4 text-xs font-bold text-[#141815] dark:text-[#F5F7F5] hover:border-[#70E000]/55 cursor-pointer"
                   >
                     {copy.retryButton}
                   </button>
                 </div>
               ) : reviews.length === 0 ? (
-                <div className="rounded-[18px] bg-[#181C1E]/75 border border-white/[0.08] p-6 text-center space-y-1.5">
-                  <p className="text-sm font-bold text-[#F5F7F5]">{copy.emptyReviewsTitle}</p>
-                  <p className="text-xs text-[#92999A] leading-relaxed">{copy.emptyReviewsDesc}</p>
+                <div className="rounded-[18px] bg-white/75 dark:bg-[#181C1E]/75 border border-[#111412]/[0.08] dark:border-white/[0.08] p-6 text-center space-y-1.5">
+                  <p className="text-sm font-bold text-[#141815] dark:text-[#F5F7F5]">{copy.emptyReviewsTitle}</p>
+                  <p className="text-xs text-[#555E58] dark:text-[#92999A] leading-relaxed">{copy.emptyReviewsDesc}</p>
                 </div>
               ) : (
                 <div className="space-y-3 pb-4">

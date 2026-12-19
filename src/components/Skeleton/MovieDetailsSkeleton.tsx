@@ -16,7 +16,7 @@ export const MovieDetailsSkeleton: React.FC<MovieDetailsSkeletonProps> = React.m
       className={`pb-24 md:pb-16 bg-[#F5F5F7] dark:bg-[#17191D] pointer-events-none select-none ${className}`}
     >
       {/* 1. Large Cinematic Hero Backdrop + Poster + Metadata + Actions */}
-      <section className="relative min-h-[540px] sm:min-h-[610px] lg:min-h-[680px] flex items-end overflow-hidden bg-[#17191D]">
+      <section className="relative min-h-[540px] sm:min-h-[610px] lg:min-h-[680px] flex items-end overflow-hidden bg-white dark:bg-[#17191D]">
         <SkeletonBase rounded="none" tone="on-dark" className="absolute inset-0 opacity-60" />
 
         <div
@@ -75,7 +75,7 @@ export const MovieDetailsSkeleton: React.FC<MovieDetailsSkeletonProps> = React.m
         {/* 2. Movie Information Spec Grid */}
         <section className="px-4 sm:px-6 lg:px-10 space-y-5">
           <div className="flex items-center gap-2.5">
-            <span aria-hidden="true" className="h-5 w-1 rounded-full bg-[#292D32]" />
+            <span aria-hidden="true" className="h-5 w-1 rounded-full bg-[#E5E9E6] dark:bg-[#292D32]" />
             <SkeletonBase rounded="sm" className="h-6 w-48" />
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
@@ -91,7 +91,7 @@ export const MovieDetailsSkeleton: React.FC<MovieDetailsSkeletonProps> = React.m
         {/* 3. Story & Synopsis Block */}
         <section className="px-4 sm:px-6 lg:px-10 space-y-4">
           <div className="flex items-center gap-2.5">
-            <span aria-hidden="true" className="h-5 w-1 rounded-full bg-[#292D32]" />
+            <span aria-hidden="true" className="h-5 w-1 rounded-full bg-[#E5E9E6] dark:bg-[#292D32]" />
             <SkeletonBase rounded="sm" className="h-6 w-40" />
           </div>
           <ShimmerEffect className="rounded-2xl p-5 sm:p-6 space-y-2.5">
@@ -106,7 +106,7 @@ export const MovieDetailsSkeleton: React.FC<MovieDetailsSkeletonProps> = React.m
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <span aria-hidden="true" className="h-4 w-1 rounded-full bg-[#292D32]" />
+                <span aria-hidden="true" className="h-4 w-1 rounded-full bg-[#E5E9E6] dark:bg-[#292D32]" />
                 <SkeletonBase rounded="sm" className="h-5 w-36" />
               </div>
               <div className="flex items-center gap-1.5">
@@ -137,7 +137,7 @@ export const MovieDetailsSkeleton: React.FC<MovieDetailsSkeletonProps> = React.m
 
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">
-              <span aria-hidden="true" className="h-4 w-1 rounded-full bg-[#292D32]" />
+              <span aria-hidden="true" className="h-4 w-1 rounded-full bg-[#E5E9E6] dark:bg-[#292D32]" />
               <SkeletonBase rounded="sm" className="h-5 w-44" />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">

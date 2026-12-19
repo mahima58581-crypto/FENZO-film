@@ -1,9 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import {
-  ChevronDown,
-  LogIn,
-} from 'lucide-react';
+import { AppIcon } from '../icons';
 import { USER_AVATAR_URL } from '../../data/catalog';
 import {
   EpisodeNotification,
@@ -91,7 +88,7 @@ export const NavbarProfileMenu: React.FC<NavbarProfileMenuProps> = ({
           useHeroOverlay ? 'fenzo-btn-on-dark' : ''
         } h-9 sm:h-10 px-3 sm:px-3.5 text-xs sm:text-[13px]`}
       >
-        <LogIn className="h-3.5 w-3.5" />
+        <AppIcon name="profile.login" size="sm" interactive />
         <span>{copy.signIn}</span>
       </button>
     );
@@ -131,15 +128,18 @@ export const NavbarProfileMenu: React.FC<NavbarProfileMenuProps> = ({
           {unreadNotificationsCount > 0 && (
             <span
               aria-label={`${unreadNotificationsCount} unread`}
-              className="absolute -top-0.5 -end-0.5 flex h-2.5 w-2.5 rounded-full bg-[#70E000] ring-2 ring-[#101114]"
+              className="absolute -top-0.5 -end-0.5 flex h-2.5 w-2.5 rounded-full bg-[#70E000] ring-2 ring-white dark:ring-[#101114]"
             />
           )}
         </div>
         <span className="hidden xl:inline text-xs font-semibold max-w-[96px] truncate">
           {displayName}
         </span>
-        <ChevronDown
-          className={`hidden sm:block h-3.5 w-3.5 transition-transform duration-200 opacity-75 ${
+        <AppIcon
+          name="ui.chevronDown"
+          size="xs"
+          active={menuOpen}
+          className={`hidden sm:block transition-transform duration-200 opacity-75 ${
             menuOpen ? 'rotate-180 opacity-100' : ''
           }`}
         />
@@ -152,7 +152,7 @@ export const NavbarProfileMenu: React.FC<NavbarProfileMenuProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.97 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute end-0 top-full mt-2.5 z-50 shadow-[0_28px_80px_rgba(0,0,0,0.7)]"
+            className="absolute end-0 top-full mt-2.5 z-50 rounded-[18px] shadow-[0_22px_54px_-14px_rgba(17,20,18,0.22)] dark:shadow-[0_28px_80px_rgba(0,0,0,0.7)]"
           >
             <ProfileMenu
               user={{

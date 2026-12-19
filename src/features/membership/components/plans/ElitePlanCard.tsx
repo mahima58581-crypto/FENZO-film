@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Check, Crown, Monitor } from 'lucide-react';
+import { AppIcon, FenzoIconName } from '../../../../components/icons';
 import { isRtlLanguage, Language, tText } from '../../../../types/streaming';
 import { MagneticButton } from '../../../../components/ui/MagneticButton';
 import { SubscriptionTierCardProps } from './EssentialPlanCard';
@@ -57,7 +57,7 @@ export const ElitePlanCard: React.FC<SubscriptionTierCardProps> = ({
   onSelect,
 }) => {
   const isRtl = isRtlLanguage(language);
-  const DirectionalArrow = isRtl ? ArrowLeft : ArrowRight;
+  const directionalArrow: FenzoIconName = isRtl ? 'ui.back' : 'ui.forward';
   const labels = ELITE_COPY[language];
 
   const {
@@ -152,15 +152,15 @@ export const ElitePlanCard: React.FC<SubscriptionTierCardProps> = ({
           {/* Content Container */}
           <div className="relative z-10 flex flex-col gap-5">
             {/* Subtle Flagship Indicator Row */}
-            <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
+            <div className="flex items-center justify-between gap-2 border-b border-[#111412]/[0.08] dark:border-white/[0.08] pb-3">
               <div className="flex items-center gap-2 min-w-0">
                 <span className="h-1.5 w-4 rounded-full bg-[#70E000]" aria-hidden="true" />
-                <span className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#70E000] truncate">
+                <span className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#2D6200] dark:text-[#70E000] truncate">
                   {labels.flagshipIndicator}
                 </span>
               </div>
 
-              <span className="text-[11px] font-semibold text-[#F5F7F5]/85 whitespace-nowrap">
+              <span className="text-[11px] font-semibold text-[#141815]/85 dark:text-[#F5F7F5]/85 whitespace-nowrap">
                 {isCurrentPlan ? currentPlanLabel || labels.activeTag : labels.durationBadge}
               </span>
             </div>
@@ -169,7 +169,7 @@ export const ElitePlanCard: React.FC<SubscriptionTierCardProps> = ({
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3.5 min-w-0">
                 {/* Animated Sovereign Orbital Emblem */}
-                <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#101213] border border-[#70E000]/45 shadow-[0_0_24px_-6px_rgba(112,224,0,0.55)]">
+                <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F4F6F5] dark:bg-[#101213] border border-[#70E000]/45 shadow-[0_0_24px_-6px_rgba(112,224,0,0.55)]">
                   <svg
                     viewBox="0 0 36 36"
                     className="fenzo-elite-emblem-orbit absolute inset-0 h-full w-full p-1"
@@ -185,59 +185,59 @@ export const ElitePlanCard: React.FC<SubscriptionTierCardProps> = ({
                       strokeDasharray="16 8 4 8"
                     />
                   </svg>
-                  <div className="fenzo-elite-core-pulse relative flex h-6 w-6 items-center justify-center rounded-lg bg-[#70E000]/15 text-[#70E000]">
-                    <Crown className="h-4 w-4" aria-hidden="true" />
+                  <div className="fenzo-elite-core-pulse relative flex h-6 w-6 items-center justify-center rounded-lg bg-[#70E000]/15 text-[#2D6200] dark:text-[#70E000]">
+                    <AppIcon name="sub.premium" size="xs" />
                   </div>
                 </div>
 
                 <div className="min-w-0">
                   <span
                     dir="ltr"
-                    className="block text-[11px] font-extrabold tracking-[0.18em] text-[#70E000] truncate"
+                    className="block text-[11px] font-extrabold tracking-[0.18em] text-[#2D6200] dark:text-[#70E000] truncate"
                   >
                     {labels.edition}
                   </span>
-                  <h4 className="text-xl sm:text-2xl font-black tracking-tight text-[#F5F7F5] truncate">
+                  <h4 className="text-xl sm:text-2xl font-black tracking-tight text-[#141815] dark:text-[#F5F7F5] truncate">
                     {planTitle}
                   </h4>
                 </div>
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm text-[#92999A] leading-relaxed min-h-[2.75rem]">
+            <p className="text-xs sm:text-sm text-[#555E58] dark:text-[#92999A] leading-relaxed min-h-[2.75rem]">
               {planSubtitle}
             </p>
 
             {/* Flagship Inset Glass Price Pedestal */}
-            <div className="relative rounded-2xl bg-[#202426]/65 border border-[#70E000]/28 p-4 backdrop-blur-sm">
+            <div className="relative rounded-2xl bg-[#ECEFED]/65 dark:bg-[#202426]/65 border border-[#70E000]/28 p-4 backdrop-blur-sm">
               <div className="flex items-baseline justify-between gap-3 flex-wrap">
                 <div className="flex items-baseline gap-2.5">
                   <span
                     dir="ltr"
-                    className="text-3xl sm:text-4xl font-black font-mono-tabular tracking-tight text-[#F5F7F5]"
+                    className="text-3xl sm:text-4xl font-black font-mono-tabular tracking-tight text-[#141815] dark:text-[#F5F7F5]"
                   >
                     ${plan.configuredPrice.toFixed(2)}
                   </span>
-                  <span className="text-xs sm:text-sm text-[#92999A]">/ {planCadence}</span>
+                  <span className="text-xs sm:text-sm text-[#555E58] dark:text-[#92999A]">/ {planCadence}</span>
                 </div>
 
-                <span className="text-[11px] font-semibold text-[#70E000]">
+                <span className="text-[11px] font-semibold text-[#2D6200] dark:text-[#70E000]">
                   {labels.cycleNote}
                 </span>
               </div>
 
-              <div className="mt-3 pt-2.5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="inline-flex items-center gap-1.5 text-[#F5F7F5] font-medium">
-                  <Monitor className="h-3.5 w-3.5 text-[#70E000]" aria-hidden="true" />
+              <div className="mt-3 pt-2.5 border-t border-[#111412]/[0.08] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="inline-flex items-center gap-1.5 text-[#141815] dark:text-[#F5F7F5] font-medium">
+                  <AppIcon name="sub.device" size={14} tone="active" />
                   <span>
                     {plan.maxStreams} {labels.screensUnit}
                   </span>
                 </span>
-                <span dir="ltr" className="font-semibold text-[#70E000]">
+                <span dir="ltr" className="font-semibold text-[#2D6200] dark:text-[#70E000]">
                   {plan.maxQuality}
                 </span>
               </div>
-              <p className="mt-1.5 text-[11px] text-[#92999A]">{billingNote}</p>
+              <p className="mt-1.5 text-[11px] text-[#555E58] dark:text-[#92999A]">{billingNote}</p>
             </div>
 
             {/* Premium Glass Benefit Rows */}
@@ -245,10 +245,10 @@ export const ElitePlanCard: React.FC<SubscriptionTierCardProps> = ({
               {plan.highlights.map((highlight) => (
                 <li
                   key={highlight.en}
-                  className="flex items-start gap-2.5 text-xs sm:text-[13px] text-[#F5F7F5]/95 leading-relaxed"
+                  className="flex items-start gap-2.5 text-xs sm:text-[13px] text-[#141815]/95 dark:text-[#F5F7F5]/95 leading-relaxed"
                 >
-                  <span className="mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#70E000]/18 border border-[#70E000]/55 text-[#70E000] transition-transform duration-200 group-hover:scale-105">
-                    <Check className="h-2.5 w-2.5" aria-hidden="true" />
+                  <span className="mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#70E000]/18 border border-[#70E000]/55 text-[#2D6200] dark:text-[#70E000] transition-transform duration-200 group-hover:scale-105">
+                    <AppIcon name="ui.check" size={10} />
                   </span>
                   <span>{tText(highlight, language)}</span>
                 </li>
@@ -265,14 +265,15 @@ export const ElitePlanCard: React.FC<SubscriptionTierCardProps> = ({
               className="fenzo-elite-cta w-full min-h-[48px] rounded-xl px-5 py-2.5 text-xs sm:text-sm font-bold text-[#101213] bg-[#70E000] hover:brightness-105 flex items-center justify-between gap-3 transition-all duration-200 cursor-pointer"
             >
               <span className="flex items-center gap-2 min-w-0">
-                <Crown className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <AppIcon name="sub.premium" size="xs" className="shrink-0" />
                 <span className="truncate">
                   {isCurrentPlan ? renewActionLabel : labels.selectCta}
                 </span>
               </span>
-              <DirectionalArrow
-                className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
-                aria-hidden="true"
+              <AppIcon
+                name={directionalArrow}
+                size="xs"
+                className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
               />
             </MagneticButton>
           </div>

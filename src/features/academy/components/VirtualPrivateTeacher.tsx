@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Bot, Send, Sparkles, X, User, BookOpen } from 'lucide-react';
 import { TutorMessage, StudentAcademyProfile } from '../models/academyModel';
+import { AppIcon } from '../../../components/icons';
 
 interface VirtualPrivateTeacherProps {
   onClose: () => void;
@@ -60,26 +60,28 @@ export const VirtualPrivateTeacher: React.FC<VirtualPrivateTeacherProps> = ({ on
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="flex flex-col w-full max-w-2xl h-[600px] bg-[#17191D] border border-white/10 rounded-2xl shadow-2xl overflow-hidden text-white"
+        className="flex flex-col w-full max-w-2xl h-[600px] bg-white dark:bg-[#17191D] border border-[#111412]/10 dark:border-white/10 rounded-2xl shadow-2xl overflow-hidden text-white"
         dir="rtl"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#202329]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#111412]/10 dark:border-white/10 bg-[#ECEFED] dark:bg-[#202329]">
           <div className="flex items-center gap-3">
-            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-[#70E000]/20 text-[#70E000]">
-              <Bot className="w-5 h-5" />
+            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-[#70E000]/20 text-[#2D6200] dark:text-[#70E000]">
+              <AppIcon name="academy.tutorBot" size="md" />
               <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-[#70E000] border-2 border-[#17191D] rounded-full" />
             </div>
             <div>
               <h3 className="text-sm font-bold">معلمي الخاص — المساعد الذكي للمناهج العراقية</h3>
-              <p className="text-[11px] text-[#A0A4AB]">جاهز للإجابة وشرح القواعد والقطع الاستيعابية والأسئلة الوزارية</p>
+              <p className="text-[11px] text-[#555E58] dark:text-[#A0A4AB]">جاهز للإجابة وشرح القواعد والقطع الاستيعابية والأسئلة الوزارية</p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-2 text-[#A0A4AB] hover:text-white bg-white/5 hover:bg-white/10 rounded-xl transition-colors"
+            aria-label="إغلاق"
+            className="p-2 text-[#555E58] dark:text-[#A0A4AB] hover:text-white bg-[#111412]/5 dark:bg-white/5 hover:bg-[#111412]/10 dark:hover:bg-white/10 rounded-xl transition-colors"
           >
-            <X className="w-5 h-5" />
+            <AppIcon name="ui.close" size="md" />
           </button>
         </div>
 
@@ -92,20 +94,20 @@ export const VirtualPrivateTeacher: React.FC<VirtualPrivateTeacherProps> = ({ on
             >
               <div
                 className={`flex items-center justify-center w-8 h-8 rounded-full shrink-0 ${
-                  msg.sender === 'user' ? 'bg-[#70E000] text-black font-bold text-xs' : 'bg-[#202329] text-[#70E000] border border-white/10'
+                  msg.sender === 'user' ? 'bg-[#70E000] text-black font-bold text-xs' : 'bg-[#ECEFED] dark:bg-[#202329] text-[#2D6200] dark:text-[#70E000] border border-[#111412]/10 dark:border-white/10'
                 }`}
               >
-                {msg.sender === 'user' ? <User className="w-4 h-4" /> : <Sparkles className="w-4 h-4" />}
+                {msg.sender === 'user' ? <AppIcon name="nav.profile" size="xs" /> : <AppIcon name="ui.ai" size="xs" />}
               </div>
               <div
                 className={`max-w-[75%] px-4 py-3 rounded-2xl text-xs leading-relaxed ${
                   msg.sender === 'user'
                     ? 'bg-[#70E000] text-black font-medium rounded-tl-none'
-                    : 'bg-[#202329] border border-white/10 text-white rounded-tr-none'
+                    : 'bg-[#ECEFED] dark:bg-[#202329] border border-[#111412]/10 dark:border-white/10 text-white rounded-tr-none'
                 }`}
               >
                 <p>{msg.text}</p>
-                <span className={`block mt-1 text-[9px] ${msg.sender === 'user' ? 'text-black/60' : 'text-[#A0A4AB]'}`}>
+                <span className={`block mt-1 text-[9px] ${msg.sender === 'user' ? 'text-black/60' : 'text-[#555E58] dark:text-[#A0A4AB]'}`}>
                   {msg.timestamp}
                 </span>
               </div>
@@ -113,7 +115,7 @@ export const VirtualPrivateTeacher: React.FC<VirtualPrivateTeacherProps> = ({ on
           ))}
 
           {isTyping && (
-            <div className="flex items-center gap-2 text-[#A0A4AB] text-xs py-2">
+            <div className="flex items-center gap-2 text-[#555E58] dark:text-[#A0A4AB] text-xs py-2">
               <div className="w-2 h-2 rounded-full bg-[#70E000] animate-bounce" />
               <div className="w-2 h-2 rounded-full bg-[#70E000] animate-bounce [animation-delay:0.2s]" />
               <div className="w-2 h-2 rounded-full bg-[#70E000] animate-bounce [animation-delay:0.4s]" />
@@ -123,41 +125,48 @@ export const VirtualPrivateTeacher: React.FC<VirtualPrivateTeacherProps> = ({ on
         </div>
 
         {/* Suggested Quick Prompts */}
-        <div className="px-6 py-2 bg-[#202329]/40 border-t border-white/5 flex gap-2 overflow-x-auto">
+        <div className="px-6 py-2 bg-[#ECEFED]/40 dark:bg-[#202329]/40 border-t border-[#111412]/5 dark:border-white/5 flex gap-2 overflow-x-auto">
           <button
+            type="button"
             onClick={() => setInputValue('اشرح لي قاعدة الماضي البسيط والمستمر')}
-            className="px-3 py-1.5 bg-[#202329] hover:bg-[#70E000]/20 border border-white/10 rounded-full text-[11px] text-[#A0A4AB] hover:text-white whitespace-nowrap transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#ECEFED] dark:bg-[#202329] hover:bg-[#70E000]/20 border border-[#111412]/10 dark:border-white/10 rounded-full text-[11px] text-[#555E58] dark:text-[#A0A4AB] hover:text-white whitespace-nowrap transition-colors"
           >
-            📚 شرح الماضي البسيط والمستمر
+            <AppIcon name="academy.lessons" size={13} className="text-[#2D6200] dark:text-[#70E000]" />
+            <span>شرح الماضي البسيط والمستمر</span>
           </button>
           <button
+            type="button"
             onClick={() => setInputValue('ما هي أهم أسئلة أسلوب النفي في الوزاري؟')}
-            className="px-3 py-1.5 bg-[#202329] hover:bg-[#70E000]/20 border border-white/10 rounded-full text-[11px] text-[#A0A4AB] hover:text-white whitespace-nowrap transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#ECEFED] dark:bg-[#202329] hover:bg-[#70E000]/20 border border-[#111412]/10 dark:border-white/10 rounded-full text-[11px] text-[#555E58] dark:text-[#A0A4AB] hover:text-white whitespace-nowrap transition-colors"
           >
-            ❓ أهم أسئلة النفي الوزارية
+            <AppIcon name="academy.question" size={13} className="text-[#2D6200] dark:text-[#70E000]" />
+            <span>أهم أسئلة النفي الوزارية</span>
           </button>
           <button
+            type="button"
             onClick={() => setInputValue('كيف أطور مفرداتي في اللغة الإنكليزية؟')}
-            className="px-3 py-1.5 bg-[#202329] hover:bg-[#70E000]/20 border border-white/10 rounded-full text-[11px] text-[#A0A4AB] hover:text-white whitespace-nowrap transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#ECEFED] dark:bg-[#202329] hover:bg-[#70E000]/20 border border-[#111412]/10 dark:border-white/10 rounded-full text-[11px] text-[#555E58] dark:text-[#A0A4AB] hover:text-white whitespace-nowrap transition-colors"
           >
-            💡 نصائح تفوق في الوزاري
+            <AppIcon name="academy.tip" size={13} className="text-[#2D6200] dark:text-[#70E000]" />
+            <span>نصائح تفوق في الوزاري</span>
           </button>
         </div>
 
         {/* Input Bar */}
-        <form onSubmit={handleSend} className="p-4 bg-[#202329] border-t border-white/10 flex items-center gap-3">
+        <form onSubmit={handleSend} className="p-4 bg-[#ECEFED] dark:bg-[#202329] border-t border-[#111412]/10 dark:border-white/10 flex items-center gap-3">
           <input
             type="text"
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             placeholder="اكتب سؤالك للمعلم الخاص هنا..."
-            className="flex-1 px-4 py-3 bg-[#17191D] border border-white/10 rounded-xl text-white placeholder-[#A0A4AB] focus:outline-none focus:border-[#70E000] text-xs transition-colors"
+            className="flex-1 px-4 py-3 bg-white dark:bg-[#17191D] border border-[#111412]/10 dark:border-white/10 rounded-xl text-white placeholder-[#707A73] dark:placeholder-[#A0A4AB] focus:outline-none focus:border-[#70E000] text-xs transition-colors"
           />
           <button
             type="submit"
+            aria-label="إرسال"
             className="p-3 bg-[#70E000] text-black rounded-xl hover:bg-[#60c200] transition-colors flex items-center justify-center"
           >
-            <Send className="w-4 h-4 rotate-180" />
+            <AppIcon name="party.send" size="xs" className="rotate-180" />
           </button>
         </form>
       </motion.div>

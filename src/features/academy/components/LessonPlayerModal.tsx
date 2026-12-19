@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Play, CheckCircle, FileText, HelpCircle, X, Award, ChevronLeft } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Lesson, Textbook } from '../models/academyModel';
 
 interface LessonPlayerModalProps {
@@ -49,7 +49,7 @@ export const LessonPlayerModal: React.FC<LessonPlayerModalProps> = ({
             onClick={onClose}
             className="p-2 text-[#A0A4AB] hover:text-white bg-white/5 hover:bg-white/10 rounded-xl transition-colors"
           >
-            <X className="w-5 h-5" />
+            <AppIcon name="ui.close" size="md" interactive />
           </button>
         </div>
 
@@ -99,14 +99,14 @@ export const LessonPlayerModal: React.FC<LessonPlayerModalProps> = ({
                 isCompleted ? 'bg-[#70E000]/20 text-[#70E000] border border-[#70E000]/40' : 'bg-white/10 text-white hover:bg-white/20'
               }`}
             >
-              <CheckCircle className="w-4 h-4" />
+              <AppIcon name="ui.success" size="xs" active={isCompleted} />
               <span>{isCompleted ? 'مكتمل بنجاح' : 'إكمال الدرس'}</span>
             </button>
             <button
               onClick={onOpenQuiz}
               className="flex items-center gap-1.5 px-4 py-2 bg-[#70E000] text-black font-semibold rounded-xl hover:bg-[#60c200] transition-colors text-xs"
             >
-              <HelpCircle className="w-4 h-4" />
+              <AppIcon name="academy.question" size="xs" />
               <span>اختبر فهمك للدرس</span>
             </button>
           </div>

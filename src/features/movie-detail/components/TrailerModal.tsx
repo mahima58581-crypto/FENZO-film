@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AlertCircle, Film, Maximize2, Minimize2, RotateCcw, X } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language } from '../../../types/streaming';
 import { MagneticButton } from '../../../components/ui/MagneticButton';
 import { FenzoLoadingScreen } from '../../../components/loading';
@@ -108,9 +108,9 @@ export const TrailerModal: React.FC<TrailerModalProps> = ({
                 className="fenzo-btn fenzo-btn-icon fenzo-btn-on-dark h-9 w-9"
               >
                 {isFullscreen ? (
-                  <Minimize2 className="h-4 w-4" aria-hidden="true" />
+                  <AppIcon name="player.collapse" size="xs" />
                 ) : (
-                  <Maximize2 className="h-4 w-4" aria-hidden="true" />
+                  <AppIcon name="player.expand" size="xs" />
                 )}
               </MagneticButton>
             )}
@@ -122,7 +122,7 @@ export const TrailerModal: React.FC<TrailerModalProps> = ({
               aria-label={copy.close}
               className="fenzo-btn fenzo-btn-icon fenzo-btn-on-dark h-9 w-9"
             >
-              <X className="h-4 w-4" aria-hidden="true" />
+              <AppIcon name="ui.close" size="xs" />
             </MagneticButton>
           </div>
         </div>
@@ -132,7 +132,7 @@ export const TrailerModal: React.FC<TrailerModalProps> = ({
           {!trailerUrl ? (
             <div className="px-6 text-center max-w-md">
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#191A1F] text-[#F5F5F7] border border-[#9D9FA8]/25">
-                <Film className="h-6 w-6" aria-hidden="true" />
+                <AppIcon name="nav.movies" size="xl" />
               </div>
               <h3 className="mt-4 text-base font-semibold text-[#F5F5F7]">
                 {copy.unavailableTitle}
@@ -142,7 +142,7 @@ export const TrailerModal: React.FC<TrailerModalProps> = ({
           ) : hasError ? (
             <div className="px-6 text-center max-w-md">
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#191A1F] text-[#70E000] border border-[#70E000]/45">
-                <AlertCircle className="h-6 w-6" aria-hidden="true" />
+                <AppIcon name="ui.error" size="xl" />
               </div>
               <h3 className="mt-4 text-base font-semibold text-[#F5F5F7]">{copy.errorTitle}</h3>
               <p className="mt-1.5 text-sm text-[#9D9FA8]">{copy.errorDesc}</p>
@@ -157,7 +157,7 @@ export const TrailerModal: React.FC<TrailerModalProps> = ({
                 }}
                 className="fenzo-btn fenzo-btn-primary mt-4 min-h-[40px] px-4 py-2 text-xs"
               >
-                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                <AppIcon name="ui.reset" size={14} />
                 <span>{copy.retry}</span>
               </MagneticButton>
             </div>

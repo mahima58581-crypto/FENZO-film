@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { RotateCcw, SlidersHorizontal, Sparkles, UserCheck } from 'lucide-react';
 import { Language, tText } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { DEMO_USERS, DISCOVERY_COPY } from '../data/copy';
 import { AffinityEntry, UserTasteProfile } from '../types';
 import { MagneticButton } from '../../../components/ui/MagneticButton';
@@ -32,7 +32,7 @@ const AffinityList: React.FC<{
       </h3>
 
       {entries.length === 0 ? (
-        <p className="mt-3 text-xs text-[#9D9FA8] leading-relaxed">
+        <p className="mt-3 text-xs text-[#555E58] dark:text-[#9D9FA8] leading-relaxed">
           {emptyFallback}
         </p>
       ) : (
@@ -43,7 +43,7 @@ const AffinityList: React.FC<{
                 <span className="font-medium text-[#101114] dark:text-[#F5F5F7] truncate">
                   {tText(entry.label, language)}
                 </span>
-                <span className="text-[11px] font-mono-tabular text-[#9D9FA8] shrink-0">
+                <span className="text-[11px] font-mono-tabular text-[#555E58] dark:text-[#9D9FA8] shrink-0">
                   #{idx + 1}
                 </span>
               </div>
@@ -91,7 +91,7 @@ export const TasteProfilePanel: React.FC<TasteProfilePanelProps> = ({
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-[#3E414A] dark:text-[#70E000]">
               <span className="tracking-[0.16em] uppercase">{copy.kicker}</span>
-              <span aria-hidden="true" className="text-[#9D9FA8]">
+              <span aria-hidden="true" className="text-[#555E58] dark:text-[#9D9FA8]">
                 ·
               </span>
               <span className="font-mono-tabular text-[#3E414A] dark:text-[#70E000]">
@@ -112,7 +112,7 @@ export const TasteProfilePanel: React.FC<TasteProfilePanelProps> = ({
           <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 shrink-0">
             {/* Local Demo User Switcher */}
             <div
-              className="inline-flex items-center gap-1 rounded-[12px] bg-[#191A1F] p-1 border border-[#9D9FA8]/30"
+              className="inline-flex items-center gap-1 rounded-[12px] bg-white dark:bg-[#191A1F] p-1 border border-[#9D9FA8]/30"
               role="group"
               aria-label={copy.profileSwitcherLabel}
             >
@@ -132,7 +132,7 @@ export const TasteProfilePanel: React.FC<TasteProfilePanelProps> = ({
                       selected ? 'is-active' : ''
                     }`}
                   >
-                    <UserCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <AppIcon name="profile.account" size={14} className="shrink-0" />
                     <span>{tText(option.label, language)}</span>
                   </MagneticButton>
                 );
@@ -146,7 +146,7 @@ export const TasteProfilePanel: React.FC<TasteProfilePanelProps> = ({
               onClick={onOpenOnboarding}
               className="fenzo-btn fenzo-btn-secondary min-h-[40px] px-4 py-2 text-xs font-semibold whitespace-nowrap"
             >
-              <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+              <AppIcon name="ui.filter" size={14} />
               <span>{copy.editTasteCta}</span>
             </MagneticButton>
 
@@ -157,7 +157,7 @@ export const TasteProfilePanel: React.FC<TasteProfilePanelProps> = ({
               onClick={onResetProfile}
               className="fenzo-btn fenzo-btn-outline min-h-[40px] px-3.5 py-2 text-xs font-medium whitespace-nowrap"
             >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <AppIcon name="ui.reset" size={14} />
               <span>{copy.resetProfileCta}</span>
             </MagneticButton>
           </div>
@@ -168,7 +168,7 @@ export const TasteProfilePanel: React.FC<TasteProfilePanelProps> = ({
           <div className="mt-6 rounded-2xl bg-[#F5F5F7] dark:bg-[#101114]/90 p-6 sm:p-8 ring-1 ring-[#9D9FA8]/30 dark:ring-[#9D9FA8]/28 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="max-w-2xl">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#3E414A] dark:text-[#70E000]">
-                <Sparkles className="h-4 w-4 text-[#3E414A] dark:text-[#70E000]" aria-hidden="true" />
+                <AppIcon name="ui.ai" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
                 <span>{copy.insufficientTitle}</span>
               </div>
               <p className="mt-2.5 text-sm text-[#191A1F]/80 dark:text-[#9D9FA8] leading-relaxed">
@@ -183,7 +183,7 @@ export const TasteProfilePanel: React.FC<TasteProfilePanelProps> = ({
               onClick={onOpenOnboarding}
               className="fenzo-btn fenzo-btn-primary min-h-[46px] px-6 py-2.5 text-sm shrink-0"
             >
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              <AppIcon name="ui.ai" size="xs" />
               <span>{copy.startOnboardingCta}</span>
             </MagneticButton>
           </div>
@@ -229,7 +229,7 @@ export const TasteProfilePanel: React.FC<TasteProfilePanelProps> = ({
               />
             </div>
 
-            <p className="text-[11px] text-[#9D9FA8]">{copy.relativeScaleNote}</p>
+            <p className="text-[11px] text-[#555E58] dark:text-[#9D9FA8]">{copy.relativeScaleNote}</p>
           </div>
         )}
       </div>

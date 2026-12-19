@@ -1,14 +1,5 @@
 import React from 'react';
-import {
-  Bell,
-  BellOff,
-  Bookmark,
-  BookmarkCheck,
-  CalendarClock,
-  ExternalLink,
-  Film,
-  Tv,
-} from 'lucide-react';
+import { AppIcon } from '../../../../components/icons';
 import { Language, MediaItem, tText } from '../../../../types/streaming';
 import { MediaImage } from '../../../../components/MediaImage';
 import { ReleaseRecord, ReleaseReminderRecord } from '../../models/releaseModel';
@@ -36,9 +27,9 @@ const STATUS_STYLE: Record<ReleaseRecord['status'], string> = {
   upcoming: 'text-[#3E414A] dark:text-[#70E000] bg-[#3E414A]/10 dark:bg-[#3E414A]/20 ring-[#9D9FA8]/35 dark:ring-[#70E000]/35',
   today: 'text-[#101114] bg-[#70E000] ring-[#70E000]',
   released: 'text-[#3E414A] dark:text-[#70E000] bg-[#70E000]/18 ring-[#70E000]/45',
-  delayed: 'text-[#C4C8D0] bg-[#3E414A]/14 ring-[#9D9FA8]/45',
-  cancelled: 'text-[#9D9FA8] bg-[#9D9FA8]/15 ring-[#9D9FA8]/35',
-  unknown: 'text-[#9D9FA8] bg-[#191A1F]/6 dark:bg-[#101114]/65 ring-[#9D9FA8]/25',
+  delayed: 'text-[#3D4540] dark:text-[#C4C8D0] bg-[#3E414A]/14 ring-[#9D9FA8]/45',
+  cancelled: 'text-[#555E58] dark:text-[#9D9FA8] bg-[#9D9FA8]/15 ring-[#9D9FA8]/35',
+  unknown: 'text-[#555E58] dark:text-[#9D9FA8] bg-[#111412]/6 dark:bg-[#101114]/65 ring-[#9D9FA8]/25',
 };
 
 export const ReleaseCard: React.FC<ReleaseCardProps> = ({
@@ -90,7 +81,7 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
         <button
           type="button"
           onClick={() => onInspectRelease(release)}
-          className="relative h-28 w-20 rounded-xl overflow-hidden bg-[#191A1F]/6 dark:bg-[#101114] ring-1 ring-[#9D9FA8]/25 dark:ring-[#9D9FA8]/20 shrink-0 cursor-pointer"
+          className="relative h-28 w-20 rounded-xl overflow-hidden bg-[#111412]/6 dark:bg-[#101114] ring-1 ring-[#9D9FA8]/25 dark:ring-[#9D9FA8]/20 shrink-0 cursor-pointer"
         >
           {release.poster ? (
             <MediaImage
@@ -99,12 +90,8 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
               className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center text-[#9D9FA8]">
-              {release.contentType === 'movie' ? (
-                <Film className="h-6 w-6" />
-              ) : (
-                <Tv className="h-6 w-6" />
-              )}
+            <div className="flex h-full w-full items-center justify-center text-[#555E58] dark:text-[#9D9FA8]">
+              <AppIcon name={release.contentType === 'movie' ? 'nav.movies' : 'nav.series'} size="xl" />
             </div>
           )}
         </button>
@@ -118,7 +105,7 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
               {copy.statusLabels[release.status]}
             </span>
 
-            <span className="text-[11px] font-medium text-[#9D9FA8]">
+            <span className="text-[11px] font-medium text-[#555E58] dark:text-[#9D9FA8]">
               {release.verified && !release.isEstimated
                 ? copy.verification.confirmed
                 : copy.verification.estimated}
@@ -146,7 +133,7 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
             </p>
           )}
 
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#9D9FA8]">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#555E58] dark:text-[#9D9FA8]">
             <span>{copy.releaseTypeLabels[release.releaseType]}</span>
             <span aria-hidden="true">·</span>
             {schedule.formattedLocalDate ? (
@@ -164,7 +151,7 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
           </div>
 
           {release.contentType === 'series' && (
-            <p className="text-[11px] text-[#9D9FA8]">
+            <p className="text-[11px] text-[#555E58] dark:text-[#9D9FA8]">
               {copy.scheduleTypeLabels[release.episodeScheduleType]}
               {release.country ? ` · ${release.country}` : ''}
             </p>
@@ -194,7 +181,7 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
       </div>
 
       {/* Action Footer */}
-      <div className="px-4 py-2.5 border-t border-[#9D9FA8]/20 dark:border-[#9D9FA8]/18 bg-[#191A1F]/5 dark:bg-[#101114]/65 flex flex-wrap items-center justify-between gap-2">
+      <div className="px-4 py-2.5 border-t border-[#9D9FA8]/20 dark:border-[#9D9FA8]/18 bg-[#111412]/5 dark:bg-[#101114]/65 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
           {release.status !== 'cancelled' && release.status !== 'released' && (
             <button
@@ -205,11 +192,11 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
                 reminderActive ? 'is-active' : ''
               }`}
             >
-              {reminderActive ? (
-                <Bell className="h-3.5 w-3.5" />
-              ) : (
-                <BellOff className="h-3.5 w-3.5" />
-              )}
+              <AppIcon
+                name={reminderActive ? 'nav.notifications' : 'nav.notificationsOff'}
+                size={14}
+                stateMotion={reminderActive ? 'notify' : undefined}
+              />
               <span>
                 {reminderActive ? copy.actions.reminderOn : copy.actions.remindMe}
               </span>
@@ -228,11 +215,7 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
                 isWatchlisted ? 'is-active' : ''
               }`}
             >
-              {isWatchlisted ? (
-                <BookmarkCheck className="h-3.5 w-3.5" />
-              ) : (
-                <Bookmark className="h-3.5 w-3.5" />
-              )}
+              <AppIcon name={isWatchlisted ? 'media.watchlistAdded' : 'media.watchlist'} size={14} />
               <span>
                 {isWatchlisted ? copy.actions.inWatchlist : copy.actions.addWatchlist}
               </span>
@@ -250,7 +233,7 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
                   isSeriesFollowed ? 'is-active' : ''
                 }`}
               >
-                <CalendarClock className="h-3.5 w-3.5" />
+                <AppIcon name="sub.expiration" size={14} />
                 <span>
                   {isSeriesFollowed
                     ? copy.actions.followingSeries
@@ -276,7 +259,7 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
               aria-label={copy.actions.openDetails}
               className="fenzo-btn fenzo-btn-icon h-[34px] w-[34px]"
             >
-              <ExternalLink className="h-3.5 w-3.5" />
+              <AppIcon name="ui.externalLink" size={14} />
             </button>
           )}
         </div>

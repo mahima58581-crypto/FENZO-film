@@ -45,7 +45,7 @@ export const ReactionBar: React.FC<ReactionBarProps> = ({
         ))}
       </div>
       {rateLimited && (
-        <p className="text-[10px] font-semibold text-[#70E000] text-center">
+        <p className="text-[10px] font-semibold text-[#2D6200] dark:text-[#70E000] text-center">
           {copy.rateLimited}
         </p>
       )}
@@ -74,7 +74,7 @@ export const FloatingReactionLayer: React.FC<FloatingReactionLayerProps> = ({ re
           <span className="text-2xl sm:text-3xl drop-shadow-[0_6px_14px_rgba(16,17,20,0.9)]">
             {r.emoji}
           </span>
-          <span className="rounded-[3px] bg-[#101114]/80 border border-[#9D9FA8]/35 px-1.5 py-0.5 text-[9px] font-bold text-[#F5F5F7] whitespace-nowrap">
+          <span className="rounded-[3px] bg-[#F4F6F5]/80 dark:bg-[#101114]/80 border border-[#9D9FA8]/35 px-1.5 py-0.5 text-[9px] font-bold text-[#141815] dark:text-[#F5F5F7] whitespace-nowrap">
             {r.senderName.split(' ')[0]}
           </span>
         </div>

@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowUpLeft, ArrowUpRight } from 'lucide-react';
 import { GenreId, isRtlLanguage, Language, tText } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { MediaImage } from '../../../components/MediaImage';
 import { CategoryDefinition } from '../../categories/models/categoryModel';
 import { SEARCH_DISCOVERY_COPY } from '../utils/searchCopy';
@@ -83,7 +83,7 @@ export const GenreExplorer: React.FC<GenreExplorerProps> = ({
                 delay: Math.min(index * 0.025, 0.2),
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className={`group relative overflow-hidden rounded-2xl bg-[#191A1F] text-start flex flex-col justify-end p-5 sm:p-6 ring-1 ring-[#9D9FA8]/25 hover:-translate-y-1 hover:ring-[#9D9FA8] transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9D9FA8] ${spanClass} ${heightClass}`}
+              className={`group relative overflow-hidden rounded-2xl bg-white dark:bg-[#191A1F] text-start flex flex-col justify-end p-5 sm:p-6 ring-1 ring-[#9D9FA8]/25 hover:-translate-y-1 hover:ring-[#9D9FA8] transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9D9FA8] ${spanClass} ${heightClass}`}
             >
               {genre.artwork ? (
                 <MediaImage
@@ -96,7 +96,7 @@ export const GenreExplorer: React.FC<GenreExplorerProps> = ({
               ) : (
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-br from-[#3E414A] via-[#191A1F] to-[#101114]"
+                  className="absolute inset-0 bg-gradient-to-br from-[#3E414A] via-white dark:via-[#191A1F] to-[#F4F6F5] dark:to-[#101114]"
                 />
               )}
 
@@ -107,26 +107,26 @@ export const GenreExplorer: React.FC<GenreExplorerProps> = ({
 
               <div className="relative z-10 flex items-end justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="font-mono-tabular text-xs font-semibold text-[#70E000]">
+                  <p className="font-mono-tabular text-xs font-semibold text-[#2D6200] dark:text-[#70E000]">
                     {genre.count}{' '}
                     {genre.count === 1 ? rCopy.countSingular : rCopy.countPlural}
                   </p>
-                  <h3 className="mt-1 text-xl font-bold tracking-tight text-[#F5F5F7] group-hover:text-[#70E000] transition-colors">
+                  <h3 className="mt-1 text-xl font-bold tracking-tight text-[#141815] dark:text-[#F5F5F7] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors">
                     {title}
                   </h3>
-                  <p className="mt-1 text-xs text-[#9D9FA8] line-clamp-2 max-w-[36ch]">
+                  <p className="mt-1 text-xs text-[#555E58] dark:text-[#9D9FA8] line-clamp-2 max-w-[36ch]">
                     {desc}
                   </p>
                 </div>
 
                 <span
                   aria-hidden="true"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#101114]/85 text-[#F5F5F7] ring-1 ring-[#9D9FA8]/30 group-hover:bg-[#3E414A] group-hover:text-[#F5F5F7] group-hover:ring-[#9D9FA8] transition-colors"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F4F6F5]/85 dark:bg-[#101114]/85 text-[#141815] dark:text-[#F5F5F7] ring-1 ring-[#9D9FA8]/30 group-hover:bg-[#3E414A] group-hover:text-[#141815] dark:group-hover:text-[#F5F5F7] group-hover:ring-[#9D9FA8] transition-colors"
                 >
                   {isRtl ? (
-                    <ArrowUpLeft className="h-4 w-4" />
+                    <AppIcon name="ui.upLeft" size="xs" />
                   ) : (
-                    <ArrowUpRight className="h-4 w-4" />
+                    <AppIcon name="ui.upRight" size="xs" />
                   )}
                 </span>
               </div>

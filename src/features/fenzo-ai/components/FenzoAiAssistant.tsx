@@ -1,14 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  Sparkles,
-  Send,
-  Upload,
-  Download,
-  Database,
-  RotateCcw,
-  ChevronRight,
-  X,
-} from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language, MediaItem, tText } from '../../../types/streaming';
 import { MediaImage } from '../../../components/MediaImage';
 import { catalogService } from '../../catalog/services/catalogService';
@@ -208,7 +199,7 @@ export const FenzoAiAssistant: React.FC<FenzoAiAssistantProps> = ({
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-[#9D9FA8]/22 dark:border-[#9D9FA8]/20">
         <div className="max-w-2xl">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#3E414A] dark:text-[#70E000]">
-            <Sparkles className="h-4 w-4 text-[#3E414A] dark:text-[#70E000]" aria-hidden="true" />
+            <AppIcon name="ui.ai" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
             <span>FENZO AI · Intelligent Discovery</span>
           </div>
           <h1 className="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-[#101114] dark:text-[#F5F5F7]">
@@ -229,7 +220,7 @@ export const FenzoAiAssistant: React.FC<FenzoAiAssistantProps> = ({
 
         <div className="flex items-center gap-3">
           <div className="fenzo-player-glass rounded-2xl px-4 py-2.5 text-xs">
-            <span className="text-[#9D9FA8]">Catalog Status: </span>
+            <span className="text-[#555E58] dark:text-[#9D9FA8]">Catalog Status: </span>
             <span className="font-mono-tabular font-bold text-[#3E414A] dark:text-[#70E000]">
               {catalogStats.totalMovies + catalogStats.totalSeries} titles
             </span>
@@ -239,7 +230,7 @@ export const FenzoAiAssistant: React.FC<FenzoAiAssistantProps> = ({
             onClick={() => setImportModalOpen(true)}
             className="fenzo-btn fenzo-btn-secondary min-h-[42px] px-4 py-2 text-xs"
           >
-            <Database className="h-4 w-4 text-[#3E414A] dark:text-[#70E000]" aria-hidden="true" />
+            <AppIcon name="ui.database" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
             <span>Catalog Management</span>
           </button>
         </div>
@@ -258,7 +249,7 @@ export const FenzoAiAssistant: React.FC<FenzoAiAssistantProps> = ({
                 <div
                   className={`max-w-2xl rounded-2xl p-4 text-xs sm:text-sm leading-relaxed shadow-lg ${
                     msg.sender === 'user'
-                      ? 'bg-[#3E414A] text-[#F5F5F7] ring-1 ring-[#9D9FA8]/60 font-medium rounded-ee-none'
+                      ? 'bg-[#141815] text-white dark:bg-[#3E414A] dark:text-[#F5F5F7] ring-1 ring-[#9D9FA8]/60 font-medium rounded-ee-none'
                       : 'fenzo-surface text-[#101114] dark:text-[#F5F5F7] rounded-es-none'
                   }`}
                 >
@@ -269,17 +260,17 @@ export const FenzoAiAssistant: React.FC<FenzoAiAssistantProps> = ({
                     <div className="mt-3 pt-3 border-t border-[#9D9FA8]/22 dark:border-[#9D9FA8]/20 flex flex-wrap gap-1.5 text-[11px]">
                       <span className="text-[#3E414A] dark:text-[#70E000] font-semibold">Extracted Filters:</span>
                       {msg.intent.contentType && (
-                        <span className="rounded bg-[#101114] px-2 py-0.5 font-mono-tabular text-[#70E000]">
+                        <span className="rounded bg-[#F4F6F5] dark:bg-[#101114] px-2 py-0.5 font-mono-tabular text-[#2D6200] dark:text-[#70E000]">
                           type: {msg.intent.contentType}
                         </span>
                       )}
                       {msg.intent.genres.map((g) => (
-                        <span key={g} className="rounded bg-[#101114] px-2 py-0.5 font-mono-tabular text-[#F5F5F7]/90">
+                        <span key={g} className="rounded bg-[#F4F6F5] dark:bg-[#101114] px-2 py-0.5 font-mono-tabular text-[#141815]/90 dark:text-[#F5F5F7]/90">
                           genre: {g}
                         </span>
                       ))}
                       {msg.intent.releaseYear && (
-                        <span className="rounded bg-[#101114] px-2 py-0.5 font-mono-tabular text-[#F5F5F7]/90">
+                        <span className="rounded bg-[#F4F6F5] dark:bg-[#101114] px-2 py-0.5 font-mono-tabular text-[#141815]/90 dark:text-[#F5F5F7]/90">
                           year: {msg.intent.releaseYear}
                         </span>
                       )}
@@ -292,7 +283,7 @@ export const FenzoAiAssistant: React.FC<FenzoAiAssistantProps> = ({
                       {msg.recommendations.map((rec) => (
                         <div
                           key={rec.movie.id}
-                          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl bg-[#101114] p-3 ring-1 ring-[#9D9FA8]/25"
+                          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl bg-[#F4F6F5] dark:bg-[#101114] p-3 ring-1 ring-[#9D9FA8]/25"
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <MediaImage
@@ -302,15 +293,15 @@ export const FenzoAiAssistant: React.FC<FenzoAiAssistantProps> = ({
                               className="h-14 w-10 rounded-lg shrink-0"
                             />
                             <div className="min-w-0">
-                              <div className="flex items-center gap-2 text-[11px] text-[#70E000]">
+                              <div className="flex items-center gap-2 text-[11px] text-[#2D6200] dark:text-[#70E000]">
                                 <span>Match Score: {rec.score}%</span>
                                 <span aria-hidden="true">·</span>
-                                <span className="font-mono-tabular text-[#9D9FA8]">{rec.movie.releaseYear}</span>
+                                <span className="font-mono-tabular text-[#555E58] dark:text-[#9D9FA8]">{rec.movie.releaseYear}</span>
                               </div>
-                              <h4 className="font-semibold text-xs sm:text-sm text-[#F5F5F7] truncate">
+                              <h4 className="font-semibold text-xs sm:text-sm text-[#141815] dark:text-[#F5F5F7] truncate">
                                 {tText(rec.movie.title, language)}
                               </h4>
-                              <p className="text-[11px] text-[#9D9FA8] truncate">
+                              <p className="text-[11px] text-[#555E58] dark:text-[#9D9FA8] truncate">
                                 {rec.reasons.join(' · ')}
                               </p>
                             </div>
@@ -406,7 +397,7 @@ export const FenzoAiAssistant: React.FC<FenzoAiAssistantProps> = ({
               onClick={() => handleSend()}
               className="fenzo-btn fenzo-btn-primary min-h-[50px] px-6 text-xs sm:text-sm"
             >
-              <Send className="h-4 w-4" aria-hidden="true" />
+              <AppIcon name="party.send" size="xs" />
               <span>Send</span>
             </button>
           </div>
@@ -415,7 +406,7 @@ export const FenzoAiAssistant: React.FC<FenzoAiAssistantProps> = ({
         {/* Sidebar: Suggested Prompts & Stats */}
         <div className="lg:col-span-4 space-y-6">
           <div className="fenzo-player-glass rounded-3xl p-6 space-y-4">
-            <h3 className="text-xs font-semibold tracking-wider uppercase text-[#F5F5F7]">
+            <h3 className="text-xs font-semibold tracking-wider uppercase text-[#141815] dark:text-[#F5F5F7]">
               Suggested Prompts
             </h3>
             <div className="space-y-2">
@@ -427,32 +418,32 @@ export const FenzoAiAssistant: React.FC<FenzoAiAssistantProps> = ({
                   className="fenzo-btn fenzo-btn-secondary w-full !justify-between p-3 text-start text-xs"
                 >
                   <span className="truncate">{prompt}</span>
-                  <ChevronRight className="fenzo-btn-arrow h-4 w-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
+                  <AppIcon name="ui.chevronRight" size="xs" className="fenzo-btn-arrow shrink-0 rtl:rotate-180" />
                 </button>
               ))}
             </div>
           </div>
 
           <div className="fenzo-player-glass rounded-3xl p-6 space-y-4">
-            <h3 className="text-xs font-semibold tracking-wider uppercase text-[#F5F5F7]">
+            <h3 className="text-xs font-semibold tracking-wider uppercase text-[#141815] dark:text-[#F5F5F7]">
               Catalog Architecture
             </h3>
-            <div className="space-y-3 text-xs text-[#9D9FA8]">
+            <div className="space-y-3 text-xs text-[#555E58] dark:text-[#9D9FA8]">
               <div className="flex justify-between">
                 <span>Total Movies:</span>
-                <span className="font-mono-tabular text-[#F5F5F7]">{catalogStats.totalMovies}</span>
+                <span className="font-mono-tabular text-[#141815] dark:text-[#F5F5F7]">{catalogStats.totalMovies}</span>
               </div>
               <div className="flex justify-between">
                 <span>Total Series:</span>
-                <span className="font-mono-tabular text-[#F5F5F7]">{catalogStats.totalSeries}</span>
+                <span className="font-mono-tabular text-[#141815] dark:text-[#F5F5F7]">{catalogStats.totalSeries}</span>
               </div>
               <div className="flex justify-between">
                 <span>Verified Records:</span>
-                <span className="font-mono-tabular text-[#70E000]">{catalogStats.verifiedCount}</span>
+                <span className="font-mono-tabular text-[#2D6200] dark:text-[#70E000]">{catalogStats.verifiedCount}</span>
               </div>
               <div className="flex justify-between">
                 <span>Last Imported:</span>
-                <span className="font-mono-tabular text-[#9D9FA8]">
+                <span className="font-mono-tabular text-[#555E58] dark:text-[#9D9FA8]">
                   {catalogStats.lastImportedAt ? new Date(catalogStats.lastImportedAt).toLocaleDateString() : 'Never'}
                 </span>
               </div>
@@ -490,7 +481,7 @@ export const FenzoAiAssistant: React.FC<FenzoAiAssistantProps> = ({
                 aria-label="Close"
                 className="fenzo-btn fenzo-btn-icon h-9 w-9"
               >
-                <X className="h-4 w-4" />
+                <AppIcon name="ui.close" size="xs" />
               </button>
             </div>
 
@@ -510,7 +501,7 @@ export const FenzoAiAssistant: React.FC<FenzoAiAssistantProps> = ({
                 className={`rounded-2xl p-4 text-xs ${
                   importResult.success
                     ? 'bg-[#3E414A]/15 ring-1 ring-[#9D9FA8]/45 text-[#101114] dark:text-[#70E000]'
-                    : 'bg-[#191A1F] ring-1 ring-[#70E000]/50 text-[#F5F5F7]'
+                    : 'bg-white dark:bg-[#191A1F] ring-1 ring-[#70E000]/50 text-[#141815] dark:text-[#F5F5F7]'
                 }`}
               >
                 <div className="font-semibold">
@@ -535,7 +526,7 @@ export const FenzoAiAssistant: React.FC<FenzoAiAssistantProps> = ({
                 onClick={handleResetCatalog}
                 className="fenzo-btn fenzo-btn-destructive min-h-[40px] px-4 text-xs"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
+                <AppIcon name="ui.reset" size={14} />
                 <span>Reset Catalog</span>
               </button>
 
@@ -553,7 +544,7 @@ export const FenzoAiAssistant: React.FC<FenzoAiAssistantProps> = ({
                   }}
                   className="fenzo-btn fenzo-btn-secondary min-h-[40px] px-4 text-xs"
                 >
-                  <Download className="h-3.5 w-3.5" />
+                  <AppIcon name="ui.download" size={14} stateMotion="download" />
                   <span>Export JSON</span>
                 </button>
 
@@ -562,7 +553,7 @@ export const FenzoAiAssistant: React.FC<FenzoAiAssistantProps> = ({
                   onClick={handleRunImport}
                   className="fenzo-btn fenzo-btn-primary min-h-[40px] px-5 text-xs"
                 >
-                  <Upload className="h-3.5 w-3.5" />
+                  <AppIcon name="ui.upload" size={14} />
                   <span>Validate & Import</span>
                 </button>
               </div>

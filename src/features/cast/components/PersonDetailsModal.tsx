@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
-import { Film, User, X } from 'lucide-react';
 import { Language, MediaItem, tText } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { FenzoWordmark } from '../../../components/FenzoWordmark';
 import { MediaImage } from '../../../components/MediaImage';
 import { castService } from '../services/castService';
@@ -64,13 +64,13 @@ export const PersonDetailsModal: React.FC<PersonDetailsModalProps> = ({
             aria-label="Close"
             className="fenzo-btn fenzo-btn-icon h-9 w-9"
           >
-            <X className="h-4 w-4" />
+            <AppIcon name="ui.close" size="xs" />
           </MagneticButton>
         </div>
 
         {/* Person Header Profile */}
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-          <div className="relative h-28 w-28 sm:h-36 sm:w-36 shrink-0 overflow-hidden rounded-2xl bg-[#191A1F]/10 dark:bg-[#101114] ring-2 ring-[#9D9FA8]/45 dark:ring-[#9D9FA8]/55 shadow-xl">
+          <div className="relative h-28 w-28 sm:h-36 sm:w-36 shrink-0 overflow-hidden rounded-2xl bg-[#111412]/10 dark:bg-[#101114] ring-2 ring-[#9D9FA8]/45 dark:ring-[#9D9FA8]/55 shadow-xl">
             {person.profileImage ? (
               <MediaImage
                 src={person.profileImage}
@@ -81,7 +81,7 @@ export const PersonDetailsModal: React.FC<PersonDetailsModalProps> = ({
               />
             ) : (
               <div className="flex h-full w-full items-center justify-center text-[#191A1F]/70 dark:text-[#9D9FA8]">
-                <User className="h-12 w-12" />
+                <AppIcon name="nav.profile" size={48} />
               </div>
             )}
           </div>
@@ -153,7 +153,7 @@ export const PersonDetailsModal: React.FC<PersonDetailsModalProps> = ({
                           : ''}
                       </p>
                     </div>
-                    <Film className="h-4 w-4 text-[#191A1F]/70 dark:text-[#9D9FA8] shrink-0 group-hover:text-[#3E414A] dark:group-hover:text-[#70E000]" />
+                    <AppIcon name="nav.movies" size="xs" className="text-[#191A1F]/70 dark:text-[#9D9FA8] shrink-0 group-hover:text-[#3E414A] dark:group-hover:text-[#70E000]" />
                   </button>
                 );
               })}

@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { RotateCcw, SlidersHorizontal, X } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { ALL_GENRES } from '../../../data/catalog';
 import { GENRE_LABELS } from '../../../i18n/translations';
 import { GenreId, isRtlLanguage, Language, tText } from '../../../types/streaming';
@@ -87,7 +87,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
             <label className="block text-xs font-semibold text-[#191A1F] dark:text-[#9D9FA8]">
               {copy.contentType}
             </label>
-            <div className="grid grid-cols-3 gap-1 rounded-[6px] bg-[#191A1F] p-1 border border-[#9D9FA8]/30">
+            <div className="grid grid-cols-3 gap-1 rounded-[6px] bg-white dark:bg-[#191A1F] p-1 border border-[#9D9FA8]/30">
               {(
                 [
                   { id: 'all', label: copy.allFormats },
@@ -365,7 +365,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
               onClick={onClearAll}
               className="fenzo-btn fenzo-btn-ghost min-h-[28px] px-2 text-xs font-semibold text-[#3E414A] dark:text-[#70E000]"
             >
-              <RotateCcw className="h-3 w-3" />
+              <AppIcon name="ui.reset" size={12} />
               <span>{copy.clearAll}</span>
             </MagneticButton>
           )}
@@ -434,7 +434,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
               <div className="space-y-5">
                 <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#9D9FA8]/22 dark:border-[#9D9FA8]/20">
                   <div className="flex items-center gap-2 text-base font-bold text-[#101114] dark:text-[#F5F5F7]">
-                    <SlidersHorizontal className="h-4 w-4 text-[#3E414A] dark:text-[#70E000]" />
+                    <AppIcon name="ui.filter" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
                     <span>{copy.mobileDrawerTitle}</span>
                   </div>
                   <MagneticButton
@@ -445,7 +445,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
                     aria-label="Close"
                     className="fenzo-btn fenzo-btn-icon h-9 w-9"
                   >
-                    <X className="h-4 w-4" />
+                    <AppIcon name="ui.close" size="xs" />
                   </MagneticButton>
                 </div>
 

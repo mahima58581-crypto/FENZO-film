@@ -1,14 +1,5 @@
-import React from 'react';
-import {
-  Crown,
-  Lock,
-  Mic,
-  MicOff,
-  ShieldAlert,
-  Unlock,
-  UserMinus,
-  Wifi,
-} from 'lucide-react';
+import React, { useState } from 'react';
+import { AppIcon } from '../../../components/icons';
 import { Language } from '../../../types/streaming';
 import { useParticipants } from '../hooks/useParticipants';
 import { WATCH_PARTY_COPY } from '../utils/watchPartyCopy';
@@ -17,13 +8,11 @@ import { ParticipantAvatar } from './ParticipantAvatar';
 interface ParticipantListProps {
   language: Language;
   viewerId: string;
-  restrictNewJoins: boolean;
 }
 
 export const ParticipantList: React.FC<ParticipantListProps> = ({
   language,
   viewerId,
-  restrictNewJoins,
 }) => {
   const copy = WATCH_PARTY_COPY[language].participants;
   const commonCopy = WATCH_PARTY_COPY[language].common;
@@ -37,151 +26,136 @@ export const ParticipantList: React.FC<ParticipantListProps> = ({
     muteParticipant,
     removeParticipant,
     transferHost,
-    endRoomForAll,
-    toggleRestrictAccess,
   } = useParticipants();
 
+  const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+
   return (
-    <div className="flex h-full flex-col min-h-0 space-y-3">
-      <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#9D9FA8]/20">
-        <span className="text-xs font-extrabold text-[#F5F5F7]">{copy.title}</span>
-        <span className="font-mono-tabular text-[11px] font-bold text-[#70E000]">
+    <div className="flex h-full flex-col min-h-0">
+      {/* Compact Members Header */}
+      <div className="flex items-center justify-between px-1 pb-2.5">
+        <span className="text-xs font-semibold text-[#555E58] dark:text-[#A0A4AB]">{cinemaCopy.membersLabel}</span>
+        <span className="text-xs font-mono-tabular text-[#555E58] dark:text-[#A0A4AB]">
           {onlineCount} {copy.onlineCount}
         </span>
       </div>
 
       {hostDisconnected && (
-        <div className="flex items-start gap-2 rounded-[4px] bg-[#101114] border border-[#70E000]/50 p-2.5 text-[11px] text-[#70E000]">
-          <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5" />
-          <span>{cinemaCopy.hostReconnectingNotice}</span>
+        <div className="mb-2.5 rounded-lg bg-[#ECEFED] dark:bg-[#202329] border border-[#111412]/10 dark:border-white/10 px-3 py-2 text-xs text-amber-300">
+          {cinemaCopy.hostReconnectingNotice}
         </div>
       )}
 
-      <div className="flex-1 overflow-y-auto no-scrollbar space-y-2">
+      {/* Clean Scrollable Member Rows */}
+      <div className="flex-1 overflow-y-auto no-scrollbar space-y-1 pe-0.5">
         {participants.map((p) => {
           const isSelf = p.userId === viewerId;
           const pIsHost = p.role === 'host';
+          const menuOpen = openMenuId === p.id;
+
           return (
             <div
               key={p.id}
-              className={`rounded-[5px] p-2.5 border ${
-                pIsHost
-                  ? 'bg-[#191A1F] border-[#70E000]/40'
-                  : 'bg-[#101114]/85 border-[#9D9FA8]/22'
-              }`}
+              className="relative flex items-center justify-between gap-2.5 rounded-lg px-2.5 py-2 hover:bg-[#ECEFED] dark:hover:bg-[#202329] transition-colors duration-150"
             >
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <ParticipantAvatar
-                    name={p.name}
-                    avatarUrl={p.avatarUrl}
-                    isHost={pIsHost}
-                    isOnline={p.isOnline}
-                    size="sm"
-                  />
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-xs font-bold text-[#F5F5F7] truncate">{p.name}</span>
-                      {isSelf && (
-                        <span className="text-[10px] font-semibold text-[#C4C8D0]">
-                          ({commonCopy.youBadge})
-                        </span>
-                      )}
-                    </div>
-                    <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-[#9D9FA8]">
-                      <Wifi
-                        className={`h-3 w-3 ${
-                          p.connectionQuality === 'reconnecting'
-                            ? 'text-[#70E000]'
-                            : 'text-[#C4C8D0]'
-                        }`}
-                      />
-                      <span>{copy.connectionLabels[p.connectionQuality]}</span>
-                      {p.isMutedInChat && (
-                        <>
-                          <span aria-hidden="true">·</span>
-                          <span className="text-[#70E000] font-semibold">{copy.mutedLabel}</span>
-                        </>
-                      )}
-                    </div>
+              <div className="flex items-center gap-2.5 min-w-0">
+                <ParticipantAvatar
+                  name={p.name}
+                  avatarUrl={p.avatarUrl}
+                  isHost={pIsHost}
+                  isOnline={p.isOnline}
+                  size="sm"
+                />
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[13px] font-medium text-[#141815] dark:text-[#F5F5F5] truncate">
+                      {p.name}
+                    </span>
+                    {isSelf && (
+                      <span className="text-[11px] text-[#555E58] dark:text-[#A0A4AB]">({commonCopy.youBadge})</span>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-1.5 text-[11px] text-[#555E58] dark:text-[#A0A4AB]">
+                    <span>{p.isOnline ? commonCopy.online : commonCopy.offline}</span>
+                    {p.isMutedInChat && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="text-amber-300">{copy.mutedLabel}</span>
+                      </>
+                    )}
                   </div>
                 </div>
-
-                {pIsHost && (
-                  <span className="inline-flex items-center gap-1 rounded-[3px] bg-[#101114] border border-[#70E000]/50 px-1.5 py-0.5 text-[10px] font-bold text-[#70E000] shrink-0">
-                    <Crown className="h-3 w-3" />
-                    {commonCopy.hostBadge}
-                  </span>
-                )}
               </div>
 
-              {/* Host Moderation Controls */}
-              {isHost && !isSelf && (
-                <div className="mt-2 pt-2 border-t border-[#9D9FA8]/16 flex flex-wrap items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => void muteParticipant(p.userId, !p.isMutedInChat)}
-                    className="inline-flex items-center gap-1 rounded-[4px] bg-[#191A1F] border border-[#9D9FA8]/35 px-2 py-1 text-[10px] font-semibold text-[#F5F5F7] hover:border-[#9D9FA8] cursor-pointer"
-                  >
-                    {p.isMutedInChat ? (
-                      <Mic className="h-3 w-3 text-[#70E000]" />
-                    ) : (
-                      <MicOff className="h-3 w-3 text-[#C4C8D0]" />
+              <div className="flex items-center gap-1.5 shrink-0">
+                {pIsHost && (
+                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#2D6200] dark:text-[#70E000]">
+                    <AppIcon name="party.host" size={13} tone="active" />
+                    <span>{commonCopy.hostBadge}</span>
+                  </span>
+                )}
+
+                {isHost && !isSelf && (
+                  <div className="relative">
+                    <button
+                      type="button"
+                      onClick={() => setOpenMenuId(menuOpen ? null : p.id)}
+                      aria-label={p.name}
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[#555E58] dark:text-[#A0A4AB] hover:text-[#141815] dark:hover:text-[#F5F5F5] hover:bg-[#E5E9E6] dark:hover:bg-[#24272D] cursor-pointer"
+                    >
+                      <AppIcon name="ui.more" size="sm" interactive />
+                    </button>
+
+                    {menuOpen && (
+                      <div className="absolute end-0 top-full mt-1 z-30 w-44 rounded-xl bg-[#E5E9E6] dark:bg-[#24272D] border border-[#111412]/10 dark:border-white/10 p-1.5 shadow-xl space-y-0.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            void muteParticipant(p.userId, !p.isMutedInChat);
+                            setOpenMenuId(null);
+                          }}
+                          className="w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs text-[#141815] dark:text-[#F5F5F5] hover:bg-white dark:hover:bg-[#17191D] cursor-pointer"
+                        >
+                          <AppIcon
+                            name={p.isMutedInChat ? 'party.micOn' : 'party.micOff'}
+                            size={15}
+                            active={p.isMutedInChat}
+                          />
+                          <span>{p.isMutedInChat ? copy.unmuteChat : copy.muteChat}</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            void transferHost(p.userId);
+                            setOpenMenuId(null);
+                          }}
+                          className="w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs text-[#141815] dark:text-[#F5F5F5] hover:bg-white dark:hover:bg-[#17191D] cursor-pointer"
+                        >
+                          <AppIcon name="party.host" size={15} tone="active" />
+                          <span>{copy.transferHost}</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            void removeParticipant(p.userId);
+                            setOpenMenuId(null);
+                          }}
+                          className="w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs text-red-400 hover:bg-white dark:hover:bg-[#17191D] cursor-pointer"
+                        >
+                          <AppIcon name="party.kick" size={15} />
+                          <span>{copy.removeUser}</span>
+                        </button>
+                      </div>
                     )}
-                    <span>{p.isMutedInChat ? copy.unmuteChat : copy.muteChat}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => void transferHost(p.userId)}
-                    className="inline-flex items-center gap-1 rounded-[4px] bg-[#191A1F] border border-[#70E000]/35 px-2 py-1 text-[10px] font-semibold text-[#70E000] hover:border-[#70E000] cursor-pointer"
-                  >
-                    <Crown className="h-3 w-3" />
-                    <span>{copy.transferHost}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => void removeParticipant(p.userId)}
-                    className="inline-flex items-center gap-1 rounded-[4px] bg-[#191A1F] border border-[#9D9FA8]/30 px-2 py-1 text-[10px] font-semibold text-[#9D9FA8] hover:text-[#70E000] cursor-pointer"
-                  >
-                    <UserMinus className="h-3 w-3" />
-                    <span>{copy.removeUser}</span>
-                  </button>
-                </div>
-              )}
+                  </div>
+                )}
+              </div>
             </div>
           );
         })}
       </div>
-
-      {/* Host Room Lock & End Controls */}
-      {isHost && (
-        <div className="pt-2.5 border-t border-[#9D9FA8]/20 grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={() => void toggleRestrictAccess(!restrictNewJoins)}
-            className="fenzo-btn fenzo-btn-secondary fenzo-btn-on-dark min-h-[36px] px-2.5 text-[11px]"
-          >
-            {restrictNewJoins ? (
-              <Unlock className="h-3.5 w-3.5 text-[#70E000]" />
-            ) : (
-              <Lock className="h-3.5 w-3.5" />
-            )}
-            <span className="truncate">
-              {restrictNewJoins ? copy.restrictAccessOff : copy.restrictAccessOn}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => void endRoomForAll()}
-            className="fenzo-btn fenzo-btn-destructive min-h-[36px] px-2.5 text-[11px]"
-          >
-            <span className="truncate">{copy.endRoom}</span>
-          </button>
-        </div>
-      )}
     </div>
   );
 };

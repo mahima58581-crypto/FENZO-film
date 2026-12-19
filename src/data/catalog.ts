@@ -6,6 +6,7 @@ import {
   NotificationItem,
   SpecialCollectionMeta,
 } from '../types/streaming';
+import { EXPANDED_CATALOG } from './catalogExpansion';
 
 export const USER_AVATAR_URL = '/src/assets/images/avatar_user_profile_1795534610721.jpg';
 
@@ -25,6 +26,7 @@ export const ALL_GENRES: GenreId[] = [
   'historical',
   'family',
   'mystery',
+  'war',
 ];
 
 export const GENRE_ARTWORK: Record<GenreId, string> = {
@@ -43,6 +45,7 @@ export const GENRE_ARTWORK: Record<GenreId, string> = {
   historical: '/images/movies/oppenheimer-backdrop.jpg',
   family: '/images/movies/children-of-heaven-backdrop.jpg',
   mystery: '/images/movies/shutter-island-backdrop.jpg',
+  war: '/images/movies/band-of-brothers-backdrop.jpg',
 };
 
 export const SPECIAL_COLLECTIONS: SpecialCollectionMeta[] = [
@@ -1247,6 +1250,7 @@ export const CATALOG: MediaItem[] = [
     awardWinning: true,
     accentHue: '#3E414A',
   },
+  ...EXPANDED_CATALOG,
 ];
 
 export const POPULAR_SEARCHES: Record<Language, string[]> = {

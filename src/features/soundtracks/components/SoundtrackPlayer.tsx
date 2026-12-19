@@ -1,21 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import {
-  AlertCircle,
-  Disc3,
-  ListMusic,
-  Pause,
-  Play,
-  Repeat,
-  Repeat1,
-  Shuffle,
-  SkipBack,
-  SkipForward,
-  Volume2,
-  VolumeX,
-  X,
-} from 'lucide-react';
 import { Language, tText } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { MediaImage } from '../../../components/MediaImage';
 import { SoundTrackAlbum, SoundTrackTrack } from '../models/soundtrackModel';
 import { SOUNDTRACKS_COPY } from '../utils/soundtrackCopy';
@@ -159,7 +145,7 @@ export const SoundtrackPlayer: React.FC<SoundtrackPlayerProps> = ({
     <aside
       role="region"
       aria-label="FENZO Audio Player"
-      className="fixed bottom-16 md:bottom-0 inset-x-0 z-40 border-t border-white/[0.12] bg-[#111416]/96 backdrop-blur-2xl text-[#F5F7F5] shadow-[0_-18px_50px_rgba(0,0,0,0.92)]"
+      className="fixed bottom-16 md:bottom-0 inset-x-0 z-40 border-t border-[#111412]/[0.12] dark:border-white/[0.12] bg-[#F4F6F5]/96 dark:bg-[#111416]/96 backdrop-blur-2xl text-[#141815] dark:text-[#F5F7F5] shadow-[0_-18px_50px_rgba(0,0,0,0.92)]"
     >
       <div aria-hidden="true" className="h-[1.5px] w-full fenzo-st-hairline opacity-80" />
 
@@ -190,12 +176,12 @@ export const SoundtrackPlayer: React.FC<SoundtrackPlayerProps> = ({
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
             transition={{ duration: 0.2 }}
-            className="border-b border-white/[0.08] bg-[#0B0D0E]/96"
+            className="border-b border-[#111412]/[0.08] dark:border-white/[0.08] bg-[#F4F6F5]/96 dark:bg-[#0B0D0E]/96"
           >
             <div className="fenzo-shell py-4 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-xs font-extrabold text-[#F5F7F5]">
-                  <ListMusic className="h-4 w-4 text-[#70E000]" aria-hidden="true" />
+                <div className="flex items-center gap-2 text-xs font-extrabold text-[#141815] dark:text-[#F5F7F5]">
+                  <AppIcon name="media.playlist" size="xs" className="text-[#2D6200] dark:text-[#70E000]" />
                   <span>
                     {copy.queueTitle} · {tText(currentAlbum.title, language)}
                   </span>
@@ -204,9 +190,9 @@ export const SoundtrackPlayer: React.FC<SoundtrackPlayerProps> = ({
                   type="button"
                   onClick={() => setQueueOpen(false)}
                   aria-label="Close queue"
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-[8px] border border-white/10 bg-[#181C1E] text-[#92999A] hover:text-[#F5F7F5] cursor-pointer"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-[8px] border border-[#111412]/10 dark:border-white/10 bg-white dark:bg-[#181C1E] text-[#555E58] dark:text-[#92999A] hover:text-[#141815] dark:hover:text-[#F5F7F5] cursor-pointer"
                 >
-                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  <AppIcon name="ui.close" size={14} />
                 </button>
               </div>
 
@@ -222,14 +208,14 @@ export const SoundtrackPlayer: React.FC<SoundtrackPlayerProps> = ({
                       onClick={() => playable && onSelectTrack?.(currentAlbum, track)}
                       className={`flex items-center justify-between gap-2 rounded-[10px] border px-3 py-2 text-start text-xs transition-colors ${
                         isCurrent
-                          ? 'border-[#70E000]/65 bg-[#70E000]/12 text-[#70E000]'
-                          : 'border-white/[0.08] bg-[#181C1E]/85 text-[#F5F7F5] hover:border-white/25'
+                          ? 'border-[#70E000]/65 bg-[#70E000]/12 text-[#2D6200] dark:text-[#70E000]'
+                          : 'border-[#111412]/[0.08] dark:border-white/[0.08] bg-white/85 dark:bg-[#181C1E]/85 text-[#141815] dark:text-[#F5F7F5] hover:border-[#111412]/25 dark:hover:border-white/25'
                       } ${!playable ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
                     >
                       <span className="truncate font-semibold">
                         {String(track.trackNumber).padStart(2, '0')}. {tText(track.title, language)}
                       </span>
-                      <span className="font-mono-tabular text-[11px] text-[#92999A] shrink-0">
+                      <span className="font-mono-tabular text-[11px] text-[#555E58] dark:text-[#92999A] shrink-0">
                         {playable ? formatSeconds(track.durationSeconds) : '—'}
                       </span>
                     </button>
@@ -248,7 +234,7 @@ export const SoundtrackPlayer: React.FC<SoundtrackPlayerProps> = ({
           <button
             type="button"
             onClick={() => onOpenAlbum(currentAlbum)}
-            className="group relative h-12 w-12 shrink-0 overflow-hidden rounded-[10px] border border-white/15 bg-[#0B0D0E] cursor-pointer"
+            className="group relative h-12 w-12 shrink-0 overflow-hidden rounded-[10px] border border-[#111412]/15 dark:border-white/15 bg-[#F4F6F5] dark:bg-[#0B0D0E] cursor-pointer"
           >
             <MediaImage
               src={currentAlbum.coverImage}
@@ -265,13 +251,13 @@ export const SoundtrackPlayer: React.FC<SoundtrackPlayerProps> = ({
             <button
               type="button"
               onClick={() => onOpenAlbum(currentAlbum)}
-              className="block w-full truncate text-start text-xs sm:text-sm font-extrabold text-[#F5F7F5] hover:text-[#70E000] transition-colors cursor-pointer"
+              className="block w-full truncate text-start text-xs sm:text-sm font-extrabold text-[#141815] dark:text-[#F5F7F5] hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
             >
               {tText(currentTrack.title, language)}
             </button>
-            <p className="mt-0.5 truncate text-[11px] text-[#92999A]">
+            <p className="mt-0.5 truncate text-[11px] text-[#555E58] dark:text-[#92999A]">
               {tText(currentTrack.artist, language)} ·{' '}
-              <span className="text-[#F5F7F5]/80">{tText(currentAlbum.title, language)}</span>
+              <span className="text-[#141815]/80 dark:text-[#F5F7F5]/80">{tText(currentAlbum.title, language)}</span>
             </p>
           </div>
         </div>
@@ -279,9 +265,9 @@ export const SoundtrackPlayer: React.FC<SoundtrackPlayerProps> = ({
         {/* Center Controls + Seek Bar or Honest Unavailable State */}
         <div className="hidden sm:flex flex-1 max-w-[620px] flex-col items-center gap-1.5">
           {!hasValidAudioSource ? (
-            <div className="flex items-center gap-2 rounded-[10px] border border-white/10 bg-[#181C1E] px-4 py-2 text-xs text-[#92999A]">
-              <AlertCircle className="h-4 w-4 text-[#70E000] shrink-0" aria-hidden="true" />
-              <span className="font-semibold text-[#F5F7F5]">{copy.audioUnavailableTitle}</span>
+            <div className="flex items-center gap-2 rounded-[10px] border border-[#111412]/10 dark:border-white/10 bg-white dark:bg-[#181C1E] px-4 py-2 text-xs text-[#555E58] dark:text-[#92999A]">
+              <AppIcon name="ui.error" size="xs" className="text-[#2D6200] dark:text-[#70E000] shrink-0" />
+              <span className="font-semibold text-[#141815] dark:text-[#F5F7F5]">{copy.audioUnavailableTitle}</span>
               <span className="hidden md:inline text-[11px]">
                 ·{' '}
                 {currentTrack.legalNotice
@@ -299,20 +285,20 @@ export const SoundtrackPlayer: React.FC<SoundtrackPlayerProps> = ({
                   aria-pressed={shuffleEnabled}
                   className={`inline-flex h-8 w-8 items-center justify-center rounded-[9px] transition-colors cursor-pointer ${
                     shuffleEnabled
-                      ? 'bg-[#70E000]/15 text-[#70E000]'
-                      : 'text-[#92999A] hover:text-[#F5F7F5]'
+                      ? 'bg-[#70E000]/15 text-[#2D6200] dark:text-[#70E000]'
+                      : 'text-[#555E58] dark:text-[#92999A] hover:text-[#141815] dark:hover:text-[#F5F7F5]'
                   }`}
                 >
-                  <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
+                  <AppIcon name="player.shuffle" size={14} />
                 </button>
 
                 <button
                   type="button"
                   onClick={onPrevTrack}
                   aria-label="Previous track"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-[9px] text-[#F5F7F5] hover:text-[#70E000] transition-colors cursor-pointer"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[9px] text-[#141815] dark:text-[#F5F7F5] hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
                 >
-                  <SkipBack className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                  <AppIcon name="player.prevTrack" size="xs" className="rtl:rotate-180" />
                 </button>
 
                 <button
@@ -322,9 +308,9 @@ export const SoundtrackPlayer: React.FC<SoundtrackPlayerProps> = ({
                   className="inline-flex h-10 w-10 items-center justify-center rounded-[11px] bg-[#70E000] text-[#0B0D0E] shadow-[0_8px_24px_-6px_rgba(112,224,0,0.6)] hover:bg-[#7EF20C] transition-transform hover:scale-105 cursor-pointer"
                 >
                   {isPlaying ? (
-                    <Pause className="h-4 w-4 fill-current" aria-hidden="true" />
+                    <AppIcon name="player.pause" size="xs" filled />
                   ) : (
-                    <Play className="h-4 w-4 fill-current ms-0.5" aria-hidden="true" />
+                    <AppIcon name="player.play" size="xs" filled stateMotion="play" className="ms-0.5" />
                   )}
                 </button>
 
@@ -332,9 +318,9 @@ export const SoundtrackPlayer: React.FC<SoundtrackPlayerProps> = ({
                   type="button"
                   onClick={handleSmartNext}
                   aria-label="Next track"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-[9px] text-[#F5F7F5] hover:text-[#70E000] transition-colors cursor-pointer"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[9px] text-[#141815] dark:text-[#F5F7F5] hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
                 >
-                  <SkipForward className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                  <AppIcon name="player.nextEpisode" size="xs" className="rtl:rotate-180" />
                 </button>
 
                 <button
@@ -349,21 +335,21 @@ export const SoundtrackPlayer: React.FC<SoundtrackPlayerProps> = ({
                   }
                   className={`inline-flex h-8 w-8 items-center justify-center rounded-[9px] transition-colors cursor-pointer ${
                     repeatMode !== 'off'
-                      ? 'bg-[#70E000]/15 text-[#70E000]'
-                      : 'text-[#92999A] hover:text-[#F5F7F5]'
+                      ? 'bg-[#70E000]/15 text-[#2D6200] dark:text-[#70E000]'
+                      : 'text-[#555E58] dark:text-[#92999A] hover:text-[#141815] dark:hover:text-[#F5F7F5]'
                   }`}
                 >
                   {repeatMode === 'one' ? (
-                    <Repeat1 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <AppIcon name="player.repeatOne" size={14} />
                   ) : (
-                    <Repeat className="h-3.5 w-3.5" aria-hidden="true" />
+                    <AppIcon name="player.repeat" size={14} />
                   )}
                 </button>
               </div>
 
               <div
                 dir="ltr"
-                className="flex w-full items-center gap-2.5 text-[11px] font-mono-tabular text-[#92999A]"
+                className="flex w-full items-center gap-2.5 text-[11px] font-mono-tabular text-[#555E58] dark:text-[#92999A]"
               >
                 <span className="w-9 text-end">{formatSeconds(currentTime)}</span>
                 <div
@@ -376,7 +362,7 @@ export const SoundtrackPlayer: React.FC<SoundtrackPlayerProps> = ({
                   onClick={handleSeek}
                   className="group relative flex h-5 flex-1 items-center cursor-pointer"
                 >
-                  <div className="relative h-1 group-hover:h-1.5 w-full overflow-hidden rounded-full bg-[#202426] transition-all">
+                  <div className="relative h-1 group-hover:h-1.5 w-full overflow-hidden rounded-full bg-[#ECEFED] dark:bg-[#202426] transition-all">
                     <div
                       className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[#70E000]/70 to-[#70E000]"
                       style={{ width: `${progressPct}%` }}
@@ -418,25 +404,25 @@ export const SoundtrackPlayer: React.FC<SoundtrackPlayerProps> = ({
               className="sm:hidden inline-flex h-10 w-10 items-center justify-center rounded-[11px] bg-[#70E000] text-[#0B0D0E] cursor-pointer"
             >
               {isPlaying ? (
-                <Pause className="h-4 w-4 fill-current" aria-hidden="true" />
+                <AppIcon name="player.pause" size="xs" filled />
               ) : (
-                <Play className="h-4 w-4 fill-current ms-0.5" aria-hidden="true" />
+                <AppIcon name="player.play" size="xs" filled stateMotion="play" className="ms-0.5" />
               )}
             </button>
           )}
 
           {/* Volume Control */}
-          <div className="hidden md:flex items-center gap-2 rounded-[10px] border border-white/10 bg-[#181C1E] px-2.5 py-1.5">
+          <div className="hidden md:flex items-center gap-2 rounded-[10px] border border-[#111412]/10 dark:border-white/10 bg-white dark:bg-[#181C1E] px-2.5 py-1.5">
             <button
               type="button"
               onClick={() => setIsMuted((prev) => !prev)}
               aria-label={isMuted ? copy.unmuteLabel : copy.muteLabel}
-              className="text-[#92999A] hover:text-[#70E000] transition-colors cursor-pointer"
+              className="text-[#555E58] dark:text-[#92999A] hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
             >
               {isMuted || volume === 0 ? (
-                <VolumeX className="h-4 w-4" aria-hidden="true" />
+                <AppIcon name="player.mute" size="xs" />
               ) : (
-                <Volume2 className="h-4 w-4" aria-hidden="true" />
+                <AppIcon name="player.volumeHigh" size="xs" />
               )}
             </button>
             <input
@@ -464,11 +450,11 @@ export const SoundtrackPlayer: React.FC<SoundtrackPlayerProps> = ({
             aria-expanded={queueOpen}
             className={`inline-flex h-9 w-9 items-center justify-center rounded-[10px] border transition-colors cursor-pointer ${
               queueOpen
-                ? 'border-[#70E000]/60 bg-[#70E000]/15 text-[#70E000]'
-                : 'border-white/10 bg-[#181C1E] text-[#92999A] hover:text-[#F5F7F5]'
+                ? 'border-[#70E000]/60 bg-[#70E000]/15 text-[#2D6200] dark:text-[#70E000]'
+                : 'border-[#111412]/10 dark:border-white/10 bg-white dark:bg-[#181C1E] text-[#555E58] dark:text-[#92999A] hover:text-[#141815] dark:hover:text-[#F5F7F5]'
             }`}
           >
-            <ListMusic className="h-4 w-4" aria-hidden="true" />
+            <AppIcon name="media.playlist" size="xs" />
           </button>
 
           {onClosePlayer && (
@@ -476,9 +462,9 @@ export const SoundtrackPlayer: React.FC<SoundtrackPlayerProps> = ({
               type="button"
               onClick={onClosePlayer}
               aria-label="Close audio player"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-white/10 bg-[#181C1E] text-[#92999A] hover:border-white/25 hover:text-[#F5F7F5] cursor-pointer"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-[#111412]/10 dark:border-white/10 bg-white dark:bg-[#181C1E] text-[#555E58] dark:text-[#92999A] hover:border-[#111412]/25 dark:hover:border-white/25 hover:text-[#141815] dark:hover:text-[#F5F7F5] cursor-pointer"
             >
-              <X className="h-4 w-4" aria-hidden="true" />
+              <AppIcon name="ui.close" size="xs" />
             </button>
           )}
         </div>

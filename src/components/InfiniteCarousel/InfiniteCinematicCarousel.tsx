@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { AppIcon } from '../icons';
 import { isRtlLanguage, Language } from '../../types/streaming';
 import { preloadAdjacentImages } from '../../utils/imageCache';
 import { MagneticButton } from '../ui/MagneticButton';
@@ -345,13 +345,9 @@ export function InfiniteCinematicCarousel<T>({
                 type="button"
                 onClick={() => stepBy(isRtl ? 1 : -1)}
                 aria-label={`${copy.previous} — ${title}`}
-                className="absolute -start-3 sm:-start-5 top-1/2 -translate-y-1/2 z-30 hidden sm:flex items-center justify-center h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-[#70E000]/15 hover:bg-[#70E000] border border-[#70E000]/35 hover:border-[#70E000] text-[#70E000] hover:text-[#17191D] backdrop-blur-md shadow-[0_8px_24px_rgba(112,224,0,0.25)] hover:shadow-[0_8px_32px_rgba(112,224,0,0.5)] transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
+                className="absolute -start-3 sm:-start-5 top-1/2 -translate-y-1/2 z-30 hidden sm:flex items-center justify-center h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-[#70E000]/15 hover:bg-[#70E000] border border-[#70E000]/35 hover:border-[#70E000] text-[#2D6200] dark:text-[#70E000] hover:text-[#17191D] backdrop-blur-md shadow-[0_8px_24px_rgba(112,224,0,0.25)] hover:shadow-[0_8px_32px_rgba(112,224,0,0.5)] transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
               >
-                {isRtl ? (
-                  <ChevronRight className="h-5 w-5 stroke-[2.5]" aria-hidden="true" />
-                ) : (
-                  <ChevronLeft className="h-5 w-5 stroke-[2.5]" aria-hidden="true" />
-                )}
+                <AppIcon name={isRtl ? 'ui.chevronRight' : 'ui.chevronLeft'} size="md" />
               </button>
             )}
 
@@ -361,13 +357,9 @@ export function InfiniteCinematicCarousel<T>({
                 type="button"
                 onClick={() => stepBy(isRtl ? -1 : 1)}
                 aria-label={`${copy.next} — ${title}`}
-                className="absolute -end-3 sm:-end-5 top-1/2 -translate-y-1/2 z-30 hidden sm:flex items-center justify-center h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-[#70E000]/15 hover:bg-[#70E000] border border-[#70E000]/35 hover:border-[#70E000] text-[#70E000] hover:text-[#17191D] backdrop-blur-md shadow-[0_8px_24px_rgba(112,224,0,0.25)] hover:shadow-[0_8px_32px_rgba(112,224,0,0.5)] transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
+                className="absolute -end-3 sm:-end-5 top-1/2 -translate-y-1/2 z-30 hidden sm:flex items-center justify-center h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-[#70E000]/15 hover:bg-[#70E000] border border-[#70E000]/35 hover:border-[#70E000] text-[#2D6200] dark:text-[#70E000] hover:text-[#17191D] backdrop-blur-md shadow-[0_8px_24px_rgba(112,224,0,0.25)] hover:shadow-[0_8px_32px_rgba(112,224,0,0.5)] transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
               >
-                {isRtl ? (
-                  <ChevronLeft className="h-5 w-5 stroke-[2.5]" aria-hidden="true" />
-                ) : (
-                  <ChevronRight className="h-5 w-5 stroke-[2.5]" aria-hidden="true" />
-                )}
+                <AppIcon name={isRtl ? 'ui.chevronLeft' : 'ui.chevronRight'} size="md" />
               </button>
             )}
 

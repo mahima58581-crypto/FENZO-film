@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { AppIcon } from '../icons';
 
 export type MagneticPreset = 'subtle' | 'medium' | 'strong' | 'none';
 
@@ -47,14 +47,14 @@ export interface FenzoButtonProps extends React.ButtonHTMLAttributes<HTMLButtonE
 
 const SIZE_CLASSES: Record<FenzoButtonSize, string> = {
   sm: 'min-h-[36px] px-3.5 py-2 text-xs rounded-[10px]',
-  md: 'min-h-[42px] px-4.5 py-2.5 text-sm',
-  lg: 'min-h-[48px] px-6 py-3 text-sm sm:text-base rounded-[14px]',
+  md: 'min-h-[44px] px-4.5 py-2.5 text-sm rounded-[12px]',
+  lg: 'min-h-[50px] px-6 py-3 text-sm sm:text-base rounded-[12px]',
 };
 
 const ICON_SIZE_CLASSES: Record<FenzoButtonSize, string> = {
-  sm: 'h-9 w-9 p-0',
-  md: 'h-10 w-10 p-0',
-  lg: 'h-12 w-12 p-0',
+  sm: 'h-9 w-9 p-0 rounded-[10px]',
+  md: 'h-11 w-11 p-0 rounded-[12px]',
+  lg: 'h-[50px] w-[50px] p-0 rounded-[12px]',
 };
 
 const VARIANT_CLASSES: Record<FenzoButtonVariant, string> = {
@@ -179,7 +179,7 @@ export const FenzoButton = React.forwardRef<HTMLButtonElement, FenzoButtonProps>
           </span>
         )}
         {!loading && showArrow && (
-          <ArrowRight className="fenzo-btn-arrow h-4 w-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
+          <AppIcon name="ui.forward" size="xs" className="fenzo-btn-arrow shrink-0 rtl:rotate-180" />
         )}
       </button>
     );

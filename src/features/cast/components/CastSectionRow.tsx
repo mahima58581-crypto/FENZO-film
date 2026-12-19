@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { isRtlLanguage, Language } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { Person } from '../models/castModel';
 import { PersonCard } from './PersonCard';
 
@@ -61,7 +61,7 @@ export const CastSectionRow: React.FC<CastSectionRowProps> = ({
             aria-label="Scroll previous"
             className="fenzo-btn fenzo-btn-icon h-9 w-9"
           >
-            <ChevronLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+            <AppIcon name="ui.chevronLeft" size="xs" className="rtl:rotate-180" />
           </button>
           <button
             type="button"
@@ -69,7 +69,7 @@ export const CastSectionRow: React.FC<CastSectionRowProps> = ({
             aria-label="Scroll next"
             className="fenzo-btn fenzo-btn-icon h-9 w-9"
           >
-            <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+            <AppIcon name="ui.chevronRight" size="xs" className="rtl:rotate-180" />
           </button>
         </div>
       </div>

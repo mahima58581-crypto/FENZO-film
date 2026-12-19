@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { isRtlLanguage, Language, tText } from '../../../types/streaming';
 import { FenzoWordmark } from '../../../components/FenzoWordmark';
 import { MediaImage } from '../../../components/MediaImage';
@@ -38,7 +38,6 @@ export const CollectionArtCard: React.FC<CollectionArtCardProps> = ({
   const editorialCopy = COLLECTIONS_EDITORIAL_COPY[language];
   const prefersReducedMotion = useReducedMotion();
   const isRtl = isRtlLanguage(language);
-  const DirectionalArrow = isRtl ? ArrowLeft : ArrowRight;
 
   const { cardRef, canHoverDesktop, isHovered, glareX, glareY, rotateX, rotateY, bind } =
     useInteractivePlanCard({ tiltStrength: 2.1, parallaxStrength: 4 });
@@ -95,7 +94,7 @@ export const CollectionArtCard: React.FC<CollectionArtCardProps> = ({
         className={`fenzo-collections-card fenzo-collections-sweep group relative flex w-full flex-col justify-between rounded-[20px] p-5 sm:p-6 text-start cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000] ${minHeightClass}`}
       >
         {/* Background Artwork + Atmospheric Mood Grading */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#111416]">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#F4F6F5] dark:bg-[#111416]">
           <MediaImage
             src={artwork || ''}
             alt={title}
@@ -130,12 +129,12 @@ export const CollectionArtCard: React.FC<CollectionArtCardProps> = ({
         <div className="relative z-10 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
             {variant === 'flagship' && <FenzoWordmark variant="icon" size="sm" />}
-            <span className="text-[11px] font-bold tracking-wide text-[#70E000] truncate">
+            <span className="text-[11px] font-bold tracking-wide text-[#2D6200] dark:text-[#70E000] truncate">
               {kicker}
             </span>
           </div>
 
-          <span className="shrink-0 font-mono-tabular text-xs font-extrabold text-[#F5F7F5]/90 group-hover:text-[#70E000] transition-colors">
+          <span className="shrink-0 font-mono-tabular text-xs font-extrabold text-[#141815]/90 dark:text-[#F5F7F5]/90 group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors">
             {collection.count} {countLabel}
           </span>
         </div>
@@ -144,7 +143,7 @@ export const CollectionArtCard: React.FC<CollectionArtCardProps> = ({
         <div className="relative z-10 mt-auto pt-8 flex items-end justify-between gap-4">
           <div className="min-w-0 flex-1 space-y-1.5">
             <h3
-              className={`font-black tracking-tight text-[#F5F7F5] transition-transform duration-300 group-hover:-translate-y-0.5 text-balance ${
+              className={`font-black tracking-tight text-[#141815] dark:text-[#F5F7F5] transition-transform duration-300 group-hover:-translate-y-0.5 text-balance ${
                 variant === 'flagship'
                   ? 'text-2xl sm:text-3xl'
                   : variant === 'tall'
@@ -156,16 +155,17 @@ export const CollectionArtCard: React.FC<CollectionArtCardProps> = ({
             </h3>
 
             {(variant === 'flagship' || variant === 'tall') && description && (
-              <p className="text-xs sm:text-sm text-[#F5F7F5]/80 leading-relaxed line-clamp-2 max-w-lg">
+              <p className="text-xs sm:text-sm text-[#141815]/80 dark:text-[#F5F7F5]/80 leading-relaxed line-clamp-2 max-w-lg">
                 {description}
               </p>
             )}
 
-            <div className="pt-1 inline-flex items-center gap-1.5 text-xs font-bold text-[#92999A] group-hover:text-[#70E000] transition-colors">
+            <div className="pt-1 inline-flex items-center gap-1.5 text-xs font-bold text-[#555E58] dark:text-[#92999A] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors">
               <span>{editorialCopy.exploreAction}</span>
-              <DirectionalArrow
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
-                aria-hidden="true"
+              <AppIcon
+                name={isRtl ? 'ui.back' : 'ui.forward'}
+                size={14}
+                className="transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
               />
             </div>
           </div>
@@ -176,7 +176,7 @@ export const CollectionArtCard: React.FC<CollectionArtCardProps> = ({
               {previewPosters.map((item) => (
                 <div
                   key={item.id}
-                  className="h-14 w-10 overflow-hidden rounded-[8px] border border-white/20 bg-[#0B0D0E] shadow-lg transition-transform duration-300 group-hover:translate-y-[-2px]"
+                  className="h-14 w-10 overflow-hidden rounded-[8px] border border-[#111412]/20 dark:border-white/20 bg-[#F4F6F5] dark:bg-[#0B0D0E] shadow-lg transition-transform duration-300 group-hover:translate-y-[-2px]"
                 >
                   <MediaImage
                     src={item.poster}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bell, CalendarDays, Compass, Globe, Sparkles } from 'lucide-react';
+import { AppIcon } from '../../../../components/icons';
 import { Language, tText } from '../../../../types/streaming';
 import { MediaImage } from '../../../../components/MediaImage';
 import { ReleaseRecord, ReleaseReminderRecord } from '../../models/releaseModel';
@@ -57,7 +57,7 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
         {/* Editorial Title + Controls */}
         <div className="lg:col-span-7 space-y-4">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#3E414A] dark:text-[#70E000]">
-            <CalendarDays className="h-4 w-4" />
+            <AppIcon name="media.releaseDate" size="xs" />
             <span>{copy.hero.subtitle}</span>
           </div>
 
@@ -65,7 +65,7 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
             {copy.hero.title}
           </h1>
 
-          <p className="max-w-2xl text-sm sm:text-base text-[#9D9FA8] leading-relaxed">
+          <p className="max-w-2xl text-sm sm:text-base text-[#555E58] dark:text-[#9D9FA8] leading-relaxed">
             {copy.hero.description}
           </p>
 
@@ -77,12 +77,12 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
               onClick={onExploreCalendar}
               className="fenzo-btn fenzo-btn-primary min-h-[44px] px-5 py-2.5 text-sm"
             >
-              <Compass className="h-4 w-4" />
+              <AppIcon name="nav.explore" size="xs" />
               <span>{copy.hero.exploreCta}</span>
             </MagneticButton>
 
-            <div className="inline-flex items-center gap-2 text-xs text-[#9D9FA8]">
-              <Globe className="h-3.5 w-3.5 text-[#3E414A] dark:text-[#70E000] shrink-0" />
+            <div className="inline-flex items-center gap-2 text-xs text-[#555E58] dark:text-[#9D9FA8]">
+              <AppIcon name="player.audioGlobe" size={14} className="text-[#3E414A] dark:text-[#70E000] shrink-0" />
               <span>{copy.hero.timezoneNote}</span>
               <span className="font-mono-tabular font-semibold text-[#101114] dark:text-[#F5F5F7]">
                 {userTimezone}
@@ -97,10 +97,10 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
             <div className="rounded-2xl border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25 bg-[#F5F5F7]/80 dark:bg-[#101114]/85 backdrop-blur-xl p-5 space-y-4">
               <div className="flex items-center justify-between gap-2 text-xs">
                 <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider text-[#3E414A] dark:text-[#70E000]">
-                  <Sparkles className="h-3.5 w-3.5 text-[#3E414A] dark:text-[#70E000]" />
+                  <AppIcon name="ui.ai" size={14} className="text-[#3E414A] dark:text-[#70E000]" />
                   {copy.hero.featuredUpcomingLabel}
                 </span>
-                <span className="text-[11px] font-medium text-[#9D9FA8]">
+                <span className="text-[11px] font-medium text-[#555E58] dark:text-[#9D9FA8]">
                   {featuredUpcoming.verified && !featuredUpcoming.isEstimated
                     ? copy.verification.confirmed
                     : copy.verification.estimated}
@@ -120,13 +120,13 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
                   <h2 className="text-base sm:text-lg font-bold text-[#101114] dark:text-[#F5F5F7] truncate">
                     {tText(featuredUpcoming.localizedTitle, language)}
                   </h2>
-                  <p className="mt-0.5 text-xs text-[#9D9FA8]">
+                  <p className="mt-0.5 text-xs text-[#555E58] dark:text-[#9D9FA8]">
                     {copy.releaseTypeLabels[featuredUpcoming.releaseType]}
                     {scheduleInfo?.formattedLocalDate ? ` · ${scheduleInfo.formattedLocalDate}` : ''}
                     {scheduleInfo?.formattedLocalTime ? ` · ${scheduleInfo.formattedLocalTime}` : ''}
                   </p>
                   {featuredUpcoming.source && (
-                    <p className="mt-1 text-[11px] text-[#9D9FA8]/85">
+                    <p className="mt-1 text-[11px] text-[#555E58]/85 dark:text-[#9D9FA8]/85">
                       {copy.verification.sourcePrefix} {featuredUpcoming.source}
                     </p>
                   )}
@@ -134,7 +134,7 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
               </div>
 
               <div>
-                <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#9D9FA8]">
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#555E58] dark:text-[#9D9FA8]">
                   {copy.hero.countdownLabel}
                 </p>
                 <Countdown
@@ -159,7 +159,7 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
                       : 'fenzo-btn-secondary'
                   }`}
                 >
-                  <Bell className="h-3.5 w-3.5" />
+                  <AppIcon name="nav.notifications" size={14} stateMotion="notify" />
                   <span>
                     {isReminderActive ? copy.actions.reminderOn : copy.actions.remindMe}
                   </span>
@@ -178,13 +178,13 @@ export const CalendarHeader: React.FC<CalendarHeaderProps> = ({
           ) : (
             <div className="rounded-2xl border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/20 bg-[#F5F5F7]/80 dark:bg-[#101114]/75 p-5 sm:p-6 space-y-2.5">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3E414A] dark:text-[#70E000]">
-                <CalendarDays className="h-4 w-4" />
+                <AppIcon name="media.releaseDate" size="xs" />
                 <span>{copy.hero.featuredUpcomingLabel}</span>
               </div>
               <h2 className="text-base sm:text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">
                 {copy.hero.noUpcomingTitle}
               </h2>
-              <p className="text-xs sm:text-sm text-[#9D9FA8] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#555E58] dark:text-[#9D9FA8] leading-relaxed">
                 {copy.hero.noUpcomingDesc}
               </p>
             </div>

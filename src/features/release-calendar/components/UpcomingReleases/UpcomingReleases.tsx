@@ -1,5 +1,5 @@
 import React from 'react';
-import { CalendarClock, Library } from 'lucide-react';
+import { AppIcon } from '../../../../components/icons';
 import { Language, MediaItem } from '../../../../types/streaming';
 import { SeriesFollowState } from '../../../notifications/models/notificationModel';
 import { ReleaseRecord, ReleaseReminderRecord } from '../../models/releaseModel';
@@ -42,10 +42,10 @@ export const UpcomingReleases: React.FC<UpcomingReleasesProps> = ({
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="flex items-center gap-2 text-lg sm:text-xl font-bold text-[#101114] dark:text-[#F5F5F7]">
-              <CalendarClock className="h-5 w-5 text-[#3E414A] dark:text-[#70E000]" />
+              <AppIcon name="sub.expiration" size="md" className="text-[#3E414A] dark:text-[#70E000]" />
               <span>{copy.upcomingTitle}</span>
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-[#9D9FA8]">
+            <p className="mt-1 text-xs sm:text-sm text-[#555E58] dark:text-[#9D9FA8]">
               {copy.upcomingSubtitle}
             </p>
           </div>
@@ -56,7 +56,7 @@ export const UpcomingReleases: React.FC<UpcomingReleasesProps> = ({
             <p className="text-sm sm:text-base font-bold text-[#101114] dark:text-[#F5F5F7]">
               {copy.upcomingEmptyTitle}
             </p>
-            <p className="text-xs sm:text-sm text-[#9D9FA8] max-w-xl mx-auto leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#555E58] dark:text-[#9D9FA8] max-w-xl mx-auto leading-relaxed">
               {copy.upcomingEmptyDesc}
             </p>
           </div>
@@ -86,10 +86,10 @@ export const UpcomingReleases: React.FC<UpcomingReleasesProps> = ({
         <section className="space-y-4">
           <div>
             <h2 className="flex items-center gap-2 text-lg sm:text-xl font-bold text-[#101114] dark:text-[#F5F5F7]">
-              <Library className="h-5 w-5 text-[#3E414A] dark:text-[#70E000]" />
+              <AppIcon name="nav.library" size="md" className="text-[#3E414A] dark:text-[#70E000]" />
               <span>{copy.catalogArchiveTitle}</span>
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-[#9D9FA8]">
+            <p className="mt-1 text-xs sm:text-sm text-[#555E58] dark:text-[#9D9FA8]">
               {copy.catalogArchiveSubtitle}
             </p>
           </div>

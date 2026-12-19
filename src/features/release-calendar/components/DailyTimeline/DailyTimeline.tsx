@@ -1,5 +1,5 @@
 import React from 'react';
-import { CalendarX2, Clock } from 'lucide-react';
+import { AppIcon } from '../../../../components/icons';
 import { Language, MediaItem } from '../../../../types/streaming';
 import { SeriesFollowState } from '../../../notifications/models/notificationModel';
 import { ReleaseRecord, ReleaseReminderRecord } from '../../models/releaseModel';
@@ -40,7 +40,7 @@ export const DailyTimeline: React.FC<DailyTimelineProps> = ({
     <section className="rounded-2xl border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/20 bg-[#F5F5F7] dark:bg-[#191A1F]/88 p-5 sm:p-6 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#9D9FA8]/25 dark:border-[#9D9FA8]/20">
         <div className="flex items-center gap-2">
-          <Clock className="h-4 w-4 text-[#3E414A] dark:text-[#70E000]" />
+          <AppIcon name="media.duration" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
           <h3 className="text-base sm:text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">
             {formatDayHeading(selectedDateKey, language)}
           </h3>
@@ -49,11 +49,11 @@ export const DailyTimeline: React.FC<DailyTimelineProps> = ({
 
       {dayReleases.length === 0 ? (
         <div className="py-10 text-center space-y-2">
-          <CalendarX2 className="h-8 w-8 mx-auto text-[#3E414A] dark:text-[#70E000] opacity-75" />
+          <AppIcon name="media.calendarEmpty" size={32} className="mx-auto text-[#3E414A] dark:text-[#70E000] opacity-75" />
           <p className="text-sm font-semibold text-[#101114] dark:text-[#F5F5F7]">
             {copy.sections.dayEmptyTitle}
           </p>
-          <p className="text-xs text-[#9D9FA8] max-w-md mx-auto">
+          <p className="text-xs text-[#555E58] dark:text-[#9D9FA8] max-w-md mx-auto">
             {copy.sections.dayEmptyDesc}
           </p>
         </div>
@@ -68,15 +68,15 @@ export const DailyTimeline: React.FC<DailyTimelineProps> = ({
             );
             return (
               <div key={rel.id} className="grid grid-cols-1 md:grid-cols-12 gap-3 items-start">
-                <div className="md:col-span-3 rounded-xl bg-[#191A1F]/6 dark:bg-[#101114] p-3 ring-1 ring-[#9D9FA8]/25 dark:ring-[#9D9FA8]/25">
+                <div className="md:col-span-3 rounded-xl bg-[#111412]/6 dark:bg-[#101114] p-3 ring-1 ring-[#9D9FA8]/25 dark:ring-[#9D9FA8]/25">
                   <p className="font-mono-tabular text-sm font-bold text-[#3E414A] dark:text-[#70E000]">
                     {schedule.formattedLocalTime ?? copy.verification.timeTba}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-[#9D9FA8]">
+                  <p className="mt-0.5 text-[11px] text-[#555E58] dark:text-[#9D9FA8]">
                     {schedule.userTimezone}
                   </p>
                   {schedule.formattedSourceTime && rel.timezone && (
-                    <p className="mt-1 text-[10px] text-[#9D9FA8]/80">
+                    <p className="mt-1 text-[10px] text-[#555E58]/80 dark:text-[#9D9FA8]/80">
                       {copy.modal.sourceTime}: {schedule.formattedSourceTime} ({rel.timezone})
                     </p>
                   )}

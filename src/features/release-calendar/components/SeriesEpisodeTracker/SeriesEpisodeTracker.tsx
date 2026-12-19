@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bell, BellOff, Check, ExternalLink, Plus, Tv } from 'lucide-react';
+import { AppIcon } from '../../../../components/icons';
 import { Language, MediaItem, tText } from '../../../../types/streaming';
 import { MediaImage } from '../../../../components/MediaImage';
 import { SeriesFollowState } from '../../../notifications/models/notificationModel';
@@ -47,10 +47,10 @@ export const SeriesEpisodeTracker: React.FC<SeriesEpisodeTrackerProps> = ({
       <section className="space-y-4">
         <div>
           <h2 className="flex items-center gap-2 text-lg sm:text-xl font-bold text-[#101114] dark:text-[#F5F5F7]">
-            <Tv className="h-5 w-5 text-[#3E414A] dark:text-[#70E000]" />
+            <AppIcon name="nav.series" size="md" className="text-[#3E414A] dark:text-[#70E000]" />
             <span>{copy.sections.seriesTrackerTitle}</span>
           </h2>
-          <p className="mt-1 text-xs sm:text-sm text-[#9D9FA8]">
+          <p className="mt-1 text-xs sm:text-sm text-[#555E58] dark:text-[#9D9FA8]">
             {copy.sections.seriesTrackerSubtitle}
           </p>
         </div>
@@ -80,7 +80,7 @@ export const SeriesEpisodeTracker: React.FC<SeriesEpisodeTrackerProps> = ({
                     <h3 className="text-base font-bold text-[#101114] dark:text-[#F5F5F7] truncate">
                       {seriesTitle}
                     </h3>
-                    <p className="font-mono-tabular text-xs text-[#9D9FA8]">
+                    <p className="font-mono-tabular text-xs text-[#555E58] dark:text-[#9D9FA8]">
                       {formatLocalizedNumber(series.year, language)} ·{' '}
                       {formatLocalizedNumber(totalSeasons, language)}S ·{' '}
                       {formatLocalizedNumber(totalEpisodes, language)}E
@@ -102,11 +102,7 @@ export const SeriesEpisodeTracker: React.FC<SeriesEpisodeTrackerProps> = ({
                       isFollowed ? 'is-active' : ''
                     }`}
                   >
-                    {isFollowed ? (
-                      <Check className="h-3.5 w-3.5" />
-                    ) : (
-                      <Plus className="h-3.5 w-3.5" />
-                    )}
+                    <AppIcon name={isFollowed ? 'ui.check' : 'ui.plus'} size={14} />
                     <span>
                       {isFollowed
                         ? copy.actions.followingSeries
@@ -123,11 +119,7 @@ export const SeriesEpisodeTracker: React.FC<SeriesEpisodeTrackerProps> = ({
                         alertsEnabled ? 'is-active' : ''
                       }`}
                     >
-                      {alertsEnabled ? (
-                        <Bell className="h-3.5 w-3.5" />
-                      ) : (
-                        <BellOff className="h-3.5 w-3.5" />
-                      )}
+                      <AppIcon name={alertsEnabled ? 'nav.notifications' : 'nav.notificationsOff'} size={14} />
                       <span>
                         {alertsEnabled ? copy.actions.alertsOn : copy.actions.alertsOff}
                       </span>
@@ -140,7 +132,7 @@ export const SeriesEpisodeTracker: React.FC<SeriesEpisodeTrackerProps> = ({
                     aria-label={copy.actions.openDetails}
                     className="fenzo-btn fenzo-btn-icon ms-auto h-9 w-9"
                   >
-                    <ExternalLink className="h-3.5 w-3.5" />
+                    <AppIcon name="ui.externalLink" size={14} />
                   </button>
                 </div>
               </article>

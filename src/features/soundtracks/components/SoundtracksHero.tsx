@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowDown, Disc3, Pause, Play, Volume2 } from 'lucide-react';
 import { Language, MediaItem, tText } from '../../../types/streaming';
 import { MediaImage } from '../../../components/MediaImage';
+import { AppIcon } from '../../../components/icons';
 import { SoundTrackAlbum, SoundTrackTrack } from '../models/soundtrackModel';
 import { SOUNDTRACKS_COPY } from '../utils/soundtrackCopy';
 
@@ -50,7 +50,7 @@ export const SoundtracksHero: React.FC<SoundtracksHeroProps> = ({
     Boolean(isAudioPlaying && currentAlbum && spotlightAlbum.id === currentAlbum.id);
 
   return (
-    <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#0B0D0E]">
+    <section className="relative overflow-hidden border-b border-[#111412]/[0.08] dark:border-white/[0.08] bg-[#F4F6F5] dark:bg-[#0B0D0E]">
       {/* Fine grid texture + layered obsidian/emerald radial light */}
       <div aria-hidden="true" className="fenzo-st-texture pointer-events-none absolute inset-0 opacity-60" />
       <div
@@ -95,28 +95,20 @@ export const SoundtracksHero: React.FC<SoundtracksHeroProps> = ({
               <div className="inline-flex items-center gap-3">
                 <span
                   aria-hidden="true"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-[9px] border border-[#70E000]/40 bg-[#111416] text-[#70E000]"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[9px] border border-[#70E000]/40 bg-[#F4F6F5] dark:bg-[#111416] text-[#2D6200] dark:text-[#70E000]"
                 >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none">
-                    <path
-                      d="M3 12h3l2.2-6 3.6 12 2.8-8 2.1 4H21"
-                      stroke="currentColor"
-                      strokeWidth="2.1"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <AppIcon name="nav.soundtracks" size={18} />
                 </span>
-                <span className="text-xs font-extrabold tracking-[0.18em] text-[#70E000]">
+                <span className="text-xs font-extrabold tracking-[0.18em] text-[#2D6200] dark:text-[#70E000]">
                   {copy.brandLockup}
                 </span>
               </div>
 
-              <h1 className="max-w-2xl text-[clamp(2rem,4vw,3.5rem)] font-black tracking-tight text-[#F5F7F5] leading-[1.15] text-balance">
+              <h1 className="max-w-2xl text-[clamp(2rem,4vw,3.5rem)] font-black tracking-tight text-[#141815] dark:text-[#F5F7F5] leading-[1.15] text-balance">
                 {copy.pageTitle}
               </h1>
 
-              <p className="max-w-2xl text-sm sm:text-base text-[#92999A] leading-[1.75]">
+              <p className="max-w-2xl text-sm sm:text-base text-[#555E58] dark:text-[#92999A] leading-[1.75]">
                 {copy.subtitle}
               </p>
             </div>
@@ -136,9 +128,9 @@ export const SoundtracksHero: React.FC<SoundtracksHeroProps> = ({
                   className="inline-flex items-center justify-center gap-2.5 rounded-[12px] bg-[#70E000] px-6 py-3.5 text-sm font-black text-[#0B0D0E] shadow-[0_14px_34px_-10px_rgba(112,224,0,0.55)] transition-transform hover:-translate-y-0.5 hover:bg-[#7EF20C] cursor-pointer"
                 >
                   {isSpotlightCurrentlyPlaying ? (
-                    <Pause className="h-4 w-4 fill-current" aria-hidden="true" />
+                    <AppIcon name="player.pause" size="xs" filled />
                   ) : (
-                    <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                    <AppIcon name="player.play" size="xs" filled stateMotion="play" />
                   )}
                   <span>
                     {isSpotlightCurrentlyPlaying ? copy.pauseTrack : copy.heroListenFeaturedCta}
@@ -148,21 +140,21 @@ export const SoundtracksHero: React.FC<SoundtracksHeroProps> = ({
                 <button
                   type="button"
                   onClick={onExploreAlbums}
-                  className="inline-flex items-center justify-center gap-2 rounded-[12px] border border-white/14 bg-[#181C1E]/90 px-5 py-3.5 text-sm font-bold text-[#F5F7F5] transition-colors hover:border-[#70E000]/50 hover:bg-[#202426] cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 rounded-[12px] border border-[#111412]/14 dark:border-white/14 bg-white/90 dark:bg-[#181C1E]/90 px-5 py-3.5 text-sm font-bold text-[#141815] dark:text-[#F5F7F5] transition-colors hover:border-[#70E000]/50 hover:bg-[#ECEFED] dark:hover:bg-[#202426] cursor-pointer"
                 >
                   <span>{copy.heroExploreAlbumsCta}</span>
-                  <ArrowDown className="h-4 w-4 text-[#70E000]" aria-hidden="true" />
+                  <AppIcon name="ui.arrowDown" size="xs" className="text-[#2D6200] dark:text-[#70E000]" />
                 </button>
               </div>
 
               {/* Clean Unboxed Audio Catalog Summary */}
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#92999A]">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#555E58] dark:text-[#92999A]">
                 <span className="font-mono-tabular">
-                  <strong className="text-[#F5F7F5]">{totalAlbumsCount}</strong> {copy.albumsCountLabel}
+                  <strong className="text-[#141815] dark:text-[#F5F7F5]">{totalAlbumsCount}</strong> {copy.albumsCountLabel}
                 </span>
                 <span aria-hidden="true">·</span>
                 <span className="font-mono-tabular">
-                  <strong className="text-[#F5F7F5]">{totalTracksCount}</strong> {copy.tracksCount}
+                  <strong className="text-[#141815] dark:text-[#F5F7F5]">{totalTracksCount}</strong> {copy.tracksCount}
                 </span>
                 {associatedMedia && (
                   <>
@@ -182,12 +174,12 @@ export const SoundtracksHero: React.FC<SoundtracksHeroProps> = ({
             className="lg:col-span-5 flex"
           >
             <div className="fenzo-st-surface-emerald flex w-full flex-col justify-between overflow-hidden rounded-[18px] p-5 sm:p-6">
-              <div className="flex items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
-                <span className="inline-flex items-center gap-2 text-xs font-bold text-[#70E000]">
+              <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#111412]/[0.08] dark:border-white/[0.08]">
+                <span className="inline-flex items-center gap-2 text-xs font-bold text-[#2D6200] dark:text-[#70E000]">
                   {isSpotlightCurrentlyPlaying ? (
-                    <Volume2 className="h-4 w-4" aria-hidden="true" />
+                    <AppIcon name="player.volumeHigh" size="xs" />
                   ) : (
-                    <Disc3 className="h-4 w-4" aria-hidden="true" />
+                    <AppIcon name="media.disc" size="xs" />
                   )}
                   <span>
                     {isSpotlightCurrentlyPlaying
@@ -196,7 +188,7 @@ export const SoundtracksHero: React.FC<SoundtracksHeroProps> = ({
                   </span>
                 </span>
 
-                <span className="font-mono-tabular text-xs font-semibold text-[#92999A]">
+                <span className="font-mono-tabular text-xs font-semibold text-[#555E58] dark:text-[#92999A]">
                   {spotlightAlbum.releaseYear}
                 </span>
               </div>
@@ -205,7 +197,7 @@ export const SoundtracksHero: React.FC<SoundtracksHeroProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenAlbum(spotlightAlbum)}
-                  className="group relative h-24 w-24 sm:h-28 sm:w-28 shrink-0 overflow-hidden rounded-[14px] border border-white/15 bg-[#0B0D0E] cursor-pointer"
+                  className="group relative h-24 w-24 sm:h-28 sm:w-28 shrink-0 overflow-hidden rounded-[14px] border border-[#111412]/15 dark:border-white/15 bg-[#F4F6F5] dark:bg-[#0B0D0E] cursor-pointer"
                 >
                   <MediaImage
                     src={spotlightAlbum.coverImage}
@@ -220,17 +212,17 @@ export const SoundtracksHero: React.FC<SoundtracksHeroProps> = ({
                 </button>
 
                 <div className="min-w-0 flex-1 space-y-1.5">
-                  <p className="text-[11px] font-semibold text-[#70E000] truncate">
+                  <p className="text-[11px] font-semibold text-[#2D6200] dark:text-[#70E000] truncate">
                     {copy.genres[spotlightAlbum.genre]}
                   </p>
                   <button
                     type="button"
                     onClick={() => onOpenAlbum(spotlightAlbum)}
-                    className="block w-full text-start text-base sm:text-lg font-black text-[#F5F7F5] hover:text-[#70E000] transition-colors line-clamp-2 cursor-pointer"
+                    className="block w-full text-start text-base sm:text-lg font-black text-[#141815] dark:text-[#F5F7F5] hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors line-clamp-2 cursor-pointer"
                   >
                     {tText(spotlightAlbum.title, language)}
                   </button>
-                  <p className="text-xs text-[#92999A] truncate">
+                  <p className="text-xs text-[#555E58] dark:text-[#92999A] truncate">
                     {tText(spotlightAlbum.composer, language)}
                   </p>
                 </div>
@@ -238,12 +230,12 @@ export const SoundtracksHero: React.FC<SoundtracksHeroProps> = ({
 
               {/* Active Track Preview + Responsive Mini Waveform */}
               {spotlightTrack && (
-                <div className="flex items-center justify-between gap-3 rounded-[12px] border border-white/[0.08] bg-[#0B0D0E]/85 px-3.5 py-2.5">
+                <div className="flex items-center justify-between gap-3 rounded-[12px] border border-[#111412]/[0.08] dark:border-white/[0.08] bg-[#F4F6F5]/85 dark:bg-[#0B0D0E]/85 px-3.5 py-2.5">
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-bold text-[#F5F7F5] truncate">
+                    <p className="text-xs font-bold text-[#141815] dark:text-[#F5F7F5] truncate">
                       {tText(spotlightTrack.title, language)}
                     </p>
-                    <p className="mt-0.5 text-[11px] font-mono-tabular text-[#92999A]">
+                    <p className="mt-0.5 text-[11px] font-mono-tabular text-[#555E58] dark:text-[#92999A]">
                       {Math.floor(spotlightTrack.durationSeconds / 60)}:
                       {String(spotlightTrack.durationSeconds % 60).padStart(2, '0')}
                     </p>
@@ -280,9 +272,9 @@ export const SoundtracksHero: React.FC<SoundtracksHeroProps> = ({
                     className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#70E000] text-[#0B0D0E] transition-transform hover:scale-105 cursor-pointer"
                   >
                     {isSpotlightCurrentlyPlaying ? (
-                      <Pause className="h-4 w-4 fill-current" aria-hidden="true" />
+                      <AppIcon name="player.pause" size="xs" filled />
                     ) : (
-                      <Play className="h-4 w-4 fill-current ms-0.5" aria-hidden="true" />
+                      <AppIcon name="player.play" size="xs" filled stateMotion="play" className="ms-0.5" />
                     )}
                   </button>
                 </div>

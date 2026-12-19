@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, Volume2, Captions, Gauge, SlidersHorizontal, X } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language, SubtitleLang, SubtitleSize, tText } from '../../../types/streaming';
 import { PLAYER_COPY } from '../data/playerCopy';
 import {
@@ -67,21 +67,21 @@ export const PlayerSettingsMenu: React.FC<PlayerSettingsMenuProps> = ({
       : activeTab;
 
   const tabs: { id: PlayerSettingsTab; label: string; icon: React.ReactNode }[] = [
-    { id: 'speed', label: copy.speed, icon: <Gauge className="h-3.5 w-3.5" aria-hidden="true" /> },
+    { id: 'speed', label: copy.speed, icon: <AppIcon name="player.speed" size="xs" /> },
     {
       id: 'quality',
       label: copy.quality,
-      icon: <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />,
+      icon: <AppIcon name="player.settings" size="xs" />,
     },
     {
       id: 'subtitles',
       label: copy.subtitles,
-      icon: <Captions className="h-3.5 w-3.5" aria-hidden="true" />,
+      icon: <AppIcon name="player.subtitles" size="xs" />,
     },
     {
       id: 'audio',
       label: copy.audio,
-      icon: <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />,
+      icon: <AppIcon name="player.volumeHigh" size="xs" />,
     },
   ];
 
@@ -109,7 +109,7 @@ export const PlayerSettingsMenu: React.FC<PlayerSettingsMenuProps> = ({
           aria-label={copy.close}
           className="fenzo-btn fenzo-btn-icon fenzo-btn-on-dark h-7 w-7"
         >
-          <X className="h-4 w-4" aria-hidden="true" />
+          <AppIcon name="ui.close" size="sm" interactive />
         </button>
       </div>
 
@@ -181,7 +181,7 @@ export const PlayerSettingsMenu: React.FC<PlayerSettingsMenuProps> = ({
                       {q.resolution}
                     </span>
                   </div>
-                  {selected && <Check className="h-4 w-4 shrink-0 text-[#101114]" aria-hidden="true" />}
+                  {selected && <AppIcon name="ui.check" size="xs" className="shrink-0 text-[#101114]" />}
                 </button>
               );
             })}
@@ -209,7 +209,7 @@ export const PlayerSettingsMenu: React.FC<PlayerSettingsMenuProps> = ({
                     }`}
                   >
                     <span>{tText(track.label, language)}</span>
-                    {selected && <Check className="h-4 w-4 shrink-0 text-[#101114]" aria-hidden="true" />}
+                    {selected && <AppIcon name="ui.check" size="xs" className="shrink-0 text-[#101114]" />}
                   </button>
                 );
               })}
@@ -308,7 +308,7 @@ export const PlayerSettingsMenu: React.FC<PlayerSettingsMenuProps> = ({
                       </div>
                     )}
                   </div>
-                  {selected && <Check className="h-4 w-4 shrink-0 text-[#101114]" aria-hidden="true" />}
+                  {selected && <AppIcon name="ui.check" size="xs" className="shrink-0 text-[#101114]" />}
                 </button>
               );
             })}

@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowDownWideNarrow, Film, Star, Tv } from 'lucide-react';
 import { Language, MediaItem, tText } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { CATALOG } from '../../../data/catalog';
 import { GENRE_LABELS } from '../../../i18n/translations';
 import { MediaImage } from '../../../components/MediaImage';
@@ -92,7 +92,7 @@ export const CompleteFilmography: React.FC<CompleteFilmographyProps> = ({
           <div>
             <h2 className="text-lg sm:text-xl font-bold tracking-tight text-[#101114] dark:text-[#F5F7F5]">
               {copy.profile.filmographyTitle}{' '}
-              <span className="font-mono-tabular text-sm font-medium text-[#92999A]">
+              <span className="font-mono-tabular text-sm font-medium text-[#555E58] dark:text-[#92999A]">
                 ({filteredAndSorted.length})
               </span>
             </h2>
@@ -104,7 +104,7 @@ export const CompleteFilmography: React.FC<CompleteFilmographyProps> = ({
 
         {/* Sort Selector */}
         <div className="flex items-center gap-2 self-start md:self-auto">
-          <ArrowDownWideNarrow className="h-4 w-4 text-[#92999A]" aria-hidden="true" />
+          <AppIcon name="ui.sortDesc" size="xs" className="text-[#555E58] dark:text-[#92999A]" />
           <select
             value={sortBy}
             onChange={(e) => {
@@ -172,7 +172,7 @@ export const CompleteFilmography: React.FC<CompleteFilmographyProps> = ({
               onClick={() => onOpenDetails(media)}
               className="group flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-[#202426] border border-[#191A1F]/12 dark:border-white/[0.07] text-start shadow-[0_14px_34px_-18px_rgba(0,0,0,0.55)] transition-all duration-300 hover:-translate-y-1 hover:border-[#70E000]/55 cursor-pointer"
             >
-              <div className="relative aspect-[2/3] w-full overflow-hidden bg-[#101213]">
+              <div className="relative aspect-[2/3] w-full overflow-hidden bg-[#F4F6F5] dark:bg-[#101213]">
                 <MediaImage
                   src={credit.poster}
                   alt={title}
@@ -182,11 +182,11 @@ export const CompleteFilmography: React.FC<CompleteFilmographyProps> = ({
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101213] via-transparent to-transparent opacity-80"
                 />
-                <div className="absolute top-2.5 start-2.5 flex items-center gap-1 rounded-lg bg-[#101213]/82 backdrop-blur-md px-2 py-1 text-[11px] font-semibold text-[#F5F7F5] border border-white/10">
+                <div className="absolute top-2.5 start-2.5 flex items-center gap-1 rounded-lg bg-[#F4F6F5]/82 dark:bg-[#101213]/82 backdrop-blur-md px-2 py-1 text-[11px] font-semibold text-[#141815] dark:text-[#F5F7F5] border border-[#111412]/10 dark:border-white/10">
                   {credit.mediaType === 'series' ? (
-                    <Tv className="h-3 w-3 text-[#70E000]" aria-hidden="true" />
+                    <AppIcon name="nav.series" size={12} className="text-[#2D6200] dark:text-[#70E000]" />
                   ) : (
-                    <Film className="h-3 w-3 text-[#70E000]" aria-hidden="true" />
+                    <AppIcon name="nav.movies" size={12} className="text-[#2D6200] dark:text-[#70E000]" />
                   )}
                   <span>
                     {credit.mediaType === 'series'
@@ -194,8 +194,8 @@ export const CompleteFilmography: React.FC<CompleteFilmographyProps> = ({
                       : copy.filmographyFilters.movies}
                   </span>
                 </div>
-                <div className="absolute top-2.5 end-2.5 inline-flex items-center gap-1 rounded-lg bg-[#101213]/82 backdrop-blur-md px-2 py-1 text-[11px] font-bold font-mono-tabular text-[#70E000] border border-white/10">
-                  <Star className="h-3 w-3 fill-current" aria-hidden="true" />
+                <div className="absolute top-2.5 end-2.5 inline-flex items-center gap-1 rounded-lg bg-[#F4F6F5]/82 dark:bg-[#101213]/82 backdrop-blur-md px-2 py-1 text-[11px] font-bold font-mono-tabular text-[#2D6200] dark:text-[#70E000] border border-[#111412]/10 dark:border-white/10">
+                  <AppIcon name="media.rating" size={12} filled />
                   <span>{credit.imdbScore}</span>
                 </div>
               </div>
@@ -206,7 +206,7 @@ export const CompleteFilmography: React.FC<CompleteFilmographyProps> = ({
                     {credit.year}
                     {genreNames ? ` · ${genreNames}` : ''}
                   </div>
-                  <h3 className="mt-1 text-sm sm:text-base font-bold text-[#101114] dark:text-[#F5F7F5] group-hover:text-[#70E000] transition-colors line-clamp-1">
+                  <h3 className="mt-1 text-sm sm:text-base font-bold text-[#101114] dark:text-[#F5F7F5] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors line-clamp-1">
                     {title}
                   </h3>
                 </div>
@@ -225,13 +225,13 @@ export const CompleteFilmography: React.FC<CompleteFilmographyProps> = ({
       {/* Pagination / Load More */}
       {hasMore && (
         <div className="flex flex-col items-center gap-2 pt-2">
-          <p className="text-xs text-[#92999A] font-mono-tabular">
+          <p className="text-xs text-[#555E58] dark:text-[#92999A] font-mono-tabular">
             {copy.profile.showingCount} {visibleCredits.length} / {filteredAndSorted.length}
           </p>
           <button
             type="button"
             onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-            className="rounded-xl bg-[#191D1F] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#F5F7F5] border border-white/10 hover:border-[#70E000] hover:text-[#70E000] transition-colors cursor-pointer"
+            className="rounded-xl bg-white dark:bg-[#191D1F] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#141815] dark:text-[#F5F7F5] border border-[#111412]/10 dark:border-white/10 hover:border-[#70E000] hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
           >
             {copy.profile.loadMore}
           </button>

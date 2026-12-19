@@ -9,7 +9,7 @@ export const HeroSkeleton: React.FC<HeroSkeletonProps> = React.memo(({ className
   <section
     aria-busy="true"
     aria-label="Loading featured showcase"
-    className={`relative -mt-14 md:-mt-[74px] w-full overflow-hidden bg-[#17191D] pointer-events-none select-none ${className}`}
+    className={`relative -mt-14 md:-mt-[74px] w-full overflow-hidden bg-white dark:bg-[#17191D] pointer-events-none select-none ${className}`}
   >
     <div className="relative min-h-[640px] sm:min-h-[680px] lg:min-h-[760px] flex flex-col justify-end">
       {/* Cinematic Backdrop Shimmer Surface */}
@@ -97,8 +97,8 @@ export const HeroSkeleton: React.FC<HeroSkeletonProps> = React.memo(({ className
               {[0, 1, 2, 3].map((idx) => (
                 <div
                   key={idx}
-                  className={`rounded-[8px] overflow-hidden border p-1.5 bg-[#202329]/85 ${
-                    idx === 0 ? 'border-[#70E000]/35' : 'border-white/10'
+                  className={`rounded-[8px] overflow-hidden border p-1.5 bg-[#ECEFED]/85 dark:bg-[#202329]/85 ${
+                    idx === 0 ? 'border-[#70E000]/35' : 'border-[#111412]/10 dark:border-white/10'
                   }`}
                 >
                   <SkeletonBase

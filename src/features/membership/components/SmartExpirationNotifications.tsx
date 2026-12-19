@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bell, FileCheck, Mail, ShieldAlert } from 'lucide-react';
+import { AppIcon, FenzoIconName } from '../../../components/icons';
 import { Language } from '../../../types/streaming';
 import { TimingBreakdown, UserSubscriptionRecord } from '../models/membershipModel';
 import { MEMBERSHIP_COPY } from '../utils/membershipCopy';
@@ -27,10 +27,17 @@ export const SmartExpirationNotifications: React.FC<SmartExpirationNotifications
   const copy = MEMBERSHIP_COPY[language];
   const prefs = subscription.notificationPrefs;
 
-  const toggleItems = [
+  const toggleItems: {
+    id: string;
+    icon: FenzoIconName;
+    label: string;
+    desc: string;
+    checked: boolean;
+    onToggle: () => void;
+  }[] = [
     {
       id: 'email',
-      icon: Mail,
+      icon: 'profile.email',
       label: copy.emailAlertsLabel,
       desc: copy.emailAlertsDesc,
       checked: prefs.emailAlerts,
@@ -38,7 +45,7 @@ export const SmartExpirationNotifications: React.FC<SmartExpirationNotifications
     },
     {
       id: 'inapp',
-      icon: Bell,
+      icon: 'nav.notifications',
       label: copy.inAppRemindersLabel,
       desc: copy.inAppRemindersDesc,
       checked: prefs.inAppReminders,
@@ -46,7 +53,7 @@ export const SmartExpirationNotifications: React.FC<SmartExpirationNotifications
     },
     {
       id: 'receipts',
-      icon: FileCheck,
+      icon: 'sub.invoiceCheck',
       label: copy.billingReceiptsLabel,
       desc: copy.billingReceiptsDesc,
       checked: prefs.billingReceipts,
@@ -65,21 +72,21 @@ export const SmartExpirationNotifications: React.FC<SmartExpirationNotifications
         />
 
         {timing.isExpiringUrgent ? (
-          <div className="rounded-2xl p-4 bg-[#181C1E] border border-[#70E000]/45 text-[#F5F7F5] flex items-center gap-3.5">
-            <ShieldAlert className="h-5 w-5 shrink-0 text-[#70E000]" aria-hidden="true" />
+          <div className="rounded-2xl p-4 bg-white dark:bg-[#181C1E] border border-[#70E000]/45 text-[#141815] dark:text-[#F5F7F5] flex items-center gap-3.5">
+            <AppIcon name="sub.alert" size="md" tone="active" className="shrink-0" />
             <div className="text-xs sm:text-sm">
               <span className="font-bold">{copy.urgentExpiryWarning}</span>
-              <span className="block text-[#92999A] mt-0.5">
+              <span className="block text-[#555E58] dark:text-[#92999A] mt-0.5">
                 {timing.remainingHours}h {timing.remainingMinutes}m
               </span>
             </div>
           </div>
         ) : timing.isExpiringSoon ? (
-          <div className="rounded-2xl p-4 bg-[#181C1E] border border-[#70E000]/35 text-[#F5F7F5] flex items-center gap-3.5">
-            <ShieldAlert className="h-5 w-5 shrink-0 text-[#70E000]" aria-hidden="true" />
+          <div className="rounded-2xl p-4 bg-white dark:bg-[#181C1E] border border-[#70E000]/35 text-[#141815] dark:text-[#F5F7F5] flex items-center gap-3.5">
+            <AppIcon name="sub.alert" size="md" tone="active" className="shrink-0" />
             <div className="text-xs sm:text-sm">
               <span className="font-bold">{copy.soonExpiryWarning}</span>
-              <span className="block text-[#92999A] mt-0.5">
+              <span className="block text-[#555E58] dark:text-[#92999A] mt-0.5">
                 {timing.remainingDays} {copy.daysUnit}
               </span>
             </div>
@@ -88,7 +95,6 @@ export const SmartExpirationNotifications: React.FC<SmartExpirationNotifications
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {toggleItems.map((item) => {
-            const Icon = item.icon;
             return (
               <div
                 key={item.id}
@@ -96,8 +102,8 @@ export const SmartExpirationNotifications: React.FC<SmartExpirationNotifications
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B0D0E] border border-white/[0.08] text-[#70E000]">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F4F6F5] dark:bg-[#0B0D0E] border border-[#111412]/[0.08] dark:border-white/[0.08] text-[#2D6200] dark:text-[#70E000]">
+                      <AppIcon name={item.icon} size="xs" />
                     </div>
 
                     <button
@@ -108,8 +114,8 @@ export const SmartExpirationNotifications: React.FC<SmartExpirationNotifications
                       onClick={item.onToggle}
                       className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-all duration-200 cursor-pointer ${
                         item.checked
-                          ? 'bg-[#192613] border-[#70E000] shadow-[0_0_12px_rgba(112,224,0,0.3)]'
-                          : 'bg-[#0B0D0E] border-white/[0.14]'
+                          ? 'bg-[#70E000]/22 dark:bg-[#192613] border-[#4FAD00] dark:border-[#70E000] shadow-[0_0_12px_rgba(112,224,0,0.3)]'
+                          : 'bg-[#E2E7E4] dark:bg-[#0B0D0E] border-[#111412]/[0.14] dark:border-white/[0.14]'
                       }`}
                     >
                       <span
@@ -123,8 +129,8 @@ export const SmartExpirationNotifications: React.FC<SmartExpirationNotifications
                   </div>
 
                   <div>
-                    <h4 className="text-sm font-bold text-[#F5F7F5]">{item.label}</h4>
-                    <p className="mt-1 text-xs text-[#92999A] leading-relaxed">{item.desc}</p>
+                    <h4 className="text-sm font-bold text-[#141815] dark:text-[#F5F7F5]">{item.label}</h4>
+                    <p className="mt-1 text-xs text-[#555E58] dark:text-[#92999A] leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
               </div>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, ChevronUp, SlidersHorizontal } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language } from '../../../types/streaming';
 import { MovieTechnicalDetails } from '../models/movieDetailModel';
 import { MOVIE_DETAIL_COPY } from '../utils/movieDetailCopy';
@@ -67,13 +67,14 @@ export const TechnicalSpecsSection: React.FC<TechnicalSpecsSectionProps> = ({
   if (specItems.length === 0) return null;
 
   return (
-    <section className="px-4 sm:px-6 lg:px-10">
+    <section className="w-full px-3 sm:px-5 lg:px-6">
       <div className="fenzo-surface rounded-2xl px-5 sm:px-6 py-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <SlidersHorizontal
-              className="h-4 w-4 text-[#3E414A] dark:text-[#70E000] shrink-0"
-              aria-hidden="true"
+            <AppIcon
+              name="ui.filter"
+              size="xs"
+              className="text-[#3E414A] dark:text-[#70E000] shrink-0"
             />
             <div>
               <h2 className="text-base sm:text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">
@@ -93,9 +94,9 @@ export const TechnicalSpecsSection: React.FC<TechnicalSpecsSectionProps> = ({
           >
             <span>{expanded ? copy.collapse : copy.expand}</span>
             {expanded ? (
-              <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+              <AppIcon name="ui.chevronUp" size={14} />
             ) : (
-              <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+              <AppIcon name="ui.chevronDown" size={14} />
             )}
           </button>
         </div>

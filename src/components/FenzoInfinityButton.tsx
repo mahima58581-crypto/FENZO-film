@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronRight, Play } from 'lucide-react';
+import { AppIcon } from './icons';
 
 interface FenzoInfinityButtonProps {
   children?: React.ReactNode;
@@ -24,7 +24,7 @@ export const FenzoInfinityButton: React.FC<FenzoInfinityButtonProps> = ({
       onClick={onClick}
       disabled={disabled}
     >
-      <Play className="fenzo-btn-icon-lead h-4 w-4 fill-current shrink-0" aria-hidden="true" />
+      <AppIcon name="media.play" size="xs" filled stateMotion="play" className="fenzo-btn-icon-lead shrink-0" />
 
       <span className="inline-flex flex-col items-start leading-tight">
         <span className="font-bold tracking-wide">{children}</span>
@@ -35,7 +35,7 @@ export const FenzoInfinityButton: React.FC<FenzoInfinityButtonProps> = ({
         )}
       </span>
 
-      <ChevronRight className="fenzo-btn-arrow h-4 w-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
+      <AppIcon name="ui.chevronRight" size="xs" className="fenzo-btn-arrow shrink-0 rtl:rotate-180" />
     </button>
   );
 };

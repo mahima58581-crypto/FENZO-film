@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Check, RotateCcw, SlidersHorizontal, X } from 'lucide-react';
 import { ALL_GENRES } from '../../../data/catalog';
+import { AppIcon } from '../../../components/icons';
 import { GENRE_LABELS } from '../../../i18n/translations';
 import { GenreId, isRtlLanguage, Language, tText } from '../../../types/streaming';
 import { DiscoveryRuntimeBucket } from '../../categories/models/categoryModel';
@@ -72,7 +72,7 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
           <span className="block text-xs font-semibold text-[#191A1F] dark:text-[#9D9FA8]">
             {copy.contentType}
           </span>
-          <div className="grid grid-cols-3 gap-1 rounded-[6px] bg-[#191A1F] p-1 border border-[#9D9FA8]/30">
+          <div className="grid grid-cols-3 gap-1 rounded-[6px] bg-white dark:bg-[#191A1F] p-1 border border-[#9D9FA8]/30">
             {(
               [
                 { id: 'all', label: copy.allTypes },
@@ -416,7 +416,7 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
             onClick={onClearAll}
             className="fenzo-btn fenzo-btn-secondary min-h-[40px] px-4 text-xs"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <AppIcon name="ui.reset" size={14} />
             <span>{copy.clearAll}</span>
           </MagneticButton>
         )}
@@ -427,7 +427,7 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
           onClick={onApplyFilters}
           className="fenzo-btn fenzo-btn-primary min-h-[40px] px-5 text-xs"
         >
-          <Check className="h-3.5 w-3.5" />
+          <AppIcon name="ui.check" size={14} />
           <span>{copy.applyFilters}</span>
         </MagneticButton>
       </div>
@@ -472,7 +472,7 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
               <div className="space-y-5">
                 <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#9D9FA8]/22 dark:border-[#9D9FA8]/20">
                   <div className="flex items-center gap-2 text-base font-bold text-[#101114] dark:text-[#F5F5F7]">
-                    <SlidersHorizontal className="h-4 w-4 text-[#3E414A] dark:text-[#70E000]" />
+                    <AppIcon name="ui.filter" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
                     <span>{copy.mobileTitle}</span>
                   </div>
                   <MagneticButton
@@ -483,7 +483,7 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
                     aria-label="Close"
                     className="fenzo-btn fenzo-btn-icon h-9 w-9"
                   >
-                    <X className="h-4 w-4" />
+                    <AppIcon name="ui.close" size="xs" />
                   </MagneticButton>
                 </div>
 

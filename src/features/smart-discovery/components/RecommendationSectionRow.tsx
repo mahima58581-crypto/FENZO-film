@@ -63,7 +63,7 @@ export const RecommendationSectionRow: React.FC<RecommendationSectionRowProps> =
         onItemActivate={(rec) => onOpenDetails(rec.movie)}
         emptySlot={
           <div className="px-4 sm:px-6 lg:px-10">
-            <div className="rounded-2xl bg-[#F5F5F7] dark:bg-[#191A1F]/80 px-5 py-6 text-xs sm:text-sm text-[#9D9FA8] ring-1 ring-[#9D9FA8]/25">
+            <div className="rounded-2xl bg-[#F5F5F7] dark:bg-[#191A1F]/80 px-5 py-6 text-xs sm:text-sm text-[#555E58] dark:text-[#9D9FA8] ring-1 ring-[#9D9FA8]/25">
               {emptyFallback}
             </div>
           </div>

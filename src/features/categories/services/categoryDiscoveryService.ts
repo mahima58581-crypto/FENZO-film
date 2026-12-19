@@ -61,6 +61,7 @@ const DISTINCT_GENRE_BACKDROPS: Record<GenreId, string> = {
   documentary: '/images/movies/free-solo-backdrop.jpg',
   historical: '/images/movies/oppenheimer-backdrop.jpg',
   family: '/images/movies/children-of-heaven-backdrop.jpg',
+  war: '/images/movies/band-of-brothers-backdrop.jpg',
 };
 
 /**
@@ -82,6 +83,7 @@ const GENRE_TO_ROUTE_SLUG: Record<GenreId, string> = {
   documentary: 'documentary',
   historical: 'history',
   family: 'family',
+  war: 'war',
 };
 
 const ROUTE_SLUG_ALIASES: Record<string, GenreId> = {
@@ -89,6 +91,7 @@ const ROUTE_SLUG_ALIASES: Record<string, GenreId> = {
   'science-fiction': 'sci-fi',
   historical: 'historical',
   history: 'historical',
+  war: 'war',
 };
 
 export function toCategoryRouteSlug(genreOrCollectionId: string): string {

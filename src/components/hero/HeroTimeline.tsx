@@ -60,8 +60,8 @@ export const HeroTimeline: React.FC<HeroTimelineProps> = ({
               <span
                 className={`text-xs sm:text-sm font-semibold tracking-wide transition-colors duration-200 ${
                   isActive
-                    ? 'text-[#F5F5F5]'
-                    : 'text-[#A0A4AB] group-hover:text-[#F5F5F5]/90'
+                    ? 'text-[#141815] dark:text-[#F5F5F5]'
+                    : 'text-[#555E58] dark:text-[#A0A4AB] group-hover:text-[#141815]/90 dark:group-hover:text-[#F5F5F5]/90'
                 }`}
               >
                 {dayItem.label}
@@ -70,8 +70,8 @@ export const HeroTimeline: React.FC<HeroTimelineProps> = ({
               <span
                 className={`font-mono-tabular text-[11px] px-1.5 py-0.5 rounded-[5px] border transition-colors duration-200 ${
                   isActive
-                    ? 'border-[#70E000]/45 bg-[#70E000]/12 text-[#70E000]'
-                    : 'border-white/10 bg-[#202329]/50 text-[#A0A4AB]'
+                    ? 'border-[#70E000]/45 bg-[#70E000]/12 text-[#2D6200] dark:text-[#70E000]'
+                    : 'border-[#111412]/10 dark:border-white/10 bg-[#ECEFED]/50 dark:bg-[#202329]/50 text-[#555E58] dark:text-[#A0A4AB]'
                 }`}
               >
                 {isActive ? formatPadIndex(activeDayNumber) : formatPadIndex(dayItem.count)}
@@ -94,7 +94,7 @@ export const HeroTimeline: React.FC<HeroTimelineProps> = ({
             {idx === 0 && (
               <span
                 aria-hidden="true"
-                className="h-4 w-px bg-white/12"
+                className="h-4 w-px bg-[#111412]/12 dark:bg-white/12"
               />
             )}
           </React.Fragment>

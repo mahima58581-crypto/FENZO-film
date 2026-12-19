@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { AlertCircle, ArrowLeft, ArrowRight, RotateCcw, SlidersHorizontal } from 'lucide-react';
+import { AppIcon } from './icons';
 import { Language, MediaItem } from '../types/streaming';
 import { UI_COPY } from '../i18n/translations';
 import { MediaImage } from './MediaImage';
@@ -106,8 +106,8 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
     return (
       <div className="fenzo-shell py-20">
         <div className="fenzo-surface mx-auto max-w-lg rounded-3xl p-8 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3E414A]/15 dark:bg-[#202329] text-[#70E000] ring-1 ring-white/10">
-            <AlertCircle className="h-6 w-6" aria-hidden="true" />
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3E414A]/15 dark:bg-[#202329] text-[#2D6200] dark:text-[#70E000] ring-1 ring-[#111412]/10 dark:ring-white/10">
+            <AppIcon name="ui.error" size="xl" />
           </div>
           <h2 className="mt-4 text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">{errorTitle}</h2>
           <p className="mt-2 text-sm text-[#191A1F]/75 dark:text-[#9D9FA8]">{error}</p>
@@ -129,7 +129,7 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
                 onClick={onRetry}
                 className="fenzo-btn fenzo-btn-primary min-h-[42px] px-5 text-xs sm:text-sm"
               >
-                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                <AppIcon name="ui.reset" size="xs" />
                 <span>{retryLabel}</span>
               </MagneticButton>
             )}
@@ -151,7 +151,7 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
       className="pb-28 md:pb-16 fenzo-loaded-reveal"
     >
       {/* Cinematic Category Banner Header */}
-      <section className="relative overflow-hidden border-b border-[#9D9FA8]/22 bg-[#101114]">
+      <section className="relative overflow-hidden border-b border-[#9D9FA8]/22 bg-[#F4F6F5] dark:bg-[#101114]">
         <MediaImage
           src={artwork}
           alt={title}
@@ -175,24 +175,20 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
             onClick={onBack}
             className="fenzo-btn fenzo-btn-secondary fenzo-btn-on-dark min-h-[44px] px-4 py-2 text-sm font-medium"
           >
-            {isRtl ? (
-              <ArrowRight className="h-4 w-4" />
-            ) : (
-              <ArrowLeft className="h-4 w-4" />
-            )}
+            <AppIcon name={isRtl ? 'ui.forward' : 'ui.back'} size="xs" />
             <span>{copy.backToCategories}</span>
           </MagneticButton>
 
           <div className="mt-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="max-w-3xl">
-              <div className="flex items-center gap-2 text-xs font-mono-tabular text-[#70E000]">
+              <div className="flex items-center gap-2 text-xs font-mono-tabular text-[#2D6200] dark:text-[#70E000]">
                 <span>{items.length}</span>
                 <span>{copy.titlesCount}</span>
               </div>
-              <h1 className="mt-1.5 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F5F5F7]">
+              <h1 className="mt-1.5 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#141815] dark:text-[#F5F5F7]">
                 {title}
               </h1>
-              <p className="mt-2.5 text-sm sm:text-base text-[#9D9FA8] leading-relaxed">
+              <p className="mt-2.5 text-sm sm:text-base text-[#555E58] dark:text-[#9D9FA8] leading-relaxed">
                 {description}
               </p>
             </div>
@@ -281,7 +277,7 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
 
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs text-[#191A1F]/75 dark:text-[#9D9FA8] me-1">
-                <SlidersHorizontal className="h-3.5 w-3.5 text-[#3E414A] dark:text-[#70E000]" />
+                <AppIcon name="ui.filter" size={14} className="text-[#3E414A] dark:text-[#70E000]" />
                 <span className="font-mono-tabular">
                   {copy.showingOf} {displayedItems.length} / {filteredAndSorted.length}
                 </span>

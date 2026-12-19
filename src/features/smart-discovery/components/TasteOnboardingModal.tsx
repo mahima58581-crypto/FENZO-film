@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Check, Sparkles, X } from 'lucide-react';
 import { GenreId, Language, tText } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { GENRE_LABELS } from '../../../i18n/translations';
 import { FenzoWordmark } from '../../../components/FenzoWordmark';
 import { LANGUAGE_LABELS } from '../data/movieMetadata';
@@ -149,7 +149,7 @@ export const TasteOnboardingModal: React.FC<TasteOnboardingModalProps> = ({
             aria-label={copy.skipCta}
             className="fenzo-btn fenzo-btn-icon h-10 w-10 shrink-0"
           >
-            <X className="h-4 w-4" />
+            <AppIcon name="ui.close" size="xs" />
           </MagneticButton>
         </div>
 
@@ -181,7 +181,7 @@ export const TasteOnboardingModal: React.FC<TasteOnboardingModalProps> = ({
                     }`}
                   >
                     <span className="truncate">{GENRE_LABELS[genre][language]}</span>
-                    {active && <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
+                    {active && <AppIcon name="ui.check" size={14} className="shrink-0" />}
                   </MagneticButton>
                 );
               })}
@@ -193,7 +193,7 @@ export const TasteOnboardingModal: React.FC<TasteOnboardingModalProps> = ({
             <h3 className="text-sm font-semibold text-[#101114] dark:text-[#F5F5F7]">
               {copy.stepActorsTitle}
             </h3>
-            <p className="mt-0.5 text-xs text-[#9D9FA8]">
+            <p className="mt-0.5 text-xs text-[#555E58] dark:text-[#9D9FA8]">
               {copy.optionalHint}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -213,7 +213,7 @@ export const TasteOnboardingModal: React.FC<TasteOnboardingModalProps> = ({
                     }`}
                   >
                     <span>{tText(actor, language)}</span>
-                    {active && <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
+                    {active && <AppIcon name="ui.check" size={14} className="shrink-0" />}
                   </MagneticButton>
                 );
               })}
@@ -247,7 +247,7 @@ export const TasteOnboardingModal: React.FC<TasteOnboardingModalProps> = ({
                     }`}
                   >
                     <span>{tText(labelObj, language)}</span>
-                    {active && <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
+                    {active && <AppIcon name="ui.check" size={14} className="shrink-0" />}
                   </MagneticButton>
                 );
               })}
@@ -284,7 +284,7 @@ export const TasteOnboardingModal: React.FC<TasteOnboardingModalProps> = ({
             }}
             className="fenzo-btn fenzo-btn-primary min-h-[46px] px-6 py-2.5 text-sm"
           >
-            <Sparkles className="h-4 w-4" aria-hidden="true" />
+            <AppIcon name="ui.ai" size="xs" />
             <span>{copy.saveCta}</span>
           </MagneticButton>
         </div>

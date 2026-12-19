@@ -1,12 +1,5 @@
 import React from 'react';
-import {
-  Calendar,
-  CalendarDays,
-  CalendarRange,
-  ChevronLeft,
-  ChevronRight,
-  Clock,
-} from 'lucide-react';
+import { AppIcon, FenzoIconName } from '../../../../components/icons';
 import { Language } from '../../../../types/streaming';
 import { CalendarViewMode } from '../../models/releaseModel';
 import { RELEASE_CALENDAR_COPY } from '../../utils/releaseCalendarCopy';
@@ -50,10 +43,10 @@ export const CalendarNavigation: React.FC<CalendarNavigationProps> = ({
       ? formatShortDate(selectedDateKey, language)
       : formatDayHeading(selectedDateKey, language);
 
-  const modes: { id: CalendarViewMode; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-    { id: 'month', label: copy.month, icon: CalendarDays },
-    { id: 'week', label: copy.week, icon: CalendarRange },
-    { id: 'day', label: copy.day, icon: Clock },
+  const modes: { id: CalendarViewMode; label: string; icon: FenzoIconName }[] = [
+    { id: 'month', label: copy.month, icon: 'media.releaseDate' },
+    { id: 'week', label: copy.week, icon: 'media.calendarRange' },
+    { id: 'day', label: copy.day, icon: 'media.duration' },
   ];
 
   return (
@@ -66,7 +59,7 @@ export const CalendarNavigation: React.FC<CalendarNavigationProps> = ({
           aria-label={copy.prev}
           className="fenzo-btn fenzo-btn-icon h-10 w-10"
         >
-          <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
+          <AppIcon name="ui.chevronLeft" size="xs" className="rtl:rotate-180" />
         </button>
 
         <button
@@ -74,7 +67,7 @@ export const CalendarNavigation: React.FC<CalendarNavigationProps> = ({
           onClick={onToday}
           className="fenzo-btn fenzo-btn-secondary h-10 px-3.5 text-xs"
         >
-          <Calendar className="h-3.5 w-3.5 text-[#3E414A] dark:text-[#70E000]" />
+          <AppIcon name="nav.calendar" size={14} className="text-[#3E414A] dark:text-[#70E000]" />
           <span>{copy.today}</span>
         </button>
 
@@ -84,7 +77,7 @@ export const CalendarNavigation: React.FC<CalendarNavigationProps> = ({
           aria-label={copy.next}
           className="fenzo-btn fenzo-btn-icon h-10 w-10"
         >
-          <ChevronRight className="h-4 w-4 rtl:rotate-180" />
+          <AppIcon name="ui.chevronRight" size="xs" className="rtl:rotate-180" />
         </button>
 
         <h2 className="ms-2 text-sm sm:text-base lg:text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">
@@ -96,10 +89,9 @@ export const CalendarNavigation: React.FC<CalendarNavigationProps> = ({
       <div
         role="tablist"
         aria-label="Calendar view mode"
-        className="inline-flex items-center gap-1 rounded-[6px] bg-[#191A1F]/10 dark:bg-[#101114] p-1 border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25"
+        className="inline-flex items-center gap-1 rounded-[6px] bg-[#111412]/10 dark:bg-[#101114] p-1 border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25"
       >
         {modes.map((m) => {
-          const Icon = m.icon;
           const active = viewMode === m.id;
           return (
             <button
@@ -114,7 +106,7 @@ export const CalendarNavigation: React.FC<CalendarNavigationProps> = ({
                   : 'border-transparent bg-transparent'
               }`}
             >
-              <Icon className="h-3.5 w-3.5" />
+              <AppIcon name={m.icon} size={14} />
               <span>{m.label}</span>
             </button>
           );

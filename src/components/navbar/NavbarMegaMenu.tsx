@@ -1,9 +1,9 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Calendar, Film, Layers, Sparkles, Star, Tv } from 'lucide-react';
 import { GENRE_LABELS } from '../../i18n/translations';
 import { isRtlLanguage, Language, MediaItem, ScreenView, tText } from '../../types/streaming';
 import { MediaImage } from '../MediaImage';
+import { AppIcon, FenzoIconName } from '../icons';
 import {
   COLLECTIONS_MEGA_MENU_ITEMS,
   MegaMenuId,
@@ -41,7 +41,7 @@ export const NavbarMegaMenu: React.FC<NavbarMegaMenuProps> = ({
 }) => {
   const copy = NAVBAR_COPY[language];
   const isRtl = isRtlLanguage(language);
-  const DirectionalArrow = isRtl ? ArrowLeft : ArrowRight;
+  const directionalArrowName: FenzoIconName = isRtl ? 'ui.back' : 'ui.forward';
 
   const movieSpotlights = React.useMemo(() => {
     const preferredIds = ['dune-part-two', 'oppenheimer', 'a-separation'];
@@ -84,7 +84,7 @@ export const NavbarMegaMenu: React.FC<NavbarMegaMenuProps> = ({
       className="hidden lg:block absolute inset-x-0 top-full pt-2 z-50"
     >
       <div className="mx-auto max-w-[1160px] px-4">
-        <div className="relative overflow-hidden rounded-2xl border border-[#9D9FA8]/28 bg-[#F5F5F7]/98 dark:bg-[#191A1F]/96 backdrop-blur-2xl shadow-[0_26px_64px_-16px_rgba(16,17,20,0.28)] dark:shadow-[0_28px_72px_-14px_rgba(16,17,20,0.98)]">
+        <div className="relative overflow-hidden rounded-2xl border border-[#111412]/10 dark:border-[#9D9FA8]/28 bg-white/98 dark:bg-[#191A1F]/96 backdrop-blur-2xl shadow-[0_24px_60px_-16px_rgba(17,20,18,0.18)] dark:shadow-[0_28px_72px_-14px_rgba(16,17,20,0.98)]">
           {/* Subtle top electric blue specular accent */}
           <div
             aria-hidden="true"
@@ -97,7 +97,7 @@ export const NavbarMegaMenu: React.FC<NavbarMegaMenuProps> = ({
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-4">
                     <div className="flex items-center gap-2">
-                      <Film className="h-4 w-4 text-[#3E414A] dark:text-[#C4C8D0]" />
+                      <AppIcon name="nav.movies" size="sm" tone="default" />
                       <h3 className="text-xs font-bold uppercase tracking-wider text-[#191A1F] dark:text-[#9D9FA8]">
                         {copy.moviesMenuHeading}
                       </h3>
@@ -108,7 +108,7 @@ export const NavbarMegaMenu: React.FC<NavbarMegaMenuProps> = ({
                       className="fenzo-btn fenzo-btn-ghost px-2.5 py-1 text-xs text-[#3E414A] dark:text-[#F5F5F7]"
                     >
                       <span>{copy.moviesAllCta}</span>
-                      <DirectionalArrow className="fenzo-btn-arrow h-3.5 w-3.5" />
+                      <AppIcon name={directionalArrowName} size="xs" className="fenzo-btn-arrow" />
                     </button>
                   </div>
 
@@ -124,15 +124,18 @@ export const NavbarMegaMenu: React.FC<NavbarMegaMenuProps> = ({
                           onClick={() => onSelectCategory(routeSlug)}
                           className={`group flex items-center justify-between gap-2 px-3 py-2.5 rounded-[10px] text-start text-xs font-medium transition-colors cursor-pointer ${
                             isSelected
-                              ? 'bg-[#3E414A] text-[#F5F5F7] font-bold ring-1 ring-[#9D9FA8]'
-                              : 'text-[#101114] dark:text-[#F5F5F7] hover:bg-[#101114] hover:text-[#F5F5F7]'
+                              ? 'bg-[#70E000]/16 dark:bg-[#3E414A] text-[#2D6200] dark:text-[#F5F5F7] font-bold ring-1 ring-[#4FAD00]/45 dark:ring-[#9D9FA8]'
+                              : 'text-[#141815] dark:text-[#F5F5F7] hover:bg-[#F2F5F3] dark:hover:bg-[#101114] hover:text-[#141815] dark:hover:text-[#F5F5F7]'
                           }`}
                         >
                           <span className="truncate">{info[language]}</span>
-                          <DirectionalArrow
-                            className={`h-3 w-3 shrink-0 transition-opacity ${
+                          <AppIcon
+                            name={directionalArrowName}
+                            size={14}
+                            active={isSelected}
+                            className={`shrink-0 transition-opacity ${
                               isSelected
-                                ? 'opacity-100 text-[#70E000]'
+                                ? 'opacity-100'
                                 : 'opacity-0 group-hover:opacity-100 text-[#3E414A] dark:text-[#C4C8D0]'
                             }`}
                           />
@@ -153,7 +156,7 @@ export const NavbarMegaMenu: React.FC<NavbarMegaMenuProps> = ({
                       key={item.id}
                       type="button"
                       onClick={() => onOpenDetails(item)}
-                      className="group relative flex flex-col overflow-hidden rounded-xl border border-[#9D9FA8]/28 bg-[#F5F5F7] dark:bg-[#101114]/85 hover:border-[#9D9FA8] transition-all text-start cursor-pointer"
+                      className="group relative flex flex-col overflow-hidden rounded-xl border border-[#111412]/10 dark:border-[#9D9FA8]/28 bg-[#F4F6F5] dark:bg-[#101114]/85 hover:border-[#4FAD00]/60 dark:hover:border-[#9D9FA8] transition-all text-start cursor-pointer"
                     >
                       <div className="relative aspect-[16/10] w-full overflow-hidden">
                         <MediaImage
@@ -161,17 +164,17 @@ export const NavbarMegaMenu: React.FC<NavbarMegaMenuProps> = ({
                           alt={tText(item.title, language)}
                           className="h-full w-full transition-transform duration-300 group-hover:scale-105"
                         />
-                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101114]/90 via-transparent to-transparent" />
+                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101114]/85 via-transparent to-transparent" />
                       </div>
                       <div className="p-2.5">
-                        <p className="text-xs font-bold text-[#101114] dark:text-[#F5F5F7] group-hover:text-[#3E414A] dark:group-hover:text-[#70E000] truncate">
+                        <p className="text-xs font-bold text-[#141815] dark:text-[#F5F5F7] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] truncate">
                           {tText(item.title, language)}
                         </p>
-                        <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[#191A1F] dark:text-[#9D9FA8]">
+                        <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[#555E58] dark:text-[#9D9FA8]">
                           <span className="font-mono-tabular">{item.year}</span>
                           <span aria-hidden="true">·</span>
-                          <span className="inline-flex items-center gap-0.5 font-mono-tabular text-[#3E414A] dark:text-[#70E000]">
-                            <Star className="h-2.5 w-2.5 fill-current" />
+                          <span className="inline-flex items-center gap-0.5 font-mono-tabular text-[#2D6200] dark:text-[#70E000]">
+                            <AppIcon name="media.rating" size={11} filled />
                             {item.imdbScore}
                           </span>
                         </p>
@@ -187,7 +190,7 @@ export const NavbarMegaMenu: React.FC<NavbarMegaMenuProps> = ({
             <div className="grid grid-cols-12 gap-6 p-6">
               <div className="col-span-5">
                 <div className="flex items-center gap-2 mb-4">
-                  <Tv className="h-4 w-4 text-[#3E414A] dark:text-[#C4C8D0]" />
+                  <AppIcon name="nav.series" size="sm" tone="default" />
                   <h3 className="text-xs font-bold uppercase tracking-wider text-[#191A1F] dark:text-[#9D9FA8]">
                     {copy.seriesMenuHeading}
                   </h3>
@@ -210,26 +213,25 @@ export const NavbarMegaMenu: React.FC<NavbarMegaMenuProps> = ({
                         }}
                         className={`group flex w-full items-center justify-between gap-3 px-3.5 py-2.5 rounded-[10px] text-start transition-colors cursor-pointer ${
                           isSelected
-                            ? 'bg-[#3E414A] text-[#F5F5F7] ring-1 ring-[#9D9FA8]'
-                            : 'hover:bg-[#101114] hover:text-[#F5F5F7] text-[#101114] dark:text-[#F5F5F7]'
+                            ? 'bg-[#70E000]/16 dark:bg-[#3E414A] text-[#2D6200] dark:text-[#F5F5F7] ring-1 ring-[#4FAD00]/45 dark:ring-[#9D9FA8]'
+                            : 'hover:bg-[#F2F5F3] dark:hover:bg-[#101114] text-[#141815] dark:text-[#F5F5F7] dark:hover:text-[#F5F5F7]'
                         }`}
                       >
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
                             {shelf.screen === 'release-calendar' && (
-                              <Calendar
-                                className={`h-3.5 w-3.5 shrink-0 ${
-                                  isSelected
-                                    ? 'text-[#70E000]'
-                                    : 'text-[#3E414A] dark:text-[#C4C8D0]'
-                                }`}
+                              <AppIcon
+                                name="nav.calendar"
+                                size={15}
+                                active={isSelected}
+                                className="shrink-0"
                               />
                             )}
                             <p
                               className={`text-xs font-bold truncate ${
                                 isSelected
-                                  ? 'text-[#F5F5F7]'
-                                  : 'group-hover:text-[#F5F5F7]'
+                                  ? 'text-[#2D6200] dark:text-[#F5F5F7]'
+                                  : 'group-hover:text-[#141815] dark:group-hover:text-[#F5F5F7]'
                               }`}
                             >
                               {tText(shelf.title, language)}
@@ -238,17 +240,18 @@ export const NavbarMegaMenu: React.FC<NavbarMegaMenuProps> = ({
                           <p
                             className={`mt-0.5 text-[11px] truncate ${
                               isSelected
-                                ? 'text-[#F5F5F7]/80'
-                                : 'text-[#9D9FA8]'
+                                ? 'text-[#2D6200]/80 dark:text-[#F5F5F7]/80'
+                                : 'text-[#555E58] dark:text-[#9D9FA8]'
                             }`}
                           >
                             {tText(shelf.subtitle, language)}
                           </p>
                         </div>
-                        <DirectionalArrow
-                          className={`h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 ${
-                            isSelected ? 'text-[#70E000]' : 'text-[#9D9FA8] group-hover:text-[#70E000]'
-                          }`}
+                        <AppIcon
+                          name={directionalArrowName}
+                          size={15}
+                          active={isSelected}
+                          className="shrink-0 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 group-hover:text-[#70E000]"
                         />
                       </button>
                     );
@@ -268,7 +271,7 @@ export const NavbarMegaMenu: React.FC<NavbarMegaMenuProps> = ({
                         key={item.id}
                         type="button"
                         onClick={() => onOpenDetails(item)}
-                        className="group flex items-center gap-3 p-2 rounded-xl border border-[#9D9FA8]/28 bg-[#F5F5F7] dark:bg-[#101114]/85 hover:border-[#9D9FA8] transition-all text-start cursor-pointer"
+                        className="group flex items-center gap-3 p-2 rounded-xl border border-[#111412]/10 dark:border-[#9D9FA8]/28 bg-[#F4F6F5] dark:bg-[#101114]/85 hover:border-[#4FAD00]/60 dark:hover:border-[#9D9FA8] transition-all text-start cursor-pointer"
                       >
                         <MediaImage
                           src={item.poster}
@@ -276,17 +279,18 @@ export const NavbarMegaMenu: React.FC<NavbarMegaMenuProps> = ({
                           className="h-16 w-12 rounded-lg shrink-0"
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="text-xs font-bold text-[#101114] dark:text-[#F5F5F7] group-hover:text-[#3E414A] dark:group-hover:text-[#70E000] truncate">
+                          <p className="text-xs font-bold text-[#141815] dark:text-[#F5F5F7] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] truncate">
                             {tText(item.title, language)}
                           </p>
-                          <p className="mt-1 text-[11px] text-[#191A1F] dark:text-[#9D9FA8] truncate">
+                          <p className="mt-1 text-[11px] text-[#555E58] dark:text-[#9D9FA8] truncate">
                             {seasonsCount}{' '}
                             {language === 'fa' ? 'فصل' : language === 'ar' ? 'موسم' : 'S'}
                             {' · '}
                             <span className="font-mono-tabular">{item.year}</span>
                             {' · '}
-                            <span className="font-mono-tabular text-[#3E414A] dark:text-[#70E000]">
-                              ★ {item.imdbScore}
+                            <span className="inline-flex items-center gap-1 font-mono-tabular text-[#2D6200] dark:text-[#70E000]">
+                              <AppIcon name="media.rating" size={11} filled />
+                              <span>{item.imdbScore}</span>
                             </span>
                           </p>
                         </div>
@@ -303,7 +307,7 @@ export const NavbarMegaMenu: React.FC<NavbarMegaMenuProps> = ({
               <div className="col-span-8">
                 <div className="flex items-center justify-between gap-3 mb-4">
                   <div className="flex items-center gap-2">
-                    <Layers className="h-4 w-4 text-[#3E414A] dark:text-[#C4C8D0]" />
+                    <AppIcon name="media.seasons" size="sm" tone="default" />
                     <h3 className="text-xs font-bold uppercase tracking-wider text-[#191A1F] dark:text-[#9D9FA8]">
                       {copy.collectionsMenuHeading}
                     </h3>
@@ -314,7 +318,7 @@ export const NavbarMegaMenu: React.FC<NavbarMegaMenuProps> = ({
                     className="fenzo-btn fenzo-btn-ghost px-2.5 py-1 text-xs text-[#3E414A] dark:text-[#F5F5F7]"
                   >
                     <span>{copy.collectionsAllCta}</span>
-                    <DirectionalArrow className="fenzo-btn-arrow h-3.5 w-3.5" />
+                    <AppIcon name={directionalArrowName} size="xs" className="fenzo-btn-arrow" />
                   </button>
                 </div>
 
@@ -329,16 +333,16 @@ export const NavbarMegaMenu: React.FC<NavbarMegaMenuProps> = ({
                         onClick={() => onSelectCategory(col.slug)}
                         className={`group flex items-center justify-between gap-3 p-3 rounded-[10px] border text-start transition-all cursor-pointer ${
                           isSelected
-                            ? 'border-[#9D9FA8] bg-[#3E414A] text-[#F5F5F7]'
-                            : 'border-[#9D9FA8]/28 bg-[#F5F5F7] dark:bg-[#101114]/80 hover:border-[#9D9FA8] hover:bg-[#101114] text-[#101114] dark:text-[#F5F5F7] hover:text-[#F5F5F7]'
+                            ? 'border-[#4FAD00]/50 dark:border-[#9D9FA8] bg-[#70E000]/14 dark:bg-[#3E414A] text-[#2D6200] dark:text-[#F5F5F7]'
+                            : 'border-[#111412]/10 dark:border-[#9D9FA8]/28 bg-[#F4F6F5] dark:bg-[#101114]/80 hover:border-[#4FAD00]/55 dark:hover:border-[#9D9FA8] hover:bg-[#ECF1EE] dark:hover:bg-[#101114] text-[#141815] dark:text-[#F5F5F7] dark:hover:text-[#F5F5F7]'
                         }`}
                       >
                         <div className="min-w-0">
                           <p
                             className={`text-xs font-bold truncate ${
                               isSelected
-                                ? 'text-[#F5F5F7]'
-                                : 'group-hover:text-[#F5F5F7]'
+                                ? 'text-[#2D6200] dark:text-[#F5F5F7]'
+                                : 'group-hover:text-[#141815] dark:group-hover:text-[#F5F5F7]'
                             }`}
                           >
                             {tText(col.title, language)}
@@ -346,19 +350,18 @@ export const NavbarMegaMenu: React.FC<NavbarMegaMenuProps> = ({
                           <p
                             className={`mt-0.5 text-[11px] truncate ${
                               isSelected
-                                ? 'text-[#F5F5F7]/85'
-                                : 'text-[#9D9FA8]'
+                                ? 'text-[#2D6200]/80 dark:text-[#F5F5F7]/85'
+                                : 'text-[#555E58] dark:text-[#9D9FA8]'
                             }`}
                           >
                             {tText(col.subtitle, language)}
                           </p>
                         </div>
-                        <DirectionalArrow
-                          className={`h-3.5 w-3.5 shrink-0 ${
-                            isSelected
-                              ? 'text-[#70E000]'
-                              : 'text-[#9D9FA8] group-hover:text-[#70E000]'
-                          }`}
+                        <AppIcon
+                          name={directionalArrowName}
+                          size={15}
+                          active={isSelected}
+                          className="shrink-0 group-hover:text-[#70E000]"
                         />
                       </button>
                     );
@@ -370,7 +373,7 @@ export const NavbarMegaMenu: React.FC<NavbarMegaMenuProps> = ({
                 <div className="col-span-4 border-s border-[#9D9FA8]/25 ps-6 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#191A1F] dark:text-[#9D9FA8] mb-3">
-                      <Sparkles className="h-3.5 w-3.5 text-[#70E000]" />
+                      <AppIcon name="ui.ai" size={15} tone="active" />
                       <span>{copy.collectionsSpotlightHeading}</span>
                     </div>
                     <button

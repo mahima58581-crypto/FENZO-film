@@ -1,16 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import {
-  CheckCircle2,
-  CheckSquare,
-  Download,
-  Lock,
-  Pause,
-  Play,
-  RotateCcw,
-  Square,
-  Trash2,
-  X,
-} from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import {
   Episode,
   Language,
@@ -113,7 +102,7 @@ export const SeriesSeasonDownloadsBar: React.FC<SeriesSeasonDownloadsBarProps> =
 
   return (
     <div className="mt-4 rounded-xl bg-[#F5F5F7] dark:bg-[#191A1F]/85 border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#9D9FA8]">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#555E58] dark:text-[#9D9FA8]">
         <span className="font-semibold text-[#101114] dark:text-[#F5F5F7] font-mono-tabular">
           {stats.licensedCount}/{episodes.length} {copy.series.seasonDownloadCount}
         </span>
@@ -121,7 +110,7 @@ export const SeriesSeasonDownloadsBar: React.FC<SeriesSeasonDownloadsBarProps> =
           <>
             <span aria-hidden="true">·</span>
             <span className="inline-flex items-center gap-1 text-[#3E414A] dark:text-[#70E000]">
-              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+              <AppIcon name="party.private" size={14} />
               <span>{copy.series.someUnlicensedNotice}</span>
             </span>
           </>
@@ -144,9 +133,9 @@ export const SeriesSeasonDownloadsBar: React.FC<SeriesSeasonDownloadsBarProps> =
                   }`}
                 >
                   {checked ? (
-                    <CheckSquare className="h-3.5 w-3.5" />
+                    <AppIcon name="ui.checkSquare" size={14} />
                   ) : (
-                    <Square className="h-3.5 w-3.5" />
+                    <AppIcon name="ui.square" size={14} />
                   )}
                   <span>E{rec.episodeNumber ?? '?'}</span>
                 </button>
@@ -157,7 +146,7 @@ export const SeriesSeasonDownloadsBar: React.FC<SeriesSeasonDownloadsBarProps> =
               onClick={() => void handleCancelSelected()}
               className="fenzo-btn fenzo-btn-destructive min-h-[34px] px-3 text-xs font-semibold whitespace-nowrap shrink-0"
             >
-              <X className="h-3.5 w-3.5" aria-hidden="true" />
+              <AppIcon name="ui.close" size={14} />
               <span>
                 {copy.actions.cancelSelectedQueued}
                 {selectedQueueIds.length > 0 ? ` (${selectedQueueIds.length})` : ''}
@@ -177,9 +166,9 @@ export const SeriesSeasonDownloadsBar: React.FC<SeriesSeasonDownloadsBarProps> =
           } ${busy ? 'is-loading' : ''} min-h-[38px] px-4 py-1.5 text-xs font-bold whitespace-nowrap shrink-0`}
         >
           {allCompleted ? (
-            <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+            <AppIcon name="ui.success" size="xs" />
           ) : (
-            <Download className="h-4 w-4" aria-hidden="true" />
+            <AppIcon name="ui.download" size="xs" stateMotion="download" />
           )}
           <span>
             {allCompleted
@@ -233,9 +222,9 @@ export const EpisodeDownloadControl: React.FC<EpisodeDownloadControlProps> = ({
     return (
       <span
         title={policy.denialReason ? tText(policy.denialReason, language) : copy.states.notLicensed}
-        className="inline-flex items-center gap-1 text-[11px] font-medium text-[#9D9FA8]"
+        className="inline-flex items-center gap-1 text-[11px] font-medium text-[#555E58] dark:text-[#9D9FA8]"
       >
-        <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+        <AppIcon name="party.private" size={14} />
         <span>{copy.series.episodeNotLicensed}</span>
       </span>
     );
@@ -251,7 +240,7 @@ export const EpisodeDownloadControl: React.FC<EpisodeDownloadControlProps> = ({
         }}
         className="fenzo-btn fenzo-btn-secondary min-h-[32px] px-2.5 py-1 text-xs font-semibold whitespace-nowrap shrink-0"
       >
-        <Download className="h-3.5 w-3.5" aria-hidden="true" />
+        <AppIcon name="ui.download" size={14} stateMotion="download" />
         <span>{copy.actions.download}</span>
       </button>
     );
@@ -272,7 +261,7 @@ export const EpisodeDownloadControl: React.FC<EpisodeDownloadControlProps> = ({
           onClick={() => onPause(record.id)}
           className="fenzo-btn fenzo-btn-icon h-7 w-7"
         >
-          <Pause className="h-3.5 w-3.5" />
+          <AppIcon name="media.pause" size={14} />
         </button>
         <button
           type="button"
@@ -280,7 +269,7 @@ export const EpisodeDownloadControl: React.FC<EpisodeDownloadControlProps> = ({
           onClick={() => onCancel(record.id)}
           className="fenzo-btn fenzo-btn-icon fenzo-btn-icon-gold h-7 w-7"
         >
-          <X className="h-3.5 w-3.5" />
+          <AppIcon name="ui.close" size={14} />
         </button>
       </div>
     );
@@ -292,7 +281,7 @@ export const EpisodeDownloadControl: React.FC<EpisodeDownloadControlProps> = ({
         onClick={(e) => e.stopPropagation()}
         className="flex items-center gap-1.5"
       >
-        <span className="font-mono-tabular text-[11px] text-[#9D9FA8]">
+        <span className="font-mono-tabular text-[11px] text-[#555E58] dark:text-[#9D9FA8]">
           {copy.states.paused} · {record.progressPercent}%
         </span>
         <button
@@ -301,7 +290,7 @@ export const EpisodeDownloadControl: React.FC<EpisodeDownloadControlProps> = ({
           onClick={() => onResume(record.id)}
           className="fenzo-btn fenzo-btn-icon fenzo-btn-icon-gold h-7 w-7"
         >
-          <Play className="h-3.5 w-3.5 fill-current" />
+          <AppIcon name="media.play" size={14} filled stateMotion="play" />
         </button>
         <button
           type="button"
@@ -309,7 +298,7 @@ export const EpisodeDownloadControl: React.FC<EpisodeDownloadControlProps> = ({
           onClick={() => onCancel(record.id)}
           className="fenzo-btn fenzo-btn-icon h-7 w-7"
         >
-          <X className="h-3.5 w-3.5" />
+          <AppIcon name="ui.close" size={14} />
         </button>
       </div>
     );
@@ -325,7 +314,7 @@ export const EpisodeDownloadControl: React.FC<EpisodeDownloadControlProps> = ({
         }}
         className="fenzo-btn fenzo-btn-destructive min-h-[30px] px-2.5 text-xs font-semibold"
       >
-        <RotateCcw className="h-3.5 w-3.5" />
+        <AppIcon name="ui.reset" size={14} />
         <span>{copy.actions.retry}</span>
       </button>
     );
@@ -344,7 +333,7 @@ export const EpisodeDownloadControl: React.FC<EpisodeDownloadControlProps> = ({
           expired ? 'fenzo-btn-destructive' : 'fenzo-btn-play'
         } min-h-[30px] px-2.5 text-xs font-semibold whitespace-nowrap shrink-0`}
       >
-        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+        <AppIcon name="ui.success" size={14} />
         <span>{expired ? copy.states.expired : copy.actions.playOffline}</span>
       </button>
       <button
@@ -353,7 +342,7 @@ export const EpisodeDownloadControl: React.FC<EpisodeDownloadControlProps> = ({
         onClick={() => onDelete(record.id)}
         className="fenzo-btn fenzo-btn-icon fenzo-btn-icon-gold h-7 w-7"
       >
-        <Trash2 className="h-3.5 w-3.5" />
+        <AppIcon name="ui.trash" size={14} />
       </button>
     </div>
   );

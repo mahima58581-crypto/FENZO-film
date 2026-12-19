@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Users } from 'lucide-react';
 import { isRtlLanguage, Language, tText } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { MovieCreditMember } from '../models/castModel';
 import { castService } from '../services/castService';
 import { CAST_EXPLORER_COPY } from '../utils/castCopy';
@@ -29,7 +29,6 @@ export const CastCarousel: React.FC<CastCarouselProps> = ({
 
   const copy = CAST_EXPLORER_COPY[language];
   const isRtl = isRtlLanguage(language);
-  const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
   const scrollBy = (offset: number) => {
     scrollContainerRef.current?.scrollBy({ left: offset, behavior: 'smooth' });
@@ -57,7 +56,7 @@ export const CastCarousel: React.FC<CastCarouselProps> = ({
                 <div
                   className={`relative ${
                     isLeadGroup ? 'h-36 w-full' : 'h-28 w-full'
-                  } overflow-hidden rounded-xl bg-[#191D1F] shadow-md`}
+                  } overflow-hidden rounded-xl bg-white dark:bg-[#191D1F] shadow-md`}
                 >
                   <PersonPortrait
                     src={actor.profileImage}
@@ -68,7 +67,7 @@ export const CastCarousel: React.FC<CastCarouselProps> = ({
                   />
                 </div>
                 <div className="mt-2.5 w-full text-center">
-                  <h4 className="font-bold text-xs text-[#101114] dark:text-[#F5F7F5] group-hover:text-[#70E000] truncate transition-colors">
+                  <h4 className="font-bold text-xs text-[#101114] dark:text-[#F5F7F5] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] truncate transition-colors">
                     {name}
                   </h4>
                   <p className="mt-0.5 text-[11px] text-[#52555E] dark:text-[#92999A] truncate">
@@ -102,11 +101,11 @@ export const CastCarousel: React.FC<CastCarouselProps> = ({
             <button
               type="button"
               onClick={onOpenCastExplorer}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#191A1F]/[0.06] dark:bg-[#191D1F] px-3 py-1.5 text-xs font-semibold text-[#101114] dark:text-[#F5F7F5] border border-[#191A1F]/12 dark:border-white/10 hover:border-[#70E000] hover:text-[#70E000] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#111412]/[0.06] dark:bg-[#191D1F] px-3 py-1.5 text-xs font-semibold text-[#101114] dark:text-[#F5F7F5] border border-[#191A1F]/12 dark:border-white/10 hover:border-[#70E000] hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
             >
-              <Users className="h-3.5 w-3.5 text-[#70E000]" aria-hidden="true" />
+              <AppIcon name="nav.watchParty" size={14} className="text-[#2D6200] dark:text-[#70E000]" />
               <span>{copy.movieDetailCredits.exploreAllPeople}</span>
-              <ArrowIcon className="h-3 w-3" aria-hidden="true" />
+              <AppIcon name={isRtl ? 'ui.back' : 'ui.forward'} size={12} />
             </button>
           )}
           <button
@@ -115,7 +114,7 @@ export const CastCarousel: React.FC<CastCarouselProps> = ({
             aria-label="Scroll left"
             className="fenzo-btn fenzo-btn-icon h-9 w-9"
           >
-            <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
+            <AppIcon name="ui.chevronLeft" size="xs" className="rtl:rotate-180" />
           </button>
           <button
             type="button"
@@ -123,7 +122,7 @@ export const CastCarousel: React.FC<CastCarouselProps> = ({
             aria-label="Scroll right"
             className="fenzo-btn fenzo-btn-icon h-9 w-9"
           >
-            <ChevronRight className="h-4 w-4 rtl:rotate-180" />
+            <AppIcon name="ui.chevronRight" size="xs" className="rtl:rotate-180" />
           </button>
         </div>
       </div>

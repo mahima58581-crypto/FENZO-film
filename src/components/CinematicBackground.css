@@ -1,0 +1,339 @@
+/* ==========================================================================
+   FENZO CINEMATIC ANIMATED BACKGROUND
+   Pure GPU-composited React + CSS backdrop system using the 4K remastered
+   artwork. Zero particles, zero canvas overhead, zero extra elements.
+   ========================================================================== */
+
+.fenzo-cinema-bg-root {
+  --fenzo-bg-px: 0px;
+  --fenzo-bg-py: 0px;
+  --fenzo-bg-rx: 0deg;
+  --fenzo-bg-ry: 0deg;
+
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #080a09;
+  contain: strict;
+}
+
+/* Smooth, jump-free cinematic entrance stage */
+.fenzo-cinema-bg-stage {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.03);
+  transform-origin: center center;
+  transition:
+    opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.35s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.fenzo-cinema-bg-stage.is-ready {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Subtle 3D mouse-driven parallax wrapper (overscaled so rotated edges never clip) */
+.fenzo-cinema-bg-parallax {
+  position: absolute;
+  inset: -4.5%;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  transform: perspective(1400px)
+    translate3d(var(--fenzo-bg-px), var(--fenzo-bg-py), 0)
+    rotateX(var(--fenzo-bg-rx))
+    rotateY(var(--fenzo-bg-ry))
+    scale(1.03);
+  will-change: transform;
+}
+
+/* Slow continuous cinematic zoom (Ken Burns breathing) */
+.fenzo-cinema-bg-zoom {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 48%;
+  animation: fenzoCinemaZoom 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes fenzoCinemaZoom {
+  0% {
+    transform: translate3d(-0.45%, -0.3%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0.25%, -0.15%, 0) scale(1.035);
+  }
+  100% {
+    transform: translate3d(0.5%, 0.35%, 0) scale(1.065);
+  }
+}
+
+/* Primary 4K backdrop picture/image layer */
+.fenzo-cinema-bg-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fenzo-cinema-bg-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0.9;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform: translateZ(0);
+}
+
+/* Aligned screen-blend echo of the exact 4K artwork so the real green neon lines
+   naturally breathe in glow intensity without altering the design or colors */
+.fenzo-cinema-bg-glow-echo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.14;
+  filter: brightness(1.16) contrast(1.24) saturate(1.18);
+  animation: fenzoNeonGlowPulse 7.8s ease-in-out infinite;
+  will-change: opacity, filter;
+}
+
+.fenzo-cinema-bg-glow-echo .fenzo-cinema-bg-img {
+  opacity: 1;
+}
+
+@keyframes fenzoNeonGlowPulse {
+  0% {
+    opacity: 0.08;
+    filter: brightness(1.08) contrast(1.2) saturate(1.12);
+  }
+  32% {
+    opacity: 0.38;
+    filter: brightness(1.22) contrast(1.28) saturate(1.24);
+  }
+  54% {
+    opacity: 0.16;
+    filter: brightness(1.12) contrast(1.22) saturate(1.15);
+  }
+  78% {
+    opacity: 0.32;
+    filter: brightness(1.2) contrast(1.26) saturate(1.22);
+  }
+  100% {
+    opacity: 0.08;
+    filter: brightness(1.08) contrast(1.2) saturate(1.12);
+  }
+}
+
+/* Soft neon green ambient light drifting subtly inside the image's own luminous zones */
+.fenzo-cinema-bg-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  overflow: hidden;
+}
+
+.fenzo-cinema-bg-ambient-left {
+  position: absolute;
+  top: 6%;
+  left: -8%;
+  width: 52%;
+  height: 82%;
+  background: radial-gradient(
+    ellipse 58% 52% at 32% 48%,
+    rgba(112, 224, 0, 0.14) 0%,
+    rgba(79, 173, 0, 0.065) 42%,
+    rgba(8, 10, 9, 0) 74%
+  );
+  animation: fenzoAmbientDriftLeft 16s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.fenzo-cinema-bg-ambient-right {
+  position: absolute;
+  right: -8%;
+  bottom: -6%;
+  width: 56%;
+  height: 80%;
+  background: radial-gradient(
+    ellipse 60% 48% at 68% 58%,
+    rgba(112, 224, 0, 0.12) 0%,
+    rgba(79, 173, 0, 0.05) 44%,
+    rgba(8, 10, 9, 0) 76%
+  );
+  animation: fenzoAmbientDriftRight 19s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes fenzoAmbientDriftLeft {
+  0% {
+    transform: translate3d(-1.5%, 2%, 0) scale(0.96);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(2.5%, -2%, 0) scale(1.06);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(1%, 3%, 0) scale(1.02);
+    opacity: 0.6;
+  }
+}
+
+@keyframes fenzoAmbientDriftRight {
+  0% {
+    transform: translate3d(2%, -2%, 0) scale(0.98);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate3d(-2.5%, 1.5%, 0) scale(1.08);
+    opacity: 0.88;
+  }
+  100% {
+    transform: translate3d(-1%, -2.5%, 0) scale(1.01);
+    opacity: 0.55;
+  }
+}
+
+/* Periodic soft emerald light wave sweeping gently across the frame */
+.fenzo-cinema-bg-wave-track {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.fenzo-cinema-bg-wave {
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: -45%;
+  width: 38%;
+  background: linear-gradient(
+    90deg,
+    rgba(112, 224, 0, 0) 0%,
+    rgba(112, 224, 0, 0.025) 28%,
+    rgba(112, 224, 0, 0.085) 50%,
+    rgba(182, 255, 118, 0.045) 60%,
+    rgba(112, 224, 0, 0.02) 74%,
+    rgba(112, 224, 0, 0) 100%
+  );
+  transform: translate3d(-40%, 0, 0) skewX(-22deg);
+  opacity: 0;
+  animation: fenzoGreenWaveSweep 12.5s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes fenzoGreenWaveSweep {
+  0% {
+    transform: translate3d(-30%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  30% {
+    transform: translate3d(420%, 0, 0) skewX(-22deg);
+    opacity: 0.9;
+  }
+  34%,
+  100% {
+    transform: translate3d(420%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+/* Harmonious subtle edge vignette & center readability veil (preserves full color & crisp lines) */
+.fenzo-cinema-bg-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 78% 70% at 50% 48%,
+      rgba(8, 10, 9, 0.26) 0%,
+      rgba(8, 10, 9, 0.16) 58%,
+      rgba(8, 10, 9, 0.42) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(8, 10, 9, 0.34) 0%,
+      rgba(8, 10, 9, 0) 20%,
+      rgba(8, 10, 9, 0) 80%,
+      rgba(8, 10, 9, 0.42) 100%
+    );
+}
+
+/* Mobile & touch optimization: lighter animation, no parallax tilt */
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+  .fenzo-cinema-bg-parallax {
+    inset: -2.5%;
+    transform: scale(1.02);
+    will-change: auto;
+  }
+
+  .fenzo-cinema-bg-zoom {
+    animation: fenzoCinemaZoomMobile 34s ease-in-out infinite alternate;
+  }
+
+  @keyframes fenzoCinemaZoomMobile {
+    0% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(1.045);
+    }
+  }
+
+  .fenzo-cinema-bg-glow-echo {
+    animation-duration: 10s;
+    filter: brightness(1.12) contrast(1.16) saturate(1.12);
+  }
+
+  .fenzo-cinema-bg-ambient-left,
+  .fenzo-cinema-bg-ambient-right {
+    animation: none;
+    opacity: 0.45;
+  }
+
+  .fenzo-cinema-bg-wave {
+    animation-duration: 16s;
+  }
+}
+
+/* Strict prefers-reduced-motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  .fenzo-cinema-bg-stage {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .fenzo-cinema-bg-parallax,
+  .fenzo-cinema-bg-zoom,
+  .fenzo-cinema-bg-glow-echo,
+  .fenzo-cinema-bg-ambient-left,
+  .fenzo-cinema-bg-ambient-right,
+  .fenzo-cinema-bg-wave {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .fenzo-cinema-bg-parallax {
+    inset: 0;
+  }
+
+  .fenzo-cinema-bg-glow-echo,
+  .fenzo-cinema-bg-wave {
+    opacity: 0 !important;
+  }
+}

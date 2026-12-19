@@ -1,6 +1,6 @@
 import React from 'react';
-import { Award, ArrowUpRight } from 'lucide-react';
 import { Language, MediaItem, tText } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { CATALOG } from '../../../data/catalog';
 import { PersonAward } from '../models/castModel';
 import { CAST_EXPLORER_COPY } from '../utils/castCopy';
@@ -53,30 +53,30 @@ export const AwardsShowcase: React.FC<AwardsShowcaseProps> = ({
                 <div
                   className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
                     isWon
-                      ? 'bg-[#70E000]/12 border-[#70E000]/40 text-[#70E000]'
-                      : 'bg-[#202426] border-white/10 text-[#92999A]'
+                      ? 'bg-[#70E000]/12 border-[#70E000]/40 text-[#2D6200] dark:text-[#70E000]'
+                      : 'bg-[#ECEFED] dark:bg-[#202426] border-[#111412]/10 dark:border-white/10 text-[#555E58] dark:text-[#92999A]'
                   }`}
                 >
-                  <Award className="h-5 w-5" aria-hidden="true" />
+                  <AppIcon name="academy.award" size="md" />
                 </div>
 
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
-                    <span className="font-mono-tabular font-bold text-[#70E000]">
+                    <span className="font-mono-tabular font-bold text-[#2D6200] dark:text-[#70E000]">
                       {award.year}
                     </span>
-                    <span aria-hidden="true" className="text-[#92999A]">
+                    <span aria-hidden="true" className="text-[#555E58] dark:text-[#92999A]">
                       ·
                     </span>
                     <span className="font-semibold text-[#52555E] dark:text-[#92999A]">
                       {tText(award.organization, language)}
                     </span>
-                    <span aria-hidden="true" className="text-[#92999A]">
+                    <span aria-hidden="true" className="text-[#555E58] dark:text-[#92999A]">
                       ·
                     </span>
                     <span
                       className={`font-semibold ${
-                        isWon ? 'text-[#70E000]' : 'text-[#52555E] dark:text-[#92999A]'
+                        isWon ? 'text-[#2D6200] dark:text-[#70E000]' : 'text-[#52555E] dark:text-[#92999A]'
                       }`}
                     >
                       {isWon ? copy.awardWon : copy.awardNominated}
@@ -98,9 +98,9 @@ export const AwardsShowcase: React.FC<AwardsShowcaseProps> = ({
                   type="button"
                   onClick={() => onOpenDetails(linkedMovie)}
                   aria-label={tText(linkedMovie.title, language)}
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#191A1F]/5 dark:bg-[#202426] text-[#52555E] dark:text-[#92999A] hover:bg-[#70E000] hover:text-[#101213] transition-colors cursor-pointer"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#111412]/5 dark:bg-[#202426] text-[#52555E] dark:text-[#92999A] hover:bg-[#70E000] hover:text-[#101213] transition-colors cursor-pointer"
                 >
-                  <ArrowUpRight className="h-4 w-4 rtl:rotate-[-90deg]" aria-hidden="true" />
+                  <AppIcon name="ui.upRight" size="xs" className="rtl:rotate-[-90deg]" />
                 </button>
               )}
             </div>

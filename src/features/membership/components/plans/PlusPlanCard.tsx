@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Check, Layers, Monitor } from 'lucide-react';
 import { isRtlLanguage, Language, tText } from '../../../../types/streaming';
 import { MagneticButton } from '../../../../components/ui/MagneticButton';
+import { AppIcon, FenzoIconName } from '../../../../components/icons';
 import { SubscriptionTierCardProps } from './EssentialPlanCard';
 import { useInteractivePlanCard } from './useInteractivePlanCard';
 
@@ -53,7 +53,7 @@ export const PlusPlanCard: React.FC<SubscriptionTierCardProps> = ({
   onSelect,
 }) => {
   const isRtl = isRtlLanguage(language);
-  const DirectionalArrow = isRtl ? ArrowLeft : ArrowRight;
+  const directionalArrow: FenzoIconName = isRtl ? 'ui.back' : 'ui.forward';
   const labels = PLUS_COPY[language];
 
   const {
@@ -110,7 +110,7 @@ export const PlusPlanCard: React.FC<SubscriptionTierCardProps> = ({
           }}
           className="pointer-events-none absolute inset-0 opacity-[0.075]"
         >
-          <svg className="h-full w-full text-[#70E000]" xmlns="http://www.w3.org/2000/svg">
+          <svg className="h-full w-full text-[#2D6200] dark:text-[#70E000]" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <pattern
                 id={`plus-prism-grid-${plan.id}`}
@@ -168,62 +168,48 @@ export const PlusPlanCard: React.FC<SubscriptionTierCardProps> = ({
         <div className="relative z-10 flex flex-col gap-5">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              {/* Layered Hexagonal Emerald Crest */}
-              <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#202426] to-[#101213] border border-[#70E000]/45 shadow-[0_0_20px_-6px_rgba(112,224,0,0.5)] transition-transform duration-300 group-hover:scale-105">
-                <svg viewBox="0 0 28 28" className="h-6 w-6" fill="none" aria-hidden="true">
-                  <polygon
-                    points="14,2 24,8 24,20 14,26 4,20 4,8"
-                    stroke="#70E000"
-                    strokeWidth="1.4"
-                    fill="rgba(112,224,0,0.08)"
-                  />
-                  <polygon
-                    points="14,7 19.5,14 14,21 8.5,14"
-                    stroke="#F5F7F5"
-                    strokeWidth="1.2"
-                    className="opacity-85"
-                  />
-                </svg>
+              <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#F8FAF8] dark:from-[#202426] to-[#101213] border border-[#70E000]/45 shadow-[0_0_20px_-6px_rgba(112,224,0,0.5)] transition-transform duration-300 group-hover:scale-105 text-[#2D6200] dark:text-[#70E000]">
+                <AppIcon name="sub.plan" size={22} />
               </div>
 
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
                   <span
                     dir="ltr"
-                    className="text-[11px] font-bold tracking-[0.16em] text-[#70E000] truncate"
+                    className="text-[11px] font-bold tracking-[0.16em] text-[#2D6200] dark:text-[#70E000] truncate"
                   >
                     {labels.edition}
                   </span>
                 </div>
-                <h4 className="text-lg sm:text-xl font-bold tracking-tight text-[#F5F7F5] truncate">
+                <h4 className="text-lg sm:text-xl font-bold tracking-tight text-[#141815] dark:text-[#F5F7F5] truncate">
                   {planTitle}
                 </h4>
               </div>
             </div>
 
             <div className="text-end shrink-0">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F5F7F5]">
-                <Layers className="h-3.5 w-3.5 text-[#70E000]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#141815] dark:text-[#F5F7F5]">
+                <AppIcon name="sub.plan" size={14} tone="active" />
                 <span>{labels.durationBadge}</span>
               </span>
               {isCurrentPlan ? (
-                <span className="mt-1 block text-[11px] font-semibold text-[#70E000]">
+                <span className="mt-1 block text-[11px] font-semibold text-[#2D6200] dark:text-[#70E000]">
                   {currentPlanLabel || labels.activeTag}
                 </span>
               ) : (
-                <span className="mt-1 block text-[11px] text-[#92999A]">
+                <span className="mt-1 block text-[11px] text-[#555E58] dark:text-[#92999A]">
                   {labels.tierCaption}
                 </span>
               )}
             </div>
           </div>
 
-          <p className="text-xs sm:text-sm text-[#92999A] leading-relaxed min-h-[2.75rem]">
+          <p className="text-xs sm:text-sm text-[#555E58] dark:text-[#92999A] leading-relaxed min-h-[2.75rem]">
             {planSubtitle}
           </p>
 
           {/* Signature Edge-to-Edge Recessed Price Band (Distinct Visual Signature for PLUS) */}
-          <div className="relative -mx-6 sm:-mx-7 px-6 sm:px-7 py-4 bg-[#101213]/82 border-y border-[#70E000]/28">
+          <div className="relative -mx-6 sm:-mx-7 px-6 sm:px-7 py-4 bg-[#F4F6F5]/82 dark:bg-[#101213]/82 border-y border-[#70E000]/28">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#70E000]/[0.06] via-transparent to-[#70E000]/[0.05]"
@@ -232,29 +218,29 @@ export const PlusPlanCard: React.FC<SubscriptionTierCardProps> = ({
               <div className="flex items-baseline gap-2.5">
                 <span
                   dir="ltr"
-                  className="text-3xl sm:text-4xl font-black font-mono-tabular tracking-tight text-[#F5F7F5]"
+                  className="text-3xl sm:text-4xl font-black font-mono-tabular tracking-tight text-[#141815] dark:text-[#F5F7F5]"
                 >
                   ${plan.configuredPrice.toFixed(2)}
                 </span>
-                <span className="text-xs sm:text-sm text-[#92999A]">/ {planCadence}</span>
+                <span className="text-xs sm:text-sm text-[#555E58] dark:text-[#92999A]">/ {planCadence}</span>
               </div>
 
               <div className="flex items-center gap-2 text-xs font-semibold">
-                <span className="inline-flex items-center gap-1.5 text-[#F5F7F5]">
-                  <Monitor className="h-3.5 w-3.5 text-[#70E000]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 text-[#141815] dark:text-[#F5F7F5]">
+                  <AppIcon name="sub.device" size={14} tone="active" />
                   <span>
                     {plan.maxStreams} {labels.screensUnit}
                   </span>
                 </span>
-                <span aria-hidden="true" className="text-[#92999A]/60">
+                <span aria-hidden="true" className="text-[#555E58]/60 dark:text-[#92999A]/60">
                   ·
                 </span>
-                <span dir="ltr" className="text-[#70E000]">
+                <span dir="ltr" className="text-[#2D6200] dark:text-[#70E000]">
                   {plan.maxQuality}
                 </span>
               </div>
             </div>
-            <p className="relative mt-1.5 text-[11px] text-[#92999A]">{billingNote}</p>
+            <p className="relative mt-1.5 text-[11px] text-[#555E58] dark:text-[#92999A]">{billingNote}</p>
           </div>
 
           {/* Benefits List with Dual-Tone Emerald Nodes */}
@@ -262,10 +248,10 @@ export const PlusPlanCard: React.FC<SubscriptionTierCardProps> = ({
             {plan.highlights.map((highlight) => (
               <li
                 key={highlight.en}
-                className="flex items-start gap-2.5 text-xs sm:text-[13px] text-[#F5F7F5]/92 leading-relaxed"
+                className="flex items-start gap-2.5 text-xs sm:text-[13px] text-[#141815]/92 dark:text-[#F5F7F5]/92 leading-relaxed"
               >
-                <span className="mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-md bg-[#70E000]/14 border border-[#70E000]/35 text-[#70E000] transition-transform duration-200 group-hover:scale-105">
-                  <Check className="h-2.5 w-2.5" aria-hidden="true" />
+                <span className="mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-md bg-[#70E000]/14 border border-[#70E000]/35 text-[#2D6200] dark:text-[#70E000] transition-transform duration-200 group-hover:scale-105">
+                  <AppIcon name="ui.check" size={10} />
                 </span>
                 <span>{tText(highlight, language)}</span>
               </li>
@@ -279,7 +265,7 @@ export const PlusPlanCard: React.FC<SubscriptionTierCardProps> = ({
             variant="custom"
             magneticStrength="medium"
             onClick={() => onSelect(plan)}
-            className="fenzo-plus-cta relative w-full min-h-[46px] rounded-xl px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#F5F7F5] bg-gradient-to-r from-[#172215] via-[#202426] to-[#172215] border border-[#70E000]/55 hover:border-[#70E000] flex items-center justify-between gap-3 overflow-hidden transition-all duration-200 cursor-pointer shadow-[0_8px_24px_-12px_rgba(112,224,0,0.45)]"
+            className="fenzo-plus-cta relative w-full min-h-[46px] rounded-xl px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#141815] dark:text-[#F5F7F5] bg-gradient-to-r from-[#172215] via-[#202426] to-[#172215] border border-[#70E000]/55 hover:border-[#70E000] flex items-center justify-between gap-3 overflow-hidden transition-all duration-200 cursor-pointer shadow-[0_8px_24px_-12px_rgba(112,224,0,0.45)]"
           >
             <span
               aria-hidden="true"
@@ -288,9 +274,10 @@ export const PlusPlanCard: React.FC<SubscriptionTierCardProps> = ({
             <span className="relative truncate">
               {isCurrentPlan ? renewActionLabel : labels.selectCta}
             </span>
-            <DirectionalArrow
-              className="relative h-4 w-4 shrink-0 text-[#70E000] transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
-              aria-hidden="true"
+            <AppIcon
+              name={directionalArrow}
+              size="xs"
+              className="relative shrink-0 text-[#2D6200] dark:text-[#70E000] transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
             />
           </MagneticButton>
         </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowUpLeft, ArrowUpRight } from 'lucide-react';
+import { AppIcon } from './icons';
 import { MediaImage } from './MediaImage';
 
 interface CategoryCardProps {
@@ -42,7 +42,7 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
         delay: Math.min(index * 0.035, 0.28),
         ease: [0.16, 1, 0.3, 1],
       }}
-      className={`group relative overflow-hidden rounded-2xl bg-[#191A1F] text-start ring-1 ring-[#9D9FA8]/25 hover:ring-[#9D9FA8] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-14px_rgba(157,159,168,0.45)] flex flex-col justify-end p-5 sm:p-6 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000] ${minHeightClass} ${className}`}
+      className={`group relative overflow-hidden rounded-2xl bg-white dark:bg-[#191A1F] text-start ring-1 ring-[#9D9FA8]/25 hover:ring-[#9D9FA8] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-14px_rgba(157,159,168,0.45)] flex flex-col justify-end p-5 sm:p-6 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000] ${minHeightClass} ${className}`}
     >
       <MediaImage
         src={artwork}
@@ -70,31 +70,31 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
 
       <div className="relative z-10 flex items-end justify-between gap-3">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-mono-tabular text-[#9D9FA8]">
-            <span className="text-[#70E000] font-semibold">{String(index + 1).padStart(2, '0')}</span>
+          <div className="flex flex-wrap items-center gap-2 text-xs font-mono-tabular text-[#555E58] dark:text-[#9D9FA8]">
+            <span className="text-[#2D6200] dark:text-[#70E000] font-semibold">{String(index + 1).padStart(2, '0')}</span>
             <span aria-hidden="true">·</span>
-            <span className="text-[#F5F5F7]/90">{countLabel}</span>
+            <span className="text-[#141815]/90 dark:text-[#F5F5F7]/90">{countLabel}</span>
             {kickerLabel && (
               <>
                 <span aria-hidden="true">·</span>
-                <span className="font-sans font-medium text-[#9D9FA8]">{kickerLabel}</span>
+                <span className="font-sans font-medium text-[#555E58] dark:text-[#9D9FA8]">{kickerLabel}</span>
               </>
             )}
           </div>
 
-          <h2 className="mt-1.5 text-xl sm:text-2xl font-bold tracking-tight text-[#F5F5F7] group-hover:text-[#70E000] transition-colors duration-200">
+          <h2 className="mt-1.5 text-xl sm:text-2xl font-bold tracking-tight text-[#141815] dark:text-[#F5F5F7] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors duration-200">
             {title}
           </h2>
-          <p className="mt-1 text-xs sm:text-sm text-[#9D9FA8] line-clamp-2 max-w-[36ch]">
+          <p className="mt-1 text-xs sm:text-sm text-[#555E58] dark:text-[#9D9FA8] line-clamp-2 max-w-[36ch]">
             {subtitle}
           </p>
         </div>
 
         <span
           aria-hidden="true"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#101114]/85 text-[#F5F5F7] ring-1 ring-[#9D9FA8]/30 group-hover:bg-[#3E414A] group-hover:text-[#F5F5F7] group-hover:ring-[#9D9FA8] transition-all duration-200"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F4F6F5]/85 dark:bg-[#101114]/85 text-[#141815] dark:text-[#F5F5F7] ring-1 ring-[#9D9FA8]/30 group-hover:bg-[#3E414A] group-hover:text-[#141815] dark:group-hover:text-[#F5F5F7] group-hover:ring-[#9D9FA8] transition-all duration-200"
         >
-          {isRtl ? <ArrowUpLeft className="h-4 w-4" /> : <ArrowUpRight className="h-4 w-4" />}
+          <AppIcon name={isRtl ? 'ui.upLeft' : 'ui.upRight'} size="xs" />
         </span>
       </div>
     </motion.button>

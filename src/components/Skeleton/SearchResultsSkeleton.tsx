@@ -30,7 +30,7 @@ export const SearchResultsSkeleton: React.FC<SearchResultsSkeletonProps> = React
     >
       {/* Optional Search Results Heading & Filter/Sort Toolbar */}
       {includeHeader && (
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#111412]/10 dark:border-white/10 pb-4">
           <div className="space-y-2">
             <SkeletonBase rounded="sm" className="h-7 sm:h-8 w-52" />
             <SkeletonBase rounded="xs" stagger={1} className="h-4 w-32" />

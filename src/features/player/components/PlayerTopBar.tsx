@@ -1,14 +1,5 @@
 import React from 'react';
-import {
-  ArrowLeft,
-  Captions,
-  Globe,
-  Maximize2,
-  Minimize2,
-  Settings2,
-  WifiOff,
-  X,
-} from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { FenzoWordmark } from '../../../components/FenzoWordmark';
 import { Episode, Language, MediaItem, SubtitleLang, tText } from '../../../types/streaming';
 import { DOWNLOADS_COPY } from '../../downloads/utils/downloadsCopy';
@@ -73,7 +64,7 @@ export const PlayerTopBar: React.FC<PlayerTopBarProps> = ({
           aria-label={copy.back}
           className="fenzo-btn fenzo-btn-icon fenzo-btn-on-dark h-10 w-10 sm:h-11 sm:w-11 shrink-0"
         >
-          <ArrowLeft className="h-4 w-4 sm:h-5 sm:w-5 rtl:rotate-180" aria-hidden="true" />
+          <AppIcon name="ui.back" size="md" interactive className="rtl:rotate-180" />
         </button>
 
         <FenzoWordmark variant="icon" size="sm" className="hidden md:block shrink-0" />
@@ -82,7 +73,7 @@ export const PlayerTopBar: React.FC<PlayerTopBarProps> = ({
           <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#9D9FA8] truncate">
             {isOfflinePlayback && (
               <span className="inline-flex items-center gap-1 text-[#70E000] font-semibold">
-                <WifiOff className="h-3 w-3" aria-hidden="true" />
+                <AppIcon name="player.offline" size={14} tone="active" />
                 <span>{dlCopy.states.offlineBadge}</span>
                 {offlineLicenseExpiresAt && (
                   <span className="hidden md:inline text-[#9D9FA8] font-normal font-mono-tabular">
@@ -135,7 +126,7 @@ export const PlayerTopBar: React.FC<PlayerTopBarProps> = ({
             activePopover === 'audio' ? 'fenzo-btn-primary' : 'fenzo-btn-secondary fenzo-btn-on-dark'
           }`}
         >
-          <Globe className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <AppIcon name="player.audioGlobe" size="sm" className="shrink-0" />
           <span className="hidden lg:inline whitespace-nowrap">{copy.audio}</span>
         </button>
 
@@ -150,7 +141,7 @@ export const PlayerTopBar: React.FC<PlayerTopBarProps> = ({
               : 'fenzo-btn-secondary fenzo-btn-on-dark'
           }`}
         >
-          <Captions className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <AppIcon name="player.subtitles" size="sm" className="shrink-0" />
           <span className="hidden lg:inline whitespace-nowrap">{copy.subtitles}</span>
         </button>
 
@@ -163,7 +154,7 @@ export const PlayerTopBar: React.FC<PlayerTopBarProps> = ({
             activePopover === 'settings' ? 'fenzo-btn-icon-gold' : ''
           }`}
         >
-          <Settings2 className="h-4 w-4" aria-hidden="true" />
+          <AppIcon name="player.settings" size="md" active={activePopover === 'settings'} interactive />
         </button>
 
         <button
@@ -175,11 +166,12 @@ export const PlayerTopBar: React.FC<PlayerTopBarProps> = ({
             playerMode === 'theater' ? 'fenzo-btn-icon-gold' : ''
           }`}
         >
-          {playerMode === 'theater' ? (
-            <Minimize2 className="h-4 w-4" aria-hidden="true" />
-          ) : (
-            <Maximize2 className="h-4 w-4" aria-hidden="true" />
-          )}
+          <AppIcon
+            name={playerMode === 'theater' ? 'player.fullscreenExit' : 'player.fullscreenEnter'}
+            size="md"
+            active={playerMode === 'theater'}
+            interactive
+          />
         </button>
 
         <button
@@ -189,7 +181,7 @@ export const PlayerTopBar: React.FC<PlayerTopBarProps> = ({
           title={copy.close}
           className="hidden sm:inline-flex fenzo-btn fenzo-btn-icon fenzo-btn-on-dark h-10 w-10"
         >
-          <X className="h-4 w-4" aria-hidden="true" />
+          <AppIcon name="ui.close" size="md" interactive />
         </button>
       </div>
     </header>

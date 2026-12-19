@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Info, Play, X } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language, MediaItem, tText } from '../../../types/streaming';
 import { MediaImage } from '../../../components/MediaImage';
 import { ContinueWatchingEntry } from '../utils/homeCuration';
@@ -39,15 +39,16 @@ export const ContinueWatchingSection: React.FC<ContinueWatchingSectionProps> = (
       indexLabel={indexLabel}
       totalSectionsLabel={totalSectionsLabel}
       showChapterDivider={showChapterDivider}
+      showSignature={false}
+      showCount={false}
       tone="continue"
       title={copy.continueTitle}
-      subtitle={copy.continueSubtitle}
       items={entries}
       language={language}
       loop={false}
       visibleCards={{ base: 1, sm: 2, md: 2, lg: 3, xl: 4, xxl: 4, xxxl: 5 }}
       speed={1}
-      className="pt-8 sm:pt-10"
+      className="pt-5 sm:pt-6"
       getItemKey={(entry) => `cw-${entry.item.id}`}
       getItemImageUrl={(entry) => entry.item.backdrop || entry.item.poster}
       onItemActivate={(entry) => onPlay(entry.item)}
@@ -58,7 +59,7 @@ export const ContinueWatchingSection: React.FC<ContinueWatchingSectionProps> = (
 
         return (
           <article className="fenzo-home-card fenzo-home-rim fenzo-home-sweep fenzo-home-surface group rounded-[18px]">
-            <div className="relative aspect-video overflow-hidden bg-[#0B0D0E]">
+            <div className="relative aspect-video overflow-hidden bg-[#F4F6F5] dark:bg-[#0B0D0E]">
               <button
                 type="button"
                 onClick={() => onPlay(entry.item)}
@@ -84,22 +85,7 @@ export const ContinueWatchingSection: React.FC<ContinueWatchingSectionProps> = (
                 {/* Center Play Medallion Revealed Cleanly on Hover/Focus */}
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 scale-90 transition-all duration-200 group-hover:opacity-100 group-hover:scale-100 group-focus-within:opacity-100 group-focus-within:scale-100">
                   <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#70E000] text-[#0B0D0E] shadow-[0_14px_30px_-6px_rgba(112,224,0,0.75)]">
-                    <Play className="h-5 w-5 fill-current ms-0.5" aria-hidden="true" />
-                  </span>
-                </div>
-
-                {/* Top Unboxed Metadata Line */}
-                <div className="absolute top-3 start-3.5 end-22 flex items-center gap-1.5 text-[11px] font-semibold text-[#F5F7F5]/95 truncate">
-                  <span className="text-[#70E000]">{mediaTypeLabel}</span>
-                  {entry.episodeLabel && (
-                    <>
-                      <span aria-hidden="true" className="text-white/35">·</span>
-                      <span className="font-mono-tabular">{entry.episodeLabel}</span>
-                    </>
-                  )}
-                  <span aria-hidden="true" className="text-white/35">·</span>
-                  <span className="font-mono-tabular text-[#F5F7F5]/80">
-                    {entry.progressPercent}% {copy.watchedLabel}
+                    <AppIcon name="media.play" size="md" filled stateMotion="play" className="ms-0.5" />
                   </span>
                 </div>
 
@@ -107,20 +93,17 @@ export const ContinueWatchingSection: React.FC<ContinueWatchingSectionProps> = (
                 <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 space-y-2.5">
                   <div className="flex items-end justify-between gap-2.5">
                     <div className="min-w-0">
-                      <h3 className="text-sm sm:text-base font-extrabold text-[#F5F7F5] group-hover:text-[#70E000] transition-colors truncate">
+                      <h3 className="text-sm sm:text-base font-extrabold text-[#141815] dark:text-[#F5F7F5] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors truncate">
                         {title}
                       </h3>
-                      <p className="mt-0.5 text-xs font-mono-tabular text-[#B6BCBE] truncate">
-                        {entry.remainingMinutes} {copy.remainingSuffix}
-                      </p>
                     </div>
-                    <span className="inline-flex items-center gap-1 rounded-[8px] bg-[#70E000]/16 border border-[#70E000]/40 px-2.5 py-1 text-[11px] font-bold text-[#70E000] shrink-0 group-hover:bg-[#70E000] group-hover:text-[#0B0D0E] transition-colors">
-                      <Play className="h-3 w-3 fill-current" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1 rounded-[8px] bg-[#70E000]/16 border border-[#70E000]/40 px-2.5 py-1 text-[11px] font-bold text-[#2D6200] dark:text-[#70E000] shrink-0 group-hover:bg-[#70E000] group-hover:text-[#0B0D0E] transition-colors">
+                      <AppIcon name="media.play" size={12} filled stateMotion="play" />
                       <span>{copy.continueAction}</span>
                     </span>
                   </div>
 
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/15">
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#111412]/15 dark:bg-white/15">
                     <motion.div
                       initial={prefersReducedMotion ? false : { scaleX: 0 }}
                       whileInView={{ scaleX: 1 }}
@@ -143,9 +126,9 @@ export const ContinueWatchingSection: React.FC<ContinueWatchingSectionProps> = (
                   }}
                   aria-label={`${copy.detailsAction} — ${title}`}
                   title={copy.detailsAction}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/18 bg-[#0B0D0E]/80 text-[#F5F7F5] backdrop-blur-md hover:border-[#70E000] hover:text-[#70E000] transition-colors cursor-pointer"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#111412]/18 dark:border-white/18 bg-[#F4F6F5]/80 dark:bg-[#0B0D0E]/80 text-[#141815] dark:text-[#F5F7F5] backdrop-blur-md hover:border-[#70E000] hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
                 >
-                  <Info className="h-3.5 w-3.5" aria-hidden="true" />
+                  <AppIcon name="media.info" size={14} />
                 </button>
 
                 {onRemoveFromProgress && (
@@ -157,9 +140,9 @@ export const ContinueWatchingSection: React.FC<ContinueWatchingSectionProps> = (
                     }}
                     aria-label={`${copy.removeHistoryLabel} — ${title}`}
                     title={copy.removeHistoryLabel}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/18 bg-[#0B0D0E]/80 text-[#B6BCBE] backdrop-blur-md hover:border-red-400/75 hover:text-red-300 transition-colors cursor-pointer"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#111412]/18 dark:border-white/18 bg-[#F4F6F5]/80 dark:bg-[#0B0D0E]/80 text-[#B6BCBE] backdrop-blur-md hover:border-red-400/75 hover:text-red-300 transition-colors cursor-pointer"
                   >
-                    <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    <AppIcon name="ui.close" size={14} />
                   </button>
                 )}
               </div>

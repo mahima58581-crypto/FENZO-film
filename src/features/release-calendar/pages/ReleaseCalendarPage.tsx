@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { BookmarkCheck, CalendarDays, Film, Tv } from 'lucide-react';
+import { AppIcon, FenzoIconName } from '../../../components/icons';
 import { Language, MediaItem, tText } from '../../../types/streaming';
 import { RatingSystemId } from '../../content-rating/models/contentRatingModel';
 import { SeriesFollowState } from '../../notifications/models/notificationModel';
@@ -82,12 +82,12 @@ export const ReleaseCalendarPage: React.FC<ReleaseCalendarPageProps> = ({
   const sectionTabs: {
     id: ReleaseSectionTab;
     label: string;
-    icon: React.ComponentType<{ className?: string }>;
+    icon: FenzoIconName;
   }[] = [
-    { id: 'calendar', label: copy.tabs.calendar, icon: CalendarDays },
-    { id: 'movies', label: copy.tabs.movies, icon: Film },
-    { id: 'series', label: copy.tabs.series, icon: Tv },
-    { id: 'my-releases', label: copy.tabs.myReleases, icon: BookmarkCheck },
+    { id: 'calendar', label: copy.tabs.calendar, icon: 'media.releaseDate' },
+    { id: 'movies', label: copy.tabs.movies, icon: 'nav.movies' },
+    { id: 'series', label: copy.tabs.series, icon: 'nav.series' },
+    { id: 'my-releases', label: copy.tabs.myReleases, icon: 'media.watchlistAdded' },
   ];
 
   const selectedDayReleases =
@@ -130,7 +130,6 @@ export const ReleaseCalendarPage: React.FC<ReleaseCalendarPageProps> = ({
         className="flex flex-wrap items-center gap-2 border-b border-[#9D9FA8]/25 dark:border-[#9D9FA8]/20 pb-3"
       >
         {sectionTabs.map((tab) => {
-          const Icon = tab.icon;
           const active = calendar.activeTab === tab.id;
           return (
             <button
@@ -145,7 +144,7 @@ export const ReleaseCalendarPage: React.FC<ReleaseCalendarPageProps> = ({
                   : 'fenzo-btn-secondary'
               }`}
             >
-              <Icon className="h-4 w-4" />
+              <AppIcon name={tab.icon} size="xs" />
               <span>{tab.label}</span>
             </button>
           );

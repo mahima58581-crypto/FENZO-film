@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertTriangle, ArrowLeft, RotateCw } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { FenzoLoadingIndicator, FenzoLoadingScreen } from '../../../components/loading';
 import { Language } from '../../../types/streaming';
 import { PLAYER_COPY } from '../data/playerCopy';
@@ -83,7 +83,7 @@ export const PlayerStateOverlay: React.FC<PlayerStateOverlayProps> = ({
         >
           <div className="fenzo-player-glass w-full max-w-md rounded-3xl p-6 sm:p-8 text-center">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3E414A]/18 text-[#70E000] ring-1 ring-[#9D9FA8]/45">
-              <AlertTriangle className="h-6 w-6" aria-hidden="true" />
+              <AppIcon name="ui.warning" size="xl" />
             </div>
             <p className="mt-4 text-sm sm:text-base font-medium text-[#F5F5F7] leading-relaxed">
               {errorState.message}
@@ -95,7 +95,7 @@ export const PlayerStateOverlay: React.FC<PlayerStateOverlayProps> = ({
                   onClick={onRetry}
                   className="fenzo-btn fenzo-btn-primary min-h-[44px] px-5 py-2 text-xs sm:text-sm whitespace-nowrap"
                 >
-                  <RotateCw className="h-4 w-4" aria-hidden="true" />
+                  <AppIcon name="ui.refresh" size="xs" />
                   <span>{copy.errors.retry}</span>
                 </button>
               )}
@@ -104,7 +104,7 @@ export const PlayerStateOverlay: React.FC<PlayerStateOverlayProps> = ({
                 onClick={onClose}
                 className="fenzo-btn fenzo-btn-secondary fenzo-btn-on-dark min-h-[44px] px-5 py-2 text-xs sm:text-sm whitespace-nowrap"
               >
-                <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                <AppIcon name="ui.back" size="xs" className="rtl:rotate-180" />
                 <span>{copy.errors.returnToPage}</span>
               </button>
             </div>

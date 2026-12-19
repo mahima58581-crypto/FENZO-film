@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, Star } from 'lucide-react';
 import { Language, tText } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { MovieReviewRecord, ReviewFormInput } from '../models/ratingReviewModel';
 import {
   RATING_SCORES,
@@ -132,7 +132,7 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
                   active ? 'is-active' : ''
                 }`}
               >
-                <Star className={`h-3 w-3 ${active ? 'fill-[#70E000] text-[#70E000]' : ''}`} aria-hidden="true" />
+                <AppIcon name="media.rating" size={12} filled={active} className={active ? 'text-[#2D6200] dark:text-[#70E000]' : ''} />
                 <span>{score}</span>
               </button>
             );
@@ -204,16 +204,16 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
       </div>
 
       {/* Explicit Spoiler Declaration */}
-      <div className="rounded-2xl bg-[#191A1F]/6 dark:bg-[#101114]/70 p-4 ring-1 ring-[#9D9FA8]/22 space-y-3">
+      <div className="rounded-2xl bg-[#111412]/6 dark:bg-[#101114]/70 p-4 ring-1 ring-[#9D9FA8]/22 space-y-3">
         <p className="text-xs font-semibold text-[#101114] dark:text-[#F5F5F7]">
-          {copy.spoilerQuestion} <span className="text-[#70E000]">*</span>
+          {copy.spoilerQuestion} <span className="text-[#2D6200] dark:text-[#70E000]">*</span>
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <label
             className={`flex items-center gap-3 p-3 rounded-xl border text-xs font-medium transition-all cursor-pointer ${
               !containsSpoilers
-                ? 'bg-[#3E414A] text-[#F5F5F7] border-[#9D9FA8] font-semibold shadow-sm'
+                ? 'bg-[#141815] text-white dark:bg-[#3E414A] dark:text-[#F5F5F7] border-[#9D9FA8] font-semibold shadow-sm'
                 : 'bg-[#F5F5F7] dark:bg-[#191A1F] text-[#191A1F]/80 dark:text-[#9D9FA8] border-[#9D9FA8]/25'
             }`}
           >
@@ -234,7 +234,7 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
           <label
             className={`flex items-center gap-3 p-3 rounded-xl border text-xs font-medium transition-all cursor-pointer ${
               containsSpoilers
-                ? 'bg-[#3E414A] text-[#F5F5F7] border-[#9D9FA8] font-semibold shadow-sm'
+                ? 'bg-[#141815] text-white dark:bg-[#3E414A] dark:text-[#F5F5F7] border-[#9D9FA8] font-semibold shadow-sm'
                 : 'bg-[#F5F5F7] dark:bg-[#191A1F] text-[#191A1F]/80 dark:text-[#9D9FA8] border-[#9D9FA8]/25'
             }`}
           >
@@ -255,7 +255,7 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
 
         {fieldErrors.spoilers && (
           <p className="text-xs text-[#3E414A] dark:text-[#70E000] flex items-center gap-1.5">
-            <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+            <AppIcon name="ui.error" size={14} className="shrink-0" />
             <span>{fieldErrors.spoilers}</span>
           </p>
         )}

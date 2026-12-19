@@ -26,14 +26,14 @@ export const FENZO_THEME_PALETTES: Record<ResolvedTheme, ThemePaletteTokens> = {
     border: 'rgba(157, 159, 168, 0.22)',
   },
   light: {
-    background: '#F5F5F7',
-    surface: '#F5F5F7',
-    surfaceElevated: '#191A1F',
-    textPrimary: '#101114',
-    textSecondary: '#9D9FA8',
-    accent: '#3E414A',
+    background: '#F4F6F5',
+    surface: '#FFFFFF',
+    surfaceElevated: '#ECEFED',
+    textPrimary: '#141815',
+    textSecondary: '#555E58',
+    accent: '#2D6200',
     highlight: '#70E000',
-    border: 'rgba(157, 159, 168, 0.34)',
+    border: 'rgba(17, 20, 18, 0.09)',
   },
 };
 

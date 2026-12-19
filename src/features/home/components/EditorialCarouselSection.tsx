@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { AppIcon, FenzoIconName } from '../../../components/icons';
 import { isRtlLanguage, Language } from '../../../types/streaming';
 import { MagneticButton } from '../../../components/ui/MagneticButton';
 import { preloadAdjacentImages } from '../../../utils/imageCache';
@@ -38,11 +38,14 @@ export interface EditorialCarouselSectionProps<T> {
   indexLabel?: string;
   totalSectionsLabel?: string;
   eyebrow?: string;
+  showSignature?: boolean;
   title: string;
   subtitle?: string;
   count?: number;
   countUnit?: string;
+  showCount?: boolean;
   tone?: EditorialSectionTone;
+  identityLayout?: 'editorial' | 'centered-spotlight';
   showChapterDivider?: boolean;
   items: T[];
   language: Language;
@@ -121,11 +124,14 @@ export function EditorialCarouselSection<T>({
   indexLabel,
   totalSectionsLabel,
   eyebrow,
+  showSignature = true,
   title,
   subtitle,
   count,
   countUnit,
+  showCount = true,
   tone = 'editorial',
+  identityLayout = 'editorial',
   showChapterDivider = true,
   items,
   language,
@@ -153,9 +159,22 @@ export function EditorialCarouselSection<T>({
   const headingId = id ? `${id}-heading` : generatedHeadingId;
   const copy = LABELS[language];
   const homeCopy = HOME_REDESIGN_COPY[language];
-  const DirectionalArrow = isRtl ? ArrowLeft : ArrowRight;
+  const directionalArrowName: FenzoIconName = isRtl ? 'ui.back' : 'ui.forward';
   const sectionRef = useRef<HTMLElement>(null);
+  const identityRef = useRef<HTMLDivElement>(null);
   const [isNearViewport, setIsNearViewport] = useState(false);
+
+  const { scrollYProgress } = useScroll({
+    target: identityRef,
+    offset: ['start end', 'end start'],
+  });
+  const spotlightWatermarkY = useTransform(scrollYProgress, [0, 1], [14, -14]);
+  const spotlightContentY = useTransform(scrollYProgress, [0, 1], [10, -10]);
+  const spotlightDriftX = useTransform(
+    scrollYProgress,
+    [0, 1],
+    isRtl ? [12, -10] : [-12, 10]
+  );
 
   const {
     viewportRef,
@@ -322,123 +341,104 @@ export function EditorialCarouselSection<T>({
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-[216px_minmax(0,1fr)] lg:grid-cols-[252px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)] 2xl:grid-cols-[312px_minmax(0,1fr)] gap-5 md:gap-7 lg:gap-9 2xl:gap-11 items-stretch">
-        {/* COLUMN A — CINEMATIC EDITORIAL IDENTITY PANEL */}
-        <div className="fenzo-editorial-identity relative flex flex-col justify-between gap-4 md:gap-6 py-2 md:py-4 md:pe-6 lg:pe-8 md:border-e md:border-black/[0.08] dark:md:border-white/[0.09]">
-          {/* Subtle Architectural Corner Hairlines */}
-          <span
-            aria-hidden="true"
-            className="hidden md:block pointer-events-none absolute top-0 start-0 h-4 w-4 border-t border-s border-[#70E000]/45 rounded-ss-sm"
-          />
-
-          {/* Large Sculpted Background Numeral */}
-          {indexLabel && (
-            <motion.span
-              aria-hidden="true"
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="fenzo-editorial-watermark hidden md:block absolute top-1 end-5 lg:end-7 text-[68px] lg:text-[84px] font-black select-none"
-            >
-              {indexLabel}
-            </motion.span>
-          )}
-
-          {/* Editorial Signature, Typographic Title & Supporting Copy (Staggered Reveal) */}
-          <div className="relative z-10 space-y-3 text-start">
-            {/* 1. Index + Signature Row */}
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-wrap items-center gap-2 text-[10.5px] font-bold tracking-[0.14em]"
-            >
-              {indexLabel && (
-                <span className="font-mono-tabular text-[#4FAD00] dark:text-[#70E000]">
+        {/* COLUMN A — CLEAN TRANSLUCENT FLOATING DIRECTIONAL TITLE BLOCK */}
+        <motion.div
+          ref={identityRef}
+          initial={
+            prefersReducedMotion
+              ? false
+              : { opacity: 0, x: isRtl ? 28 : -28, y: 12 }
+          }
+          whileInView={{ opacity: 1, x: 0, y: 0 }}
+          viewport={{ once: true, amount: 0.22 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="fenzo-trending-identity group/identity relative flex flex-col items-center justify-center px-5 py-5 sm:px-6 sm:py-6 text-center"
+        >
+          {/* Floating Content Stack Drifting Gently Toward Cards on Scroll */}
+          <motion.div
+            style={
+              prefersReducedMotion
+                ? undefined
+                : { y: spotlightContentY, x: spotlightDriftX }
+            }
+            className="relative z-10 flex w-full flex-col items-center justify-center gap-3 text-center"
+          >
+            {/* 1. Complete, Crystal-Clear Sculpted Numeral with Scroll & Hover Kinetic Animation */}
+            {indexLabel && (
+              <motion.div
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { opacity: 0, scale: 0.72, y: 16 }
+                }
+                whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.58, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+                className="flex flex-col items-center justify-center gap-1 select-none"
+              >
+                <motion.span
+                  style={
+                    prefersReducedMotion
+                      ? undefined
+                      : { y: spotlightWatermarkY }
+                  }
+                  className="fenzo-trending-watermark block text-[52px] sm:text-[60px] lg:text-[68px] font-black transition-transform duration-500 group-hover/identity:scale-110 group-hover/identity:translate-x-1.5 rtl:group-hover/identity:-translate-x-1.5"
+                >
                   {indexLabel}
-                  {totalSectionsLabel ? (
-                    <span className="text-[#52555E] dark:text-[#92999A]/70 font-semibold">
+                </motion.span>
+                {totalSectionsLabel && (
+                  <span className="font-mono-tabular text-[11px] font-bold tracking-[0.2em] text-[#4FAD00] dark:text-[#70E000]">
+                    {indexLabel}
+                    <span className="text-[#52555E] dark:text-[#92999A]/80 font-semibold">
                       {' '}
                       / {totalSectionsLabel}
                     </span>
-                  ) : null}
-                </span>
-              )}
+                  </span>
+                )}
+              </motion.div>
+            )}
 
-              <motion.span
-                aria-hidden="true"
-                initial={prefersReducedMotion ? false : { scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="h-[1.5px] w-6 origin-left rtl:origin-right rounded-full bg-gradient-to-r from-[#70E000] to-[#70E000]/20 shrink-0"
-              />
-
-              <span className="text-[#52555E] dark:text-[#B6BCBE] uppercase truncate max-w-[19ch]">
-                {signatureText}
-              </span>
-            </motion.div>
-
-            {/* 2. Large Editorial Headline */}
-            <motion.h2
+            {/* 2. Commanding Centered Headline */}
+            <h2
               id={headingId}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.48, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className={`font-black leading-[1.18] tracking-tight text-[#101114] dark:text-[#F5F7F5] text-balance ${
+              className={`font-black leading-[1.2] tracking-tight text-center text-[#101114] dark:text-[#F5F7F5] text-balance transition-transform duration-300 group-hover/identity:translate-x-1.5 rtl:group-hover/identity:-translate-x-1.5 ${
                 isBoldTone
-                  ? 'text-2xl sm:text-[26px] md:text-[25px] lg:text-[30px] xl:text-[34px]'
-                  : 'text-xl sm:text-2xl md:text-[23px] lg:text-[28px] xl:text-[31px]'
+                  ? 'text-2xl sm:text-[26px] md:text-[26px] lg:text-[31px] xl:text-[34px]'
+                  : 'text-xl sm:text-2xl md:text-[24px] lg:text-[28px] xl:text-[31px]'
               }`}
             >
               {title}
-            </motion.h2>
+            </h2>
 
-            {/* 3. Descriptive Copy & Optional Count */}
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.48, delay: 0.13, ease: [0.22, 1, 0.36, 1] }}
-              className="space-y-2"
-            >
-              {subtitle && (
-                <p className="text-xs sm:text-[13px] text-[#52555E] dark:text-[#9CA3A5] leading-[1.68] max-w-[32ch]">
-                  {subtitle}
-                </p>
-              )}
-
-              {resolvedCount > 0 && (
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-mono-tabular font-semibold text-[#52555E] dark:text-[#92999A]">
-                  <span
-                    aria-hidden="true"
-                    className="h-1 w-1 rounded-full bg-[#70E000]/80"
-                  />
-                  <span>
+            {/* 3. Optional Supporting Copy & Count (Only if provided) */}
+            {(subtitle || (showCount && resolvedCount > 0) || showSignature) && (
+              <div className="space-y-1 text-center">
+                {showSignature && (
+                  <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#52555E] dark:text-[#92999A]">
+                    {signatureText}
+                  </p>
+                )}
+                {subtitle && (
+                  <p className="mx-auto text-xs text-[#52555E] dark:text-[#9CA3A5] leading-relaxed max-w-[26ch]">
+                    {subtitle}
+                  </p>
+                )}
+                {showCount && resolvedCount > 0 && (
+                  <p className="text-[11px] font-mono-tabular font-semibold text-[#52555E] dark:text-[#92999A]">
                     {resolvedCount} {countUnit ?? homeCopy.titlesUnit}
-                  </span>
-                </div>
-              )}
-            </motion.div>
+                  </p>
+                )}
+              </div>
+            )}
 
-            {identityExtraSlot && <div className="pt-1">{identityExtraSlot}</div>}
-          </div>
+            {identityExtraSlot && <div className="pt-0.5">{identityExtraSlot}</div>}
 
-          {/* Distinctive Circular FENZO Controls & Subtle Explore Action */}
-          {(hasMultiple || (actionLabel && onActionClick)) && (
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.44, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 flex flex-wrap md:flex-col items-center md:items-start justify-between gap-3.5 pt-2 md:pt-4 md:border-t md:border-black/[0.07] dark:md:border-white/[0.08]"
-            >
+            {/* 4. Sleek Laser Directional Connector Pointing Straight to the Cards */}
+            <div className="mt-1 flex items-center justify-center gap-2.5">
               {hasMultiple && (
                 <span
                   aria-live="polite"
-                  className="inline-flex items-center text-[11px] font-mono-tabular font-semibold text-[#52555E] dark:text-[#92999A]"
+                  className="text-[11px] font-mono-tabular font-semibold text-[#52555E] dark:text-[#A0A4AB]"
                 >
                   <span className="text-[#4FAD00] dark:text-[#70E000] font-bold">
                     {String(activeIndex + 1).padStart(2, '0')}
@@ -448,27 +448,35 @@ export function EditorialCarouselSection<T>({
                 </span>
               )}
 
-              {actionLabel && onActionClick && (
-                <button
-                  type="button"
-                  onClick={onActionClick}
-                  className="group/explore relative inline-flex items-center gap-2 py-1 text-xs font-extrabold text-[#101114] dark:text-[#F5F7F5] hover:text-[#4FAD00] dark:hover:text-[#70E000] transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000] rounded-sm"
-                >
-                  {actionIcon}
-                  <span>{actionLabel}</span>
-                  <DirectionalArrow
-                    className="h-3.5 w-3.5 text-[#4FAD00] dark:text-[#70E000] transition-transform duration-200 group-hover/explore:translate-x-1 rtl:group-hover/explore:-translate-x-1"
-                    aria-hidden="true"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="absolute bottom-0 inset-inline-start-0 h-[1.5px] w-full origin-left rtl:origin-right scale-x-35 bg-[#70E000]/70 transition-transform duration-300 group-hover/explore:scale-x-100"
-                  />
-                </button>
-              )}
-            </motion.div>
-          )}
-        </div>
+              <span
+                aria-hidden="true"
+                className="fenzo-card-connector-line h-[1.5px] w-7 rounded-full transition-all duration-400 group-hover/identity:w-12"
+              />
+
+              <AppIcon
+                name={directionalArrowName}
+                size={14}
+                className="text-[#4FAD00] dark:text-[#70E000] transition-transform duration-300 group-hover/identity:translate-x-1.5 rtl:group-hover/identity:-translate-x-1.5"
+              />
+            </div>
+
+            {actionLabel && onActionClick && (
+              <button
+                type="button"
+                onClick={onActionClick}
+                className="group/explore mt-0.5 inline-flex items-center justify-center gap-1.5 py-1 text-xs font-extrabold text-[#101114] dark:text-[#F5F7F5] hover:text-[#4FAD00] dark:hover:text-[#70E000] transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000] rounded-sm"
+              >
+                {actionIcon}
+                <span>{actionLabel}</span>
+                <AppIcon
+                  name={directionalArrowName}
+                  size={14}
+                  className="text-[#4FAD00] dark:text-[#70E000] transition-transform duration-200 group-hover/explore:translate-x-1 rtl:group-hover/explore:-translate-x-1"
+                />
+              </button>
+            )}
+          </motion.div>
+        </motion.div>
 
         {/* COLUMN B — CINEMATIC CONTENT CAROUSEL */}
         <motion.div
@@ -514,14 +522,16 @@ export function EditorialCarouselSection<T>({
                         className="fenzo-editorial-nav-btn group/nav backdrop-blur-md shadow-[0_12px_28px_-6px_rgba(0,0,0,0.85)]"
                       >
                         {isRtl ? (
-                          <ChevronRight
-                            className="h-4 w-4 transition-transform duration-200 group-hover/nav:translate-x-0.5"
-                            aria-hidden="true"
+                          <AppIcon
+                            name="ui.chevronRight"
+                            size="xs"
+                            className="transition-transform duration-200 group-hover/nav:translate-x-0.5"
                           />
                         ) : (
-                          <ChevronLeft
-                            className="h-4 w-4 transition-transform duration-200 group-hover/nav:-translate-x-0.5"
-                            aria-hidden="true"
+                          <AppIcon
+                            name="ui.chevronLeft"
+                            size="xs"
+                            className="transition-transform duration-200 group-hover/nav:-translate-x-0.5"
                           />
                         )}
                       </MagneticButton>
@@ -545,14 +555,16 @@ export function EditorialCarouselSection<T>({
                         className="fenzo-editorial-nav-btn group/nav backdrop-blur-md shadow-[0_12px_28px_-6px_rgba(0,0,0,0.85)]"
                       >
                         {isRtl ? (
-                          <ChevronLeft
-                            className="h-4 w-4 transition-transform duration-200 group-hover/nav:-translate-x-0.5"
-                            aria-hidden="true"
+                          <AppIcon
+                            name="ui.chevronLeft"
+                            size="xs"
+                            className="transition-transform duration-200 group-hover/nav:-translate-x-0.5"
                           />
                         ) : (
-                          <ChevronRight
-                            className="h-4 w-4 transition-transform duration-200 group-hover/nav:translate-x-0.5"
-                            aria-hidden="true"
+                          <AppIcon
+                            name="ui.chevronRight"
+                            size="xs"
+                            className="transition-transform duration-200 group-hover/nav:translate-x-0.5"
                           />
                         )}
                       </MagneticButton>

@@ -3,9 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { X } from 'lucide-react';
+import { AppIcon } from './components/icons';
 import {
   Episode,
   GenreId,
@@ -34,6 +34,15 @@ import { SettingsScreen } from './components/SettingsScreen';
 import { VideoPlayerModal } from './components/VideoPlayerModal';
 import { AuthModal } from './components/AuthModal';
 import { FenzoWordmark } from './components/FenzoWordmark';
+import { authApiService } from './features/auth/services/authApiService';
+import {
+  filterCatalogForViewer,
+  isMediaRestrictedForMinor,
+} from './features/auth/utils/ageRestriction';
+import { LegalTopic } from './features/auth/types/authTypes';
+import { LegalDocumentModal } from './features/auth/components/LegalDocumentModal';
+import { TermsReminderBanner } from './features/auth/components/TermsReminderBanner';
+import { AgeRestrictedGate } from './features/auth/components/AgeRestrictedGate';
 import { FENZOClipsPage } from './components/FENZOClipsPage';
 import { SubscriptionPage } from './components/SubscriptionPage';
 import { MembershipPage } from './features/membership/pages/MembershipPage';
@@ -232,6 +241,9 @@ export default function App() {
   const [pendingWarningSession, setPendingWarningSession] = useState<PlaybackSession | null>(null);
   const [authModalMode, setAuthModalMode] = useState<'signin' | 'register' | null>(null);
   const [infoModalTopic, setInfoModalTopic] = useState<InfoModalTopic | null>(null);
+  const [legalModalTopic, setLegalModalTopic] = useState<LegalTopic | null>(null);
+  const [showTermsReminder, setShowTermsReminder] = useState(false);
+  const [blockedDetailSlug, setBlockedDetailSlug] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [quickSearchQuery, setQuickSearchQuery] = useState<string>('');
 
@@ -239,8 +251,24 @@ export default function App() {
   const [currentSoundtrackTrack, setCurrentSoundtrackTrack] = useState<SoundTrackTrack | null>(null);
   const [isSoundtrackPlaying, setIsSoundtrackPlaying] = useState(false);
 
-  const [account, setAccount] = useState<UserAccount>(() =>
-    readStorage<UserAccount>(STORAGE_KEYS.account, DEFAULT_ACCOUNT)
+  const [account, setAccount] = useState<UserAccount>(() => {
+    const stored = readStorage<Partial<UserAccount>>(STORAGE_KEYS.account, {});
+    return {
+      ...DEFAULT_ACCOUNT,
+      planId: stored.planId ?? DEFAULT_ACCOUNT.planId,
+      avatarUrl: stored.avatarUrl,
+      coverUrl: stored.coverUrl,
+      coverPosition: stored.coverPosition,
+    };
+  });
+
+  const isRestrictedMinor = Boolean(
+    account.isSignedIn && account.ageVerified && account.isAdult === false
+  );
+
+  const visibleCatalog = useMemo(
+    () => filterCatalogForViewer(CATALOG, isRestrictedMinor),
+    [isRestrictedMinor]
   );
 
   const {
@@ -330,16 +358,18 @@ export default function App() {
     removeNotification: handleRemoveNotification,
     clearAll: handleClearAllNotifications,
     refreshNotifications,
-  } = useNotifications(CATALOG, preferences.notifyNewReleases);
+  } = useNotifications(visibleCatalog, preferences.notifyNewReleases);
 
-  const watchHistory = useWatchHistory(CATALOG, watchHistoryIds, progressMap);
+  const watchHistory = useWatchHistory(visibleCatalog, watchHistoryIds, progressMap);
 
   const [ratingRevision, setRatingRevision] = useState(0);
-  const activeUserId = account.isSignedIn ? account.email || 'active-member' : 'guest-viewer';
+  const activeUserId = account.isSignedIn
+    ? account.id || account.email || 'active-member'
+    : 'guest-viewer';
 
   const recommendations = useRecommendations({
     userId: activeUserId,
-    catalog: CATALOG,
+    catalog: visibleCatalog,
     watchlistIds: watchlist,
     watchHistoryIds,
     progressMap,
@@ -459,12 +489,70 @@ export default function App() {
   }, [preferences]);
 
   useEffect(() => {
+    let active = true;
+    authApiService.getSession().then((res) => {
+      if (!active) return;
+      if (res.authenticated && res.account) {
+        const srv = res.account;
+        setAccount((prev) => ({
+          ...prev,
+          id: srv.id,
+          name: srv.name,
+          email: '',
+          maskedPhone: srv.maskedPhone,
+          isPhoneVerified: srv.isPhoneVerified,
+          ageVerified: srv.ageVerified,
+          isAdult: srv.isAdult,
+          contentPolicy: srv.contentPolicy,
+          onboardingCompleted: srv.onboardingCompleted,
+          isSignedIn: true,
+          planId: srv.planId ?? prev.planId,
+        }));
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (activeScreen !== 'details') {
+      setBlockedDetailSlug(null);
+      return;
+    }
+    const target = CATALOG.find((m) => m.id.toLowerCase() === selectedMovieSlug.toLowerCase());
+    if (isRestrictedMinor && target && isMediaRestrictedForMinor(target)) {
+      setBlockedDetailSlug(selectedMovieSlug);
+      return;
+    }
+    let active = true;
+    authApiService.checkTitleAccess(selectedMovieSlug).then((res) => {
+      if (!active) return;
+      if (!res.allowed && res.code === 'AGE_RESTRICTED') {
+        setBlockedDetailSlug(selectedMovieSlug);
+      } else {
+        setBlockedDetailSlug(null);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [activeScreen, selectedMovieSlug, isRestrictedMinor]);
+
+  useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEYS.account, JSON.stringify(account));
+      // Never persist sensitive auth details (phone, email, DOB, or tokens) in localStorage
+      const safeAccountPrefs: Partial<UserAccount> = {
+        planId: account.planId,
+        avatarUrl: account.avatarUrl,
+        coverUrl: account.coverUrl,
+        coverPosition: account.coverPosition,
+      };
+      window.localStorage.setItem(STORAGE_KEYS.account, JSON.stringify(safeAccountPrefs));
     } catch {
       // Ignore storage quota errors
     }
-  }, [account]);
+  }, [account.planId, account.avatarUrl, account.coverUrl, account.coverPosition]);
 
   useEffect(() => {
     try {
@@ -620,7 +708,18 @@ export default function App() {
       if (activeScreen !== 'details') {
         setPreviousScreen(activeScreen);
       }
-      const userId = account.isSignedIn ? account.email || 'active-member' : 'guest-viewer';
+      if (isRestrictedMinor && isMediaRestrictedForMinor(item)) {
+        setBlockedDetailSlug(item.id);
+        setSelectedMovieSlug(item.id);
+        setActiveScreen('details');
+        pushRouteUrl('details', item.id);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      setBlockedDetailSlug(null);
+      const userId = account.isSignedIn
+        ? account.id || account.email || 'active-member'
+        : 'guest-viewer';
       void smartDiscoveryService.recordActivity(userId, {
         movieId: item.id,
         actionType: 'details_opened',
@@ -632,7 +731,7 @@ export default function App() {
       pushRouteUrl('details', item.id);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
-    [activeScreen, account.isSignedIn, account.email, pushRouteUrl]
+    [activeScreen, account.isSignedIn, account.id, account.email, isRestrictedMinor, pushRouteUrl]
   );
 
   const commitAndOpenPlayer = useCallback(
@@ -952,15 +1051,22 @@ export default function App() {
   );
 
   const handleSubmitAccount = useCallback(
-    (nextAccount: UserAccount, mode: 'signin' | 'register') => {
+    (
+      nextAccount: UserAccount,
+      mode: 'signin' | 'register',
+      options?: { isNewRegistration?: boolean }
+    ) => {
       setAccount((prev) => ({
         ...nextAccount,
-        planId: prev.planId || 'cinema',
+        planId: nextAccount.planId ?? prev.planId ?? 'cinema',
         avatarUrl: nextAccount.avatarUrl ?? prev.avatarUrl,
         coverUrl: nextAccount.coverUrl ?? prev.coverUrl,
         coverPosition: nextAccount.coverPosition ?? prev.coverPosition,
       }));
       setAuthModalMode(null);
+      if (options?.isNewRegistration) {
+        setShowTermsReminder(true);
+      }
       showToast(
         mode === 'register'
           ? UI_COPY[preferences.language].auth.registeredToast
@@ -975,7 +1081,19 @@ export default function App() {
   }, []);
 
   const handleSignOut = useCallback(() => {
-    setAccount((prev) => ({ ...prev, isSignedIn: false }));
+    void authApiService.logout();
+    setAccount((prev) => ({
+      ...prev,
+      isSignedIn: false,
+      id: undefined,
+      maskedPhone: undefined,
+      isPhoneVerified: false,
+      ageVerified: undefined,
+      isAdult: undefined,
+      contentPolicy: undefined,
+      onboardingCompleted: undefined,
+    }));
+    setBlockedDetailSlug(null);
   }, []);
 
   const handleRatingChanged = useCallback(
@@ -1054,7 +1172,7 @@ export default function App() {
       onShowToast={showToast}
     >
       <WatchPartyUrlAutoJoin initialInviteInput={initialWatchPartyInvite} />
-      <div className="relative min-h-screen bg-[#F5F5F7] dark:bg-[#101114] text-[#101114] dark:text-[#F5F5F7] flex flex-col">
+      <div className="relative min-h-screen bg-[#F4F6F5] dark:bg-[#101114] text-[#141815] dark:text-[#F5F5F7] flex flex-col">
       <CinematicBackground resolvedTheme={resolvedTheme} />
       {showSplash && (
         <SplashScreen
@@ -1075,11 +1193,11 @@ export default function App() {
         account={account}
         activeProfile={activeProfile}
         ratingSystem={ratingSystem}
-        isHomeHero={activeScreen === 'home'}
+        isHomeHero={activeScreen === 'home' || activeScreen === 'details'}
         themePreference={themePreference}
         resolvedTheme={resolvedTheme}
         onChangeThemePreference={handleChangeThemePreference}
-        catalog={CATALOG}
+        catalog={visibleCatalog}
         notifications={notifications}
         unreadNotificationsCount={unreadNotificationsCount}
         followedSeriesMap={followedSeriesMap}
@@ -1130,7 +1248,7 @@ export default function App() {
           >
             {activeScreen === 'home' && (
               <HomeScreen
-                catalog={CATALOG}
+                catalog={visibleCatalog}
                 language={preferences.language}
                 watchlist={watchlist}
                 progressMap={progressMap}
@@ -1177,6 +1295,7 @@ export default function App() {
                 account={account}
                 watchlist={watchlist}
                 progressMap={progressMap}
+                restrictAdultContent={isRestrictedMinor}
                 onOpenDetails={handleOpenDetails}
                 onPlay={(item) => handleOpenDetails(item)}
                 onToggleWatchlist={handleToggleWatchlist}
@@ -1186,7 +1305,7 @@ export default function App() {
 
             {activeScreen === 'release-calendar' && (
               <ReleaseCalendarPage
-                catalog={CATALOG}
+                catalog={visibleCatalog}
                 language={preferences.language}
                 watchlist={watchlist}
                 followedSeriesMap={followedSeriesMap}
@@ -1228,10 +1347,23 @@ export default function App() {
               />
             )}
 
-            {activeScreen === 'details' && (
+            {activeScreen === 'details' && blockedDetailSlug === selectedMovieSlug ? (
+              <AgeRestrictedGate
+                language={preferences.language}
+                onGoHome={() => {
+                  setBlockedDetailSlug(null);
+                  navigateTo('home');
+                }}
+                onBrowseSafe={() => {
+                  setBlockedDetailSlug(null);
+                  navigateTo('categories');
+                }}
+              />
+            ) : (
+              activeScreen === 'details' && (
               <MovieDetailWithWatchParty
                 movieIdOrSlug={selectedMovieSlug}
-                catalog={CATALOG}
+                catalog={visibleCatalog}
                 language={preferences.language}
                 account={account}
                 watchlist={watchlist}
@@ -1285,6 +1417,7 @@ export default function App() {
                 onSelectPerson={handleOpenPersonProfile}
                 onOpenCastExplorer={handleOpenCastExplorer}
               />
+              )
             )}
 
             {activeScreen === 'cast-explorer' && (
@@ -1319,7 +1452,7 @@ export default function App() {
 
             {activeScreen === 'search' && (
               <SearchScreen
-                catalog={CATALOG}
+                catalog={visibleCatalog}
                 language={preferences.language}
                 watchlist={watchlist}
                 searchHistory={searchHistory}
@@ -1349,7 +1482,7 @@ export default function App() {
               activeScreen === 'movies' ||
               activeScreen === 'series') && (
               <CategoriesScreen
-                catalog={CATALOG}
+                catalog={visibleCatalog}
                 language={preferences.language}
                 watchlist={watchlist}
                 ratingSystem={ratingSystem}
@@ -1370,7 +1503,7 @@ export default function App() {
 
             {activeScreen === 'clips' && (
               <FENZOClipsPage
-                catalog={CATALOG}
+                catalog={visibleCatalog}
                 language={preferences.language}
                 account={account}
                 watchlist={watchlist}
@@ -1388,7 +1521,7 @@ export default function App() {
 
             {activeScreen === 'soundtracks' && (
               <SoundtracksPage
-                catalog={CATALOG}
+                catalog={visibleCatalog}
                 language={preferences.language}
                 watchlist={watchlist}
                 currentAlbum={currentSoundtrackAlbum}
@@ -1414,7 +1547,7 @@ export default function App() {
             {activeScreen === 'soundtrack-detail' && currentSoundtrackAlbum && (
               <SoundtrackDetailPage
                 album={currentSoundtrackAlbum}
-                catalog={CATALOG}
+                catalog={visibleCatalog}
                 language={preferences.language}
                 watchlist={watchlist}
                 currentTrack={currentSoundtrackTrack}
@@ -1436,7 +1569,7 @@ export default function App() {
 
             {activeScreen === 'watchlist' && (
               <WatchlistScreen
-                catalog={CATALOG}
+                catalog={visibleCatalog}
                 watchlist={watchlist}
                 language={preferences.language}
                 ratingSystem={ratingSystem}
@@ -1449,7 +1582,7 @@ export default function App() {
 
             {activeScreen === 'history' && (
               <WatchHistoryPage
-                catalog={CATALOG}
+                catalog={visibleCatalog}
                 language={preferences.language}
                 entries={watchHistory.entries}
                 filter={watchHistory.filter}
@@ -1464,7 +1597,7 @@ export default function App() {
 
             {activeScreen === 'profile' && (
               <ProfileScreen
-                catalog={CATALOG}
+                catalog={visibleCatalog}
                 language={preferences.language}
                 account={account}
                 preferences={preferences}
@@ -1597,19 +1730,23 @@ export default function App() {
 
       {/* SECTION 16 — COMPACT FOOTER BAR (hidden on full-screen vertical clips feed) */}
       {activeScreen !== 'clips' && (
-        <footer className="border-t border-[#9D9FA8]/25 bg-[#F5F5F7] dark:bg-[#101114]/82 backdrop-blur-md pb-20 md:pb-0">
+        <footer className="border-t border-[#111412]/10 dark:border-[#9D9FA8]/25 bg-white/90 dark:bg-[#101114]/82 backdrop-blur-md pb-20 md:pb-0">
           <div className="fenzo-shell py-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-[#191A1F] dark:text-[#9D9FA8]">
-              <p>{footerCopy.copyright}</p>
+            <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-[#555E58] dark:text-[#9D9FA8]">
+              <div className="flex items-center gap-3">
+                <FenzoWordmark variant="mark" size="sm" />
+                <span aria-hidden="true" className="text-[#9D9FA8]/50">·</span>
+                <p>{footerCopy.copyright}</p>
+              </div>
 
-              <div className="flex flex-wrap items-center gap-2 text-[#191A1F] dark:text-[#9D9FA8]">
+              <div className="flex flex-wrap items-center gap-2 text-[#555E58] dark:text-[#9D9FA8]">
                 <MagneticButton
                   type="button"
                   variant="custom"
                   magneticStrength="subtle"
                   maxOffset={3}
                   onClick={handleOpenCastExplorer}
-                  className="fenzo-btn fenzo-btn-ghost min-h-[30px] px-2 py-1 text-xs font-semibold hover:text-[#70E000]"
+                  className="fenzo-btn fenzo-btn-ghost min-h-[30px] px-2 py-1 text-xs font-semibold hover:text-[#2D6200] dark:hover:text-[#70E000]"
                 >
                   {CAST_EXPLORER_COPY[preferences.language].backToCastExplorer}
                 </MagneticButton>
@@ -1619,7 +1756,7 @@ export default function App() {
                   variant="custom"
                   magneticStrength="subtle"
                   maxOffset={3}
-                  onClick={() => setInfoModalTopic('terms')}
+                  onClick={() => setLegalModalTopic('terms')}
                   className="fenzo-btn fenzo-btn-ghost min-h-[30px] px-2 py-1 text-xs"
                 >
                   {footerCopy.terms}
@@ -1630,7 +1767,7 @@ export default function App() {
                   variant="custom"
                   magneticStrength="subtle"
                   maxOffset={3}
-                  onClick={() => setInfoModalTopic('privacy')}
+                  onClick={() => setLegalModalTopic('privacy')}
                   className="fenzo-btn fenzo-btn-ghost min-h-[30px] px-2 py-1 text-xs"
                 >
                   {footerCopy.privacy}
@@ -1682,7 +1819,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fenzo-glass fixed bottom-20 md:bottom-6 end-4 sm:end-6 z-50 rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold text-[#101114] dark:text-[#F5F5F7] shadow-2xl ring-1 ring-[#9D9FA8]/55"
+          className="fenzo-glass fixed bottom-20 md:bottom-6 end-4 sm:end-6 z-50 rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold text-[#141815] dark:text-[#F5F5F7] shadow-[0_14px_34px_-10px_rgba(17,20,18,0.18)] dark:shadow-2xl ring-1 ring-[#111412]/10 dark:ring-[#9D9FA8]/55"
         >
           {toastMessage}
         </div>
@@ -1713,13 +1850,13 @@ export default function App() {
                 aria-label={UI_COPY[preferences.language].player.close}
                 className="fenzo-btn fenzo-btn-icon h-9 w-9"
               >
-                <X className="h-4 w-4" />
+                <AppIcon name="ui.close" size="xs" />
               </MagneticButton>
             </div>
-            <h2 className="mt-5 text-lg sm:text-xl font-bold text-[#101114] dark:text-[#F5F5F7]">
+            <h2 className="mt-5 text-lg sm:text-xl font-bold text-[#141815] dark:text-[#F5F5F7]">
               {footerCopy.supportModalDesc[infoModalTopic].title}
             </h2>
-            <p className="mt-2.5 text-sm text-[#191A1F] dark:text-[#9D9FA8] leading-relaxed">
+            <p className="mt-2.5 text-sm text-[#555E58] dark:text-[#9D9FA8] leading-relaxed">
               {footerCopy.supportModalDesc[infoModalTopic].body}
             </p>
             <div className="mt-6 flex justify-end">
@@ -1743,9 +1880,25 @@ export default function App() {
           currentAccount={account}
           initialMode={authModalMode}
           onClose={() => setAuthModalMode(null)}
+          onChangeLanguage={(lang) => handleUpdatePreferences({ language: lang })}
           onSubmitAccount={handleSubmitAccount}
         />
       )}
+
+      <TermsReminderBanner
+        visible={showTermsReminder}
+        language={preferences.language}
+        durationMs={10_000}
+        onDismiss={() => setShowTermsReminder(false)}
+        onOpenLegal={(topic) => setLegalModalTopic(topic)}
+      />
+
+      <LegalDocumentModal
+        topic={legalModalTopic}
+        language={preferences.language}
+        onClose={() => setLegalModalTopic(null)}
+        onSwitchTopic={(next) => setLegalModalTopic(next)}
+      />
 
       {pendingWarningSession && (
         <ContentWarningModal

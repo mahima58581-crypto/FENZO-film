@@ -54,24 +54,24 @@ export const MembershipSectionHeader: React.FC<MembershipSectionHeaderProps> = (
   action,
 }) => {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.08] pb-4">
+    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#111412]/[0.08] dark:border-white/[0.08] pb-4">
       <div className="space-y-1.5 min-w-0">
         {eyebrow && (
           <div className="flex items-center gap-2">
             <span className="h-[2px] w-4 rounded-full bg-[#70E000]" aria-hidden="true" />
-            <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#70E000]">
+            <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#2D6200] dark:text-[#70E000]">
               {eyebrow}
             </span>
           </div>
         )}
         <h3
           id={id}
-          className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#F5F7F5]"
+          className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#141815] dark:text-[#F5F7F5]"
         >
           {title}
         </h3>
         {subtitle && (
-          <p className="text-xs sm:text-sm text-[#92999A] leading-relaxed max-w-2xl">
+          <p className="text-xs sm:text-sm text-[#555E58] dark:text-[#92999A] leading-relaxed max-w-2xl">
             {subtitle}
           </p>
         )}

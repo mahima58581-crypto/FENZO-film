@@ -1,17 +1,5 @@
 import React from 'react';
-import {
-  Bookmark,
-  Check,
-  Film,
-  Info,
-  LayoutGrid,
-  Play,
-  RotateCcw,
-  Search,
-  SlidersHorizontal,
-  Star,
-  X,
-} from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { GENRE_LABELS } from '../../../i18n/translations';
 import { GenreId, Language, MediaItem, tText } from '../../../types/streaming';
 import { PosterCard } from '../../../components/PosterCard';
@@ -194,20 +182,20 @@ export const DiscoveryCardGrid: React.FC<DiscoveryCardGridProps> = ({
       className="space-y-5 scroll-mt-24"
     >
       {/* Dynamic Header & Count */}
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#111412]/[0.08] dark:border-white/[0.08] pb-4">
         <div>
           <h2
             id="fenzo-discovery-catalog-heading"
-            className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#F5F7F5]"
+            className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#141815] dark:text-[#F5F7F5]"
           >
             {sectionTitle}
           </h2>
-          <p className="mt-1 text-sm text-[#92999A] max-w-2xl">
+          <p className="mt-1 text-sm text-[#555E58] dark:text-[#92999A] max-w-2xl">
             {sectionSubtitle}
           </p>
         </div>
 
-        <span className="font-mono-tabular text-sm font-semibold text-[#70E000]">
+        <span className="font-mono-tabular text-sm font-semibold text-[#2D6200] dark:text-[#70E000]">
           {items.length}{' '}
           {items.length === 1 ? fCopy.resultsSingular : fCopy.resultsPlural}
         </span>
@@ -217,7 +205,7 @@ export const DiscoveryCardGrid: React.FC<DiscoveryCardGridProps> = ({
       <div className="fenzo-surface rounded-2xl p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center gap-3">
         {/* Search within active discovery scope */}
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute top-1/2 start-3.5 -translate-y-1/2 h-4 w-4 text-[#9D9FA8]" />
+          <AppIcon name="nav.search" size="xs" stateMotion="search" className="pointer-events-none absolute top-1/2 start-3.5 -translate-y-1/2 text-[#555E58] dark:text-[#9D9FA8]" />
           <input
             type="search"
             value={filters.query}
@@ -236,7 +224,7 @@ export const DiscoveryCardGrid: React.FC<DiscoveryCardGridProps> = ({
               aria-label="Clear search"
               className="fenzo-btn fenzo-btn-icon !absolute top-1/2 end-2.5 -translate-y-1/2 h-7 w-7"
             >
-              <X className="h-3.5 w-3.5" />
+              <AppIcon name="ui.close" size={14} />
             </MagneticButton>
           )}
         </div>
@@ -255,10 +243,10 @@ export const DiscoveryCardGrid: React.FC<DiscoveryCardGridProps> = ({
                 : 'fenzo-btn-secondary'
             } hidden md:inline-flex h-11 px-4 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0`}
           >
-            <SlidersHorizontal className="h-4 w-4" />
+            <AppIcon name="ui.filter" size="xs" />
             <span>{fCopy.togglePanel}</span>
             {activeChips.length > 0 && (
-              <span className="font-mono-tabular inline-flex h-5 min-w-[20px] items-center justify-center rounded-[4px] bg-[#101114] px-1.5 text-[11px] font-bold text-[#70E000] border border-[#9D9FA8]/60">
+              <span className="font-mono-tabular inline-flex h-5 min-w-[20px] items-center justify-center rounded-[4px] bg-[#F4F6F5] dark:bg-[#101114] px-1.5 text-[11px] font-bold text-[#2D6200] dark:text-[#70E000] border border-[#9D9FA8]/60">
                 {activeChips.length}
               </span>
             )}
@@ -274,10 +262,10 @@ export const DiscoveryCardGrid: React.FC<DiscoveryCardGridProps> = ({
               activeChips.length > 0 ? 'fenzo-btn-primary' : 'fenzo-btn-secondary'
             } md:hidden h-11 px-4 text-xs font-semibold`}
           >
-            <SlidersHorizontal className="h-4 w-4" />
+            <AppIcon name="ui.filter" size="xs" />
             <span>{fCopy.togglePanel}</span>
             {activeChips.length > 0 && (
-              <span className="font-mono-tabular inline-flex h-5 min-w-[20px] items-center justify-center rounded-[4px] bg-[#101114] px-1.5 text-[11px] font-bold text-[#70E000] border border-[#9D9FA8]/60">
+              <span className="font-mono-tabular inline-flex h-5 min-w-[20px] items-center justify-center rounded-[4px] bg-[#F4F6F5] dark:bg-[#101114] px-1.5 text-[11px] font-bold text-[#2D6200] dark:text-[#70E000] border border-[#9D9FA8]/60">
                 {activeChips.length}
               </span>
             )}
@@ -301,7 +289,7 @@ export const DiscoveryCardGrid: React.FC<DiscoveryCardGridProps> = ({
           <div
             role="group"
             aria-label="Layout mode"
-            className="inline-flex h-11 items-center rounded-[6px] bg-[#191A1F] p-1 border border-[#9D9FA8]/30"
+            className="inline-flex h-11 items-center rounded-[6px] bg-white dark:bg-[#191A1F] p-1 border border-[#9D9FA8]/30"
           >
             <MagneticButton
               type="button"
@@ -314,7 +302,7 @@ export const DiscoveryCardGrid: React.FC<DiscoveryCardGridProps> = ({
                 layoutMode === 'grid' ? 'fenzo-btn-icon-gold is-active' : ''
               } h-9 w-9`}
             >
-              <LayoutGrid className="h-4 w-4" />
+              <AppIcon name="nav.categories" size="xs" />
             </MagneticButton>
           </div>
         </div>
@@ -326,7 +314,7 @@ export const DiscoveryCardGrid: React.FC<DiscoveryCardGridProps> = ({
       {/* Active Filter Summary */}
       {activeChips.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 pt-1">
-          <span className="text-xs font-semibold text-[#9D9FA8]">
+          <span className="text-xs font-semibold text-[#555E58] dark:text-[#9D9FA8]">
             {fCopy.activeFiltersPrefix}
           </span>
           {activeChips.map((chip) => (
@@ -340,7 +328,7 @@ export const DiscoveryCardGrid: React.FC<DiscoveryCardGridProps> = ({
               className="fenzo-btn fenzo-btn-chip is-active min-h-[30px] px-2.5 text-xs font-medium"
             >
               <span>{chip.label}</span>
-              <X className="h-3 w-3 text-[#F5F5F7]" />
+              <AppIcon name="ui.close" size={12} className="text-[#141815] dark:text-[#F5F5F7]" />
             </MagneticButton>
           ))}
           {hasActiveFilters && (
@@ -349,9 +337,9 @@ export const DiscoveryCardGrid: React.FC<DiscoveryCardGridProps> = ({
               variant="custom"
               magneticStrength="subtle"
               onClick={onClearAllFilters}
-              className="fenzo-btn fenzo-btn-ghost min-h-[30px] px-2.5 text-xs font-semibold text-[#70E000]"
+              className="fenzo-btn fenzo-btn-ghost min-h-[30px] px-2.5 text-xs font-semibold text-[#2D6200] dark:text-[#70E000]"
             >
-              <RotateCcw className="h-3 w-3" />
+              <AppIcon name="ui.reset" size={12} />
               <span>{fCopy.clearAll}</span>
             </MagneticButton>
           )}
@@ -361,13 +349,13 @@ export const DiscoveryCardGrid: React.FC<DiscoveryCardGridProps> = ({
       {/* Results Content */}
       {items.length === 0 ? (
         <div className="fenzo-surface rounded-2xl px-6 py-14 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#111416] text-[#70E000] border border-white/10">
-            <Film className="h-6 w-6" />
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F4F6F5] dark:bg-[#111416] text-[#2D6200] dark:text-[#70E000] border border-[#111412]/10 dark:border-white/10">
+            <AppIcon name="nav.movies" size="xl" />
           </div>
-          <h3 className="mt-4 text-lg font-bold text-[#F5F7F5]">
+          <h3 className="mt-4 text-lg font-bold text-[#141815] dark:text-[#F5F7F5]">
             {copy.empty.noMatchesTitle}
           </h3>
-          <p className="mt-1.5 text-sm text-[#92999A] max-w-md mx-auto">
+          <p className="mt-1.5 text-sm text-[#555E58] dark:text-[#92999A] max-w-md mx-auto">
             {copy.empty.noMatchesBody}
           </p>
           {hasActiveFilters && (
@@ -378,7 +366,7 @@ export const DiscoveryCardGrid: React.FC<DiscoveryCardGridProps> = ({
               onClick={onClearAllFilters}
               className="fenzo-btn fenzo-btn-primary mt-5 min-h-[42px] px-5 text-xs sm:text-sm"
             >
-              <RotateCcw className="h-4 w-4" />
+              <AppIcon name="ui.reset" size="xs" />
               <span>{copy.empty.resetAction}</span>
             </MagneticButton>
           )}
@@ -418,7 +406,7 @@ export const DiscoveryCardGrid: React.FC<DiscoveryCardGridProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenDetails(item)}
-                  className="relative h-28 sm:h-24 w-full sm:w-40 shrink-0 overflow-hidden rounded-xl bg-[#101114] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9D9FA8]"
+                  className="relative h-28 sm:h-24 w-full sm:w-40 shrink-0 overflow-hidden rounded-xl bg-[#F4F6F5] dark:bg-[#101114] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9D9FA8]"
                 >
                   <MediaImage
                     src={item.backdrop || item.poster}
@@ -433,7 +421,7 @@ export const DiscoveryCardGrid: React.FC<DiscoveryCardGridProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenDetails(item)}
-                      className="text-start text-base sm:text-lg font-bold text-[#F5F7F5] hover:text-[#70E000] transition-colors cursor-pointer"
+                      className="text-start text-base sm:text-lg font-bold text-[#141815] dark:text-[#F5F7F5] hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
                     >
                       {title}
                     </button>
@@ -445,15 +433,15 @@ export const DiscoveryCardGrid: React.FC<DiscoveryCardGridProps> = ({
                     />
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#92999A]">
-                    <span className="inline-flex items-center gap-1 font-mono-tabular font-semibold text-[#F5F7F5]">
-                      <Star className="h-3.5 w-3.5 fill-[#70E000] text-[#70E000]" />
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#555E58] dark:text-[#92999A]">
+                    <span className="inline-flex items-center gap-1 font-mono-tabular font-semibold text-[#141815] dark:text-[#F5F7F5]">
+                      <AppIcon name="media.rating" size={14} filled tone="active" />
                       {item.imdbScore}
                     </span>
                     {item.userRatingAverage !== null && item.userRatingCount > 0 && (
                       <>
                         <span aria-hidden="true">·</span>
-                        <span className="font-mono-tabular text-[#70E000]">
+                        <span className="font-mono-tabular text-[#2D6200] dark:text-[#70E000]">
                           {copy.card.userScorePrefix} {item.userRatingAverage.toFixed(1)}/10
                         </span>
                       </>
@@ -470,7 +458,7 @@ export const DiscoveryCardGrid: React.FC<DiscoveryCardGridProps> = ({
                     <span>{genresLine}</span>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-[#92999A] line-clamp-2">
+                  <p className="text-xs sm:text-sm text-[#555E58] dark:text-[#92999A] line-clamp-2">
                     {tagline}
                   </p>
                 </div>
@@ -483,7 +471,7 @@ export const DiscoveryCardGrid: React.FC<DiscoveryCardGridProps> = ({
                     onClick={() => onOpenDetails(item)}
                     className="fenzo-btn fenzo-btn-play flex-1 sm:flex-none min-h-[38px] px-4 text-xs"
                   >
-                    <Play className="h-3.5 w-3.5 fill-current" />
+                    <AppIcon name="media.play" size={14} filled stateMotion="play" />
                     <span>{copy.card.watchNow}</span>
                   </MagneticButton>
 
@@ -494,7 +482,7 @@ export const DiscoveryCardGrid: React.FC<DiscoveryCardGridProps> = ({
                     onClick={() => onOpenDetails(item)}
                     className="fenzo-btn fenzo-btn-secondary min-h-[38px] px-3.5 text-xs"
                   >
-                    <Info className="h-3.5 w-3.5 text-[#3E414A] dark:text-[#70E000]" />
+                    <AppIcon name="media.info" size={14} className="text-[#3E414A] dark:text-[#70E000]" />
                     <span>{copy.card.details}</span>
                   </MagneticButton>
 
@@ -510,7 +498,7 @@ export const DiscoveryCardGrid: React.FC<DiscoveryCardGridProps> = ({
                       inWatchlist ? 'fenzo-btn-icon-gold is-active' : ''
                     } h-[38px] w-[38px]`}
                   >
-                    {inWatchlist ? <Check className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
+                    <AppIcon name={inWatchlist ? 'ui.check' : 'media.watchlist'} size="xs" />
                   </MagneticButton>
                 </div>
               </article>

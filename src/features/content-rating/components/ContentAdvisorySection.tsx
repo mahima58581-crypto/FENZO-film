@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AlertTriangle, ChevronDown, ChevronUp, ShieldCheck } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language, MediaItem, tText } from '../../../types/streaming';
 import { RatingSystemId } from '../models/contentRatingModel';
 import {
@@ -75,9 +75,9 @@ export const ContentAdvisorySection: React.FC<ContentAdvisorySectionProps> = ({
           <div className="flex items-start sm:items-center gap-3.5">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#3E414A]/12 dark:bg-[#101114] text-[#3E414A] dark:text-[#70E000] ring-1 ring-[#9D9FA8]/30">
               {warnings.length > 0 ? (
-                <AlertTriangle className="h-5 w-5" aria-hidden="true" />
+                <AppIcon name="ui.warning" size="md" />
               ) : (
-                <ShieldCheck className="h-5 w-5 text-[#3E414A] dark:text-[#70E000]" aria-hidden="true" />
+                <AppIcon name="sub.shield" size="md" className="text-[#3E414A] dark:text-[#70E000]" />
               )}
             </div>
             <div>
@@ -133,11 +133,11 @@ export const ContentAdvisorySection: React.FC<ContentAdvisorySectionProps> = ({
                 className="fenzo-btn fenzo-btn-secondary min-h-[38px] px-3.5 py-1.5 text-xs font-semibold"
               >
                 <span>{expanded ? copy.hideDetails : copy.viewDetails}</span>
-                <span className="font-mono-tabular text-[#70E000]">({warnings.length})</span>
+                <span className="font-mono-tabular text-[#2D6200] dark:text-[#70E000]">({warnings.length})</span>
                 {expanded ? (
-                  <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                  <AppIcon name="ui.chevronUp" size={14} />
                 ) : (
-                  <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                  <AppIcon name="ui.chevronDown" size={14} />
                 )}
               </button>
             )}
@@ -160,8 +160,8 @@ export const ContentAdvisorySection: React.FC<ContentAdvisorySectionProps> = ({
                       w.severity === 'strong'
                         ? 'bg-[#70E000] text-[#101114]'
                         : w.severity === 'moderate'
-                        ? 'bg-[#3E414A] text-[#F5F5F7]'
-                        : 'bg-[#191A1F]/10 text-[#191A1F] dark:bg-[#191A1F] dark:text-[#9D9FA8] ring-1 ring-[#9D9FA8]/25'
+                        ? 'bg-[#E5EAE6] text-[#141815] dark:bg-[#3E414A] dark:text-[#F5F5F7]'
+                        : 'bg-[#111412]/10 text-[#191A1F] dark:bg-[#191A1F] dark:text-[#9D9FA8] ring-1 ring-[#9D9FA8]/25'
                     }`}
                   >
                     {tText(WARNING_SEVERITY_LABELS[w.severity], language)}

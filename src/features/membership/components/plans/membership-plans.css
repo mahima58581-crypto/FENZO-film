@@ -10,8 +10,20 @@
    Strictly GPU-composited animations (transform, opacity) + reduced-motion guard.
    ========================================================================== */
 
-/* Essential: Subtle brushed titanium grain (image-free CSS sheen) */
+/* Essential: Subtle brushed platinum (Light) / titanium grain (Dark) */
 .fenzo-essential-metal {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(17, 20, 18, 0.018) 0px,
+      rgba(17, 20, 18, 0.018) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(155deg, #FFFFFF 0%, #F4F6F5 54%, #EAEFED 100%);
+}
+
+html.dark .fenzo-essential-metal {
   background-image:
     repeating-linear-gradient(
       90deg,

@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { AppIcon, FenzoIconName } from '../../../components/icons';
 import { isRtlLanguage, Language, tText } from '../../../types/streaming';
 import { MediaImage } from '../../../components/MediaImage';
 import { CategoryDefinition } from '../../categories/models/categoryModel';
@@ -59,13 +59,13 @@ export const HomeCollectionsEntrySection: React.FC<HomeCollectionsEntrySectionPr
   collections,
   indexLabel = '14',
   totalSectionsLabel,
-  showChapterDivider = true,
+  showChapterDivider = false,
   onSelectCollection,
   onOpenAllCollections,
 }) => {
   const copy = HOME_REDESIGN_COPY[language];
   const isRtl = isRtlLanguage(language);
-  const DirectionalArrow = isRtl ? ArrowLeft : ArrowRight;
+  const directionalArrowName: FenzoIconName = isRtl ? 'ui.back' : 'ui.forward';
 
   const featuredCollections = useMemo(() => {
     const populated = collections.filter((c) => c.count > 0);
@@ -93,9 +93,9 @@ export const HomeCollectionsEntrySection: React.FC<HomeCollectionsEntrySectionPr
       indexLabel={indexLabel}
       totalSectionsLabel={totalSectionsLabel}
       showChapterDivider={showChapterDivider}
+      showSignature={false}
       tone="collections"
       title={copy.collectionsTitle}
-      subtitle={copy.collectionsSubtitle}
       count={0}
       items={featuredCollections}
       language={language}
@@ -117,9 +117,9 @@ export const HomeCollectionsEntrySection: React.FC<HomeCollectionsEntrySectionPr
             type="button"
             onClick={() => onSelectCollection(collection.routeSlug)}
             style={{ borderColor: mood.accentRim }}
-            className="fenzo-home-card fenzo-home-sweep group relative flex min-h-[172px] sm:min-h-[188px] w-full flex-col justify-between overflow-hidden rounded-[18px] border bg-[#111416] p-4 sm:p-5 text-start cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000]"
+            className="fenzo-home-card fenzo-home-sweep group relative flex min-h-[172px] sm:min-h-[188px] w-full flex-col justify-between overflow-hidden rounded-[18px] border bg-[#F4F6F5] dark:bg-[#111416] p-4 sm:p-5 text-start cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000]"
           >
-            <div className="pointer-events-none absolute inset-0 bg-[#111416]">
+            <div className="pointer-events-none absolute inset-0 bg-[#F4F6F5] dark:bg-[#111416]">
               <MediaImage
                 src={artSrc}
                 alt={title}
@@ -139,26 +139,27 @@ export const HomeCollectionsEntrySection: React.FC<HomeCollectionsEntrySectionPr
             </div>
 
             <div className="relative z-10 flex items-center justify-between gap-2 text-xs">
-              <span className="font-bold text-[#70E000] truncate">
+              <span className="font-bold text-[#2D6200] dark:text-[#70E000] truncate">
                 {tText(collection.kicker, language)}
               </span>
-              <span className="font-mono-tabular font-extrabold text-[#F5F7F5]/90 shrink-0">
+              <span className="font-mono-tabular font-extrabold text-[#141815]/90 dark:text-[#F5F7F5]/90 shrink-0">
                 {collection.count} {copy.titlesUnit}
               </span>
             </div>
 
             <div className="relative z-10 mt-auto pt-8 space-y-1.5">
-              <h3 className="text-xl sm:text-2xl font-black tracking-tight text-[#F5F7F5] group-hover:text-[#70E000] transition-colors text-balance">
+              <h3 className="text-xl sm:text-2xl font-black tracking-tight text-[#141815] dark:text-[#F5F7F5] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors text-balance">
                 {title}
               </h3>
-              <p className="text-xs sm:text-sm text-[#F5F7F5]/78 line-clamp-2 max-w-xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#141815]/78 dark:text-[#F5F7F5]/78 line-clamp-2 max-w-xl leading-relaxed">
                 {tText(collection.description, language)}
               </p>
-              <div className="pt-1 inline-flex items-center gap-1.5 text-xs font-bold text-[#92999A] group-hover:text-[#70E000] transition-colors">
+              <div className="pt-1 inline-flex items-center gap-1.5 text-xs font-bold text-[#555E58] dark:text-[#92999A] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors">
                 <span>{copy.openCollection}</span>
-                <DirectionalArrow
-                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
-                  aria-hidden="true"
+                <AppIcon
+                  name={directionalArrowName}
+                  size={14}
+                  className="transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
                 />
               </div>
             </div>

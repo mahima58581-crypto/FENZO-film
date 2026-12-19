@@ -25,7 +25,7 @@ export const TrendingNowSection: React.FC<TrendingNowSectionProps> = ({
   ratingSystem,
   indexLabel = '03',
   totalSectionsLabel,
-  showChapterDivider = true,
+  showChapterDivider = false,
   onOpenDetails,
   onPlay,
   onToggleWatchlist,
@@ -40,9 +40,10 @@ export const TrendingNowSection: React.FC<TrendingNowSectionProps> = ({
       indexLabel={indexLabel}
       totalSectionsLabel={totalSectionsLabel}
       showChapterDivider={showChapterDivider}
+      showSignature={false}
+      showCount={false}
       tone="trending"
       title={copy.trendingTitle}
-      subtitle={copy.trendingSubtitle}
       items={items}
       language={language}
       loop={false}

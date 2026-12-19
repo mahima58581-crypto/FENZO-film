@@ -35,7 +35,7 @@ export const Countdown: React.FC<CountdownProps> = ({
 
   if (breakdown.mode === 'unknown') {
     return (
-      <span className="inline-flex items-center text-xs font-medium text-[#9D9FA8]">
+      <span className="inline-flex items-center text-xs font-medium text-[#555E58] dark:text-[#9D9FA8]">
         {copy.tba}
       </span>
     );
@@ -71,12 +71,12 @@ export const Countdown: React.FC<CountdownProps> = ({
         {cells.map((cell) => (
           <div
             key={cell.label}
-            className="flex flex-col items-center justify-center rounded-2xl border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25 bg-[#191A1F]/6 dark:bg-[#101114]/85 px-2.5 py-2.5 sm:px-3.5 sm:py-3"
+            className="flex flex-col items-center justify-center rounded-2xl border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25 bg-[#111412]/6 dark:bg-[#101114]/85 px-2.5 py-2.5 sm:px-3.5 sm:py-3"
           >
             <span className="font-mono-tabular text-xl sm:text-2xl font-bold tracking-tight text-[#3E414A] dark:text-[#70E000]">
               {String(cell.value).padStart(2, '0')}
             </span>
-            <span className="mt-0.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-wider text-[#9D9FA8]">
+            <span className="mt-0.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-wider text-[#555E58] dark:text-[#9D9FA8]">
               {cell.label}
             </span>
           </div>

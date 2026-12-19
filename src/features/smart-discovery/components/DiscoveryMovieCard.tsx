@@ -1,12 +1,6 @@
 import React from 'react';
-import {
-  CheckCircle2,
-  EyeOff,
-  Layers,
-  ThumbsDown,
-  ThumbsUp,
-} from 'lucide-react';
 import { Language, MediaItem, tText } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { ExpandableMovieCard } from '../../../components/MovieCard';
 import { DISCOVERY_COPY } from '../data/copy';
 import { ScoredRecommendation } from '../types';
@@ -89,7 +83,7 @@ export const DiscoveryMovieCard: React.FC<DiscoveryMovieCardProps> = ({
               isLiked ? 'fenzo-btn-icon-gold is-active' : ''
             } h-8 w-8`}
           >
-            <ThumbsUp className="h-3.5 w-3.5" />
+            <AppIcon name="media.thumbsUp" size={14} />
           </MagneticButton>
 
           <MagneticButton
@@ -105,7 +99,7 @@ export const DiscoveryMovieCard: React.FC<DiscoveryMovieCardProps> = ({
               isDisliked ? 'fenzo-btn-icon-gold is-active' : ''
             } h-8 w-8`}
           >
-            <ThumbsDown className="h-3.5 w-3.5" />
+            <AppIcon name="media.dislike" size={14} />
           </MagneticButton>
 
           <MagneticButton
@@ -121,7 +115,7 @@ export const DiscoveryMovieCard: React.FC<DiscoveryMovieCardProps> = ({
               isCompleted ? 'fenzo-btn-icon-gold is-active' : ''
             } h-8 w-8`}
           >
-            <CheckCircle2 className="h-3.5 w-3.5" />
+            <AppIcon name="ui.success" size={14} />
           </MagneticButton>
 
           <MagneticButton
@@ -134,7 +128,7 @@ export const DiscoveryMovieCard: React.FC<DiscoveryMovieCardProps> = ({
             title={copy.notInterested}
             className="fenzo-btn fenzo-btn-icon h-8 w-8"
           >
-            <EyeOff className="h-3.5 w-3.5" />
+            <AppIcon name="ui.eyeOff" size={14} />
           </MagneticButton>
         </div>
 
@@ -146,7 +140,7 @@ export const DiscoveryMovieCard: React.FC<DiscoveryMovieCardProps> = ({
           onClick={() => onShowSimilar(movie)}
           className="fenzo-btn fenzo-btn-chip h-8 px-2.5 text-[11px] font-medium whitespace-nowrap shrink-0"
         >
-          <Layers className="h-3 w-3" aria-hidden="true" />
+          <AppIcon name="media.seasons" size={12} />
           <span>{copy.showSimilar}</span>
         </MagneticButton>
       </div>

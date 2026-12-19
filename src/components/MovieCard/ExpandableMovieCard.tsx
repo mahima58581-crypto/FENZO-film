@@ -1,11 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Bookmark, Check, Layers, Play, Star, X } from 'lucide-react';
+import { AppIcon } from '../icons';
 import { Language, MediaItem, tText, WatchProgress } from '../../types/streaming';
 import { UI_COPY } from '../../i18n/translations';
 import { MediaImage } from '../MediaImage';
 import { MagneticButton } from '../ui/MagneticButton';
 import { RatingSystemId } from '../../features/content-rating/models/contentRatingModel';
-import { MovieCardActions } from './MovieCardActions';
 import {
   CARD_COPY,
   getSeriesCounts,
@@ -145,23 +144,23 @@ export const ExpandableMovieCard: React.FC<ExpandableMovieCardProps> = React.mem
 
                 <div className="absolute inset-0 z-[5] flex items-center justify-center opacity-0 transition-opacity duration-200 hover:opacity-100 focus-within:opacity-100">
                   <span className="fenzo-card-watch-btn flex h-11 w-11 items-center justify-center rounded-full">
-                    <Play className="h-4 w-4 fill-current ms-0.5" aria-hidden="true" />
+                    <AppIcon name="media.play" size="sm" filled stateMotion="play" className="ms-0.5" />
                   </span>
                 </div>
 
                 <div className="absolute inset-x-0 bottom-0 z-[6] p-3.5 sm:p-4">
                   <div className="flex items-end justify-between gap-2">
                     <div className="min-w-0">
-                      <h3 className="text-sm font-bold text-[#F5F7F5] transition-colors truncate">
+                      <h3 className="text-sm font-bold text-[#141815] dark:text-[#F5F7F5] transition-colors truncate">
                         {localizedTitle}
                       </h3>
-                      <p className="mt-0.5 text-xs text-[#A0A4AB] font-mono-tabular truncate">
+                      <p className="mt-0.5 text-xs text-[#555E58] dark:text-[#A0A4AB] font-mono-tabular truncate">
                         {episodeLabel ? `${episodeLabel} · ` : ''}
                         {remainingMin}m {homeCopy.resumeAt}
                       </p>
                     </div>
                   </div>
-                  <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-[3px] bg-[#17191D]/90 border border-white/10">
+                  <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-[3px] bg-white/90 dark:bg-[#17191D]/90 border border-[#111412]/10 dark:border-white/10">
                     <div
                       className="h-full rounded-[2px] bg-gradient-to-r from-[#4FAD00] to-[#70E000]"
                       style={{ width: `${pct}%` }}
@@ -185,11 +184,12 @@ export const ExpandableMovieCard: React.FC<ExpandableMovieCardProps> = React.mem
                   isInWatchlist ? 'is-saved opacity-100' : 'opacity-85 hover:opacity-100'
                 }`}
               >
-                {isInWatchlist ? (
-                  <Check className="h-3.5 w-3.5 stroke-[2.4]" aria-hidden="true" />
-                ) : (
-                  <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
+                <AppIcon
+                  name={isInWatchlist ? 'ui.check' : 'media.watchlist'}
+                  size="xs"
+                  active={isInWatchlist}
+                  stateMotion={isInWatchlist ? 'favorite' : undefined}
+                />
               </MagneticButton>
             </div>
           </div>
@@ -249,12 +249,12 @@ export const ExpandableMovieCard: React.FC<ExpandableMovieCardProps> = React.mem
             {/* Clean Resting Top Indicator (Never Collides or Stacks Pills) */}
             <div className="fenzo-card-resting-footer pointer-events-none absolute inset-x-0 top-0 z-[5] flex items-center justify-between gap-2 p-2.5 transition-opacity duration-200">
               {badge ? (
-                <span className="inline-flex items-center gap-1 rounded-md bg-[#0B0D0E]/82 border border-[#70E000]/45 px-2 py-0.5 text-[10px] font-bold tracking-wide text-[#70E000] backdrop-blur-md">
+                <span className="inline-flex items-center gap-1 rounded-md bg-[#F4F6F5]/82 dark:bg-[#0B0D0E]/82 border border-[#70E000]/45 px-2 py-0.5 text-[10px] font-bold tracking-wide text-[#2D6200] dark:text-[#70E000] backdrop-blur-md">
                   {badge === 'trending' ? homeCopy.trendingTag : homeCopy.newTag}
                 </span>
               ) : variant === 'series' && seriesCounts ? (
-                <span className="inline-flex items-center gap-1 rounded-md bg-[#0B0D0E]/82 border border-white/14 px-2 py-0.5 text-[10px] font-semibold font-mono-tabular text-[#F5F7F5] backdrop-blur-md">
-                  <Layers className="h-2.5 w-2.5 text-[#70E000]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1 rounded-md bg-[#F4F6F5]/82 dark:bg-[#0B0D0E]/82 border border-[#111412]/14 dark:border-white/14 px-2 py-0.5 text-[10px] font-semibold font-mono-tabular text-[#141815] dark:text-[#F5F7F5] backdrop-blur-md">
+                  <AppIcon name="media.seasons" size={12} tone="active" />
                   {seriesCounts.seasons}{' '}
                   {seriesCounts.seasons === 1
                     ? cardCopy.seasonSingular
@@ -265,8 +265,8 @@ export const ExpandableMovieCard: React.FC<ExpandableMovieCardProps> = React.mem
               )}
 
               {hasImdb && (
-                <span className="inline-flex items-center gap-1 rounded-md bg-[#0B0D0E]/82 border border-white/12 px-1.5 py-0.5 text-[10px] font-mono-tabular font-bold text-[#F5F7F5] backdrop-blur-md">
-                  <Star className="h-2.5 w-2.5 fill-[#70E000] text-[#70E000]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1 rounded-md bg-[#F4F6F5]/82 dark:bg-[#0B0D0E]/82 border border-[#111412]/12 dark:border-white/12 px-1.5 py-0.5 text-[10px] font-mono-tabular font-bold text-[#141815] dark:text-[#F5F7F5] backdrop-blur-md">
+                  <AppIcon name="media.rating" size={11} filled tone="active" />
                   {item.imdbScore}
                 </span>
               )}
@@ -280,9 +280,9 @@ export const ExpandableMovieCard: React.FC<ExpandableMovieCardProps> = React.mem
                   setTouchExpanded(false);
                 }}
                 aria-label={cardCopy.closePreview}
-                className="absolute top-2.5 end-2.5 z-[10] flex h-7 w-7 items-center justify-center rounded-md bg-[#0B0D0E]/90 border border-white/20 text-[#F5F7F5] hover:border-[#70E000] cursor-pointer shadow-md"
+                className="absolute top-2.5 end-2.5 z-[10] flex h-7 w-7 items-center justify-center rounded-md bg-[#F4F6F5]/90 dark:bg-[#0B0D0E]/90 border border-[#111412]/20 dark:border-white/20 text-[#141815] dark:text-[#F5F7F5] hover:border-[#70E000] cursor-pointer shadow-md"
               >
-                <X className="h-3.5 w-3.5" aria-hidden="true" />
+                <AppIcon name="ui.close" size="xs" interactive />
               </button>
             )}
 
@@ -301,17 +301,6 @@ export const ExpandableMovieCard: React.FC<ExpandableMovieCardProps> = React.mem
                   variant={variant}
                   layout={layout}
                   onOpenDetails={onOpenDetails}
-                />
-
-                <MovieCardActions
-                  item={item}
-                  language={language}
-                  isInWatchlist={isInWatchlist}
-                  variant={variant}
-                  layout={layout}
-                  onPlay={onPlay}
-                  onOpenDetails={onOpenDetails}
-                  onToggleWatchlist={onToggleWatchlist}
                 />
               </div>
             </div>

@@ -1,17 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  ArrowLeft,
-  ArrowRight,
-  Bookmark,
-  Check,
-  ChevronRight,
-  Film,
-  Heart,
-  Play,
-  Share2,
-  Star,
-  Users,
-} from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import {
   Episode,
   isRtlLanguage,
@@ -167,7 +155,7 @@ export const MovieHeroSection: React.FC<MovieHeroSectionProps> = ({
       : null;
 
   return (
-    <section className="relative min-h-[540px] sm:min-h-[610px] lg:min-h-[680px] flex items-end overflow-hidden bg-[#101114]">
+    <section className="relative -mt-14 md:-mt-[74px] w-full min-h-[100dvh] flex flex-col justify-end overflow-hidden bg-[#F4F6F5] dark:bg-[#101114]">
       {/* Cinematic Backdrop with GPU Fade-In & Subtle Parallax */}
       <div
         ref={backdropParallaxRef}
@@ -187,7 +175,7 @@ export const MovieHeroSection: React.FC<MovieHeroSectionProps> = ({
             className="h-full w-full [&_img]:brightness-[1.03] [&_img]:contrast-[1.06]"
           />
         ) : (
-          <div className="h-full w-full bg-gradient-to-br from-[#191A1F] via-[#9D9FA8]/30 to-[#101114]" />
+          <div className="h-full w-full bg-gradient-to-br from-white dark:from-[#191A1F] via-[#9D9FA8]/30 to-[#F4F6F5] dark:to-[#101114]" />
         )}
       </div>
 
@@ -206,47 +194,47 @@ export const MovieHeroSection: React.FC<MovieHeroSectionProps> = ({
       />
 
       {/* Top Back Navigation */}
-      <div className="absolute top-4 sm:top-7 inset-x-0 z-20 fenzo-shell">
+      <div className="absolute top-[68px] sm:top-[84px] md:top-[92px] inset-x-0 z-20 w-full max-w-none px-4 sm:px-6 lg:px-8">
         <MagneticButton
           variant="custom"
           magneticStrength="subtle"
           onClick={onBack}
           className="fenzo-btn fenzo-btn-secondary fenzo-btn-on-dark min-h-[42px] px-4 py-2 text-xs sm:text-sm"
         >
-          {isRtl ? <ArrowRight className="h-4 w-4" /> : <ArrowLeft className="h-4 w-4" />}
+          <AppIcon name={isRtl ? 'ui.forward' : 'ui.back'} size="xs" />
           <span>{copy.back}</span>
         </MagneticButton>
       </div>
 
       {/* Foreground Content */}
-      <div className="relative z-10 fenzo-shell pt-28 pb-10 sm:pb-14">
+      <div className="relative z-10 w-full max-w-none flex-1 flex flex-col justify-end px-4 sm:px-6 lg:px-8 pt-36 pb-10 sm:pb-14 lg:pb-16">
         <div
-          className={`flex flex-col md:flex-row md:items-end justify-between gap-8 lg:gap-12 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          className={`flex flex-col md:flex-row md:items-end justify-between gap-8 lg:gap-12 w-full transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             heroMounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
           }`}
         >
           {/* Left/Start Editorial Title & Actions Column */}
-          <div className="flex-1 min-w-0 max-w-3xl">
+          <div className="flex-1 min-w-0 w-full">
             {/* Clean Unboxed Typographic Metadata Line */}
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs sm:text-sm text-[#9D9FA8]">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs sm:text-sm text-[#555E58] dark:text-[#9D9FA8]">
               {userAvg ? (
-                <span className="inline-flex items-center gap-1 font-semibold text-[#70E000] font-mono-tabular">
-                  <Star className="h-3.5 w-3.5 fill-[#70E000] text-[#70E000]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1 font-semibold text-[#2D6200] dark:text-[#70E000] font-mono-tabular">
+                  <AppIcon name="media.rating" size={14} filled className="text-[#2D6200] dark:text-[#70E000]" />
                   <span>{userAvg}</span>
-                  <span className="text-[#9D9FA8] font-normal">({copy.userScoreLabel})</span>
+                  <span className="text-[#555E58] dark:text-[#9D9FA8] font-normal">({copy.userScoreLabel})</span>
                 </span>
               ) : movie.imdbScore ? (
-                <span className="inline-flex items-center gap-1 font-semibold text-[#70E000] font-mono-tabular">
-                  <Star className="h-3.5 w-3.5 fill-[#70E000] text-[#70E000]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1 font-semibold text-[#2D6200] dark:text-[#70E000] font-mono-tabular">
+                  <AppIcon name="media.rating" size={14} filled className="text-[#2D6200] dark:text-[#70E000]" />
                   <span>{movie.imdbScore}</span>
-                  <span className="text-[#9D9FA8] font-normal">{copy.catalogScoreLabel}</span>
+                  <span className="text-[#555E58] dark:text-[#9D9FA8] font-normal">{copy.catalogScoreLabel}</span>
                 </span>
               ) : null}
 
               {movie.year && (
                 <>
                   {(userAvg || movie.imdbScore) && <span aria-hidden="true">·</span>}
-                  <span className="font-mono-tabular text-[#F5F5F7] font-medium">{movie.year}</span>
+                  <span className="font-mono-tabular text-[#141815] dark:text-[#F5F5F7] font-medium">{movie.year}</span>
                 </>
               )}
 
@@ -265,7 +253,7 @@ export const MovieHeroSection: React.FC<MovieHeroSectionProps> = ({
               {(movie.runtime || (movie.type === 'series' && movie.seasons.length > 0)) && (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span className="font-mono-tabular text-[#F5F5F7]">
+                  <span className="font-mono-tabular text-[#141815] dark:text-[#F5F5F7]">
                     {movie.type === 'series'
                       ? `${movie.seasons.length} ${copy.seasonsLabel}`
                       : formatRuntime(movie.runtime!)}
@@ -311,19 +299,19 @@ export const MovieHeroSection: React.FC<MovieHeroSectionProps> = ({
                 />
               </div>
             ) : (
-              <h1 className="mt-3 text-[clamp(2.25rem,4.4vw,3.9rem)] font-extrabold tracking-tight text-[#F5F5F7] leading-[1.12] drop-shadow-[0_6px_22px_rgba(16,17,20,0.85)]">
+              <h1 className="mt-3 text-[clamp(2.4rem,4.8vw,4.4rem)] font-extrabold tracking-tight text-[#141815] dark:text-[#F5F5F7] leading-[1.1] drop-shadow-[0_6px_22px_rgba(16,17,20,0.85)]">
                 {localizedTitle}
               </h1>
             )}
 
             {localizedTagline && (
-              <p className="mt-2.5 text-sm sm:text-base font-medium text-[#70E000] tracking-[0.01em]">
+              <p className="mt-2.5 text-sm sm:text-base font-medium text-[#2D6200] dark:text-[#70E000] tracking-[0.01em]">
                 {localizedTagline}
               </p>
             )}
 
             {localizedSynopsis && (
-              <p className="mt-3.5 max-w-2xl text-sm sm:text-[15px] text-[#F5F5F7]/88 leading-relaxed line-clamp-3">
+              <p className="mt-3.5 w-full text-sm sm:text-[15px] text-[#141815]/88 dark:text-[#F5F5F7]/88 leading-relaxed line-clamp-3">
                 {localizedSynopsis}
               </p>
             )}
@@ -342,9 +330,9 @@ export const MovieHeroSection: React.FC<MovieHeroSectionProps> = ({
                       )
                     : onPlayNow()
                 }
-                className="fenzo-btn fenzo-btn-primary min-h-[50px] px-5 py-2.5 text-sm rounded-[14px]"
+                className="fenzo-btn fenzo-btn-primary min-h-[50px] px-5 py-2.5 text-sm rounded-[12px]"
               >
-                <Play className="h-4 w-4 fill-current shrink-0" aria-hidden="true" />
+                <AppIcon name="media.play" size="xs" filled stateMotion="play" className="shrink-0" />
                 <span>
                   {movie.type === 'series'
                     ? itemProgress?.episodeId && primaryEpisodeToResume
@@ -352,7 +340,7 @@ export const MovieHeroSection: React.FC<MovieHeroSectionProps> = ({
                       : copy.watchEpisode
                     : copy.watchNow}
                 </span>
-                <ChevronRight className="fenzo-btn-arrow h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                <AppIcon name="ui.chevronRight" size="xs" className="fenzo-btn-arrow rtl:rotate-180" />
               </MagneticButton>
 
               {/* 2. Official Trailer Action — only shown when a verified trailerUrl exists */}
@@ -361,9 +349,9 @@ export const MovieHeroSection: React.FC<MovieHeroSectionProps> = ({
                   variant="custom"
                   magneticStrength="medium"
                   onClick={onOpenTrailer}
-                  className="fenzo-btn fenzo-btn-secondary fenzo-btn-on-dark min-h-[50px] px-4 py-2.5 text-sm rounded-[14px]"
+                  className="fenzo-btn fenzo-btn-secondary fenzo-btn-on-dark min-h-[50px] px-4 py-2.5 text-sm rounded-[12px]"
                 >
-                  <Film className="h-4 w-4" aria-hidden="true" />
+                  <AppIcon name="nav.movies" size="xs" />
                   <span>{copy.watchTrailer}</span>
                 </MagneticButton>
               )}
@@ -376,15 +364,16 @@ export const MovieHeroSection: React.FC<MovieHeroSectionProps> = ({
                 aria-pressed={isInWatchlist}
                 aria-label={isInWatchlist ? copy.inWatchlist : copy.addWatchlist}
                 title={isInWatchlist ? copy.inWatchlist : copy.addWatchlist}
-                className={`fenzo-btn fenzo-btn-secondary fenzo-btn-on-dark min-h-[50px] px-4 py-2.5 text-sm rounded-[14px] ${
-                  isInWatchlist ? '!border-[#70E000] !text-[#70E000]' : ''
+                className={`fenzo-btn fenzo-btn-secondary fenzo-btn-on-dark min-h-[50px] px-4 py-2.5 text-sm rounded-[12px] ${
+                  isInWatchlist ? '!border-[#70E000] !text-[#2D6200] dark:text-[#70E000]' : ''
                 }`}
               >
-                {isInWatchlist ? (
-                  <Check className="h-4 w-4 text-[#70E000]" aria-hidden="true" />
-                ) : (
-                  <Bookmark className="h-4 w-4" aria-hidden="true" />
-                )}
+                <AppIcon
+                  name={isInWatchlist ? 'media.watchlistAdded' : 'media.watchlist'}
+                  size="xs"
+                  active={isInWatchlist}
+                  stateMotion="favorite"
+                />
                 <span>{isInWatchlist ? copy.inWatchlist : copy.addWatchlist}</span>
               </MagneticButton>
 
@@ -399,12 +388,9 @@ export const MovieHeroSection: React.FC<MovieHeroSectionProps> = ({
                       primaryEpisodeToResume?.seasonNumber
                     )
                   }
-                  className="fenzo-btn fenzo-btn-secondary fenzo-btn-on-dark min-h-[50px] px-4 py-2.5 text-sm rounded-[14px]"
+                  className="fenzo-btn fenzo-btn-secondary fenzo-btn-on-dark min-h-[50px] px-4 py-2.5 text-sm rounded-[12px]"
                 >
-                  <Users
-                    className="h-4 w-4 text-[#70E000]"
-                    aria-hidden="true"
-                  />
+                  <AppIcon name="nav.watchParty" size="xs" className="text-[#2D6200] dark:text-[#70E000]" />
                   <span className="tracking-wide uppercase text-xs sm:text-[13px] font-bold">
                     {copy.watchTogether}
                   </span>
@@ -423,7 +409,13 @@ export const MovieHeroSection: React.FC<MovieHeroSectionProps> = ({
                   isFavorite ? 'is-active' : ''
                 }`}
               >
-                <Heart className={`h-4 w-4 ${isFavorite ? 'fill-current' : ''}`} aria-hidden="true" />
+                <AppIcon
+                  name="media.like"
+                  size="xs"
+                  filled={isFavorite}
+                  active={isFavorite}
+                  stateMotion="favorite"
+                />
               </MagneticButton>
 
               {/* 5. Share Compact Icon Button */}
@@ -435,7 +427,7 @@ export const MovieHeroSection: React.FC<MovieHeroSectionProps> = ({
                 title={copy.share}
                 className="fenzo-btn fenzo-btn-icon fenzo-btn-on-dark h-12 w-12"
               >
-                <Share2 className="h-4 w-4" aria-hidden="true" />
+                <AppIcon name="media.share" size="xs" />
               </MagneticButton>
 
               {/* 6. Download Button (Licensed / Progress / Offline / Disabled Reason) */}
@@ -463,7 +455,7 @@ export const MovieHeroSection: React.FC<MovieHeroSectionProps> = ({
 
           {/* Right/End Framed Poster Artwork (Desktop / Tablet) */}
           {movie.poster && (
-            <div className="hidden md:block w-44 lg:w-52 aspect-[2/3] shrink-0 overflow-hidden rounded-2xl bg-[#191A1F] shadow-[0_28px_56px_-14px_rgba(16,17,20,0.92)] border border-[#9D9FA8]/30">
+            <div className="hidden md:block w-52 lg:w-64 xl:w-72 aspect-[2/3] shrink-0 overflow-hidden rounded-2xl bg-white dark:bg-[#191A1F] shadow-[0_28px_56px_-14px_rgba(16,17,20,0.92)] border border-[#9D9FA8]/30">
               <MediaImage
                 src={movie.poster}
                 alt={localizedTitle}
@@ -471,7 +463,7 @@ export const MovieHeroSection: React.FC<MovieHeroSectionProps> = ({
                 titleFallback={localizedTitle}
                 loading="eager"
                 fetchPriority="high"
-                sizes="(max-width: 1024px) 176px, 208px"
+                sizes="(max-width: 1024px) 208px, (max-width: 1280px) 256px, 288px"
                 className="h-full w-full"
               />
             </div>

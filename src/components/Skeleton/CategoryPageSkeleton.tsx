@@ -17,7 +17,7 @@ export const CategoryPageSkeleton: React.FC<CategoryPageSkeletonProps> = React.m
       className={`min-h-screen bg-[#F5F5F7] dark:bg-transparent pb-28 md:pb-20 pointer-events-none select-none ${className}`}
     >
       {/* Cinematic Category Hero / Header */}
-      <section className="relative overflow-hidden border-b border-white/10 bg-[#17191D]">
+      <section className="relative overflow-hidden border-b border-[#111412]/10 dark:border-white/10 bg-white dark:bg-[#17191D]">
         <SkeletonBase rounded="none" tone="on-dark" className="absolute inset-0 opacity-45" />
         <div
           aria-hidden="true"
@@ -51,7 +51,7 @@ export const CategoryPageSkeleton: React.FC<CategoryPageSkeletonProps> = React.m
         <div className="fenzo-shell space-y-12 pt-8">
           {/* Featured Editorial Collections Grid */}
           <div className="space-y-5">
-            <div className="flex items-end justify-between border-b border-white/10 pb-4">
+            <div className="flex items-end justify-between border-b border-[#111412]/10 dark:border-white/10 pb-4">
               <div className="space-y-2">
                 <SkeletonBase rounded="xs" className="h-3.5 w-28" />
                 <SkeletonBase rounded="sm" stagger={1} className="h-7 w-56" />

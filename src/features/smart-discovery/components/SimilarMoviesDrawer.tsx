@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
-import { X } from 'lucide-react';
 import { Language, MediaItem, tText } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { DISCOVERY_COPY } from '../data/copy';
 import { ScoredRecommendation, UserTasteProfile } from '../types';
 import { DiscoveryMovieCard } from './DiscoveryMovieCard';
@@ -78,7 +78,7 @@ export const SimilarMoviesDrawer: React.FC<SimilarMoviesDrawerProps> = ({
                 {tText(anchorMovie.title, language)}
               </span>
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-[#9D9FA8]">
+            <p className="mt-1 text-xs sm:text-sm text-[#555E58] dark:text-[#9D9FA8]">
               {copy.subtitle}
             </p>
           </div>
@@ -91,12 +91,12 @@ export const SimilarMoviesDrawer: React.FC<SimilarMoviesDrawerProps> = ({
             aria-label={copy.close}
             className="fenzo-btn fenzo-btn-icon h-10 w-10 shrink-0"
           >
-            <X className="h-4 w-4" />
+            <AppIcon name="ui.close" size="xs" />
           </MagneticButton>
         </div>
 
         {similarItems.length === 0 ? (
-          <p className="py-10 text-center text-sm text-[#9D9FA8]">
+          <p className="py-10 text-center text-sm text-[#555E58] dark:text-[#9D9FA8]">
             {copy.empty}
           </p>
         ) : (

@@ -1,17 +1,6 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import {
-  Check,
-  Clock,
-  Crown,
-  Film,
-  Mail,
-  Play,
-  RotateCcw,
-  Sparkles,
-  Users,
-  X,
-} from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { CATALOG } from '../../../data/catalog';
 import { Language, tText } from '../../../types/streaming';
 import { MediaImage } from '../../../components/MediaImage';
@@ -64,30 +53,30 @@ export const WatchPartyHistory: React.FC<WatchPartyHistoryProps> = ({
       <div className="fenzo-wp-panel overflow-hidden">
         <div aria-hidden="true" className="h-px w-full fenzo-wp-metallic-line opacity-75" />
         <div className="p-5 sm:p-6">
-          <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/[0.08]">
+          <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#111412]/[0.08] dark:border-white/[0.08]">
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] border border-[#70E000]/30 bg-[#70E000]/10 text-[#70E000]">
-                <Mail className="h-4 w-4" aria-hidden="true" />
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] border border-[#70E000]/30 bg-[#70E000]/10 text-[#2D6200] dark:text-[#70E000]">
+                <AppIcon name="profile.email" size="xs" />
               </span>
               <div>
-                <h3 className="text-sm sm:text-base font-extrabold text-[#F5F7F5]">
+                <h3 className="text-sm sm:text-base font-extrabold text-[#141815] dark:text-[#F5F7F5]">
                   {copy.invitationsTitle}
                 </h3>
-                <p className="text-[11px] text-[#92999A]">{copy.sessionsSectionSubtitle}</p>
+                <p className="text-[11px] text-[#555E58] dark:text-[#92999A]">{copy.sessionsSectionSubtitle}</p>
               </div>
             </div>
 
-            <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-[8px] border border-[#70E000]/35 bg-[#70E000]/12 px-2 font-mono-tabular text-xs font-extrabold text-[#70E000]">
+            <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-[8px] border border-[#70E000]/35 bg-[#70E000]/12 px-2 font-mono-tabular text-xs font-extrabold text-[#2D6200] dark:text-[#70E000]">
               {invitations.length}
             </span>
           </div>
 
           {invitations.length === 0 ? (
             <div className="fenzo-wp-well mt-4 flex flex-col items-center justify-center gap-2.5 px-4 py-8 text-center">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-[11px] border border-white/10 bg-[#181C1E] text-[#92999A]">
-                <Mail className="h-4 w-4" aria-hidden="true" />
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-[11px] border border-[#111412]/10 dark:border-white/10 bg-white dark:bg-[#181C1E] text-[#555E58] dark:text-[#92999A]">
+                <AppIcon name="profile.email" size="xs" />
               </span>
-              <p className="max-w-xs text-xs text-[#92999A] leading-relaxed">
+              <p className="max-w-xs text-xs text-[#555E58] dark:text-[#92999A] leading-relaxed">
                 {copy.invitationsEmpty}
               </p>
             </div>
@@ -121,7 +110,7 @@ export const WatchPartyHistory: React.FC<WatchPartyHistoryProps> = ({
 
                     <div className="relative space-y-3.5">
                       <div className="flex items-start gap-3.5 min-w-0">
-                        <div className="h-20 w-14 shrink-0 overflow-hidden rounded-[9px] border border-[#70E000]/35 bg-[#0B0D0E] shadow-[0_8px_20px_-8px_rgba(0,0,0,0.9)]">
+                        <div className="h-20 w-14 shrink-0 overflow-hidden rounded-[9px] border border-[#70E000]/35 bg-[#F4F6F5] dark:bg-[#0B0D0E] shadow-[0_8px_20px_-8px_rgba(0,0,0,0.9)]">
                           <MediaImage
                             src={media.poster}
                             alt={tText(media.title, language)}
@@ -134,10 +123,10 @@ export const WatchPartyHistory: React.FC<WatchPartyHistoryProps> = ({
                             <span
                               className={`inline-flex items-center gap-1.5 rounded-[7px] border px-2 py-0.5 text-[10px] font-bold ${
                                 isExpired || isFull
-                                  ? 'border-white/10 bg-[#0B0D0E]/85 text-[#92999A]'
+                                  ? 'border-[#111412]/10 dark:border-white/10 bg-[#F4F6F5]/85 dark:bg-[#0B0D0E]/85 text-[#555E58] dark:text-[#92999A]'
                                   : isLive
-                                  ? 'border-[#70E000]/35 bg-[#70E000]/12 text-[#70E000]'
-                                  : 'border-white/15 bg-[#0B0D0E]/85 text-[#F5F7F5]'
+                                  ? 'border-[#70E000]/35 bg-[#70E000]/12 text-[#2D6200] dark:text-[#70E000]'
+                                  : 'border-[#111412]/15 dark:border-white/15 bg-[#F4F6F5]/85 dark:bg-[#0B0D0E]/85 text-[#141815] dark:text-[#F5F7F5]'
                               }`}
                             >
                               <span
@@ -156,40 +145,40 @@ export const WatchPartyHistory: React.FC<WatchPartyHistoryProps> = ({
                             </span>
 
                             {inv.recipientId && (
-                              <span className="rounded-[7px] border border-white/10 bg-[#0B0D0E]/80 px-2 py-0.5 font-mono-tabular text-[10px] font-semibold text-[#F5F7F5]">
+                              <span className="rounded-[7px] border border-[#111412]/10 dark:border-white/10 bg-[#F4F6F5]/80 dark:bg-[#0B0D0E]/80 px-2 py-0.5 font-mono-tabular text-[10px] font-semibold text-[#141815] dark:text-[#F5F7F5]">
                                 {copy.invitedToLabel} {inv.recipientId}
                               </span>
                             )}
                           </div>
 
-                          <h4 className="mt-1.5 text-sm font-extrabold text-[#F5F7F5] truncate">
+                          <h4 className="mt-1.5 text-sm font-extrabold text-[#141815] dark:text-[#F5F7F5] truncate">
                             {tText(media.title, language)}
                           </h4>
 
-                          <p className="mt-0.5 text-xs text-[#92999A] truncate">
+                          <p className="mt-0.5 text-xs text-[#555E58] dark:text-[#92999A] truncate">
                             {inv.roomName}
                             {inv.seasonNumber !== undefined && (
-                              <span className="text-[#70E000] font-mono-tabular">
+                              <span className="text-[#2D6200] dark:text-[#70E000] font-mono-tabular">
                                 {' '}
                                 · S{inv.seasonNumber}
                               </span>
                             )}
                           </p>
 
-                          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#92999A]">
-                            <span className="inline-flex items-center gap-1 font-semibold text-[#F5F7F5]">
-                              <Crown className="h-3 w-3 text-[#70E000]" aria-hidden="true" />
+                          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#555E58] dark:text-[#92999A]">
+                            <span className="inline-flex items-center gap-1 font-semibold text-[#141815] dark:text-[#F5F7F5]">
+                              <AppIcon name="party.host" size={12} tone="active" />
                               {inv.hostName}
                             </span>
 
                             <span className="inline-flex items-center gap-1 font-mono-tabular">
-                              <Users className="h-3 w-3 text-[#92999A]" aria-hidden="true" />
+                              <AppIcon name="party.participants" size={12} className="text-[#555E58] dark:text-[#92999A]" />
                               {inv.participantCount}/{inv.maxCapacity}
                             </span>
 
                             {isAccepted && (
-                              <span className="inline-flex items-center gap-0.5 font-semibold text-[#70E000]">
-                                <Check className="h-3 w-3" aria-hidden="true" />
+                              <span className="inline-flex items-center gap-0.5 font-semibold text-[#2D6200] dark:text-[#70E000]">
+                                <AppIcon name="ui.check" size={12} />
                                 {copy.acceptedStatus}
                               </span>
                             )}
@@ -197,15 +186,15 @@ export const WatchPartyHistory: React.FC<WatchPartyHistoryProps> = ({
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-end gap-2 pt-3 border-t border-white/[0.08]">
+                      <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#111412]/[0.08] dark:border-white/[0.08]">
                         {onDeclineInvite && !isExpired && (
                           <button
                             type="button"
                             onClick={() => void onDeclineInvite(inv.id)}
                             aria-label={copy.declineInvite}
-                            className="inline-flex items-center gap-1.5 rounded-[10px] border border-white/10 bg-[#0B0D0E]/75 px-3 py-2 text-[11px] font-bold text-[#92999A] hover:border-white/25 hover:text-[#F5F7F5] transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#111412]/10 dark:border-white/10 bg-[#F4F6F5]/75 dark:bg-[#0B0D0E]/75 px-3 py-2 text-[11px] font-bold text-[#555E58] dark:text-[#92999A] hover:border-[#111412]/25 dark:hover:border-white/25 hover:text-[#141815] dark:hover:text-[#F5F7F5] transition-colors cursor-pointer"
                           >
-                            <X className="h-3.5 w-3.5" aria-hidden="true" />
+                            <AppIcon name="ui.close" size={14} />
                             <span>{copy.declineInvite}</span>
                           </button>
                         )}
@@ -216,17 +205,14 @@ export const WatchPartyHistory: React.FC<WatchPartyHistoryProps> = ({
                           onClick={() => void handleAcceptClick(inv)}
                           className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-[10px] px-4 py-2 text-xs font-extrabold cursor-pointer transition-all ${
                             isExpired || isFull
-                              ? 'border border-white/10 bg-[#181C1E] text-[#92999A] opacity-60 cursor-not-allowed'
+                              ? 'border border-[#111412]/10 dark:border-white/10 bg-white dark:bg-[#181C1E] text-[#555E58] dark:text-[#92999A] opacity-60 cursor-not-allowed'
                               : 'fenzo-wp-launch-btn'
                           }`}
                         >
                           {isBusy ? (
-                            <span
-                              className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#0B0D0E]/35 border-t-[#0B0D0E]"
-                              aria-hidden="true"
-                            />
+                            <AppIcon name="ui.loading" size={14} className="animate-spin" />
                           ) : (
-                            <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                            <AppIcon name="media.play" size={14} filled stateMotion="play" />
                           )}
                           <span>
                             {isExpired
@@ -249,30 +235,30 @@ export const WatchPartyHistory: React.FC<WatchPartyHistoryProps> = ({
       {/* Recently Watched Sessions — Compact Filmstrip Style */}
       <div className="fenzo-wp-panel overflow-hidden">
         <div className="p-5 sm:p-6">
-          <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/[0.08]">
+          <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#111412]/[0.08] dark:border-white/[0.08]">
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] border border-white/12 bg-[#202527] text-[#F5F7F5]">
-                <Clock className="h-4 w-4 text-[#70E000]" aria-hidden="true" />
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] border border-[#111412]/12 dark:border-white/12 bg-[#ECEFED] dark:bg-[#202527] text-[#141815] dark:text-[#F5F7F5]">
+                <AppIcon name="media.duration" size="xs" tone="active" />
               </span>
               <div>
-                <h3 className="text-sm sm:text-base font-extrabold text-[#F5F7F5]">
+                <h3 className="text-sm sm:text-base font-extrabold text-[#141815] dark:text-[#F5F7F5]">
                   {copy.recentRoomsTitle}
                 </h3>
-                <p className="text-[11px] text-[#92999A]">{copy.featuredTitlesTitle}</p>
+                <p className="text-[11px] text-[#555E58] dark:text-[#92999A]">{copy.featuredTitlesTitle}</p>
               </div>
             </div>
 
-            <span className="font-mono-tabular text-xs font-bold text-[#92999A]">
+            <span className="font-mono-tabular text-xs font-bold text-[#555E58] dark:text-[#92999A]">
               {history.length}
             </span>
           </div>
 
           {history.length === 0 ? (
             <div className="fenzo-wp-well mt-4 flex flex-col items-center justify-center gap-2.5 px-4 py-7 text-center">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-[11px] border border-white/10 bg-[#181C1E] text-[#92999A]">
-                <Film className="h-4 w-4" aria-hidden="true" />
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-[11px] border border-[#111412]/10 dark:border-white/10 bg-white dark:bg-[#181C1E] text-[#555E58] dark:text-[#92999A]">
+                <AppIcon name="nav.movies" size="xs" />
               </span>
-              <p className="max-w-xs text-xs text-[#92999A] leading-relaxed">
+              <p className="max-w-xs text-xs text-[#555E58] dark:text-[#92999A] leading-relaxed">
                 {copy.recentRoomsEmpty}
               </p>
             </div>
@@ -285,18 +271,18 @@ export const WatchPartyHistory: React.FC<WatchPartyHistoryProps> = ({
                 return (
                   <div
                     key={`${item.roomId}-${item.joinedAt}`}
-                    className="group relative flex items-center justify-between gap-3 rounded-[12px] border border-white/[0.07] bg-[#111416] p-2.5 transition-all hover:border-[#70E000]/35 hover:bg-[#181C1E]"
+                    className="group relative flex items-center justify-between gap-3 rounded-[12px] border border-[#111412]/[0.07] dark:border-white/[0.07] bg-[#F4F6F5] dark:bg-[#111416] p-2.5 transition-all hover:border-[#70E000]/35 hover:bg-white dark:hover:bg-[#181C1E]"
                   >
                     {/* Subtle side spine indicator */}
                     <span
                       aria-hidden="true"
                       className={`h-10 w-1 shrink-0 rounded-full transition-colors ${
-                        isEnded ? 'bg-white/15' : 'bg-[#70E000]/75 group-hover:bg-[#70E000]'
+                        isEnded ? 'bg-[#111412]/15 dark:bg-white/15' : 'bg-[#70E000]/75 group-hover:bg-[#70E000]'
                       }`}
                     />
 
                     <div className="flex items-center gap-3 min-w-0 flex-1">
-                      <div className="h-14 w-10 shrink-0 overflow-hidden rounded-[8px] border border-white/12 bg-[#0B0D0E]">
+                      <div className="h-14 w-10 shrink-0 overflow-hidden rounded-[8px] border border-[#111412]/12 dark:border-white/12 bg-[#F4F6F5] dark:bg-[#0B0D0E]">
                         <MediaImage
                           src={media.poster}
                           alt={tText(media.title, language)}
@@ -306,17 +292,17 @@ export const WatchPartyHistory: React.FC<WatchPartyHistoryProps> = ({
 
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <p className="text-xs sm:text-[13px] font-bold text-[#F5F7F5] truncate">
+                          <p className="text-xs sm:text-[13px] font-bold text-[#141815] dark:text-[#F5F7F5] truncate">
                             {item.roomName}
                           </p>
                           {!isEnded && (
-                            <Sparkles className="h-3 w-3 shrink-0 text-[#70E000]" aria-hidden="true" />
+                            <AppIcon name="ui.ai" size={12} tone="active" className="shrink-0" />
                           )}
                         </div>
-                        <p className="mt-1 text-[11px] text-[#92999A] flex flex-wrap items-center gap-x-1.5">
-                          <span className="text-[#F5F7F5]/85">{tText(media.title, language)}</span>
+                        <p className="mt-1 text-[11px] text-[#555E58] dark:text-[#92999A] flex flex-wrap items-center gap-x-1.5">
+                          <span className="text-[#141815]/85 dark:text-[#F5F7F5]/85">{tText(media.title, language)}</span>
                           <span aria-hidden="true">·</span>
-                          <span className={isEnded ? 'text-[#92999A]' : 'text-[#70E000] font-semibold'}>
+                          <span className={isEnded ? 'text-[#555E58] dark:text-[#92999A]' : 'text-[#2D6200] dark:text-[#70E000] font-semibold'}>
                             {joinCopy.statusLabels[item.status]}
                           </span>
                           <span aria-hidden="true">·</span>
@@ -328,9 +314,9 @@ export const WatchPartyHistory: React.FC<WatchPartyHistoryProps> = ({
                     <button
                       type="button"
                       onClick={() => onRejoinRoom(item.code)}
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-[9px] border border-white/12 bg-[#202527] px-3 py-2 text-[11px] font-bold text-[#F5F7F5] transition-colors hover:border-[#70E000]/55 hover:text-[#70E000] cursor-pointer"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-[9px] border border-[#111412]/12 dark:border-white/12 bg-[#ECEFED] dark:bg-[#202527] px-3 py-2 text-[11px] font-bold text-[#141815] dark:text-[#F5F7F5] transition-colors hover:border-[#70E000]/55 hover:text-[#2D6200] dark:hover:text-[#70E000] cursor-pointer"
                     >
-                      <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                      <AppIcon name="ui.reset" size={12} />
                       <span>{copy.rejoinRoom}</span>
                     </button>
                   </div>

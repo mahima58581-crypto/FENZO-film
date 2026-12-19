@@ -29,8 +29,8 @@ export function applyResolvedThemeToDocument(resolved: ResolvedTheme): void {
     metaTheme.setAttribute(
       'content',
       resolved === 'dark'
-        ? FENZO_THEME_PALETTES.dark.surface
-        : FENZO_THEME_PALETTES.light.surface
+        ? FENZO_THEME_PALETTES.dark.background
+        : FENZO_THEME_PALETTES.light.background
     );
   }
 }

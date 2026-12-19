@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { ArrowLeft, ArrowRight, User } from 'lucide-react';
+import { AppIcon, FenzoIconName } from '../../../components/icons';
 import { isRtlLanguage, Language, MediaItem, tText } from '../../../types/streaming';
 import { MediaImage } from '../../../components/MediaImage';
 import { castService } from '../../cast/services/castService';
@@ -25,14 +25,14 @@ export const CastDirectorsSpotlightSection: React.FC<CastDirectorsSpotlightSecti
   watchlist,
   indexLabel = '13',
   totalSectionsLabel,
-  showChapterDivider = true,
+  showChapterDivider = false,
   onOpenPersonProfile,
   onOpenCastExplorer,
   onOpenDetails,
 }) => {
   const copy = HOME_REDESIGN_COPY[language];
   const isRtl = isRtlLanguage(language);
-  const DirectionalArrow = isRtl ? ArrowLeft : ArrowRight;
+  const directionalArrowName: FenzoIconName = isRtl ? 'ui.back' : 'ui.forward';
 
   const spotlightPeople = useMemo<Person[]>(() => {
     const sections = castService.getExploreSections({
@@ -77,9 +77,9 @@ export const CastDirectorsSpotlightSection: React.FC<CastDirectorsSpotlightSecti
       indexLabel={indexLabel}
       totalSectionsLabel={totalSectionsLabel}
       showChapterDivider={showChapterDivider}
+      showSignature={false}
       tone="cast"
       title={copy.castTitle}
-      subtitle={copy.castSubtitle}
       count={0}
       items={spotlightPeople}
       language={language}
@@ -104,7 +104,7 @@ export const CastDirectorsSpotlightSection: React.FC<CastDirectorsSpotlightSecti
             <button
               type="button"
               onClick={() => onOpenPersonProfile?.(person.id)}
-              className="relative h-24 w-18 sm:h-26 sm:w-20 shrink-0 overflow-hidden rounded-[12px] bg-[#0B0D0E] cursor-pointer"
+              className="relative h-24 w-18 sm:h-26 sm:w-20 shrink-0 overflow-hidden rounded-[12px] bg-[#F4F6F5] dark:bg-[#0B0D0E] cursor-pointer"
             >
               {person.profileImage ? (
                 <MediaImage
@@ -119,8 +119,8 @@ export const CastDirectorsSpotlightSection: React.FC<CastDirectorsSpotlightSecti
                   imgClassName="transition-transform duration-500 group-hover:scale-105"
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center bg-[#181C1E] text-[#92999A]">
-                  <User className="h-7 w-7 opacity-45" aria-hidden="true" />
+                <div className="flex h-full w-full items-center justify-center bg-white dark:bg-[#181C1E] text-[#555E58] dark:text-[#92999A]">
+                  <AppIcon name="nav.profile" size={28} className="opacity-45" />
                 </div>
               )}
             </button>
@@ -171,7 +171,7 @@ export const CastDirectorsSpotlightSection: React.FC<CastDirectorsSpotlightSecti
                   className="inline-flex items-center gap-1 text-xs font-bold text-[#4FAD00] dark:text-[#70E000] hover:underline cursor-pointer"
                 >
                   <span>{copy.viewProfile}</span>
-                  <DirectionalArrow className="h-3.5 w-3.5" aria-hidden="true" />
+                  <AppIcon name={directionalArrowName} size={14} />
                 </button>
               )}
             </div>

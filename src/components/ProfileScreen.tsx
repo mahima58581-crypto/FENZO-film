@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AlertCircle, Camera, Check, History, ImagePlus, LogIn, Move, Pencil, RotateCcw, SlidersHorizontal, Sparkles, Trash2, Upload, UserCheck, X, ZoomIn } from 'lucide-react';
+import { AppIcon } from './icons';
 import {
   GenreId,
   Language,
@@ -366,8 +366,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
     return (
       <div className="fenzo-shell py-20">
         <div className="fenzo-surface mx-auto max-w-lg rounded-3xl p-8 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3E414A]/15 dark:bg-[#202329] text-[#70E000] ring-1 ring-white/10">
-            <AlertCircle className="h-6 w-6" aria-hidden="true" />
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3E414A]/15 dark:bg-[#202329] text-[#2D6200] dark:text-[#70E000] ring-1 ring-[#111412]/10 dark:ring-white/10">
+            <AppIcon name="ui.error" size="xl" />
           </div>
           <h2 className="mt-4 text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">{errorTitle}</h2>
           <p className="mt-2 text-sm text-[#191A1F]/75 dark:text-[#9D9FA8]">{error}</p>
@@ -378,7 +378,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               onClick={onRetry}
               className="fenzo-btn fenzo-btn-primary mt-6 min-h-[42px] px-5 text-xs sm:text-sm"
             >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              <AppIcon name="ui.reset" size="xs" />
               <span>{retryLabel}</span>
             </MagneticButton>
           )}
@@ -405,7 +405,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#101114]/90 via-[#191A1F]/78 to-[#101114]/65 rtl:bg-gradient-to-l"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#101114]/90 via-white/78 dark:via-[#191A1F]/78 to-[#F4F6F5]/65 dark:to-[#101114]/65 rtl:bg-gradient-to-l"
             />
           </>
         )}
@@ -426,27 +426,27 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               title={profileEditCopy.uploadPhoto}
               className="fenzo-btn fenzo-btn-icon fenzo-btn-icon-gold !absolute -bottom-1.5 -end-1.5 h-8 w-8"
             >
-              <Camera className="h-4 w-4" />
+              <AppIcon name="profile.avatarPhoto" size="xs" />
             </MagneticButton>
           </div>
           <div className="min-w-0">
             <h1
               className={`text-xl sm:text-2xl font-extrabold truncate ${
-                account.coverUrl ? 'text-[#F5F5F7]' : 'text-[#101114] dark:text-[#F5F5F7]'
+                account.coverUrl ? 'text-[#141815] dark:text-[#F5F5F7]' : 'text-[#101114] dark:text-[#F5F5F7]'
               }`}
             >
               {account.isSignedIn ? account.name : authCopy.guestLabel}
             </h1>
             <p
               className={`mt-1 text-xs sm:text-sm truncate ${
-                account.coverUrl ? 'text-[#F5F5F7]/80' : 'text-[#9D9FA8]'
+                account.coverUrl ? 'text-[#141815]/80 dark:text-[#F5F5F7]/80' : 'text-[#555E58] dark:text-[#9D9FA8]'
               }`}
             >
               {account.isSignedIn ? account.email : 'guest@fenzocinema.com'}
             </p>
             <div
               className={`mt-2 flex flex-wrap items-center gap-2 text-xs ${
-                account.coverUrl ? 'text-[#F5F5F7]/80' : 'text-[#9D9FA8]'
+                account.coverUrl ? 'text-[#141815]/80 dark:text-[#F5F5F7]/80' : 'text-[#555E58] dark:text-[#9D9FA8]'
               }`}
             >
               <span>{copy.memberSince}</span>
@@ -457,10 +457,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     type="button"
                     onClick={onNavigateToMembership}
                     className={`inline-flex items-center gap-1 font-bold hover:underline cursor-pointer ${
-                      account.coverUrl ? 'text-[#70E000]' : 'text-[#3E414A] dark:text-[#70E000]'
+                      account.coverUrl ? 'text-[#2D6200] dark:text-[#70E000]' : 'text-[#3E414A] dark:text-[#70E000]'
                     }`}
                   >
-                    <Sparkles className="h-3 w-3" />
+                    <AppIcon name="ui.ai" size={14} />
                     <span>
                       {language === 'fa'
                         ? 'مرکز عضویت'
@@ -509,7 +509,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               onClick={openEditModal}
               className="fenzo-btn fenzo-btn-secondary min-h-[42px] px-4 py-2 text-xs sm:text-sm"
             >
-              <Pencil className="h-4 w-4 text-[#3E414A] dark:text-[#70E000]" />
+              <AppIcon name="profile.edit" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
               <span>{profileEditCopy.editProfile}</span>
             </MagneticButton>
 
@@ -520,7 +520,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 onClick={() => onOpenAuth('signin')}
                 className="fenzo-btn fenzo-btn-secondary min-h-[42px] px-4 py-2 text-xs sm:text-sm"
               >
-                <UserCheck className="h-4 w-4 text-[#3E414A] dark:text-[#70E000]" />
+                <AppIcon name="profile.account" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
                 <span>{authCopy.switchAccount}</span>
               </MagneticButton>
             ) : (
@@ -530,7 +530,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 onClick={() => onOpenAuth('signin')}
                 className="fenzo-btn fenzo-btn-primary min-h-[42px] px-5 py-2 text-xs sm:text-sm"
               >
-                <LogIn className="h-4 w-4" />
+                <AppIcon name="profile.login" size="xs" />
                 <span>{authCopy.signInButton}</span>
               </MagneticButton>
             )}
@@ -544,7 +544,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 onClick={onOpenHistoryPage}
                 className="fenzo-btn fenzo-btn-ghost min-h-[34px] px-3 text-xs"
               >
-                <History className="h-3.5 w-3.5 text-[#3E414A] dark:text-[#70E000]" />
+                <AppIcon name="profile.history" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
                 <span>
                   {language === 'ar'
                     ? 'عرض السجل الكامل'
@@ -560,7 +560,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   onClick={onClearHistory}
                   className="fenzo-btn fenzo-btn-destructive min-h-[34px] px-3 text-xs"
                 >
-                  <Trash2 className="h-3.5 w-3.5" />
+                  <AppIcon name="ui.trash" size="xs" />
                   <span>{copy.clearHistory}</span>
                 </MagneticButton>
               )}
@@ -576,7 +576,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   onClick={onMarkAllNotificationsRead}
                   className="fenzo-btn fenzo-btn-ghost min-h-[34px] px-3 text-xs"
                 >
-                  <Check className="h-3.5 w-3.5 text-[#3E414A] dark:text-[#70E000]" />
+                  <AppIcon name="ui.check" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
                   <span>{notifCopy.markAllRead}</span>
                 </MagneticButton>
               )}
@@ -587,7 +587,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   onClick={onClearAllNotifications}
                   className="fenzo-btn fenzo-btn-destructive min-h-[34px] px-3 text-xs"
                 >
-                  <Trash2 className="h-3.5 w-3.5" />
+                  <AppIcon name="ui.trash" size="xs" />
                   <span>
                     {language === 'ar' ? 'مسح الكل' : language === 'fa' ? 'پاک کردن همه' : 'Clear All'}
                   </span>
@@ -618,7 +618,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
           {activeTab === 'continue' &&
             (continueItems.length === 0 ? (
-              <p className="py-12 text-center text-sm text-[#9D9FA8]">{copy.emptyContinue}</p>
+              <p className="py-12 text-center text-sm text-[#555E58] dark:text-[#9D9FA8]">{copy.emptyContinue}</p>
             ) : (
               <div className="flex gap-5 overflow-x-auto no-scrollbar pt-3 pb-6 -mt-3 -mb-4">
                 {continueItems.map((item) => (
@@ -640,7 +640,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
           {activeTab === 'history' &&
             (historyItems.length === 0 ? (
-              <p className="py-12 text-center text-sm text-[#9D9FA8]">{copy.emptyHistory}</p>
+              <p className="py-12 text-center text-sm text-[#555E58] dark:text-[#9D9FA8]">{copy.emptyHistory}</p>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
                 {historyItems.map((item) => (
@@ -675,7 +675,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           {activeTab === 'notifications' && (
             <div className="space-y-3">
               {notifications.length === 0 ? (
-                <p className="py-12 text-center text-sm text-[#9D9FA8]">{notifCopy.empty}</p>
+                <p className="py-12 text-center text-sm text-[#555E58] dark:text-[#9D9FA8]">{notifCopy.empty}</p>
               ) : (
                 notifications.map((notif) => {
                   const media = catalog.find((m) => m.id === notif.mediaId);
@@ -689,7 +689,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       }`}
                     >
                       <div className="min-w-0">
-                        <div className="flex items-center gap-2 text-xs text-[#9D9FA8]">
+                        <div className="flex items-center gap-2 text-xs text-[#555E58] dark:text-[#9D9FA8]">
                           <span className="font-mono-tabular">
                             {notif.createdAt
                               ? formatRelativeNotificationTime(notif.createdAt, language)
@@ -705,7 +705,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         <h3 className="mt-1 text-sm sm:text-base font-bold text-[#101114] dark:text-[#F5F5F7]">
                           {tText(notif.title, language)}
                         </h3>
-                        <p className="mt-1 text-xs sm:text-sm text-[#9D9FA8]">
+                        <p className="mt-1 text-xs sm:text-sm text-[#555E58] dark:text-[#9D9FA8]">
                           {tText(notif.message, language)}
                         </p>
                       </div>
@@ -750,7 +750,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 <h2 className="text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">
                   {profileEditCopy.modalTitle}
                 </h2>
-                <p className="mt-1 text-xs text-[#9D9FA8]">
+                <p className="mt-1 text-xs text-[#555E58] dark:text-[#9D9FA8]">
                   {profileEditCopy.modalSubtitle}
                 </p>
               </div>
@@ -761,7 +761,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 aria-label={profileEditCopy.cancel}
                 className="fenzo-btn fenzo-btn-icon h-9 w-9"
               >
-                <X className="h-4 w-4" />
+                <AppIcon name="ui.close" size="xs" />
               </MagneticButton>
             </div>
 
@@ -781,7 +781,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     aria-label={profileEditCopy.uploadPhoto}
                     className="fenzo-btn fenzo-btn-icon fenzo-btn-icon-gold !absolute -bottom-1.5 -end-1.5 h-8 w-8"
                   >
-                    <Camera className="h-4 w-4" />
+                    <AppIcon name="profile.avatarPhoto" size="xs" />
                   </MagneticButton>
                 </div>
 
@@ -800,7 +800,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     onClick={() => fileInputRef.current?.click()}
                     className="fenzo-btn fenzo-btn-primary min-h-[38px] px-3.5 py-1.5 text-xs"
                   >
-                    <Upload className="h-3.5 w-3.5" />
+                    <AppIcon name="ui.upload" size="xs" />
                     <span>{profileEditCopy.uploadPhoto}</span>
                   </MagneticButton>
 
@@ -811,7 +811,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       onClick={() => setDraftAvatar(undefined)}
                       className="fenzo-btn fenzo-btn-secondary min-h-[38px] px-3.5 py-1.5 text-xs"
                     >
-                      <RotateCcw className="h-3.5 w-3.5" />
+                      <AppIcon name="ui.reset" size="xs" />
                       <span>{profileEditCopy.resetPhoto}</span>
                     </MagneticButton>
                   )}
@@ -833,7 +833,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   onChange={handleModalCoverFileChange}
                   className="hidden"
                 />
-                <div className="relative overflow-hidden rounded-2xl bg-[#191A1F]/10 dark:bg-[#191A1F] ring-1 ring-[#9D9FA8]/25 dark:ring-[#9D9FA8]/25 h-24 flex items-center justify-center gap-2">
+                <div className="relative overflow-hidden rounded-2xl bg-[#111412]/10 dark:bg-[#191A1F] ring-1 ring-[#9D9FA8]/25 dark:ring-[#9D9FA8]/25 h-24 flex items-center justify-center gap-2">
                   {draftCover && (
                     <>
                       <img
@@ -846,7 +846,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         }}
                         className="absolute inset-0 h-full w-full object-cover"
                       />
-                      <div aria-hidden="true" className="absolute inset-0 bg-[#101114]/60" />
+                      <div aria-hidden="true" className="absolute inset-0 bg-[#F4F6F5]/60 dark:bg-[#101114]/60" />
                     </>
                   )}
                   <MagneticButton
@@ -855,7 +855,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     onClick={() => modalCoverInputRef.current?.click()}
                     className="fenzo-btn fenzo-btn-primary relative z-10 min-h-[36px] px-3 py-1.5 text-xs"
                   >
-                    <ImagePlus className="h-3.5 w-3.5" />
+                    <AppIcon name="profile.coverPhoto" size="xs" />
                     <span>{profileEditCopy.addCoverPhoto}</span>
                   </MagneticButton>
                   {draftCover && (
@@ -866,7 +866,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         onClick={() => setAdjustCoverModalOpen(true)}
                         className="fenzo-btn fenzo-btn-secondary fenzo-btn-on-dark relative z-10 min-h-[36px] px-3 py-1.5 text-xs"
                       >
-                        <SlidersHorizontal className="h-3.5 w-3.5" />
+                        <AppIcon name="ui.filter" size="xs" />
                         <span>{profileEditCopy.adjustCoverPhoto}</span>
                       </MagneticButton>
                       <MagneticButton
@@ -879,7 +879,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                         aria-label={profileEditCopy.removeCoverPhoto}
                         className="fenzo-btn fenzo-btn-destructive relative z-10 h-9 w-9 p-0"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        <AppIcon name="ui.trash" size="xs" />
                       </MagneticButton>
                     </>
                   )}
@@ -938,7 +938,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 <h2 className="text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">
                   {profileEditCopy.adjustModalTitle}
                 </h2>
-                <p className="mt-1 text-xs text-[#9D9FA8]">
+                <p className="mt-1 text-xs text-[#555E58] dark:text-[#9D9FA8]">
                   {profileEditCopy.adjustModalSubtitle}
                 </p>
               </div>
@@ -949,7 +949,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 aria-label={profileEditCopy.cancel}
                 className="fenzo-btn fenzo-btn-icon h-9 w-9"
               >
-                <X className="h-4 w-4" />
+                <AppIcon name="ui.close" size="xs" />
               </MagneticButton>
             </div>
 
@@ -978,7 +978,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#101114]/88 via-[#191A1F]/68 to-[#101114]/55 rtl:bg-gradient-to-l"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#101114]/88 via-white/68 dark:via-[#191A1F]/68 to-[#F4F6F5]/55 dark:to-[#101114]/55 rtl:bg-gradient-to-l"
                 />
 
                 {/* Live Avatar & Name Preview Guide */}
@@ -991,16 +991,16 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       className="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl ring-2 ring-[#9D9FA8] shrink-0"
                     />
                     <div className="min-w-0">
-                      <p className="text-sm sm:text-base font-bold text-[#F5F5F7] truncate">
+                      <p className="text-sm sm:text-base font-bold text-[#141815] dark:text-[#F5F5F7] truncate">
                         {(editModalOpen ? draftName : account.name) || account.name}
                       </p>
-                      <p className="text-[11px] text-[#9D9FA8] truncate">{account.email}</p>
+                      <p className="text-[11px] text-[#555E58] dark:text-[#9D9FA8] truncate">{account.email}</p>
                     </div>
                   </div>
                 </div>
 
-                <span className="pointer-events-none absolute top-3 end-3 inline-flex items-center gap-1.5 rounded-full bg-[#101114]/85 backdrop-blur-md px-3 py-1 text-[11px] font-medium text-[#F5F5F7] ring-1 ring-[#9D9FA8]/45">
-                  <Move className="h-3 w-3 text-[#70E000]" />
+                <span className="pointer-events-none absolute top-3 end-3 inline-flex items-center gap-1.5 rounded-full bg-[#F4F6F5]/85 dark:bg-[#101114]/85 backdrop-blur-md px-3 py-1 text-[11px] font-medium text-[#141815] dark:text-[#F5F5F7] ring-1 ring-[#9D9FA8]/45">
+                  <AppIcon name="profile.reposition" size={14} className="text-[#2D6200] dark:text-[#70E000]" />
                   <span>{profileEditCopy.dragHint}</span>
                 </span>
               </div>
@@ -1010,7 +1010,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 <div>
                   <div className="flex items-center justify-between text-xs font-semibold text-[#101114] dark:text-[#F5F5F7] mb-1.5">
                     <span className="inline-flex items-center gap-1.5">
-                      <ZoomIn className="h-3.5 w-3.5 text-[#3E414A] dark:text-[#70E000]" />
+                      <AppIcon name="profile.zoomIn" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
                       {profileEditCopy.zoomLabel}
                     </span>
                     <span className="font-mono-tabular text-[#3E414A] dark:text-[#70E000]">
@@ -1079,7 +1079,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     onClick={() => setDraftCoverPos(DEFAULT_COVER_POS)}
                     className="fenzo-btn fenzo-btn-secondary min-h-[40px] px-3.5 py-2 text-xs"
                   >
-                    <RotateCcw className="h-3.5 w-3.5" />
+                    <AppIcon name="ui.reset" size="xs" />
                     <span>{profileEditCopy.resetPosition}</span>
                   </MagneticButton>
                   <MagneticButton
@@ -1088,7 +1088,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     onClick={() => modalCoverInputRef.current?.click()}
                     className="fenzo-btn fenzo-btn-primary min-h-[40px] px-3.5 py-2 text-xs"
                   >
-                    <ImagePlus className="h-3.5 w-3.5" />
+                    <AppIcon name="profile.coverPhoto" size="xs" />
                     <span>{profileEditCopy.addCoverPhoto}</span>
                   </MagneticButton>
                 </div>

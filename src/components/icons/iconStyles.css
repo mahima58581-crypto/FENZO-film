@@ -1,0 +1,165 @@
+/* ==========================================================================
+   FENZO — PREMIUM ICON SYSTEM
+   Unified Minimal Cinema Iconography Tokens & Micro-Interactions
+   ========================================================================== */
+
+:root {
+  --fenzo-icon-default: #555e58;
+  --fenzo-icon-active: #2d6200;
+  --fenzo-icon-hover: #141815;
+  --fenzo-icon-disabled: #9aa39d;
+  --fenzo-icon-primary: #141815;
+  --fenzo-icon-stroke: 1.8;
+}
+
+html.dark {
+  --fenzo-icon-default: #a0a4ab;
+  --fenzo-icon-active: #70e000;
+  --fenzo-icon-hover: #f5f5f5;
+  --fenzo-icon-disabled: #555b61;
+  --fenzo-icon-primary: #f5f5f5;
+}
+
+/* Uniform geometric stroke precision across all Lucide vectors */
+.lucide {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fenzo-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  transition:
+    color 190ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 190ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 190ms ease;
+}
+
+/* Color tones */
+.fenzo-icon--tone-default {
+  color: var(--fenzo-icon-default);
+}
+
+.fenzo-icon--tone-primary {
+  color: var(--fenzo-icon-primary);
+}
+
+.fenzo-icon--tone-active {
+  color: var(--fenzo-icon-active);
+}
+
+.fenzo-icon--tone-disabled {
+  color: var(--fenzo-icon-disabled);
+  opacity: 0.72;
+}
+
+/* Subtle Hover & Press Feedback (zero clutter, zero constant glow) */
+.fenzo-icon--interactive:hover {
+  color: var(--fenzo-icon-hover);
+  transform: scale(1.06);
+}
+
+.fenzo-icon--interactive.fenzo-icon--tone-active:hover {
+  color: var(--fenzo-icon-active);
+  transform: scale(1.06);
+}
+
+.fenzo-icon--interactive:active,
+button:active .fenzo-icon--interactive {
+  transform: scale(0.92);
+}
+
+/* Purposeful Special-State Micro Animations */
+@keyframes fenzo-icon-play-settle {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fenzo-icon-favorite-confirm {
+  0% {
+    transform: scale(0.85);
+  }
+  45% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fenzo-icon-notify-tilt {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(10deg);
+  }
+  45% {
+    transform: rotate(-8deg);
+  }
+  70% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes fenzo-icon-download-pulse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 1.5px, 0);
+  }
+}
+
+@keyframes fenzo-icon-search-focus {
+  0% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.fenzo-icon--state-play {
+  animation: fenzo-icon-play-settle 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fenzo-icon--state-favorite {
+  animation: fenzo-icon-favorite-confirm 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fenzo-icon--state-notify {
+  transform-origin: 50% 15%;
+  animation: fenzo-icon-notify-tilt 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fenzo-icon--state-download {
+  animation: fenzo-icon-download-pulse 1.3s ease-in-out infinite;
+}
+
+.fenzo-icon--state-search {
+  animation: fenzo-icon-search-focus 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fenzo-icon,
+  .fenzo-icon--interactive,
+  .fenzo-icon--state-play,
+  .fenzo-icon--state-favorite,
+  .fenzo-icon--state-notify,
+  .fenzo-icon--state-download,
+  .fenzo-icon--state-search {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

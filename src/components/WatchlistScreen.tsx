@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertCircle, Bookmark, Compass, RotateCcw, Trash2 } from 'lucide-react';
+import { AppIcon } from './icons';
 import { Language, MediaItem } from '../types/streaming';
 import { UI_COPY } from '../i18n/translations';
 import { PosterCard } from './PosterCard';
@@ -59,8 +59,8 @@ export const WatchlistScreen: React.FC<WatchlistScreenProps> = ({
     return (
       <div className="fenzo-shell py-20">
         <div className="fenzo-surface mx-auto max-w-lg rounded-3xl p-8 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3E414A]/15 dark:bg-[#202329] text-[#70E000] ring-1 ring-white/10">
-            <AlertCircle className="h-6 w-6" aria-hidden="true" />
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3E414A]/15 dark:bg-[#202329] text-[#2D6200] dark:text-[#70E000] ring-1 ring-[#111412]/10 dark:ring-white/10">
+            <AppIcon name="ui.error" size="xl" />
           </div>
           <h2 className="mt-4 text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">{errorTitle}</h2>
           <p className="mt-2 text-sm text-[#191A1F]/75 dark:text-[#9D9FA8]">{error}</p>
@@ -72,7 +72,7 @@ export const WatchlistScreen: React.FC<WatchlistScreenProps> = ({
               onClick={onRetry}
               className="fenzo-btn fenzo-btn-primary mt-6 min-h-[42px] px-5 text-xs sm:text-sm"
             >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              <AppIcon name="ui.reset" size="xs" />
               <span>{retryLabel}</span>
             </MagneticButton>
           )}
@@ -96,7 +96,7 @@ export const WatchlistScreen: React.FC<WatchlistScreenProps> = ({
       {savedItems.length === 0 ? (
         <div className="fenzo-surface mt-16 flex flex-col items-center justify-center rounded-3xl px-6 py-16 text-center">
           <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#3E414A]/12 dark:bg-[#191A1F] text-[#3E414A] dark:text-[#70E000] ring-1 ring-[#9D9FA8]/30">
-            <Bookmark className="h-6 w-6" />
+            <AppIcon name="media.watchlist" size="xl" />
           </div>
           <h2 className="mt-5 text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">{copy.emptyTitle}</h2>
           <p className="mt-2 max-w-md text-sm text-[#191A1F]/75 dark:text-[#9D9FA8]">{copy.emptySubtitle}</p>
@@ -107,7 +107,7 @@ export const WatchlistScreen: React.FC<WatchlistScreenProps> = ({
             onClick={onExploreHome}
             className="fenzo-btn fenzo-btn-primary mt-6 min-h-[44px] px-6 py-2.5 text-sm"
           >
-            <Compass className="h-4 w-4" />
+            <AppIcon name="nav.explore" size="xs" />
             <span>{copy.exploreCinema}</span>
           </MagneticButton>
         </div>
@@ -132,7 +132,7 @@ export const WatchlistScreen: React.FC<WatchlistScreenProps> = ({
                 onClick={() => onToggleWatchlist(item.id)}
                 className="fenzo-btn fenzo-btn-ghost mt-2 self-start min-h-[34px] px-2.5 text-xs"
               >
-                <Trash2 className="h-3.5 w-3.5" />
+                <AppIcon name="ui.trash" size="xs" />
                 <span>{copy.remove}</span>
               </MagneticButton>
             </div>

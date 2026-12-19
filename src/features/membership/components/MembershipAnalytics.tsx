@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, CalendarDays, Clock, Zap } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language } from '../../../types/streaming';
 import { TimingBreakdown, UserSubscriptionRecord } from '../models/membershipModel';
 import { MEMBERSHIP_COPY } from '../utils/membershipCopy';
@@ -78,11 +78,11 @@ export const MembershipAnalytics: React.FC<MembershipAnalyticsProps> = ({
           {/* Stat 1: Active Member Days with Tenure Bar Visualization */}
           <div className="group fenzo-mc-surface relative rounded-2xl p-5 flex flex-col justify-between gap-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:border-[#70E000]/40">
             <div className="flex items-start justify-between gap-2">
-              <span className="text-xs font-medium text-[#92999A]">
+              <span className="text-xs font-medium text-[#555E58] dark:text-[#92999A]">
                 {copy.activeDaysMetric}
               </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0B0D0E] border border-white/[0.08] text-[#70E000]">
-                <CalendarDays className="h-4 w-4" aria-hidden="true" />
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F4F6F5] dark:bg-[#0B0D0E] border border-[#111412]/[0.08] dark:border-white/[0.08] text-[#2D6200] dark:text-[#70E000]">
+                <AppIcon name="media.releaseDate" size="xs" />
               </span>
             </div>
 
@@ -90,9 +90,9 @@ export const MembershipAnalytics: React.FC<MembershipAnalyticsProps> = ({
               <div>
                 <AnimatedCounter
                   value={subscription.totalActiveDaysAccumulated}
-                  className="text-3xl sm:text-4xl font-black text-[#F5F7F5]"
+                  className="text-3xl sm:text-4xl font-black text-[#141815] dark:text-[#F5F7F5]"
                 />
-                <p className="mt-1 text-[11px] text-[#92999A]">
+                <p className="mt-1 text-[11px] text-[#555E58] dark:text-[#92999A]">
                   {local.sincePrefix} {new Date(subscription.memberSince).getFullYear()}
                 </p>
               </div>
@@ -117,11 +117,11 @@ export const MembershipAnalytics: React.FC<MembershipAnalyticsProps> = ({
           {/* Stat 2: Remaining Days with Mini Radial Ring */}
           <div className="group fenzo-mc-surface relative rounded-2xl p-5 flex flex-col justify-between gap-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:border-[#70E000]/40">
             <div className="flex items-start justify-between gap-2">
-              <span className="text-xs font-medium text-[#92999A]">
+              <span className="text-xs font-medium text-[#555E58] dark:text-[#92999A]">
                 {copy.remainingDaysMetric}
               </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0B0D0E] border border-white/[0.08] text-[#70E000]">
-                <Clock className="h-4 w-4" aria-hidden="true" />
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F4F6F5] dark:bg-[#0B0D0E] border border-[#111412]/[0.08] dark:border-white/[0.08] text-[#2D6200] dark:text-[#70E000]">
+                <AppIcon name="media.duration" size="xs" />
               </span>
             </div>
 
@@ -129,9 +129,9 @@ export const MembershipAnalytics: React.FC<MembershipAnalyticsProps> = ({
               <div>
                 <AnimatedCounter
                   value={remainingDaysVal}
-                  className="text-3xl sm:text-4xl font-black text-[#70E000]"
+                  className="text-3xl sm:text-4xl font-black text-[#2D6200] dark:text-[#70E000]"
                 />
-                <p className="mt-1 text-[11px] text-[#92999A]">
+                <p className="mt-1 text-[11px] text-[#555E58] dark:text-[#92999A]">
                   {timing.percentageRemaining}% {copy.percentRemaining}
                 </p>
               </div>
@@ -163,11 +163,11 @@ export const MembershipAnalytics: React.FC<MembershipAnalyticsProps> = ({
           {/* Stat 3: Completed Renewals with Stepped Nodes */}
           <div className="group fenzo-mc-surface relative rounded-2xl p-5 flex flex-col justify-between gap-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:border-[#70E000]/40">
             <div className="flex items-start justify-between gap-2">
-              <span className="text-xs font-medium text-[#92999A]">
+              <span className="text-xs font-medium text-[#555E58] dark:text-[#92999A]">
                 {copy.renewalsMetric}
               </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0B0D0E] border border-white/[0.08] text-[#70E000]">
-                <Zap className="h-4 w-4" aria-hidden="true" />
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F4F6F5] dark:bg-[#0B0D0E] border border-[#111412]/[0.08] dark:border-white/[0.08] text-[#2D6200] dark:text-[#70E000]">
+                <AppIcon name="ui.zap" size="xs" />
               </span>
             </div>
 
@@ -175,7 +175,7 @@ export const MembershipAnalytics: React.FC<MembershipAnalyticsProps> = ({
               <div className="flex items-baseline justify-between gap-2">
                 <AnimatedCounter
                   value={subscription.renewalsCount}
-                  className="text-3xl sm:text-4xl font-black text-[#F5F7F5]"
+                  className="text-3xl sm:text-4xl font-black text-[#141815] dark:text-[#F5F7F5]"
                 />
                 <div className="flex items-center gap-1" aria-hidden="true">
                   {Array.from({ length: Math.min(6, Math.max(3, subscription.renewalsCount)) }).map(
@@ -192,28 +192,28 @@ export const MembershipAnalytics: React.FC<MembershipAnalyticsProps> = ({
                   )}
                 </div>
               </div>
-              <p className="text-[11px] text-[#92999A]">{local.completedCyclesNote}</p>
+              <p className="text-[11px] text-[#555E58] dark:text-[#92999A]">{local.completedCyclesNote}</p>
             </div>
           </div>
 
           {/* Stat 4: Tier Rank & Access Profile */}
-          <div className="group relative rounded-2xl p-5 bg-gradient-to-br from-[#202527] via-[#181C1E] to-[#111416] border border-[#70E000]/30 flex flex-col justify-between gap-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:border-[#70E000]/60">
+          <div className="group relative rounded-2xl p-5 bg-gradient-to-br from-[#F8FAF8] dark:from-[#202527] via-white dark:via-[#181C1E] to-[#F4F6F5] dark:to-[#111416] border border-[#70E000]/30 flex flex-col justify-between gap-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:border-[#70E000]/60">
             <div className="flex items-start justify-between gap-2">
-              <span className="text-xs font-medium text-[#92999A]">
+              <span className="text-xs font-medium text-[#555E58] dark:text-[#92999A]">
                 {copy.tierRankMetric}
               </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#70E000]/15 border border-[#70E000]/45 text-[#70E000]">
-                <Award className="h-4 w-4" aria-hidden="true" />
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#70E000]/15 border border-[#70E000]/45 text-[#2D6200] dark:text-[#70E000]">
+                <AppIcon name="academy.award" size="xs" />
               </span>
             </div>
 
             <div className="space-y-1.5">
-              <p className="text-base sm:text-lg font-extrabold text-[#F5F7F5] truncate">
+              <p className="text-base sm:text-lg font-extrabold text-[#141815] dark:text-[#F5F7F5] truncate">
                 {style.badgeName[language]}
               </p>
               <div className="flex items-center justify-between gap-2 text-[11px]">
-                <span className="font-semibold text-[#70E000] truncate">{statusInfo.badge}</span>
-                <span className="text-[#92999A] truncate">
+                <span className="font-semibold text-[#2D6200] dark:text-[#70E000] truncate">{statusInfo.badge}</span>
+                <span className="text-[#555E58] dark:text-[#92999A] truncate">
                   {subscription.tier === 'standard' ? local.qualityStandard : local.quality4k}
                 </span>
               </div>

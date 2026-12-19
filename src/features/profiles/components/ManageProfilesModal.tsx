@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Plus, Trash2, Pencil, X } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language } from '../../../types/streaming';
 import { Profile } from '../models/profileModel';
 import { PROFILES_COPY } from '../utils/profileCopy';
@@ -84,7 +84,7 @@ export const ManageProfilesModal: React.FC<ManageProfilesModalProps> = ({
             <h2 className="text-xl font-bold text-[#101114] dark:text-[#F5F5F7]">
               {copy.manageProfilesTitle}
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-[#9D9FA8]">
+            <p className="mt-1 text-xs sm:text-sm text-[#555E58] dark:text-[#9D9FA8]">
               {copy.manageProfilesSubtitle}
             </p>
           </div>
@@ -95,7 +95,7 @@ export const ManageProfilesModal: React.FC<ManageProfilesModalProps> = ({
             aria-label={copy.done}
             className="fenzo-btn fenzo-btn-icon h-9 w-9"
           >
-            <X className="h-4 w-4" />
+            <AppIcon name="ui.close" size="xs" />
           </MagneticButton>
         </div>
 
@@ -115,10 +115,10 @@ export const ManageProfilesModal: React.FC<ManageProfilesModalProps> = ({
               className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-[#F5F5F7] dark:bg-[#101114]/80 p-4 border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/20"
             >
               <div className="flex items-center gap-4 min-w-0">
-                <div className="relative h-14 w-14 rounded-xl overflow-hidden ring-2 ring-[#9D9FA8]/65 dark:ring-[#70E000]/55 shrink-0 bg-[#191A1F]">
+                <div className="relative h-14 w-14 rounded-xl overflow-hidden ring-2 ring-[#9D9FA8]/65 dark:ring-[#70E000]/55 shrink-0 bg-white dark:bg-[#191A1F]">
                   <MediaImage src={profile.avatarUrl} alt={profile.name} className="h-full w-full" />
                   {profile.isKids && (
-                    <span className="absolute bottom-1 inset-x-1 text-center rounded bg-[#3E414A] text-[#F5F5F7] text-[9px] font-bold">
+                    <span className="absolute bottom-1 inset-x-1 text-center rounded bg-[#141815] text-white dark:bg-[#3E414A] dark:text-[#F5F5F7] text-[9px] font-bold">
                       {copy.kidsBadge}
                     </span>
                   )}
@@ -130,12 +130,12 @@ export const ManageProfilesModal: React.FC<ManageProfilesModalProps> = ({
                       {profile.name}
                     </h3>
                     {profile.isDefault && (
-                      <span className="rounded-md bg-[#3E414A] text-[#F5F5F7] dark:bg-[#70E000]/20 dark:text-[#70E000] px-2 py-0.5 text-[10px] font-bold">
+                      <span className="rounded-md bg-[#70E000]/16 text-[#2D6200] dark:bg-[#70E000]/20 dark:text-[#70E000] px-2 py-0.5 text-[10px] font-bold">
                         {copy.defaultProfileBadge}
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-[#9D9FA8] capitalize">
+                  <p className="text-xs text-[#555E58] dark:text-[#9D9FA8] capitalize">
                     {profile.isKids ? copy.kidsType : profile.profileType === 'teen' ? copy.teenType : copy.adultType}
                     {profile.pinCodeHash ? ` · ${copy.pinProtected}` : ''}
                   </p>
@@ -164,7 +164,7 @@ export const ManageProfilesModal: React.FC<ManageProfilesModalProps> = ({
                   aria-label={copy.editProfile}
                   className="fenzo-btn fenzo-btn-icon h-9 w-9"
                 >
-                  <Pencil className="h-4 w-4" />
+                  <AppIcon name="profile.edit" size="xs" />
                 </MagneticButton>
 
                 {profiles.length > 1 && (
@@ -175,7 +175,7 @@ export const ManageProfilesModal: React.FC<ManageProfilesModalProps> = ({
                     aria-label={copy.delete}
                     className="fenzo-btn fenzo-btn-destructive h-9 w-9 p-0"
                   >
-                    <Trash2 className="h-4 w-4" />
+                    <AppIcon name="ui.trash" size="xs" />
                   </MagneticButton>
                 )}
               </div>
@@ -194,7 +194,7 @@ export const ManageProfilesModal: React.FC<ManageProfilesModalProps> = ({
               }}
               className="fenzo-btn fenzo-btn-secondary min-h-[44px] px-5 py-2.5 text-xs sm:text-sm"
             >
-              <Plus className="h-4 w-4" />
+              <AppIcon name="profile.addProfile" size="xs" />
               <span>{copy.addProfile}</span>
             </MagneticButton>
           )}
@@ -223,7 +223,7 @@ export const ManageProfilesModal: React.FC<ManageProfilesModalProps> = ({
             className="fenzo-modal-panel w-full max-w-md rounded-3xl p-7 text-center border-[#9D9FA8]/40 space-y-4"
           >
             <h3 className="text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">{copy.delete}</h3>
-            <p className="text-xs sm:text-sm text-[#9D9FA8] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#555E58] dark:text-[#9D9FA8] leading-relaxed">
               {copy.deleteProfileConfirm}
             </p>
             <div className="flex items-center justify-center gap-3 pt-3">

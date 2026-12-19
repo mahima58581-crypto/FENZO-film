@@ -1,16 +1,7 @@
 import React from 'react';
-import {
-  Bookmark,
-  Check,
-  Info,
-  LayoutGrid,
-  List,
-  Play,
-  SlidersHorizontal,
-  Star,
-} from 'lucide-react';
 import { GENRE_LABELS } from '../../../i18n/translations';
 import { Language, MediaItem, tText } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { MediaImage } from '../../../components/MediaImage';
 import { PosterCard } from '../../../components/PosterCard';
 import { AgeRatingBadge } from '../../content-rating/components/AgeRatingBadge';
@@ -115,7 +106,7 @@ export const SearchResults: React.FC<SearchResultsProps> = ({
         <button
           type="button"
           onClick={() => onOpenDetails(item)}
-          className="relative h-28 sm:h-24 w-full sm:w-40 shrink-0 overflow-hidden rounded-xl bg-[#101114] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9D9FA8]"
+          className="relative h-28 sm:h-24 w-full sm:w-40 shrink-0 overflow-hidden rounded-xl bg-[#F4F6F5] dark:bg-[#101114] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9D9FA8]"
         >
           <MediaImage
             src={item.backdrop || item.poster}
@@ -142,11 +133,11 @@ export const SearchResults: React.FC<SearchResultsProps> = ({
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#9D9FA8]">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#555E58] dark:text-[#9D9FA8]">
             {item.imdbScore && (
               <>
                 <span className="inline-flex items-center gap-1 font-mono-tabular font-semibold text-[#101114] dark:text-[#F5F5F7]">
-                  <Star className="h-3.5 w-3.5 fill-[#70E000] text-[#70E000]" />
+                  <AppIcon name="media.rating" size={14} filled className="text-[#2D6200] dark:text-[#70E000]" />
                   {item.imdbScore}
                 </span>
                 <span aria-hidden="true">·</span>
@@ -180,7 +171,7 @@ export const SearchResults: React.FC<SearchResultsProps> = ({
             onClick={() => onOpenDetails(item)}
             className="fenzo-btn fenzo-btn-play flex-1 sm:flex-none min-h-[38px] px-4 text-xs"
           >
-            <Play className="h-3.5 w-3.5 fill-current" />
+            <AppIcon name="media.play" size={14} filled stateMotion="play" />
             <span>{copy.playLabel}</span>
           </MagneticButton>
 
@@ -191,7 +182,7 @@ export const SearchResults: React.FC<SearchResultsProps> = ({
             onClick={() => onOpenDetails(item)}
             className="fenzo-btn fenzo-btn-secondary min-h-[38px] px-3.5 text-xs"
           >
-            <Info className="h-3.5 w-3.5" />
+            <AppIcon name="media.info" size={14} />
             <span>{copy.detailsLabel}</span>
           </MagneticButton>
 
@@ -209,7 +200,7 @@ export const SearchResults: React.FC<SearchResultsProps> = ({
                 : 'fenzo-btn-icon'
             }`}
           >
-            {inWatchlist ? <Check className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
+            {inWatchlist ? <AppIcon name="ui.check" size="xs" /> : <AppIcon name="media.watchlist" size="xs" />}
           </MagneticButton>
         </div>
       </article>
@@ -257,10 +248,10 @@ export const SearchResults: React.FC<SearchResultsProps> = ({
                   : 'fenzo-btn-secondary'
               }`}
             >
-              <SlidersHorizontal className="h-4 w-4" />
+              <AppIcon name="ui.filter" size="xs" />
               <span>{filterCopy.toggleButton}</span>
               {activeFiltersCount > 0 && (
-                <span className="font-mono-tabular inline-flex h-5 min-w-[20px] items-center justify-center rounded-[4px] bg-[#101114] px-1.5 text-[11px] font-bold text-[#70E000] border border-[#9D9FA8]/50">
+                <span className="font-mono-tabular inline-flex h-5 min-w-[20px] items-center justify-center rounded-[4px] bg-[#F4F6F5] dark:bg-[#101114] px-1.5 text-[11px] font-bold text-[#2D6200] dark:text-[#70E000] border border-[#9D9FA8]/50">
                   {activeFiltersCount}
                 </span>
               )}
@@ -276,12 +267,14 @@ export const SearchResults: React.FC<SearchResultsProps> = ({
                 activeFiltersCount > 0 ? 'fenzo-btn-primary' : 'fenzo-btn-secondary'
               }`}
             >
-              <SlidersHorizontal
-                className={`h-4 w-4 ${activeFiltersCount > 0 ? 'text-[#101114]' : 'text-[#3E414A] dark:text-[#70E000]'}`}
+              <AppIcon
+                name="ui.filter"
+                size="xs"
+                className={activeFiltersCount > 0 ? 'text-[#101114]' : 'text-[#3E414A] dark:text-[#70E000]'}
               />
               <span>{filterCopy.toggleButton}</span>
               {activeFiltersCount > 0 && (
-                <span className="font-mono-tabular inline-flex h-5 min-w-[20px] items-center justify-center rounded-[4px] bg-[#101114] px-1.5 text-[11px] font-bold text-[#70E000] border border-[#9D9FA8]/50">
+                <span className="font-mono-tabular inline-flex h-5 min-w-[20px] items-center justify-center rounded-[4px] bg-[#F4F6F5] dark:bg-[#101114] px-1.5 text-[11px] font-bold text-[#2D6200] dark:text-[#70E000] border border-[#9D9FA8]/50">
                   {activeFiltersCount}
                 </span>
               )}
@@ -305,7 +298,7 @@ export const SearchResults: React.FC<SearchResultsProps> = ({
             <div
               role="group"
               aria-label="Results view layout"
-              className="inline-flex h-10 items-center gap-1 rounded-[6px] bg-[#191A1F] p-1 border border-[#9D9FA8]/30"
+              className="inline-flex h-10 items-center gap-1 rounded-[6px] bg-white dark:bg-[#191A1F] p-1 border border-[#9D9FA8]/30"
             >
               <MagneticButton
                 type="button"
@@ -321,7 +314,7 @@ export const SearchResults: React.FC<SearchResultsProps> = ({
                     : 'border-transparent bg-transparent'
                 }`}
               >
-                <LayoutGrid className="h-4 w-4" />
+                <AppIcon name="nav.categories" size="xs" />
               </MagneticButton>
               <MagneticButton
                 type="button"
@@ -337,7 +330,7 @@ export const SearchResults: React.FC<SearchResultsProps> = ({
                     : 'border-transparent bg-transparent'
                 }`}
               >
-                <List className="h-4 w-4" />
+                <AppIcon name="ui.list" size="xs" />
               </MagneticButton>
             </div>
           </div>

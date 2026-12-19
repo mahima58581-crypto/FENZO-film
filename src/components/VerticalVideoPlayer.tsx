@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Film, Pause, Play, RotateCcw, Volume2 } from 'lucide-react';
+import { AppIcon } from './icons';
 import { useReducedMotion } from 'motion/react';
 import { FenzoClip, Language } from '../types/streaming';
 import { UI_COPY } from '../i18n/translations';
@@ -214,7 +214,7 @@ export const VerticalVideoPlayer: React.FC<VerticalVideoPlayerProps> = ({
           handleToggleTap();
         }
       }}
-      className={`relative h-full w-full overflow-hidden bg-[#111416] select-none focus-visible:outline-none ${
+      className={`relative h-full w-full overflow-hidden bg-[#F4F6F5] dark:bg-[#111416] select-none focus-visible:outline-none ${
         hasVideoStream ? 'cursor-pointer' : 'cursor-default'
       }`}
     >
@@ -234,12 +234,12 @@ export const VerticalVideoPlayer: React.FC<VerticalVideoPlayerProps> = ({
       ) : (
         <div
           aria-hidden="true"
-          className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-b from-[#181C1E] via-[#111416] to-[#0B0D0E] text-[#92999A]"
+          className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-b from-white dark:from-[#181C1E] via-[#F4F6F5] dark:via-[#111416] to-[#F4F6F5] dark:to-[#0B0D0E] text-[#555E58] dark:text-[#92999A]"
         >
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-[#202426]">
-            <Film className="h-8 w-8 text-[#70E000]/80" />
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#111412]/10 dark:border-white/10 bg-[#ECEFED] dark:bg-[#202426]">
+            <AppIcon name="nav.movies" size={30} className="text-[#2D6200]/80 dark:text-[#70E000]/80" />
           </div>
-          <span className="text-xs font-medium text-[#92999A]">
+          <span className="text-xs font-medium text-[#555E58] dark:text-[#92999A]">
             {clip.title[language] || clip.title.en}
           </span>
         </div>
@@ -285,11 +285,11 @@ export const VerticalVideoPlayer: React.FC<VerticalVideoPlayerProps> = ({
       {showSkeletonOverlay && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[3] flex flex-col justify-between bg-[#0B0D0E]/92 p-5"
+          className="pointer-events-none absolute inset-0 z-[3] flex flex-col justify-between bg-[#F4F6F5]/92 dark:bg-[#0B0D0E]/92 p-5"
         >
           <div className="pt-4 flex items-center gap-2">
             <div className="fenzo-discover-skeleton h-4 w-24 rounded-md" />
-            <span className="text-[11px] font-medium text-[#92999A]">{copy.loadingClip}</span>
+            <span className="text-[11px] font-medium text-[#555E58] dark:text-[#92999A]">{copy.loadingClip}</span>
           </div>
           <div className="fenzo-discover-skeleton flex-1 my-5 w-full rounded-2xl" />
           <div className="space-y-2.5 pb-16 md:pb-4">
@@ -308,7 +308,7 @@ export const VerticalVideoPlayer: React.FC<VerticalVideoPlayerProps> = ({
 
       {/* Buffering indicator for real video streams */}
       {hasVideoStream && isBuffering && shouldPlay && (
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[3px] overflow-hidden bg-[#181C1E]">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[3px] overflow-hidden bg-white dark:bg-[#181C1E]">
           <div className="fenzo-splash-loader-beam h-full w-1/2 bg-gradient-to-r from-transparent via-[#92999A] to-[#70E000]" />
         </div>
       )}
@@ -318,16 +318,16 @@ export const VerticalVideoPlayer: React.FC<VerticalVideoPlayerProps> = ({
         <div
           role="status"
           onClick={(e) => e.stopPropagation()}
-          className="absolute top-14 start-4 end-4 z-20 flex items-center justify-between gap-2 rounded-xl bg-[#181C1E]/92 px-3.5 py-2.5 text-xs text-[#F5F7F5] border border-white/10 backdrop-blur-md"
+          className="absolute top-14 start-4 end-4 z-20 flex items-center justify-between gap-2 rounded-xl bg-white/92 dark:bg-[#181C1E]/92 px-3.5 py-2.5 text-xs text-[#141815] dark:text-[#F5F7F5] border border-[#111412]/10 dark:border-white/10 backdrop-blur-md"
         >
-          <span className="truncate text-[#92999A]">{copy.videoError}</span>
+          <span className="truncate text-[#555E58] dark:text-[#92999A]">{copy.videoError}</span>
           {clip.videoUrl && (
             <button
               type="button"
               onClick={handleRetryVideo}
-              className="inline-flex items-center gap-1 shrink-0 font-semibold text-[#70E000] hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1 shrink-0 font-semibold text-[#2D6200] dark:text-[#70E000] hover:underline cursor-pointer"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              <AppIcon name="ui.reset" size={14} />
               <span>{copy.retryVideo}</span>
             </button>
           )}
@@ -343,9 +343,9 @@ export const VerticalVideoPlayer: React.FC<VerticalVideoPlayerProps> = ({
             setAutoplayMutedFallback(false);
             onUnmuteHintClick();
           }}
-          className="fenzo-discover-glass absolute top-14 start-4 z-20 inline-flex min-h-[38px] items-center gap-2 rounded-xl px-3.5 py-1.5 text-xs font-semibold text-[#F5F7F5] hover:border-[#70E000]/55 cursor-pointer"
+          className="fenzo-discover-glass absolute top-14 start-4 z-20 inline-flex min-h-[38px] items-center gap-2 rounded-xl px-3.5 py-1.5 text-xs font-semibold text-[#141815] dark:text-[#F5F7F5] hover:border-[#70E000]/55 cursor-pointer"
         >
-          <Volume2 className="h-3.5 w-3.5 text-[#70E000]" />
+          <AppIcon name="player.volumeHigh" size={14} className="text-[#2D6200] dark:text-[#70E000]" />
           <span>{copy.tapForSound}</span>
         </button>
       )}
@@ -356,11 +356,11 @@ export const VerticalVideoPlayer: React.FC<VerticalVideoPlayerProps> = ({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center"
         >
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#0B0D0E]/82 text-[#70E000] ring-1 ring-[#70E000]/45 backdrop-blur-md shadow-[0_14px_34px_rgba(0,0,0,0.85)] transition-transform duration-200">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#F4F6F5]/82 dark:bg-[#0B0D0E]/82 text-[#2D6200] dark:text-[#70E000] ring-1 ring-[#70E000]/45 backdrop-blur-md shadow-[0_14px_34px_rgba(0,0,0,0.85)] transition-transform duration-200">
             {isPausedByUser || tapFeedback === 'pause' ? (
-              <Pause className="h-7 w-7 fill-current" />
+              <AppIcon name="player.pause" size={28} filled stateMotion="play" />
             ) : (
-              <Play className="h-7 w-7 fill-current ms-0.5" />
+              <AppIcon name="player.play" size={28} filled stateMotion="play" className="ms-0.5" />
             )}
           </div>
         </div>

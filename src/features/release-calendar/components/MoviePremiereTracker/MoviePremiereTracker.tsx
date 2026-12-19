@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bell, Bookmark, BookmarkCheck, ExternalLink, Film, Tv } from 'lucide-react';
+import { AppIcon } from '../../../../components/icons';
 import { Language, MediaItem, tText } from '../../../../types/streaming';
 import { MediaImage } from '../../../../components/MediaImage';
 import { ReleaseRecord, ReleaseReminderRecord } from '../../models/releaseModel';
@@ -37,10 +37,10 @@ export const MoviePremiereTracker: React.FC<MoviePremiereTrackerProps> = ({
     <section className="space-y-4">
       <div>
         <h2 className="flex items-center gap-2 text-lg sm:text-xl font-bold text-[#101114] dark:text-[#F5F5F7]">
-          <Film className="h-5 w-5 text-[#3E414A] dark:text-[#70E000]" />
+          <AppIcon name="nav.movies" size="md" className="text-[#3E414A] dark:text-[#70E000]" />
           <span>{copy.sections.movieTrackerTitle}</span>
         </h2>
-        <p className="mt-1 text-xs sm:text-sm text-[#9D9FA8]">
+        <p className="mt-1 text-xs sm:text-sm text-[#555E58] dark:text-[#9D9FA8]">
           {copy.sections.movieTrackerSubtitle}
         </p>
       </div>
@@ -89,7 +89,7 @@ export const MoviePremiereTracker: React.FC<MoviePremiereTrackerProps> = ({
                       <span className="font-semibold text-[#3E414A] dark:text-[#70E000]">
                         {copy.statusLabels[movie.status]}
                       </span>
-                      <span className="text-[#9D9FA8]">
+                      <span className="text-[#555E58] dark:text-[#9D9FA8]">
                         {movie.verified && !movie.isEstimated
                           ? copy.verification.confirmed
                           : copy.verification.estimated}
@@ -101,9 +101,9 @@ export const MoviePremiereTracker: React.FC<MoviePremiereTrackerProps> = ({
                     </h3>
 
                     <dl className="grid grid-cols-2 gap-2 pt-1 text-xs">
-                      <div className="rounded-xl bg-[#191A1F]/6 dark:bg-[#101114]/80 p-2.5">
-                        <dt className="flex items-center gap-1 text-[11px] text-[#9D9FA8]">
-                          <Film className="h-3 w-3" />
+                      <div className="rounded-xl bg-[#111412]/6 dark:bg-[#101114]/80 p-2.5">
+                        <dt className="flex items-center gap-1 text-[11px] text-[#555E58] dark:text-[#9D9FA8]">
+                          <AppIcon name="nav.movies" size={12} />
                           <span>{copy.sections.theatricalLabel}</span>
                         </dt>
                         <dd className="mt-1 font-mono-tabular font-semibold text-[#101114] dark:text-[#F5F5F7]">
@@ -115,9 +115,9 @@ export const MoviePremiereTracker: React.FC<MoviePremiereTrackerProps> = ({
                         </dd>
                       </div>
 
-                      <div className="rounded-xl bg-[#191A1F]/6 dark:bg-[#101114]/80 p-2.5">
-                        <dt className="flex items-center gap-1 text-[11px] text-[#9D9FA8]">
-                          <Tv className="h-3 w-3" />
+                      <div className="rounded-xl bg-[#111412]/6 dark:bg-[#101114]/80 p-2.5">
+                        <dt className="flex items-center gap-1 text-[11px] text-[#555E58] dark:text-[#9D9FA8]">
+                          <AppIcon name="nav.series" size={12} />
                           <span>{copy.sections.digitalLabel}</span>
                         </dt>
                         <dd className="mt-1 font-mono-tabular font-semibold text-[#101114] dark:text-[#F5F5F7]">
@@ -133,7 +133,7 @@ export const MoviePremiereTracker: React.FC<MoviePremiereTrackerProps> = ({
                     </dl>
 
                     {movie.platformAvailability && (
-                      <p className="text-xs text-[#9D9FA8]">
+                      <p className="text-xs text-[#555E58] dark:text-[#9D9FA8]">
                         {copy.sections.platformLabel}:{' '}
                         <span className="font-semibold text-[#101114] dark:text-[#F5F5F7]">
                           {movie.platformAvailability}
@@ -162,11 +162,7 @@ export const MoviePremiereTracker: React.FC<MoviePremiereTrackerProps> = ({
                         inWatchlist ? 'is-active' : ''
                       }`}
                     >
-                      {inWatchlist ? (
-                        <BookmarkCheck className="h-3.5 w-3.5" />
-                      ) : (
-                        <Bookmark className="h-3.5 w-3.5" />
-                      )}
+                      <AppIcon name={inWatchlist ? 'media.watchlistAdded' : 'media.watchlist'} size={14} />
                       <span>
                         {inWatchlist ? copy.actions.inWatchlist : copy.actions.addWatchlist}
                       </span>
@@ -181,7 +177,7 @@ export const MoviePremiereTracker: React.FC<MoviePremiereTrackerProps> = ({
                           reminderActive ? 'is-active' : ''
                         }`}
                       >
-                        <Bell className="h-3.5 w-3.5" />
+                        <AppIcon name="nav.notifications" size={14} stateMotion="notify" />
                         <span>
                           {reminderActive ? copy.actions.reminderOn : copy.actions.remindMe}
                         </span>
@@ -195,7 +191,7 @@ export const MoviePremiereTracker: React.FC<MoviePremiereTrackerProps> = ({
                         aria-label={copy.actions.openDetails}
                         className="fenzo-btn fenzo-btn-secondary ms-auto min-h-[36px] px-3 text-xs"
                       >
-                        <ExternalLink className="h-3.5 w-3.5" />
+                        <AppIcon name="ui.externalLink" size={14} />
                         <span>{copy.actions.openDetails}</span>
                       </button>
                     )}

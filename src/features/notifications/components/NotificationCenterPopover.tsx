@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Bell, CheckCheck, Trash2, Tv, X } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language, MediaItem, tText } from '../../../types/streaming';
 import { EpisodeNotification, SeriesFollowState } from '../models/notificationModel';
 import { formatRelativeNotificationTime } from '../services/notificationService';
@@ -111,7 +111,7 @@ export const NotificationCenterPopover: React.FC<NotificationCenterPopoverProps>
           open || unreadCount > 0 ? 'fenzo-btn-icon-gold' : ''
         } ${open ? 'is-active' : ''} relative h-10 w-10 !overflow-visible`}
       >
-        <Bell className="h-4 w-4" aria-hidden="true" />
+        <AppIcon name="nav.notifications" size="xs" stateMotion="notify" />
         {unreadCount > 0 && (
           <span
             aria-label={`${unreadCount} ${copy.unread}`}
@@ -152,7 +152,7 @@ export const NotificationCenterPopover: React.FC<NotificationCenterPopoverProps>
               aria-label="Close"
               className="fenzo-btn fenzo-btn-icon h-7 w-7"
             >
-              <X className="h-4 w-4" aria-hidden="true" />
+              <AppIcon name="ui.close" size="xs" />
             </button>
           </div>
 
@@ -164,7 +164,7 @@ export const NotificationCenterPopover: React.FC<NotificationCenterPopoverProps>
                 disabled={unreadCount === 0}
                 className="fenzo-btn fenzo-btn-ghost min-h-[28px] px-2 text-[11px] font-semibold"
               >
-                <CheckCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                <AppIcon name="ui.checkAll" size={14} />
                 <span>{copy.markAllRead}</span>
               </button>
               <button
@@ -172,7 +172,7 @@ export const NotificationCenterPopover: React.FC<NotificationCenterPopoverProps>
                 onClick={onClearAll}
                 className="fenzo-btn fenzo-btn-ghost min-h-[28px] px-2 text-[11px] font-medium"
               >
-                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <AppIcon name="ui.trash" size={14} />
                 <span>{copy.clearAll}</span>
               </button>
             </div>
@@ -181,7 +181,7 @@ export const NotificationCenterPopover: React.FC<NotificationCenterPopoverProps>
           <div className="max-h-80 overflow-y-auto no-scrollbar divide-y divide-[#9D9FA8]/18">
             {notifications.length === 0 ? (
               <div className="px-5 py-8 text-center">
-                <Tv className="mx-auto h-7 w-7 text-[#9D9FA8]" aria-hidden="true" />
+                <AppIcon name="nav.series" size={28} tone="default" className="mx-auto" />
                 <p className="mt-2.5 text-xs sm:text-sm font-semibold text-[#101114] dark:text-[#F5F5F7]">
                   {copy.emptyTitle}
                 </p>
@@ -236,7 +236,7 @@ export const NotificationCenterPopover: React.FC<NotificationCenterPopoverProps>
                       aria-label={copy.removeItem}
                       className="fenzo-btn fenzo-btn-icon mt-1 h-7 w-7 shrink-0"
                     >
-                      <X className="h-3.5 w-3.5" aria-hidden="true" />
+                      <AppIcon name="ui.close" size={14} />
                     </button>
                   </div>
                 );
@@ -245,7 +245,7 @@ export const NotificationCenterPopover: React.FC<NotificationCenterPopoverProps>
           </div>
 
           <div className="px-4 py-2.5 border-t border-[#9D9FA8]/22 bg-[#F5F5F7] dark:bg-[#101114]/85">
-            <p className="text-[10px] text-[#9D9FA8] leading-snug">
+            <p className="text-[10px] text-[#555E58] dark:text-[#9D9FA8] leading-snug">
               {copy.prototypeNote}
             </p>
           </div>

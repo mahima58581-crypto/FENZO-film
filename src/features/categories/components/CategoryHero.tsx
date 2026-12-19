@@ -1,16 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import {
-  ArrowLeft,
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  Compass,
-  Info,
-  Play,
-  Sparkles,
-  Star,
-} from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { isRtlLanguage, Language, MediaItem, tText } from '../../../types/streaming';
 import { FenzoWordmark } from '../../../components/FenzoWordmark';
 import { MediaImage } from '../../../components/MediaImage';
@@ -137,7 +127,7 @@ export const CategoryHero: React.FC<CategoryHeroProps> = ({
   return (
     <section
       aria-label={heroTitle}
-      className="relative overflow-hidden border-b border-white/[0.08] bg-[#0B0D0E] text-[#F5F7F5]"
+      className="relative overflow-hidden border-b border-[#111412]/[0.08] dark:border-white/[0.08] bg-[#F4F6F5] dark:bg-[#0B0D0E] text-[#141815] dark:text-[#F5F7F5]"
     >
       {/* Dynamic Crossfading Cinema Backdrop */}
       <AnimatePresence mode="sync" initial={false}>
@@ -169,7 +159,7 @@ export const CategoryHero: React.FC<CategoryHeroProps> = ({
       {/* Atmospheric Dark Vignettes & Emerald Aura */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B0D0E] via-[#0B0D0E]/88 to-[#111416]/72 rtl:bg-gradient-to-l"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B0D0E] via-[#0B0D0E]/88 to-[#F4F6F5]/72 dark:to-[#111416]/72 rtl:bg-gradient-to-l"
       />
       <div
         aria-hidden="true"
@@ -194,9 +184,9 @@ export const CategoryHero: React.FC<CategoryHeroProps> = ({
           <button
             type="button"
             onClick={onBackToAll}
-            className="mb-6 inline-flex min-h-[40px] items-center gap-2 rounded-[12px] border border-white/14 bg-[#181C1E]/90 px-4 py-2 text-xs sm:text-sm font-bold text-[#F5F7F5] hover:border-[#70E000]/55 hover:text-[#70E000] transition-colors cursor-pointer"
+            className="mb-6 inline-flex min-h-[40px] items-center gap-2 rounded-[12px] border border-[#111412]/14 dark:border-white/14 bg-white/90 dark:bg-[#181C1E]/90 px-4 py-2 text-xs sm:text-sm font-bold text-[#141815] dark:text-[#F5F7F5] hover:border-[#70E000]/55 hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
           >
-            {isRtl ? <ArrowRight className="h-4 w-4" /> : <ArrowLeft className="h-4 w-4" />}
+            <AppIcon name={isRtl ? 'ui.forward' : 'ui.back'} size="xs" />
             <span>{copy.backToAll}</span>
           </button>
         )}
@@ -210,21 +200,21 @@ export const CategoryHero: React.FC<CategoryHeroProps> = ({
             transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7 flex flex-col justify-center space-y-5 text-start"
           >
-            <div className="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-bold text-[#70E000]">
+            <div className="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-bold text-[#2D6200] dark:text-[#70E000]">
               <FenzoWordmark variant="icon" size="sm" />
-              <Compass className="h-3.5 w-3.5 shrink-0 text-[#70E000]" aria-hidden="true" />
+              <AppIcon name="nav.explore" size={14} tone="active" className="shrink-0" />
               <span className="tracking-wide uppercase">{heroKicker}</span>
               <span aria-hidden="true" className="text-white/25">·</span>
-              <span className="font-mono-tabular text-[#F5F7F5]/90">
+              <span className="font-mono-tabular text-[#141815]/90 dark:text-[#F5F7F5]/90">
                 {totalCount} {copy.titlesAvailable}
               </span>
             </div>
 
-            <h1 className="text-[clamp(1.95rem,4.1vw,3.4rem)] font-black tracking-tight leading-[1.12] text-[#F5F7F5] text-balance">
+            <h1 className="text-[clamp(1.95rem,4.1vw,3.4rem)] font-black tracking-tight leading-[1.12] text-[#141815] dark:text-[#F5F7F5] text-balance">
               {heroTitle}
             </h1>
 
-            <p className="max-w-2xl text-sm sm:text-base lg:text-lg text-[#92999A] leading-relaxed">
+            <p className="max-w-2xl text-sm sm:text-base lg:text-lg text-[#555E58] dark:text-[#92999A] leading-relaxed">
               {heroDescription}
             </p>
 
@@ -234,7 +224,7 @@ export const CategoryHero: React.FC<CategoryHeroProps> = ({
                 onClick={onExploreGrid}
                 className="fenzo-collections-cta inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[13px] px-6 text-xs sm:text-sm font-black cursor-pointer whitespace-nowrap"
               >
-                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                <AppIcon name="ui.ai" size="xs" />
                 <span>{copy.exploreCta}</span>
               </button>
 
@@ -242,18 +232,18 @@ export const CategoryHero: React.FC<CategoryHeroProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenDetails(spotlight)}
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[13px] border border-white/14 bg-[#181C1E]/90 px-5 text-xs sm:text-sm font-bold text-[#F5F7F5] hover:border-[#70E000]/55 hover:text-[#70E000] transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[13px] border border-[#111412]/14 dark:border-white/14 bg-white/90 dark:bg-[#181C1E]/90 px-5 text-xs sm:text-sm font-bold text-[#141815] dark:text-[#F5F7F5] hover:border-[#70E000]/55 hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <Info className="h-4 w-4 text-[#70E000]" aria-hidden="true" />
+                  <AppIcon name="media.info" size="xs" tone="active" />
                   <span>{copy.viewDetails}</span>
                 </button>
               )}
             </div>
 
             {/* Real Breakdown Strip: Total, Movies, Series, Peak IMDb */}
-            <div className="pt-4 mt-2 border-t border-white/[0.08] flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-[#92999A]">
+            <div className="pt-4 mt-2 border-t border-[#111412]/[0.08] dark:border-white/[0.08] flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-[#555E58] dark:text-[#92999A]">
               <div className="flex items-baseline gap-2">
-                <span className="text-lg font-black font-mono-tabular text-[#70E000]">
+                <span className="text-lg font-black font-mono-tabular text-[#2D6200] dark:text-[#70E000]">
                   {totalCount}
                 </span>
                 <span>{labels.statTotal}</span>
@@ -263,7 +253,7 @@ export const CategoryHero: React.FC<CategoryHeroProps> = ({
                 <>
                   <span aria-hidden="true" className="text-white/20">·</span>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-lg font-black font-mono-tabular text-[#F5F7F5]">
+                    <span className="text-lg font-black font-mono-tabular text-[#141815] dark:text-[#F5F7F5]">
                       {moviesCount}
                     </span>
                     <span>{editorialCopy.moviesUnit}</span>
@@ -275,7 +265,7 @@ export const CategoryHero: React.FC<CategoryHeroProps> = ({
                 <>
                   <span aria-hidden="true" className="text-white/20">·</span>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-lg font-black font-mono-tabular text-[#F5F7F5]">
+                    <span className="text-lg font-black font-mono-tabular text-[#141815] dark:text-[#F5F7F5]">
                       {seriesCount}
                     </span>
                     <span>{editorialCopy.seriesUnit}</span>
@@ -285,7 +275,7 @@ export const CategoryHero: React.FC<CategoryHeroProps> = ({
 
               <span aria-hidden="true" className="text-white/20">·</span>
               <div className="flex items-baseline gap-2">
-                <span className="text-lg font-black font-mono-tabular text-[#70E000]">
+                <span className="text-lg font-black font-mono-tabular text-[#2D6200] dark:text-[#70E000]">
                   {topImdb}
                 </span>
                 <span>{labels.statTopRated}</span>
@@ -297,7 +287,7 @@ export const CategoryHero: React.FC<CategoryHeroProps> = ({
           {spotlight && (
             <div className="lg:col-span-5">
               <div className="fenzo-collections-surface overflow-hidden rounded-[22px]">
-                <div className="relative aspect-[16/9] overflow-hidden bg-[#0B0D0E]">
+                <div className="relative aspect-[16/9] overflow-hidden bg-[#F4F6F5] dark:bg-[#0B0D0E]">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={spotlight.id}
@@ -322,12 +312,12 @@ export const CategoryHero: React.FC<CategoryHeroProps> = ({
                   />
 
                   <div className="absolute top-3.5 inset-x-4 flex items-center justify-between gap-2 text-xs">
-                    <span className="font-bold tracking-wide text-[#70E000] drop-shadow">
+                    <span className="font-bold tracking-wide text-[#2D6200] dark:text-[#70E000] drop-shadow">
                       {activeCategory ? copy.featuredPrefix : labels.spotlightLabel}
                     </span>
 
-                    <span className="inline-flex items-center gap-1 font-mono-tabular font-bold text-[#F5F7F5] drop-shadow">
-                      <Star className="h-3.5 w-3.5 fill-[#70E000] text-[#70E000]" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1 font-mono-tabular font-bold text-[#141815] dark:text-[#F5F7F5] drop-shadow">
+                      <AppIcon name="media.rating" size={14} filled tone="active" />
                       <span>{spotlight.imdbScore}</span>
                     </span>
                   </div>
@@ -335,10 +325,10 @@ export const CategoryHero: React.FC<CategoryHeroProps> = ({
 
                 <div className="p-5 sm:p-6 space-y-4 text-start">
                   <div>
-                    <h2 className="text-lg sm:text-xl font-black tracking-tight text-[#F5F7F5] truncate">
+                    <h2 className="text-lg sm:text-xl font-black tracking-tight text-[#141815] dark:text-[#F5F7F5] truncate">
                       {tText(spotlight.title, language)}
                     </h2>
-                    <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-[#92999A]">
+                    <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-[#555E58] dark:text-[#92999A]">
                       <span className="font-mono-tabular">{spotlight.year}</span>
                       <span aria-hidden="true">·</span>
                       <span>
@@ -352,7 +342,7 @@ export const CategoryHero: React.FC<CategoryHeroProps> = ({
                         {spotlight.durationMinutes} {cardCopy.minutesUnit}
                       </span>
                     </div>
-                    <p className="mt-2.5 text-xs sm:text-sm text-[#92999A] line-clamp-2 leading-relaxed">
+                    <p className="mt-2.5 text-xs sm:text-sm text-[#555E58] dark:text-[#92999A] line-clamp-2 leading-relaxed">
                       {tText(spotlight.tagline, language)}
                     </p>
                   </div>
@@ -363,20 +353,20 @@ export const CategoryHero: React.FC<CategoryHeroProps> = ({
                       onClick={() => onPlay(spotlight)}
                       className="fenzo-collections-cta flex-1 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[12px] px-4 text-xs sm:text-sm font-black cursor-pointer whitespace-nowrap"
                     >
-                      <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                      <AppIcon name="media.play" size="xs" filled stateMotion="play" />
                       <span>{copy.watchFeatured}</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => onOpenDetails(spotlight)}
-                      className="inline-flex min-h-[42px] items-center justify-center rounded-[12px] border border-white/14 bg-[#0B0D0E] px-4 text-xs font-bold text-[#F5F7F5] hover:border-[#70E000]/55 hover:text-[#70E000] transition-colors cursor-pointer whitespace-nowrap"
+                      className="inline-flex min-h-[42px] items-center justify-center rounded-[12px] border border-[#111412]/14 dark:border-white/14 bg-[#F4F6F5] dark:bg-[#0B0D0E] px-4 text-xs font-bold text-[#141815] dark:text-[#F5F7F5] hover:border-[#70E000]/55 hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer whitespace-nowrap"
                     >
                       {copy.viewDetails}
                     </button>
                   </div>
 
                   {spotlightPool.length > 1 && (
-                    <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between gap-3">
+                    <div className="pt-3 border-t border-[#111412]/[0.08] dark:border-white/[0.08] flex items-center justify-between gap-3">
                       <div className="flex items-center gap-1.5 flex-1 min-w-0">
                         {spotlightPool.map((item, idx) => {
                           const active = idx === spotlightIndex;
@@ -390,7 +380,7 @@ export const CategoryHero: React.FC<CategoryHeroProps> = ({
                               className={`relative h-9 flex-1 overflow-hidden rounded-[8px] border transition-all cursor-pointer ${
                                 active
                                   ? 'border-[#70E000] shadow-[0_0_12px_-2px_rgba(112,224,0,0.45)]'
-                                  : 'border-white/12 opacity-60 hover:opacity-100 hover:border-white/30'
+                                  : 'border-[#111412]/12 dark:border-white/12 opacity-60 hover:opacity-100 hover:border-[#111412]/30 dark:hover:border-white/30'
                               }`}
                             >
                               <MediaImage
@@ -412,13 +402,9 @@ export const CategoryHero: React.FC<CategoryHeroProps> = ({
                             )
                           }
                           aria-label={labels.prevSpotlight}
-                          className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-white/12 bg-[#0B0D0E] text-[#F5F7F5] hover:border-[#70E000]/55 hover:text-[#70E000] transition-colors cursor-pointer"
+                          className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[#111412]/12 dark:border-white/12 bg-[#F4F6F5] dark:bg-[#0B0D0E] text-[#141815] dark:text-[#F5F7F5] hover:border-[#70E000]/55 hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
                         >
-                          {isRtl ? (
-                            <ChevronRight className="h-4 w-4" />
-                          ) : (
-                            <ChevronLeft className="h-4 w-4" />
-                          )}
+                          <AppIcon name={isRtl ? 'ui.chevronRight' : 'ui.chevronLeft'} size="xs" />
                         </button>
                         <button
                           type="button"
@@ -426,13 +412,9 @@ export const CategoryHero: React.FC<CategoryHeroProps> = ({
                             setSpotlightIndex((prev) => (prev + 1) % spotlightPool.length)
                           }
                           aria-label={labels.nextSpotlight}
-                          className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-white/12 bg-[#0B0D0E] text-[#F5F7F5] hover:border-[#70E000]/55 hover:text-[#70E000] transition-colors cursor-pointer"
+                          className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[#111412]/12 dark:border-white/12 bg-[#F4F6F5] dark:bg-[#0B0D0E] text-[#141815] dark:text-[#F5F7F5] hover:border-[#70E000]/55 hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
                         >
-                          {isRtl ? (
-                            <ChevronLeft className="h-4 w-4" />
-                          ) : (
-                            <ChevronRight className="h-4 w-4" />
-                          )}
+                          <AppIcon name={isRtl ? 'ui.chevronLeft' : 'ui.chevronRight'} size="xs" />
                         </button>
                       </div>
                     </div>

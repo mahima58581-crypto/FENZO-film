@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, CalendarDays, Check, RotateCcw, Trash2 } from 'lucide-react';
+import { AppIcon } from './icons';
 import {
   AudioLang,
   isRtlLanguage,
@@ -94,8 +94,8 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       onClick={() => onChange(!checked)}
       className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-[5px] border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9D9FA8] ${
         checked
-          ? 'bg-[#191A1F] border-[#70E000] shadow-[0_0_14px_-4px_rgba(112,224,0,0.45)]'
-          : 'bg-[#191A1F]/12 dark:bg-[#101114] border-[#9D9FA8]/35'
+          ? 'bg-white dark:bg-[#191A1F] border-[#70E000] shadow-[0_0_14px_-4px_rgba(112,224,0,0.45)]'
+          : 'bg-[#111412]/12 dark:bg-[#101114] border-[#9D9FA8]/35'
       }`}
     >
       <span
@@ -123,7 +123,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         onClick={onBack}
         className="fenzo-btn fenzo-btn-secondary min-h-[44px] px-4 py-2 text-sm"
       >
-        {isRtl ? <ArrowRight className="h-4 w-4" /> : <ArrowLeft className="h-4 w-4" />}
+        <AppIcon name={isRtl ? 'ui.forward' : 'ui.back'} size="xs" />
         <span>{UI_COPY[language].details.back}</span>
       </MagneticButton>
 
@@ -141,7 +141,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <p className="text-sm font-semibold text-[#101114] dark:text-[#F5F5F7]">{themeLabel}</p>
-              <p className="mt-0.5 text-xs text-[#9D9FA8]">{themeDesc}</p>
+              <p className="mt-0.5 text-xs text-[#555E58] dark:text-[#9D9FA8]">{themeDesc}</p>
             </div>
             <ThemeSwitcher
               language={language}
@@ -161,9 +161,9 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <p className="text-sm font-semibold text-[#101114] dark:text-[#F5F5F7]">{copy.interfaceLanguage}</p>
-              <p className="mt-0.5 text-xs text-[#9D9FA8]">{copy.interfaceLanguageDesc}</p>
+              <p className="mt-0.5 text-xs text-[#555E58] dark:text-[#9D9FA8]">{copy.interfaceLanguageDesc}</p>
             </div>
-            <div className="inline-flex flex-wrap items-center gap-1 rounded-[6px] bg-[#191A1F]/8 dark:bg-[#101114] p-1 border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25 self-start sm:self-auto">
+            <div className="inline-flex flex-wrap items-center gap-1 rounded-[6px] bg-[#111412]/8 dark:bg-[#101114] p-1 border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25 self-start sm:self-auto">
               <MagneticButton
                 type="button"
                 variant="custom"
@@ -221,7 +221,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p className="text-sm font-medium text-[#101114] dark:text-[#F5F5F7]">{copy.defaultQuality}</p>
-            <div className="inline-flex gap-1 rounded-[6px] bg-[#191A1F]/8 dark:bg-[#101114] p-1 border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25 self-start sm:self-auto">
+            <div className="inline-flex gap-1 rounded-[6px] bg-[#111412]/8 dark:bg-[#101114] p-1 border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25 self-start sm:self-auto">
               {(['4K UHD', '1080p HD', '720p'] as VideoQuality[]).map((q) => (
                 <MagneticButton
                   key={q}
@@ -246,7 +246,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           <div className="border-t border-[#9D9FA8]/20 dark:border-[#9D9FA8]/20 pt-4 flex items-center justify-between gap-4">
             <div>
               <p className="text-sm font-medium text-[#101114] dark:text-[#F5F5F7]">{copy.autoplayNext}</p>
-              <p className="mt-0.5 text-xs text-[#9D9FA8]">{copy.autoplayNextDesc}</p>
+              <p className="mt-0.5 text-xs text-[#555E58] dark:text-[#9D9FA8]">{copy.autoplayNextDesc}</p>
             </div>
             <ToggleSwitch
               checked={preferences.autoplayNext}
@@ -257,7 +257,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
           <div className="border-t border-[#9D9FA8]/20 dark:border-[#9D9FA8]/20 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p className="text-sm font-medium text-[#101114] dark:text-[#F5F5F7]">{copy.defaultSpeed}</p>
-            <div className="inline-flex gap-1 rounded-[6px] bg-[#191A1F]/8 dark:bg-[#101114] p-1 border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25 self-start sm:self-auto">
+            <div className="inline-flex gap-1 rounded-[6px] bg-[#111412]/8 dark:bg-[#101114] p-1 border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25 self-start sm:self-auto">
               {[1, 1.25, 1.5].map((spd) => (
                 <MagneticButton
                   key={spd}
@@ -288,7 +288,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p className="text-sm font-medium text-[#101114] dark:text-[#F5F5F7]">{copy.defaultSubtitles}</p>
-            <div className="inline-flex flex-wrap gap-1 rounded-[6px] bg-[#191A1F]/8 dark:bg-[#101114] p-1 border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25 self-start sm:self-auto">
+            <div className="inline-flex flex-wrap gap-1 rounded-[6px] bg-[#111412]/8 dark:bg-[#101114] p-1 border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25 self-start sm:self-auto">
               {(
                 [
                   { id: 'off', label: playerCopy.off },
@@ -319,7 +319,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
           <div className="border-t border-[#9D9FA8]/20 dark:border-[#9D9FA8]/20 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p className="text-sm font-medium text-[#101114] dark:text-[#F5F5F7]">{copy.subtitleSize}</p>
-            <div className="inline-flex gap-1 rounded-[6px] bg-[#191A1F]/8 dark:bg-[#101114] p-1 border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25 self-start sm:self-auto">
+            <div className="inline-flex gap-1 rounded-[6px] bg-[#111412]/8 dark:bg-[#101114] p-1 border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25 self-start sm:self-auto">
               {(
                 [
                   { id: 'small', label: copy.small },
@@ -349,7 +349,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
           <div className="border-t border-[#9D9FA8]/20 dark:border-[#9D9FA8]/20 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p className="text-sm font-medium text-[#101114] dark:text-[#F5F5F7]">{copy.preferredAudio}</p>
-            <div className="inline-flex gap-1 rounded-[6px] bg-[#191A1F]/8 dark:bg-[#101114] p-1 border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25 self-start sm:self-auto">
+            <div className="inline-flex gap-1 rounded-[6px] bg-[#111412]/8 dark:bg-[#101114] p-1 border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25 self-start sm:self-auto">
               {(
                 [
                   { id: 'en', label: playerCopy.english },
@@ -408,7 +408,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <p className="text-sm font-semibold text-[#101114] dark:text-[#F5F5F7]">{releaseCalendarTitle}</p>
-                <p className="mt-0.5 text-xs text-[#9D9FA8]">{releaseCalendarDesc}</p>
+                <p className="mt-0.5 text-xs text-[#555E58] dark:text-[#9D9FA8]">{releaseCalendarDesc}</p>
               </div>
               <MagneticButton
                 type="button"
@@ -417,7 +417,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                 onClick={onOpenReleaseCalendar}
                 className="fenzo-btn fenzo-btn-secondary min-h-[42px] px-4 py-2 text-xs self-start sm:self-auto"
               >
-                <CalendarDays className="h-3.5 w-3.5 text-[#3E414A] dark:text-[#70E000]" />
+                <AppIcon name="media.releaseDate" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
                 <span>{openCalendarLabel}</span>
               </MagneticButton>
             </div>
@@ -430,7 +430,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           >
             <div>
               <p className="text-sm font-semibold text-[#101114] dark:text-[#F5F5F7]">{copy.replaySplash}</p>
-              <p className="mt-0.5 text-xs text-[#9D9FA8]">{copy.replaySplashDesc}</p>
+              <p className="mt-0.5 text-xs text-[#555E58] dark:text-[#9D9FA8]">{copy.replaySplashDesc}</p>
             </div>
             <MagneticButton
               type="button"
@@ -439,7 +439,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               onClick={onReplaySplash}
               className="fenzo-btn fenzo-btn-secondary min-h-[42px] px-4 py-2 text-xs self-start sm:self-auto"
             >
-              <RotateCcw className="h-3.5 w-3.5 text-[#3E414A] dark:text-[#70E000]" />
+              <AppIcon name="ui.reset" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
               <span>{copy.replaySplash}</span>
             </MagneticButton>
           </div>
@@ -447,7 +447,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           <div className="border-t border-[#9D9FA8]/20 dark:border-[#9D9FA8]/20 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <p className="text-sm font-semibold text-[#101114] dark:text-[#F5F5F7]">{copy.clearAllHistory}</p>
-              <p className="mt-0.5 text-xs text-[#9D9FA8]">{copy.clearAllHistoryDesc}</p>
+              <p className="mt-0.5 text-xs text-[#555E58] dark:text-[#9D9FA8]">{copy.clearAllHistoryDesc}</p>
             </div>
             <MagneticButton
               type="button"
@@ -458,12 +458,12 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             >
               {clearedFeedback ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-[#3E414A] dark:text-[#70E000]" />
+                  <AppIcon name="ui.check" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
                   <span>{copy.clearedToast}</span>
                 </>
               ) : (
                 <>
-                  <Trash2 className="h-3.5 w-3.5 text-[#3E414A] dark:text-[#70E000]" />
+                  <AppIcon name="ui.trash" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
                   <span>{copy.clearAllHistory}</span>
                 </>
               )}

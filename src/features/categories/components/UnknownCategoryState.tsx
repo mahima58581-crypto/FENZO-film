@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight, Compass } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { isRtlLanguage, Language, tText } from '../../../types/streaming';
 import { CategoryDefinition } from '../models/categoryModel';
 import { CATEGORY_DISCOVERY_COPY } from '../utils/categoryCopy';
@@ -27,10 +27,10 @@ export const UnknownCategoryState: React.FC<UnknownCategoryStateProps> = ({
     <div className="fenzo-shell py-16 sm:py-24">
       <div className="fenzo-surface mx-auto max-w-2xl rounded-3xl p-8 sm:p-12 text-center">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#3E414A]/12 dark:bg-[#101114] text-[#3E414A] dark:text-[#70E000] border border-[#9D9FA8]/30 dark:border-[#9D9FA8]/25">
-          <Compass className="h-7 w-7" />
+          <AppIcon name="nav.explore" size={28} />
         </div>
 
-        <p className="mt-5 font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#9D9FA8]">
+        <p className="mt-5 font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#555E58] dark:text-[#9D9FA8]">
           /categories/{requestedSlug}
         </p>
 
@@ -65,11 +65,7 @@ export const UnknownCategoryState: React.FC<UnknownCategoryStateProps> = ({
             onClick={onReturnToCategories}
             className="fenzo-btn fenzo-btn-primary min-h-[44px] px-6 text-sm"
           >
-            {isRtl ? (
-              <ArrowRight className="h-4 w-4 fenzo-btn-arrow" />
-            ) : (
-              <ArrowLeft className="h-4 w-4 fenzo-btn-arrow" />
-            )}
+            <AppIcon name={isRtl ? 'ui.forward' : 'ui.back'} size="xs" className="fenzo-btn-arrow" />
             <span>{copy.returnCategories}</span>
           </MagneticButton>
         </div>

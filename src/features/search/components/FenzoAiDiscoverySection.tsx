@@ -1,20 +1,8 @@
 import React from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import {
-  Bookmark,
-  Check,
-  Info,
-  Loader2,
-  Play,
-  RotateCcw,
-  Send,
-  SlidersHorizontal,
-  Sparkles,
-  Star,
-  X,
-} from 'lucide-react';
 import { GENRE_LABELS } from '../../../i18n/translations';
 import { Language, MediaItem, tText } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { MediaImage } from '../../../components/MediaImage';
 import { ShimmerEffect, SkeletonBase } from '../../../components/Skeleton';
 import { RatingSystemId } from '../../content-rating/models/contentRatingModel';
@@ -189,7 +177,7 @@ export const FenzoAiDiscoverySection: React.FC<FenzoAiDiscoverySectionProps> = (
     <section
       id="fenzo-ai-discovery-section"
       aria-labelledby="fenzo-ai-discovery-heading"
-      className="relative overflow-hidden rounded-3xl border border-[#9D9FA8]/25 bg-gradient-to-br from-[#191A1F] via-[#101114] to-[#101114] p-6 sm:p-8 lg:p-10 text-[#F5F5F7] shadow-[0_28px_68px_-22px_rgba(16,17,20,0.94),inset_0_1px_0_rgba(245,245,247,0.12)] scroll-mt-24"
+      className="relative overflow-hidden rounded-3xl border border-[#9D9FA8]/25 bg-gradient-to-br from-white dark:from-[#191A1F] via-[#F4F6F5] dark:via-[#101114] to-[#F4F6F5] dark:to-[#101114] p-6 sm:p-8 lg:p-10 text-[#141815] dark:text-[#F5F5F7] shadow-[0_28px_68px_-22px_rgba(16,17,20,0.94),inset_0_1px_0_rgba(245,245,247,0.12)] scroll-mt-24"
     >
       <div
         aria-hidden="true"
@@ -200,25 +188,25 @@ export const FenzoAiDiscoverySection: React.FC<FenzoAiDiscoverySectionProps> = (
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#9D9FA8]/20 pb-6">
           <div className="space-y-2 max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#70E000]">
-              <Sparkles className="h-4 w-4 shrink-0 text-[#70E000]" aria-hidden="true" />
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#2D6200] dark:text-[#70E000]">
+              <AppIcon name="ui.ai" size="xs" className="shrink-0 text-[#2D6200] dark:text-[#70E000]" />
               <span>{copy.kicker}</span>
             </div>
 
             <h2
               id="fenzo-ai-discovery-heading"
-              className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#F5F5F7]"
+              className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#141815] dark:text-[#F5F5F7]"
             >
               {copy.title}
             </h2>
 
-            <p className="text-sm sm:text-base text-[#9D9FA8] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#555E58] dark:text-[#9D9FA8] leading-relaxed">
               {copy.subtitle}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="text-xs font-mono-tabular text-[#9D9FA8]">
+            <span className="text-xs font-mono-tabular text-[#555E58] dark:text-[#9D9FA8]">
               {copy.prototypeBadge}
             </span>
             {turns.length > 0 && (
@@ -229,7 +217,7 @@ export const FenzoAiDiscoverySection: React.FC<FenzoAiDiscoverySectionProps> = (
                 onClick={onResetSession}
                 className="fenzo-btn fenzo-btn-secondary fenzo-btn-on-dark min-h-[38px] px-3.5 text-xs font-semibold"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
+                <AppIcon name="ui.reset" size={14} />
                 <span>{copy.newSessionButton}</span>
               </MagneticButton>
             )}
@@ -251,7 +239,7 @@ export const FenzoAiDiscoverySection: React.FC<FenzoAiDiscoverySectionProps> = (
               onChange={(e) => onChangePrompt(e.target.value)}
               placeholder={copy.inputPlaceholder}
               aria-label={copy.editQueryLabel}
-              className="h-13 flex-1 rounded-2xl bg-[#101114] px-4 text-sm text-[#F5F5F7] placeholder:text-[#9D9FA8] ring-1 ring-[#9D9FA8]/30 focus:outline-none focus:ring-2 focus:ring-[#9D9FA8]"
+              className="h-13 flex-1 rounded-2xl bg-[#F4F6F5] dark:bg-[#101114] px-4 text-sm text-[#141815] dark:text-[#F5F5F7] placeholder:text-[#555E58] dark:placeholder:text-[#9D9FA8] ring-1 ring-[#9D9FA8]/30 focus:outline-none focus:ring-2 focus:ring-[#9D9FA8]"
             />
             <MagneticButton
               type="submit"
@@ -261,9 +249,9 @@ export const FenzoAiDiscoverySection: React.FC<FenzoAiDiscoverySectionProps> = (
               className={`fenzo-btn fenzo-btn-primary ${isLoading ? 'is-loading' : ''} h-13 px-6 text-sm`}
             >
               {isLoading ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <AppIcon name="ui.loading" size="xs" className="animate-spin" />
               ) : (
-                <Send className="h-4 w-4" />
+                <AppIcon name="party.send" size="xs" />
               )}
               <span>{turns.length > 0 ? copy.refineButton : copy.submitButton}</span>
             </MagneticButton>
@@ -272,7 +260,7 @@ export const FenzoAiDiscoverySection: React.FC<FenzoAiDiscoverySectionProps> = (
 
         {/* Example Discovery Prompts */}
         <div className="space-y-2">
-          <p className="text-xs font-semibold text-[#9D9FA8]">{copy.examplesLabel}</p>
+          <p className="text-xs font-semibold text-[#555E58] dark:text-[#9D9FA8]">{copy.examplesLabel}</p>
           <div className="flex flex-wrap gap-2">
             {copy.examples.map((example) => (
               <MagneticButton
@@ -342,7 +330,7 @@ export const FenzoAiDiscoverySection: React.FC<FenzoAiDiscoverySectionProps> = (
               {intentTokens.length > 0 && (
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-semibold text-[#F5F5F7]">
+                    <span className="text-xs font-semibold text-[#141815] dark:text-[#F5F5F7]">
                       {copy.extractedIntentLabel}:
                     </span>
                     {intentTokens.map((token) => (
@@ -356,7 +344,7 @@ export const FenzoAiDiscoverySection: React.FC<FenzoAiDiscoverySectionProps> = (
                         className="fenzo-btn fenzo-btn-chip fenzo-btn-on-dark is-active min-h-[30px] px-2.5 text-xs font-medium"
                       >
                         <span>{token.label}</span>
-                        <X className="h-3 w-3" />
+                        <AppIcon name="ui.close" size={12} />
                       </MagneticButton>
                     ))}
                   </div>
@@ -369,7 +357,7 @@ export const FenzoAiDiscoverySection: React.FC<FenzoAiDiscoverySectionProps> = (
                       onClick={onApplyToMainCatalog}
                       className="fenzo-btn fenzo-btn-secondary fenzo-btn-on-dark min-h-[36px] px-3.5 text-xs font-semibold whitespace-nowrap shrink-0"
                     >
-                      <SlidersHorizontal className="h-3.5 w-3.5" />
+                      <AppIcon name="ui.filter" size={14} />
                       <span>{copy.applyToGridButton}</span>
                     </MagneticButton>
                   )}
@@ -377,11 +365,11 @@ export const FenzoAiDiscoverySection: React.FC<FenzoAiDiscoverySectionProps> = (
               )}
 
               {isEmptyCatalog ? (
-                <p className="rounded-2xl bg-[#101114]/85 p-5 text-sm text-[#9D9FA8] ring-1 ring-[#9D9FA8]/25">
+                <p className="rounded-2xl bg-[#F4F6F5]/85 dark:bg-[#101114]/85 p-5 text-sm text-[#555E58] dark:text-[#9D9FA8] ring-1 ring-[#9D9FA8]/25">
                   {copy.emptyCatalogText}
                 </p>
               ) : latestTurn.result.matches.length === 0 ? (
-                <p className="rounded-2xl bg-[#101114]/85 p-5 text-sm text-[#9D9FA8] ring-1 ring-[#9D9FA8]/25">
+                <p className="rounded-2xl bg-[#F4F6F5]/85 dark:bg-[#101114]/85 p-5 text-sm text-[#555E58] dark:text-[#9D9FA8] ring-1 ring-[#9D9FA8]/25">
                   {copy.noMatchesText}
                 </p>
               ) : (
@@ -393,12 +381,12 @@ export const FenzoAiDiscoverySection: React.FC<FenzoAiDiscoverySectionProps> = (
                     return (
                       <article
                         key={match.movie.id}
-                        className="flex flex-col sm:flex-row gap-4 rounded-2xl border border-[#9D9FA8]/25 bg-[#101114]/90 p-4 transition-colors hover:border-[#9D9FA8]"
+                        className="flex flex-col sm:flex-row gap-4 rounded-2xl border border-[#9D9FA8]/25 bg-[#F4F6F5]/90 dark:bg-[#101114]/90 p-4 transition-colors hover:border-[#9D9FA8]"
                       >
                         <button
                           type="button"
                           onClick={() => onOpenDetails(match.movie)}
-                          className="h-36 sm:h-32 w-24 shrink-0 overflow-hidden rounded-xl bg-[#191A1F] ring-1 ring-[#9D9FA8]/25 cursor-pointer"
+                          className="h-36 sm:h-32 w-24 shrink-0 overflow-hidden rounded-xl bg-white dark:bg-[#191A1F] ring-1 ring-[#9D9FA8]/25 cursor-pointer"
                         >
                           <MediaImage
                             src={match.movie.poster}
@@ -414,7 +402,7 @@ export const FenzoAiDiscoverySection: React.FC<FenzoAiDiscoverySectionProps> = (
                               <button
                                 type="button"
                                 onClick={() => onOpenDetails(match.movie)}
-                                className="text-start text-base font-bold text-[#F5F5F7] hover:text-[#70E000] transition-colors cursor-pointer"
+                                className="text-start text-base font-bold text-[#141815] dark:text-[#F5F5F7] hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
                               >
                                 {title}
                               </button>
@@ -426,9 +414,9 @@ export const FenzoAiDiscoverySection: React.FC<FenzoAiDiscoverySectionProps> = (
                               />
                             </div>
 
-                            <div className="flex flex-wrap items-center gap-2 text-xs text-[#9D9FA8]">
-                              <span className="inline-flex items-center gap-1 font-mono-tabular font-semibold text-[#F5F5F7]">
-                                <Star className="h-3 w-3 fill-[#70E000] text-[#70E000]" />
+                            <div className="flex flex-wrap items-center gap-2 text-xs text-[#555E58] dark:text-[#9D9FA8]">
+                              <span className="inline-flex items-center gap-1 font-mono-tabular font-semibold text-[#141815] dark:text-[#F5F5F7]">
+                                <AppIcon name="media.rating" size={12} filled className="text-[#2D6200] dark:text-[#70E000]" />
                                 {match.movie.imdbScore}
                               </span>
                               <span aria-hidden="true">·</span>
@@ -443,8 +431,8 @@ export const FenzoAiDiscoverySection: React.FC<FenzoAiDiscoverySectionProps> = (
                             </div>
 
                             {match.reasons.length > 0 && (
-                              <p className="text-xs text-[#F5F5F7]/90 leading-relaxed">
-                                <span className="text-[#9D9FA8]">
+                              <p className="text-xs text-[#141815]/90 dark:text-[#F5F5F7]/90 leading-relaxed">
+                                <span className="text-[#555E58] dark:text-[#9D9FA8]">
                                   {copy.whyMatchedLabel}:{' '}
                                 </span>
                                 {match.reasons.map((r) => tText(r, language)).join(' · ')}
@@ -460,7 +448,7 @@ export const FenzoAiDiscoverySection: React.FC<FenzoAiDiscoverySectionProps> = (
                               onClick={() => onOpenDetails(match.movie)}
                               className="fenzo-btn fenzo-btn-play min-h-[36px] px-3.5 text-xs font-bold"
                             >
-                              <Play className="h-3.5 w-3.5 fill-current" />
+                              <AppIcon name="media.play" size={14} filled stateMotion="play" />
                               <span>{rCopy.playLabel}</span>
                             </MagneticButton>
 
@@ -471,7 +459,7 @@ export const FenzoAiDiscoverySection: React.FC<FenzoAiDiscoverySectionProps> = (
                               onClick={() => onOpenDetails(match.movie)}
                               className="fenzo-btn fenzo-btn-secondary fenzo-btn-on-dark min-h-[36px] px-3 text-xs font-semibold"
                             >
-                              <Info className="h-3.5 w-3.5" />
+                              <AppIcon name="media.info" size={14} />
                               <span>{rCopy.detailsLabel}</span>
                             </MagneticButton>
 
@@ -488,9 +476,9 @@ export const FenzoAiDiscoverySection: React.FC<FenzoAiDiscoverySectionProps> = (
                               } h-[36px] w-[36px]`}
                             >
                               {inWatchlist ? (
-                                <Check className="h-4 w-4" />
+                                <AppIcon name="ui.check" size="xs" />
                               ) : (
-                                <Bookmark className="h-4 w-4" />
+                                <AppIcon name="media.watchlist" size="xs" />
                               )}
                             </MagneticButton>
                           </div>

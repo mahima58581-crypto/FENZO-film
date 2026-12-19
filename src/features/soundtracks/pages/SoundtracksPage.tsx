@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { Disc3, RotateCcw, Search } from 'lucide-react';
 import { Language, MediaItem, tText } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { SoundTrackAlbum, SoundTrackTrack, SoundtrackGenre } from '../models/soundtrackModel';
 import { FENZO_SOUNDTRACKS } from '../data/soundtracksData';
 import { SOUNDTRACKS_COPY } from '../utils/soundtrackCopy';
@@ -213,18 +213,18 @@ export const SoundtracksPage: React.FC<SoundtracksPageProps> = ({
         {hasActiveFilters ? (
           <section className="space-y-5">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-xl font-black text-[#F5F7F5]">
+              <h2 className="text-xl font-black text-[#141815] dark:text-[#F5F7F5]">
                 {copy.activeResultsLabel} ({filteredAlbums.length})
               </h2>
             </div>
 
             {filteredAlbums.length === 0 ? (
               <div className="fenzo-st-surface flex flex-col items-center justify-center gap-3 rounded-[20px] p-12 text-center">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-[14px] border border-white/10 bg-[#0B0D0E] text-[#92999A]">
-                  <Search className="h-5 w-5" aria-hidden="true" />
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-[14px] border border-[#111412]/10 dark:border-white/10 bg-[#F4F6F5] dark:bg-[#0B0D0E] text-[#555E58] dark:text-[#92999A]">
+                  <AppIcon name="nav.search" size="md" />
                 </span>
-                <h3 className="text-base font-extrabold text-[#F5F7F5]">{copy.noResults}</h3>
-                <p className="max-w-md text-xs sm:text-sm text-[#92999A] leading-relaxed">
+                <h3 className="text-base font-extrabold text-[#141815] dark:text-[#F5F7F5]">{copy.noResults}</h3>
+                <p className="max-w-md text-xs sm:text-sm text-[#555E58] dark:text-[#92999A] leading-relaxed">
                   {copy.noResultsDesc}
                 </p>
                 <button
@@ -232,7 +232,7 @@ export const SoundtracksPage: React.FC<SoundtracksPageProps> = ({
                   onClick={resetAllFilters}
                   className="mt-1 inline-flex items-center gap-2 rounded-[11px] bg-[#70E000] px-4 py-2 text-xs font-black text-[#0B0D0E] hover:bg-[#7EF20C] transition-colors cursor-pointer"
                 >
-                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                  <AppIcon name="ui.reset" size={14} />
                   <span>{copy.resetFilters}</span>
                 </button>
               </div>
@@ -273,13 +273,13 @@ export const SoundtracksPage: React.FC<SoundtracksPageProps> = ({
             <section className="space-y-5">
               <div className="flex flex-wrap items-end justify-between gap-2">
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#F5F7F5]">
+                  <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#141815] dark:text-[#F5F7F5]">
                     {copy.featuredHeading}
                   </h2>
-                  <p className="mt-1 text-xs sm:text-sm text-[#92999A]">{copy.featuredSubtitle}</p>
+                  <p className="mt-1 text-xs sm:text-sm text-[#555E58] dark:text-[#92999A]">{copy.featuredSubtitle}</p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 font-mono-tabular text-xs font-semibold text-[#92999A]">
-                  <Disc3 className="h-3.5 w-3.5 text-[#70E000]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 font-mono-tabular text-xs font-semibold text-[#555E58] dark:text-[#92999A]">
+                  <AppIcon name="media.disc" size={14} className="text-[#2D6200] dark:text-[#70E000]" />
                   {featuredAlbums.length} {copy.albumsCountLabel}
                 </span>
               </div>

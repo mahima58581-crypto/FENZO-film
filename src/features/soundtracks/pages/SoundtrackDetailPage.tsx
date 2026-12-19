@@ -1,20 +1,7 @@
 import React, { useMemo } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import {
-  AlertCircle,
-  ArrowLeft,
-  ArrowRight,
-  Bookmark,
-  Check,
-  Clock,
-  Disc3,
-  Film,
-  Pause,
-  Play,
-  Share2,
-  UserRound,
-} from 'lucide-react';
 import { Language, MediaItem, isRtlLanguage, tText } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
 import { MediaImage } from '../../../components/MediaImage';
 import { VERIFIED_PEOPLE_DB } from '../../cast/data/peopleDatabase';
 import { SoundtrackCard } from '../components/SoundtrackCard';
@@ -66,7 +53,6 @@ export const SoundtrackDetailPage: React.FC<SoundtrackDetailPageProps> = ({
   const copy = SOUNDTRACKS_COPY[language];
   const prefersReduced = useReducedMotion();
   const isRtl = isRtlLanguage(language);
-  const BackArrow = isRtl ? ArrowRight : ArrowLeft;
 
   const associatedMedia = catalog.find((m) => m.id === album.mediaId) || catalog[0];
   const isSaved = watchlist.includes(associatedMedia.id);
@@ -124,9 +110,9 @@ export const SoundtrackDetailPage: React.FC<SoundtrackDetailPageProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 rounded-[11px] border border-white/12 bg-[#181C1E]/90 px-4 py-2 text-xs font-bold text-[#F5F7F5] hover:border-[#70E000]/50 hover:text-[#70E000] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-[11px] border border-[#111412]/12 dark:border-white/12 bg-white/90 dark:bg-[#181C1E]/90 px-4 py-2 text-xs font-bold text-[#141815] dark:text-[#F5F7F5] hover:border-[#70E000]/50 hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
         >
-          <BackArrow className="h-4 w-4" aria-hidden="true" />
+          <AppIcon name={isRtl ? 'ui.forward' : 'ui.back'} size="xs" />
           <span>{copy.backToSoundtracks}</span>
         </button>
       </div>
@@ -137,7 +123,7 @@ export const SoundtrackDetailPage: React.FC<SoundtrackDetailPageProps> = ({
           initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
-          className="relative overflow-hidden rounded-[22px] border border-white/10 bg-[#181C1E] p-6 sm:p-10 shadow-[0_28px_80px_rgba(0,0,0,0.9)]"
+          className="relative overflow-hidden rounded-[22px] border border-[#111412]/10 dark:border-white/10 bg-white dark:bg-[#181C1E] p-6 sm:p-10 shadow-[0_28px_80px_rgba(0,0,0,0.9)]"
         >
           {/* Blurred backdrop artwork */}
           <div
@@ -155,13 +141,13 @@ export const SoundtrackDetailPage: React.FC<SoundtrackDetailPageProps> = ({
           </div>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B0D0E]/96 via-[#111416]/90 to-[#181C1E]/78"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B0D0E]/96 via-[#F4F6F5]/90 dark:via-[#111416]/90 to-[#ECEFED]/78 dark:to-[#181C1E]/78"
           />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Large 1:1 Album Artwork */}
             <div className="lg:col-span-4 flex justify-center">
-              <div className="relative aspect-square w-60 sm:w-80 overflow-hidden rounded-[18px] border border-[#70E000]/35 bg-[#0B0D0E] shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
+              <div className="relative aspect-square w-60 sm:w-80 overflow-hidden rounded-[18px] border border-[#70E000]/35 bg-[#F4F6F5] dark:bg-[#0B0D0E] shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
                 <MediaImage
                   src={album.coverImage}
                   alt={tText(album.title, language)}
@@ -176,8 +162,8 @@ export const SoundtrackDetailPage: React.FC<SoundtrackDetailPageProps> = ({
 
             {/* Album Info & Actions */}
             <div className="lg:col-span-8 space-y-4 text-start">
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono-tabular text-[#92999A]">
-                <span className="font-bold text-[#70E000]">{genreLabel}</span>
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono-tabular text-[#555E58] dark:text-[#92999A]">
+                <span className="font-bold text-[#2D6200] dark:text-[#70E000]">{genreLabel}</span>
                 <span aria-hidden="true">·</span>
                 <span>{album.releaseYear}</span>
                 <span aria-hidden="true">·</span>
@@ -191,28 +177,28 @@ export const SoundtrackDetailPage: React.FC<SoundtrackDetailPageProps> = ({
                 </span>
               </div>
 
-              <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-[#F5F7F5] text-balance">
+              <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-[#141815] dark:text-[#F5F7F5] text-balance">
                 {tText(album.title, language)}
               </h1>
 
               <div className="flex flex-wrap items-center gap-3 text-sm">
-                <p className="text-[#92999A]">
-                  <span className="text-[#F5F7F5] font-bold">{copy.composerLabel}:</span>{' '}
+                <p className="text-[#555E58] dark:text-[#92999A]">
+                  <span className="text-[#141815] dark:text-[#F5F7F5] font-bold">{copy.composerLabel}:</span>{' '}
                   {tText(album.composer, language)}
                 </p>
                 {matchedComposer && onOpenComposerProfile && (
                   <button
                     type="button"
                     onClick={() => onOpenComposerProfile(matchedComposer.id)}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#70E000] hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2D6200] dark:text-[#70E000] hover:underline cursor-pointer"
                   >
-                    <UserRound className="h-3.5 w-3.5" aria-hidden="true" />
+                    <AppIcon name="nav.profile" size={14} />
                     <span>{copy.viewComposerProfile}</span>
                   </button>
                 )}
               </div>
 
-              <p className="text-xs sm:text-sm text-[#F5F7F5]/85 leading-relaxed max-w-3xl">
+              <p className="text-xs sm:text-sm text-[#141815]/85 dark:text-[#F5F7F5]/85 leading-relaxed max-w-3xl">
                 {tText(album.description, language)}
               </p>
 
@@ -231,9 +217,9 @@ export const SoundtrackDetailPage: React.FC<SoundtrackDetailPageProps> = ({
                   className="inline-flex items-center justify-center gap-2 rounded-[12px] bg-[#70E000] px-6 py-3 text-xs sm:text-sm font-black text-[#0B0D0E] shadow-[0_14px_32px_-10px_rgba(112,224,0,0.55)] hover:bg-[#7EF20C] transition-colors cursor-pointer"
                 >
                   {isAnyTrackInThisAlbumPlaying ? (
-                    <Pause className="h-4 w-4 fill-current" aria-hidden="true" />
+                    <AppIcon name="player.pause" size="xs" filled />
                   ) : (
-                    <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                    <AppIcon name="player.play" size="xs" filled stateMotion="play" />
                   )}
                   <span>
                     {isAnyTrackInThisAlbumPlaying ? copy.pauseTrack : copy.playAlbum}
@@ -243,9 +229,9 @@ export const SoundtrackDetailPage: React.FC<SoundtrackDetailPageProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenDetails(associatedMedia)}
-                  className="inline-flex items-center gap-2 rounded-[12px] border border-white/14 bg-[#111416] px-4 py-3 text-xs sm:text-sm font-bold text-[#F5F7F5] hover:border-[#70E000]/50 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-[12px] border border-[#111412]/14 dark:border-white/14 bg-[#F4F6F5] dark:bg-[#111416] px-4 py-3 text-xs sm:text-sm font-bold text-[#141815] dark:text-[#F5F7F5] hover:border-[#70E000]/50 transition-colors cursor-pointer"
                 >
-                  <Film className="h-4 w-4 text-[#70E000]" aria-hidden="true" />
+                  <AppIcon name="nav.movies" size="xs" className="text-[#2D6200] dark:text-[#70E000]" />
                   <span>
                     {copy.viewMovie}: {tText(associatedMedia.title, language)}
                   </span>
@@ -256,14 +242,14 @@ export const SoundtrackDetailPage: React.FC<SoundtrackDetailPageProps> = ({
                   onClick={() => onToggleWatchlist(associatedMedia.id)}
                   className={`inline-flex items-center gap-2 rounded-[12px] border px-4 py-3 text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
                     isSaved
-                      ? 'border-[#70E000]/55 bg-[#70E000]/12 text-[#70E000]'
-                      : 'border-white/14 bg-[#111416] text-[#F5F7F5] hover:border-white/25'
+                      ? 'border-[#70E000]/55 bg-[#70E000]/12 text-[#2D6200] dark:text-[#70E000]'
+                      : 'border-[#111412]/14 dark:border-white/14 bg-[#F4F6F5] dark:bg-[#111416] text-[#141815] dark:text-[#F5F7F5] hover:border-[#111412]/25 dark:hover:border-white/25'
                   }`}
                 >
                   {isSaved ? (
-                    <Check className="h-4 w-4" aria-hidden="true" />
+                    <AppIcon name="ui.check" size="xs" />
                   ) : (
-                    <Bookmark className="h-4 w-4" aria-hidden="true" />
+                    <AppIcon name="media.watchlist" size="xs" />
                   )}
                   <span>{isSaved ? copy.savedAlbum : copy.saveAlbum}</span>
                 </button>
@@ -272,9 +258,9 @@ export const SoundtrackDetailPage: React.FC<SoundtrackDetailPageProps> = ({
                   type="button"
                   onClick={handleShare}
                   aria-label={copy.shareAlbum}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-[12px] border border-white/14 bg-[#111416] text-[#F5F7F5] hover:border-[#70E000]/50 hover:text-[#70E000] transition-colors cursor-pointer"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-[12px] border border-[#111412]/14 dark:border-white/14 bg-[#F4F6F5] dark:bg-[#111416] text-[#141815] dark:text-[#F5F7F5] hover:border-[#70E000]/50 hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
                 >
-                  <Share2 className="h-4 w-4" aria-hidden="true" />
+                  <AppIcon name="media.share" size="xs" />
                 </button>
               </div>
             </div>
@@ -286,11 +272,11 @@ export const SoundtrackDetailPage: React.FC<SoundtrackDetailPageProps> = ({
       <div className="fenzo-shell space-y-12">
         <section className="space-y-4">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-lg sm:text-xl font-black text-[#F5F7F5]">
+            <h2 className="text-lg sm:text-xl font-black text-[#141815] dark:text-[#F5F7F5]">
               {copy.tracksHeading} ({album.tracks.length})
             </h2>
-            <span className="inline-flex items-center gap-1.5 text-xs text-[#92999A]">
-              <Clock className="h-3.5 w-3.5 text-[#70E000]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 text-xs text-[#555E58] dark:text-[#92999A]">
+              <AppIcon name="media.duration" size={14} className="text-[#2D6200] dark:text-[#70E000]" />
               <span className="font-mono-tabular">
                 {formatSeconds(
                   album.tracks.reduce((sum, t) => sum + t.durationSeconds, 0)
@@ -299,7 +285,7 @@ export const SoundtrackDetailPage: React.FC<SoundtrackDetailPageProps> = ({
             </span>
           </div>
 
-          <div className="fenzo-st-surface rounded-[18px] divide-y divide-white/[0.07] overflow-hidden">
+          <div className="fenzo-st-surface rounded-[18px] divide-y divide-[#111412]/[0.07] dark:divide-white/[0.07] overflow-hidden">
             {album.tracks.map((track) => {
               const isSelected = currentTrack?.id === track.id;
               const isThisPlaying = isSelected && isPlaying;
@@ -316,7 +302,7 @@ export const SoundtrackDetailPage: React.FC<SoundtrackDetailPageProps> = ({
                     }
                   }}
                   className={`group flex items-center justify-between gap-4 p-4 sm:px-6 transition-colors ${
-                    canPlay ? 'cursor-pointer hover:bg-white/[0.04]' : 'opacity-75'
+                    canPlay ? 'cursor-pointer hover:bg-[#111412]/[0.04] dark:hover:bg-white/[0.04]' : 'opacity-75'
                   } ${isSelected ? 'bg-[#70E000]/[0.08]' : ''}`}
                 >
                   <div className="flex items-center gap-4 min-w-0">
@@ -335,7 +321,7 @@ export const SoundtrackDetailPage: React.FC<SoundtrackDetailPageProps> = ({
                     ) : (
                       <span
                         className={`w-6 text-center text-xs font-mono-tabular font-bold ${
-                          isSelected ? 'text-[#70E000]' : 'text-[#92999A]'
+                          isSelected ? 'text-[#2D6200] dark:text-[#70E000]' : 'text-[#555E58] dark:text-[#92999A]'
                         }`}
                       >
                         {String(track.trackNumber).padStart(2, '0')}
@@ -346,13 +332,13 @@ export const SoundtrackDetailPage: React.FC<SoundtrackDetailPageProps> = ({
                       <p
                         className={`text-xs sm:text-sm font-bold truncate ${
                           isSelected
-                            ? 'text-[#70E000]'
-                            : 'text-[#F5F7F5] group-hover:text-[#70E000]'
+                            ? 'text-[#2D6200] dark:text-[#70E000]'
+                            : 'text-[#141815] dark:text-[#F5F7F5] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000]'
                         }`}
                       >
                         {tText(track.title, language)}
                       </p>
-                      <p className="text-[11px] text-[#92999A] truncate">
+                      <p className="text-[11px] text-[#555E58] dark:text-[#92999A] truncate">
                         {tText(track.artist, language)}
                       </p>
                     </div>
@@ -374,18 +360,18 @@ export const SoundtrackDetailPage: React.FC<SoundtrackDetailPageProps> = ({
                         className={`flex h-9 w-9 items-center justify-center rounded-[10px] border transition-colors cursor-pointer ${
                           isSelected
                             ? 'border-[#70E000] bg-[#70E000] text-[#0B0D0E]'
-                            : 'border-white/12 bg-[#0B0D0E] text-[#F5F7F5] group-hover:border-[#70E000] group-hover:bg-[#70E000] group-hover:text-[#0B0D0E]'
+                            : 'border-[#111412]/12 dark:border-white/12 bg-[#F4F6F5] dark:bg-[#0B0D0E] text-[#141815] dark:text-[#F5F7F5] group-hover:border-[#70E000] group-hover:bg-[#70E000] group-hover:text-[#0B0D0E]'
                         }`}
                       >
                         {isThisPlaying ? (
-                          <Pause className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                          <AppIcon name="player.pause" size={14} filled />
                         ) : (
-                          <Play className="h-3.5 w-3.5 fill-current ms-0.5" aria-hidden="true" />
+                          <AppIcon name="player.play" size={14} filled stateMotion="play" className="ms-0.5" />
                         )}
                       </button>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 text-[11px] text-[#92999A]">
-                        <AlertCircle className="h-3.5 w-3.5 text-[#92999A]" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1.5 text-[11px] text-[#555E58] dark:text-[#92999A]">
+                        <AppIcon name="ui.error" size={14} className="text-[#555E58] dark:text-[#92999A]" />
                         <span className="hidden sm:inline">
                           {track.legalNotice
                             ? tText(track.legalNotice, language)
@@ -394,7 +380,7 @@ export const SoundtrackDetailPage: React.FC<SoundtrackDetailPageProps> = ({
                       </span>
                     )}
 
-                    <span className="w-10 text-end text-xs font-mono-tabular text-[#92999A]">
+                    <span className="w-10 text-end text-xs font-mono-tabular text-[#555E58] dark:text-[#92999A]">
                       {formatSeconds(track.durationSeconds)}
                     </span>
                   </div>
@@ -408,8 +394,8 @@ export const SoundtrackDetailPage: React.FC<SoundtrackDetailPageProps> = ({
         {relatedAlbums.length > 0 && (
           <section className="space-y-5">
             <div className="flex items-center gap-2.5">
-              <Disc3 className="h-5 w-5 text-[#70E000]" aria-hidden="true" />
-              <h2 className="text-lg sm:text-xl font-black text-[#F5F7F5]">
+              <AppIcon name="media.disc" size="md" className="text-[#2D6200] dark:text-[#70E000]" />
+              <h2 className="text-lg sm:text-xl font-black text-[#141815] dark:text-[#F5F7F5]">
                 {copy.relatedHeading}
               </h2>
             </div>

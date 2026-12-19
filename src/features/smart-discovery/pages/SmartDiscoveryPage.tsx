@@ -11,12 +11,14 @@ import { SimilarMoviesDrawer } from '../components/SimilarMoviesDrawer';
 import { SmartDiscoveryHero } from '../components/SmartDiscoveryHero';
 import { TasteOnboardingModal } from '../components/TasteOnboardingModal';
 import { TasteProfilePanel } from '../components/TasteProfilePanel';
+import { isMediaRestrictedForMinor } from '../../auth/utils/ageRestriction';
 
 interface SmartDiscoveryPageProps {
   language: Language;
   account: UserAccount;
   watchlist: string[];
   progressMap: Record<string, WatchProgress>;
+  restrictAdultContent?: boolean;
   onOpenDetails: (item: MediaItem) => void;
   onPlay: (item: MediaItem) => void;
   onToggleWatchlist: (id: string) => void;
@@ -29,6 +31,7 @@ export const SmartDiscoveryPage: React.FC<SmartDiscoveryPageProps> = ({
   account,
   watchlist,
   progressMap,
+  restrictAdultContent = false,
   onOpenDetails,
   onPlay,
   onToggleWatchlist,
@@ -123,7 +126,11 @@ export const SmartDiscoveryPage: React.FC<SmartDiscoveryPageProps> = ({
   const handleShowSimilar = async (item: MediaItem) => {
     setSimilarAnchor(item);
     const matches = await getSimilarForMovie(item.id);
-    setSimilarItems(matches);
+    setSimilarItems(
+      restrictAdultContent
+        ? matches.filter((entry) => !isMediaRestrictedForMinor(entry.movie))
+        : matches
+    );
     await recordActivity(item.id, 'details_opened', { source: 'similar_drawer' });
   };
 
@@ -196,6 +203,18 @@ export const SmartDiscoveryPage: React.FC<SmartDiscoveryPageProps> = ({
       )}.`
     : copy.sections.becauseWatchedSubtitle;
 
+  const safeFilter = <T extends { movie: MediaItem }>(items: T[]): T[] =>
+    restrictAdultContent ? items.filter((entry) => !isMediaRestrictedForMinor(entry.movie)) : items;
+
+  const safePickedForYou = safeFilter(sections.pickedForYou);
+  const safeBecauseItems = safeFilter(sections.becauseYouWatched.items);
+  const safeHiddenGems = safeFilter(sections.hiddenGems);
+  const safeMoodResults = safeFilter(moodResults);
+  const safeFavoriteGenreItems = safeFilter(sections.favoriteGenres.items);
+  const safeTrendingForYou = safeFilter(sections.trendingForYou);
+  const safeNewForYourTaste = safeFilter(sections.newForYourTaste);
+  const safeDiscoverDifferent = safeFilter(sections.discoverSomethingDifferent);
+
   return (
     <div className="bg-[#F5F5F7] dark:bg-transparent pb-24 md:pb-16">
       <SmartDiscoveryHero
@@ -224,7 +243,7 @@ export const SmartDiscoveryPage: React.FC<SmartDiscoveryPageProps> = ({
           title={copy.sections.pickedForYouTitle}
           subtitle={copy.sections.pickedForYouSubtitle}
           language={language}
-          items={sections.pickedForYou}
+          items={safePickedForYou}
           watchlist={watchlist}
           profile={profile}
           onOpenDetails={(item) => void handleOpenDetails(item)}
@@ -242,7 +261,7 @@ export const SmartDiscoveryPage: React.FC<SmartDiscoveryPageProps> = ({
           title={becauseTitle}
           subtitle={becauseSubtitle}
           language={language}
-          items={sections.becauseYouWatched.items}
+          items={safeBecauseItems}
           watchlist={watchlist}
           profile={profile}
           onOpenDetails={(item) => void handleOpenDetails(item)}
@@ -260,7 +279,7 @@ export const SmartDiscoveryPage: React.FC<SmartDiscoveryPageProps> = ({
           title={copy.sections.hiddenGemsTitle}
           subtitle={copy.sections.hiddenGemsSubtitle}
           language={language}
-          items={sections.hiddenGems}
+          items={safeHiddenGems}
           watchlist={watchlist}
           profile={profile}
           onOpenDetails={(item) => void handleOpenDetails(item)}
@@ -278,7 +297,7 @@ export const SmartDiscoveryPage: React.FC<SmartDiscoveryPageProps> = ({
           language={language}
           selectedMood={selectedMood}
           moodFilter={moodFilter}
-          results={moodResults}
+          results={safeMoodResults}
           watchlist={watchlist}
           profile={profile}
           onSelectMood={selectMood}
@@ -302,7 +321,7 @@ export const SmartDiscoveryPage: React.FC<SmartDiscoveryPageProps> = ({
           }
           subtitle={copy.sections.favoriteGenresSubtitle}
           language={language}
-          items={sections.favoriteGenres.items}
+          items={safeFavoriteGenreItems}
           watchlist={watchlist}
           profile={profile}
           onOpenDetails={(item) => void handleOpenDetails(item)}
@@ -320,7 +339,7 @@ export const SmartDiscoveryPage: React.FC<SmartDiscoveryPageProps> = ({
           title={copy.sections.trendingTitle}
           subtitle={copy.sections.trendingSubtitle}
           language={language}
-          items={sections.trendingForYou}
+          items={safeTrendingForYou}
           watchlist={watchlist}
           profile={profile}
           onOpenDetails={(item) => void handleOpenDetails(item)}
@@ -338,7 +357,7 @@ export const SmartDiscoveryPage: React.FC<SmartDiscoveryPageProps> = ({
           title={copy.sections.newForTasteTitle}
           subtitle={copy.sections.newForTasteSubtitle}
           language={language}
-          items={sections.newForYourTaste}
+          items={safeNewForYourTaste}
           watchlist={watchlist}
           profile={profile}
           onOpenDetails={(item) => void handleOpenDetails(item)}
@@ -356,7 +375,7 @@ export const SmartDiscoveryPage: React.FC<SmartDiscoveryPageProps> = ({
           title={copy.sections.differentTitle}
           subtitle={copy.sections.differentSubtitle}
           language={language}
-          items={sections.discoverSomethingDifferent}
+          items={safeDiscoverDifferent}
           watchlist={watchlist}
           profile={profile}
           onOpenDetails={(item) => void handleOpenDetails(item)}
@@ -373,7 +392,7 @@ export const SmartDiscoveryPage: React.FC<SmartDiscoveryPageProps> = ({
       <TasteOnboardingModal
         isOpen={onboardingOpen}
         language={language}
-        movies={movies}
+        movies={restrictAdultContent ? movies.filter((m) => !isMediaRestrictedForMinor(m)) : movies}
         initialPreferences={preferences}
         onSave={(input) => void saveOnboarding(input)}
         onSkip={() => void skipOnboarding()}

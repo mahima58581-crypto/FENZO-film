@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, ChevronUp, Sliders, Undo2 } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language } from '../../../types/streaming';
 import { MEMBERSHIP_COPY } from '../utils/membershipCopy';
 
@@ -50,42 +50,38 @@ export const MembershipSimulator: React.FC<MembershipSimulatorProps> = ({
   ];
 
   return (
-    <div className="rounded-2xl bg-[#111416]/90 border border-white/[0.08] px-4 py-2.5 text-xs text-[#92999A]">
+    <div className="rounded-2xl bg-[#F4F6F5]/90 dark:bg-[#111416]/90 border border-[#111412]/[0.08] dark:border-white/[0.08] px-4 py-2.5 text-xs text-[#555E58] dark:text-[#92999A]">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <button
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
-          className="inline-flex items-center gap-2 min-h-[34px] px-2 text-xs font-medium text-[#F5F7F5]/90 hover:text-[#70E000] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 min-h-[34px] px-2 text-xs font-medium text-[#141815]/90 dark:text-[#F5F7F5]/90 hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
         >
-          <Sliders className="h-3.5 w-3.5 text-[#70E000]" aria-hidden="true" />
+          <AppIcon name="ui.filter" size={14} tone="active" />
           <span>{copy.simulatorHeading}</span>
-          {isOpen ? (
-            <ChevronUp className="h-3.5 w-3.5 text-[#92999A]" aria-hidden="true" />
-          ) : (
-            <ChevronDown className="h-3.5 w-3.5 text-[#92999A]" aria-hidden="true" />
-          )}
+          <AppIcon name={isOpen ? 'ui.chevronUp' : 'ui.chevronDown'} size={14} className="text-[#555E58] dark:text-[#92999A]" />
         </button>
 
         <button
           type="button"
           onClick={() => void onResetDefault()}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#181C1E] px-3 py-1.5 text-[11px] font-medium text-[#F5F7F5] border border-white/[0.08] hover:border-[#70E000]/50 hover:text-[#70E000] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-white dark:bg-[#181C1E] px-3 py-1.5 text-[11px] font-medium text-[#141815] dark:text-[#F5F7F5] border border-[#111412]/[0.08] dark:border-white/[0.08] hover:border-[#70E000]/50 hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
         >
-          <Undo2 className="h-3 w-3" aria-hidden="true" />
+          <AppIcon name="ui.undo" size={12} />
           <span>{copy.resetDefaultCta}</span>
         </button>
       </div>
 
       {isOpen && (
-        <div className="mt-3 pt-3 border-t border-white/[0.08] space-y-2.5">
-          <p className="text-[11px] text-[#92999A]">{copy.simulatorSubtitle}</p>
+        <div className="mt-3 pt-3 border-t border-[#111412]/[0.08] dark:border-white/[0.08] space-y-2.5">
+          <p className="text-[11px] text-[#555E58] dark:text-[#92999A]">{copy.simulatorSubtitle}</p>
           <div className="flex flex-wrap items-center gap-2">
             {scenarios.map((sc) => (
               <button
                 key={sc.id}
                 type="button"
                 onClick={() => void onSimulateScenario(sc.id)}
-                className="rounded-lg bg-[#181C1E] px-3 py-1.5 text-xs font-medium text-[#F5F7F5]/90 border border-white/[0.08] hover:border-[#70E000]/55 hover:text-[#70E000] transition-colors cursor-pointer"
+                className="rounded-lg bg-white dark:bg-[#181C1E] px-3 py-1.5 text-xs font-medium text-[#141815]/90 dark:text-[#F5F7F5]/90 border border-[#111412]/[0.08] dark:border-white/[0.08] hover:border-[#70E000]/55 hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
               >
                 {sc.label}
               </button>

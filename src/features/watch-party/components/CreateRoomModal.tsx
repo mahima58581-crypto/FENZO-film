@@ -1,18 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import {
-  ChevronRight,
-  Crown,
-  Film,
-  KeyRound,
-  Lock,
-  MessageSquare,
-  Plus,
-  ShieldCheck,
-  UserPlus,
-  Users,
-  X,
-} from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { CATALOG } from '../../../data/catalog';
 import { GENRE_LABELS } from '../../../i18n/translations';
 import { Language, MediaItem, tText } from '../../../types/streaming';
@@ -163,42 +151,42 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
 
         <div className="p-5 sm:p-7 max-h-[88vh] overflow-y-auto no-scrollbar">
           {/* Header */}
-          <div className="flex items-start justify-between gap-4 pb-5 border-b border-white/[0.08]">
+          <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#111412]/[0.08] dark:border-white/[0.08]">
             <div>
-              <p className="text-[11px] font-bold tracking-[0.14em] text-[#70E000]">
+              <p className="text-[11px] font-bold tracking-[0.14em] text-[#2D6200] dark:text-[#70E000]">
                 {commonCopy.brandTag}
               </p>
-              <h2 className="mt-1 text-xl sm:text-2xl font-black text-[#F5F7F5]">
+              <h2 className="mt-1 text-xl sm:text-2xl font-black text-[#141815] dark:text-[#F5F7F5]">
                 {copy.title}
               </h2>
-              <p className="mt-1 text-xs sm:text-sm text-[#92999A]">{copy.subtitle}</p>
+              <p className="mt-1 text-xs sm:text-sm text-[#555E58] dark:text-[#92999A]">{copy.subtitle}</p>
             </div>
 
             <button
               type="button"
               onClick={onClose}
               aria-label={commonCopy.close}
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] border border-white/12 bg-[#111416] text-[#92999A] hover:border-[#70E000]/50 hover:text-[#F5F7F5] transition-colors cursor-pointer"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] border border-[#111412]/12 dark:border-white/12 bg-[#F4F6F5] dark:bg-[#111416] text-[#555E58] dark:text-[#92999A] hover:border-[#70E000]/50 hover:text-[#141815] dark:hover:text-[#F5F7F5] transition-colors cursor-pointer"
             >
-              <X className="h-4 w-4" aria-hidden="true" />
+              <AppIcon name="ui.close" size="xs" />
             </button>
           </div>
 
           {/* Selected Movie Card + Quick Switcher */}
           <div className="mt-5 space-y-3">
-            <div className="flex items-center gap-4 p-3.5 rounded-[14px] bg-[#111416]/95 border border-white/10">
-              <div className="h-24 w-16 sm:h-28 sm:w-20 shrink-0 overflow-hidden rounded-[9px] border border-[#70E000]/40 bg-[#0B0D0E]">
+            <div className="flex items-center gap-4 p-3.5 rounded-[14px] bg-[#F4F6F5]/95 dark:bg-[#111416]/95 border border-[#111412]/10 dark:border-white/10">
+              <div className="h-24 w-16 sm:h-28 sm:w-20 shrink-0 overflow-hidden rounded-[9px] border border-[#70E000]/40 bg-[#F4F6F5] dark:bg-[#0B0D0E]">
                 <MediaImage src={selectedMedia.poster} alt={localizedTitle} className="h-full w-full" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-[11px] font-semibold text-[#70E000]">
+                <p className="text-[11px] font-semibold text-[#2D6200] dark:text-[#70E000]">
                   {copy.selectedTitleLabel}
                 </p>
-                <h3 className="mt-0.5 text-base sm:text-lg font-extrabold text-[#F5F7F5] truncate">
+                <h3 className="mt-0.5 text-base sm:text-lg font-extrabold text-[#141815] dark:text-[#F5F7F5] truncate">
                   {localizedTitle}
                 </h3>
-                <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#92999A]">
-                  <span className="font-mono-tabular text-[#F5F7F5] font-semibold">
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#555E58] dark:text-[#92999A]">
+                  <span className="font-mono-tabular text-[#141815] dark:text-[#F5F7F5] font-semibold">
                     {selectedMedia.year}
                   </span>
                   <span aria-hidden="true">·</span>
@@ -206,9 +194,9 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
                   <span aria-hidden="true">·</span>
                   <span className="font-mono-tabular">{selectedMedia.durationMinutes}m</span>
                 </div>
-                <div className="mt-2 flex items-center gap-2 text-[11px] text-[#92999A] font-mono-tabular">
-                  <KeyRound className="h-3.5 w-3.5 text-[#70E000]" aria-hidden="true" />
-                  <span className="text-[#F5F7F5] font-bold">{previewIdentifiers.code}</span>
+                <div className="mt-2 flex items-center gap-2 text-[11px] text-[#555E58] dark:text-[#92999A] font-mono-tabular">
+                  <AppIcon name="party.code" size={14} tone="active" />
+                  <span className="text-[#141815] dark:text-[#F5F7F5] font-bold">{previewIdentifiers.code}</span>
                   <span aria-hidden="true">/</span>
                   <span className="truncate max-w-[160px]">{previewIdentifiers.token}</span>
                 </div>
@@ -229,7 +217,7 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
               className="fenzo-wp-input px-3.5 py-2.5 text-xs font-semibold cursor-pointer"
             >
               {CATALOG.map((item) => (
-                <option key={item.id} value={item.id} className="bg-[#111416]">
+                <option key={item.id} value={item.id} className="bg-[#F4F6F5] dark:bg-[#111416]">
                   {tText(item.title, language)} (
                   {item.type === 'series' ? hubCopy.seriesBadge : hubCopy.movieBadge})
                 </option>
@@ -242,7 +230,7 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
             <div>
               <label
                 htmlFor="wp-room-name"
-                className="block text-xs font-bold text-[#F5F7F5] mb-1.5"
+                className="block text-xs font-bold text-[#141815] dark:text-[#F5F7F5] mb-1.5"
               >
                 {copy.roomNameLabel}
               </label>
@@ -261,7 +249,7 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
             <div className="space-y-2">
               <label
                 htmlFor="wp-modal-invite-id"
-                className="block text-xs font-bold text-[#F5F7F5]"
+                className="block text-xs font-bold text-[#141815] dark:text-[#F5F7F5]"
               >
                 {hubCopy.step2Title}
               </label>
@@ -283,9 +271,9 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
                 <button
                   type="button"
                   onClick={addInviteId}
-                  className="inline-flex items-center gap-1.5 rounded-[11px] border border-white/15 bg-[#202527] px-3.5 py-2 text-xs font-bold text-[#F5F7F5] hover:border-[#70E000]/50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-[11px] border border-[#111412]/15 dark:border-white/15 bg-[#ECEFED] dark:bg-[#202527] px-3.5 py-2 text-xs font-bold text-[#141815] dark:text-[#F5F7F5] hover:border-[#70E000]/50 cursor-pointer"
                 >
-                  <Plus className="h-3.5 w-3.5 text-[#70E000]" aria-hidden="true" />
+                  <AppIcon name="ui.plus" size={14} tone="active" />
                   <span>{hubCopy.addIdCta}</span>
                 </button>
               </div>
@@ -294,15 +282,16 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
                   {invitedIds.map((id) => (
                     <span
                       key={id}
-                      className="inline-flex items-center gap-1 rounded-[8px] bg-[#181C1E] border border-[#70E000]/45 px-2.5 py-1 text-[11px] font-mono-tabular text-[#70E000]"
+                      className="inline-flex items-center gap-1 rounded-[8px] bg-white dark:bg-[#181C1E] border border-[#70E000]/45 px-2.5 py-1 text-[11px] font-mono-tabular text-[#2D6200] dark:text-[#70E000]"
                     >
                       <span>{id}</span>
                       <button
                         type="button"
                         onClick={() => setInvitedIds((prev) => prev.filter((item) => item !== id))}
-                        className="text-[#92999A] hover:text-[#F5F7F5] cursor-pointer"
+                        aria-label={commonCopy.close}
+                        className="text-[#555E58] dark:text-[#92999A] hover:text-[#141815] dark:hover:text-[#F5F7F5] cursor-pointer"
                       >
-                        <X className="h-3 w-3" aria-hidden="true" />
+                        <AppIcon name="ui.close" size={12} />
                       </button>
                     </span>
                   ))}
@@ -316,8 +305,8 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
               selectedMedia.seasons.length > 0 && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-[#F5F7F5] mb-1.5">
-                      <Film className="inline h-3.5 w-3.5 me-1 text-[#70E000]" aria-hidden="true" />
+                    <label className="block text-xs font-bold text-[#141815] dark:text-[#F5F7F5] mb-1.5">
+                      <AppIcon name="nav.movies" size={14} tone="active" className="inline me-1" />
                       {copy.episodeLabel}
                     </label>
                     <select
@@ -335,7 +324,7 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
                       className="fenzo-wp-input px-3 py-2.5 text-xs sm:text-sm cursor-pointer"
                     >
                       {selectedMedia.seasons.map((s) => (
-                        <option key={s.seasonNumber} value={s.seasonNumber} className="bg-[#111416]">
+                        <option key={s.seasonNumber} value={s.seasonNumber} className="bg-[#F4F6F5] dark:bg-[#111416]">
                           {tText(s.title, language)}
                         </option>
                       ))}
@@ -350,7 +339,7 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
                         className="fenzo-wp-input px-3 py-2.5 text-xs sm:text-sm cursor-pointer"
                       >
                         {activeSeason.episodes.map((ep) => (
-                          <option key={ep.id} value={ep.id} className="bg-[#111416]">
+                          <option key={ep.id} value={ep.id} className="bg-[#F4F6F5] dark:bg-[#111416]">
                             E{ep.number} · {tText(ep.title, language)}
                           </option>
                         ))}
@@ -363,15 +352,14 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
             {/* Privacy & Host Control Mode */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <p className="text-xs font-bold text-[#F5F7F5] mb-2">{copy.privacyLabel}</p>
+                <p className="text-xs font-bold text-[#141815] dark:text-[#F5F7F5] mb-2">{copy.privacyLabel}</p>
                 <div className="grid grid-cols-2 gap-2">
                   {(
                     [
-                      { id: 'private', label: copy.privacyPrivate, icon: Lock },
-                      { id: 'invite-only', label: copy.privacyInviteOnly, icon: ShieldCheck },
+                      { id: 'private', label: copy.privacyPrivate, icon: 'party.private' },
+                      { id: 'invite-only', label: copy.privacyInviteOnly, icon: 'sub.shield' },
                     ] as const
                   ).map((opt) => {
-                    const Icon = opt.icon;
                     const active = privacy === opt.id;
                     return (
                       <button
@@ -380,13 +368,14 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
                         onClick={() => setPrivacy(opt.id)}
                         className={`flex flex-col items-start gap-1 rounded-[11px] p-2.5 border text-start transition-colors cursor-pointer ${
                           active
-                            ? 'bg-[#70E000]/10 border-[#70E000]/65 text-[#F5F7F5]'
-                            : 'bg-[#111416] border-white/10 text-[#92999A] hover:text-[#F5F7F5]'
+                            ? 'bg-[#70E000]/10 border-[#70E000]/65 text-[#141815] dark:text-[#F5F7F5]'
+                            : 'bg-[#F4F6F5] dark:bg-[#111416] border-[#111412]/10 dark:border-white/10 text-[#555E58] dark:text-[#92999A] hover:text-[#141815] dark:hover:text-[#F5F7F5]'
                         }`}
                       >
-                        <Icon
-                          className={`h-3.5 w-3.5 ${active ? 'text-[#70E000]' : ''}`}
-                          aria-hidden="true"
+                        <AppIcon
+                          name={opt.icon}
+                          size={14}
+                          className={active ? 'text-[#2D6200] dark:text-[#70E000]' : ''}
                         />
                         <span className="text-xs font-bold">{opt.label}</span>
                       </button>
@@ -396,15 +385,14 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
               </div>
 
               <div>
-                <p className="text-xs font-bold text-[#F5F7F5] mb-2">{copy.controlModeLabel}</p>
+                <p className="text-xs font-bold text-[#141815] dark:text-[#F5F7F5] mb-2">{copy.controlModeLabel}</p>
                 <div className="grid grid-cols-2 gap-2">
                   {(
                     [
-                      { id: 'host-only', label: copy.hostOnlyLabel, icon: Crown },
-                      { id: 'shared', label: copy.sharedControlsLabel, icon: Users },
+                      { id: 'host-only', label: copy.hostOnlyLabel, icon: 'party.host' },
+                      { id: 'shared', label: copy.sharedControlsLabel, icon: 'party.participants' },
                     ] as const
                   ).map((opt) => {
-                    const Icon = opt.icon;
                     const active = controlMode === opt.id;
                     return (
                       <button
@@ -413,13 +401,14 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
                         onClick={() => setControlMode(opt.id)}
                         className={`flex flex-col items-start gap-1 rounded-[11px] p-2.5 border text-start transition-colors cursor-pointer ${
                           active
-                            ? 'bg-[#70E000]/10 border-[#70E000]/65 text-[#F5F7F5]'
-                            : 'bg-[#111416] border-white/10 text-[#92999A] hover:text-[#F5F7F5]'
+                            ? 'bg-[#70E000]/10 border-[#70E000]/65 text-[#141815] dark:text-[#F5F7F5]'
+                            : 'bg-[#F4F6F5] dark:bg-[#111416] border-[#111412]/10 dark:border-white/10 text-[#555E58] dark:text-[#92999A] hover:text-[#141815] dark:hover:text-[#F5F7F5]'
                         }`}
                       >
-                        <Icon
-                          className={`h-3.5 w-3.5 ${active ? 'text-[#70E000]' : ''}`}
-                          aria-hidden="true"
+                        <AppIcon
+                          name={opt.icon}
+                          size={14}
+                          className={active ? 'text-[#2D6200] dark:text-[#70E000]' : ''}
                         />
                         <span className="text-xs font-bold">{opt.label}</span>
                       </button>
@@ -432,8 +421,8 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
             {/* Capacity Selector */}
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-[#F5F7F5]">{copy.capacityLabel}</span>
-                <span className="text-xs font-mono-tabular font-bold text-[#70E000]">
+                <span className="text-xs font-bold text-[#141815] dark:text-[#F5F7F5]">{copy.capacityLabel}</span>
+                <span className="text-xs font-mono-tabular font-bold text-[#2D6200] dark:text-[#70E000]">
                   {maxCapacity} {copy.capacityUnit}
                 </span>
               </div>
@@ -445,8 +434,8 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
                     onClick={() => setMaxCapacity(cap)}
                     className={`rounded-[10px] border min-h-[38px] text-xs font-mono-tabular font-bold transition-colors cursor-pointer ${
                       maxCapacity === cap
-                        ? 'border-[#70E000]/65 bg-[#202527] text-[#70E000]'
-                        : 'border-white/10 bg-[#111416] text-[#92999A] hover:text-[#F5F7F5]'
+                        ? 'border-[#70E000]/65 bg-[#ECEFED] dark:bg-[#202527] text-[#2D6200] dark:text-[#70E000]'
+                        : 'border-[#111412]/10 dark:border-white/10 bg-[#F4F6F5] dark:bg-[#111416] text-[#555E58] dark:text-[#92999A] hover:text-[#141815] dark:hover:text-[#F5F7F5]'
                     }`}
                   >
                     {cap}
@@ -461,16 +450,17 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
                 type="button"
                 onClick={() => setChatEnabled((v) => !v)}
                 aria-pressed={chatEnabled}
-                className="flex items-center justify-between gap-3 rounded-[11px] px-3.5 py-2.5 border border-white/10 bg-[#111416] text-xs cursor-pointer hover:border-white/20"
+                className="flex items-center justify-between gap-3 rounded-[11px] px-3.5 py-2.5 border border-[#111412]/10 dark:border-white/10 bg-[#F4F6F5] dark:bg-[#111416] text-xs cursor-pointer hover:border-[#111412]/20 dark:hover:border-white/20"
               >
-                <span className="flex items-center gap-2 font-semibold text-[#F5F7F5]">
-                  <MessageSquare
-                    className={`h-4 w-4 ${chatEnabled ? 'text-[#70E000]' : 'text-[#92999A]'}`}
-                    aria-hidden="true"
+                <span className="flex items-center gap-2 font-semibold text-[#141815] dark:text-[#F5F7F5]">
+                  <AppIcon
+                    name="party.chat"
+                    size="xs"
+                    className={chatEnabled ? 'text-[#2D6200] dark:text-[#70E000]' : 'text-[#555E58] dark:text-[#92999A]'}
                   />
                   <span>{copy.chatAvailabilityLabel}</span>
                 </span>
-                <span className={chatEnabled ? 'text-[#70E000] font-bold' : 'text-[#92999A]'}>
+                <span className={chatEnabled ? 'text-[#2D6200] dark:text-[#70E000] font-bold' : 'text-[#555E58] dark:text-[#92999A]'}>
                   {chatEnabled ? copy.enabled : copy.disabled}
                 </span>
               </button>
@@ -479,18 +469,19 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
                 type="button"
                 onClick={() => setAllowParticipantInvites((v) => !v)}
                 aria-pressed={allowParticipantInvites}
-                className="flex items-center justify-between gap-3 rounded-[11px] px-3.5 py-2.5 border border-white/10 bg-[#111416] text-xs cursor-pointer hover:border-white/20"
+                className="flex items-center justify-between gap-3 rounded-[11px] px-3.5 py-2.5 border border-[#111412]/10 dark:border-white/10 bg-[#F4F6F5] dark:bg-[#111416] text-xs cursor-pointer hover:border-[#111412]/20 dark:hover:border-white/20"
               >
-                <span className="flex items-center gap-2 font-semibold text-[#F5F7F5]">
-                  <UserPlus
-                    className={`h-4 w-4 ${allowParticipantInvites ? 'text-[#70E000]' : 'text-[#92999A]'}`}
-                    aria-hidden="true"
+                <span className="flex items-center gap-2 font-semibold text-[#141815] dark:text-[#F5F7F5]">
+                  <AppIcon
+                    name="party.invite"
+                    size="xs"
+                    className={allowParticipantInvites ? 'text-[#2D6200] dark:text-[#70E000]' : 'text-[#555E58] dark:text-[#92999A]'}
                   />
                   <span>{copy.invitePermissionsLabel}</span>
                 </span>
                 <span
                   className={
-                    allowParticipantInvites ? 'text-[#70E000] font-bold' : 'text-[#92999A]'
+                    allowParticipantInvites ? 'text-[#2D6200] dark:text-[#70E000] font-bold' : 'text-[#555E58] dark:text-[#92999A]'
                   }
                 >
                   {allowParticipantInvites ? copy.enabled : copy.disabled}
@@ -501,18 +492,18 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
             {errorMsg && (
               <p
                 role="alert"
-                className="rounded-[10px] bg-[#181C1E] border border-[#70E000]/55 px-3.5 py-2.5 text-xs font-semibold text-[#70E000]"
+                className="rounded-[10px] bg-white dark:bg-[#181C1E] border border-[#70E000]/55 px-3.5 py-2.5 text-xs font-semibold text-[#2D6200] dark:text-[#70E000]"
               >
                 {errorMsg}
               </p>
             )}
 
             {/* Actions */}
-            <div className="flex flex-wrap items-center justify-end gap-3 pt-3 border-t border-white/[0.08]">
+            <div className="flex flex-wrap items-center justify-end gap-3 pt-3 border-t border-[#111412]/[0.08] dark:border-white/[0.08]">
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-[11px] border border-white/14 bg-[#181C1E] px-5 py-2.5 text-xs sm:text-sm font-bold text-[#F5F7F5] hover:border-white/30 cursor-pointer"
+                className="rounded-[11px] border border-[#111412]/14 dark:border-white/14 bg-white dark:bg-[#181C1E] px-5 py-2.5 text-xs sm:text-sm font-bold text-[#141815] dark:text-[#F5F7F5] hover:border-[#111412]/30 dark:hover:border-white/30 cursor-pointer"
               >
                 {commonCopy.cancel}
               </button>
@@ -522,7 +513,7 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
                 className="fenzo-wp-launch-btn inline-flex items-center justify-center gap-2 rounded-[12px] px-6 py-2.5 text-xs sm:text-sm font-black cursor-pointer"
               >
                 <span>{submitting ? copy.creatingCta : copy.submitCta}</span>
-                <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                <AppIcon name="ui.chevronRight" size="xs" className="rtl:rotate-180" />
               </button>
             </div>
           </form>

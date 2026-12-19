@@ -43,11 +43,6 @@ export const PRIMARY_NAV_LINKS: PrimaryNavLinkConfig[] = [
     screen: 'soundtracks',
   },
   {
-    id: 'academy',
-    label: { en: 'FENZO Academy', ar: 'أكاديمية فنزو', fa: 'آکادمی فنزو' },
-    screen: 'academy',
-  },
-  {
     id: 'watch-party',
     label: { en: 'Watch Party', ar: 'مشاهدة جماعية', fa: 'تماشای گروهی' },
     screen: 'watch-party',

@@ -1,5 +1,5 @@
 import React from 'react';
-import { CalendarDays, Film, Tv } from 'lucide-react';
+import { AppIcon } from '../../../../components/icons';
 import { Language, tText } from '../../../../types/streaming';
 import { ReleaseRecord } from '../../models/releaseModel';
 import { RELEASE_CALENDAR_COPY } from '../../utils/releaseCalendarCopy';
@@ -103,8 +103,8 @@ export const WeeklyCalendar: React.FC<WeeklyCalendarProps> = ({
             </div>
 
             {day.releases.length === 0 ? (
-              <div className="flex-1 flex flex-col items-center justify-center py-6 text-center text-[#9D9FA8]/60">
-                <CalendarDays className="h-4 w-4 mb-1 opacity-60" />
+              <div className="flex-1 flex flex-col items-center justify-center py-6 text-center text-[#555E58]/60 dark:text-[#9D9FA8]/60">
+                <AppIcon name="media.releaseDate" size="xs" className="mb-1 opacity-60" />
                 <span className="text-[11px]">—</span>
               </div>
             ) : (
@@ -124,19 +124,15 @@ export const WeeklyCalendar: React.FC<WeeklyCalendarProps> = ({
                         e.stopPropagation();
                         onInspectRelease(rel);
                       }}
-                      className="w-full text-start rounded-xl border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/20 bg-[#191A1F]/6 dark:bg-[#101114]/85 p-2.5 hover:border-[#9D9FA8] dark:hover:border-[#70E000]/55 transition-colors cursor-pointer space-y-1"
+                      className="w-full text-start rounded-xl border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/20 bg-[#111412]/6 dark:bg-[#101114]/85 p-2.5 hover:border-[#9D9FA8] dark:hover:border-[#70E000]/55 transition-colors cursor-pointer space-y-1"
                     >
                       <div className="flex items-center justify-between gap-1 text-[10px] font-semibold">
                         <span className="inline-flex items-center gap-1 text-[#3E414A] dark:text-[#70E000]">
-                          {rel.contentType === 'movie' ? (
-                            <Film className="h-3 w-3" />
-                          ) : (
-                            <Tv className="h-3 w-3" />
-                          )}
+                          <AppIcon name={rel.contentType === 'movie' ? 'nav.movies' : 'nav.series'} size={12} />
                           {copy.releaseTypeLabels[rel.releaseType]}
                         </span>
                         {schedule.formattedLocalTime && (
-                          <span className="font-mono-tabular text-[#9D9FA8]">
+                          <span className="font-mono-tabular text-[#555E58] dark:text-[#9D9FA8]">
                             {schedule.formattedLocalTime}
                           </span>
                         )}
@@ -145,7 +141,7 @@ export const WeeklyCalendar: React.FC<WeeklyCalendarProps> = ({
                         {tText(rel.localizedTitle, language)}
                       </p>
                       {rel.seasonNumber !== null && rel.episodeNumber !== null && (
-                        <p className="font-mono-tabular text-[10px] text-[#9D9FA8]">
+                        <p className="font-mono-tabular text-[10px] text-[#555E58] dark:text-[#9D9FA8]">
                           S{rel.seasonNumber} · E{rel.episodeNumber}
                         </p>
                       )}

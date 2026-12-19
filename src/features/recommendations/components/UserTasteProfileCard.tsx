@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { RotateCcw, Star, ThumbsDown, ThumbsUp } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { ALL_GENRES } from '../../../data/catalog';
 import { GENRE_LABELS } from '../../../i18n/translations';
 import { GenreId, Language, MediaItem, tText } from '../../../types/streaming';
@@ -63,7 +63,7 @@ export const UserTasteProfileCard: React.FC<UserTasteProfileCardProps> = ({
           <h3 className="text-sm font-semibold text-[#101114] dark:text-[#F5F5F7]">
             {copy.preferredGenres}
           </h3>
-          <span className="text-[11px] text-[#9D9FA8]">
+          <span className="text-[11px] text-[#555E58] dark:text-[#9D9FA8]">
             {copy.manageGenresHint}
           </span>
         </div>
@@ -110,7 +110,7 @@ export const UserTasteProfileCard: React.FC<UserTasteProfileCardProps> = ({
               {copy.preferredGenres.split('(')[0].trim()}
             </h3>
             {profile.preferredGenres.length === 0 ? (
-              <p className="text-xs text-[#9D9FA8]">
+              <p className="text-xs text-[#555E58] dark:text-[#9D9FA8]">
                 {copy.noDataInCategory}
               </p>
             ) : (
@@ -119,7 +119,7 @@ export const UserTasteProfileCard: React.FC<UserTasteProfileCardProps> = ({
                   <li key={entry.id}>
                     <div className="flex items-center justify-between text-xs text-[#101114] dark:text-[#F5F5F7]">
                       <span className="truncate">{tText(entry.label, language)}</span>
-                      <span className="font-mono-tabular text-[#9D9FA8]">
+                      <span className="font-mono-tabular text-[#555E58] dark:text-[#9D9FA8]">
                         {Math.round(entry.strength * 100)}%
                       </span>
                     </div>
@@ -142,19 +142,19 @@ export const UserTasteProfileCard: React.FC<UserTasteProfileCardProps> = ({
             <h3 className="text-xs font-semibold text-[#3E414A] dark:text-[#70E000] uppercase tracking-wider">
               {copy.ratingsSummary}
             </h3>
-            <div className="flex items-center gap-4 text-xs text-[#9D9FA8] font-mono-tabular">
+            <div className="flex items-center gap-4 text-xs text-[#555E58] dark:text-[#9D9FA8] font-mono-tabular">
               <span className="inline-flex items-center gap-1 text-[#101114] dark:text-[#F5F5F7]">
-                <ThumbsUp className="h-3.5 w-3.5 text-[#3E414A] dark:text-[#70E000]" aria-hidden="true" />
+                <AppIcon name="media.thumbsUp" size={14} className="text-[#3E414A] dark:text-[#70E000]" />
                 {profile.positiveRatings.length} {copy.positiveRatings}
               </span>
               <span className="inline-flex items-center gap-1 text-[#101114] dark:text-[#F5F5F7]">
-                <ThumbsDown className="h-3.5 w-3.5 text-[#9D9FA8]" aria-hidden="true" />
+                <AppIcon name="media.dislike" size={14} tone="default" />
                 {profile.negativeRatings.length} {copy.negativeRatings}
               </span>
             </div>
 
             {profile.positiveRatings.length === 0 && profile.negativeRatings.length === 0 ? (
-              <p className="text-xs text-[#9D9FA8]">
+              <p className="text-xs text-[#555E58] dark:text-[#9D9FA8]">
                 {copy.noDataInCategory}
               </p>
             ) : (
@@ -173,7 +173,7 @@ export const UserTasteProfileCard: React.FC<UserTasteProfileCardProps> = ({
                           {tText(m.title, language)}
                         </button>
                         <span className="inline-flex items-center gap-1 font-mono-tabular text-[#3E414A] dark:text-[#70E000] shrink-0">
-                          <Star className="h-3 w-3 fill-current" aria-hidden="true" />
+                          <AppIcon name="media.rating" size={12} filled />
                           {r.score}/10
                         </span>
                       </li>
@@ -190,14 +190,14 @@ export const UserTasteProfileCard: React.FC<UserTasteProfileCardProps> = ({
               {copy.preferredDirectors} &amp; {copy.preferredActors}
             </h3>
             {profile.preferredDirectors.length === 0 && profile.preferredActors.length === 0 ? (
-              <p className="text-xs text-[#9D9FA8]">
+              <p className="text-xs text-[#555E58] dark:text-[#9D9FA8]">
                 {copy.noDataInCategory}
               </p>
             ) : (
-              <div className="space-y-2 text-xs text-[#9D9FA8]">
+              <div className="space-y-2 text-xs text-[#555E58] dark:text-[#9D9FA8]">
                 {profile.preferredDirectors.slice(0, 2).map((d) => (
                   <p key={d.id} className="truncate">
-                    <span className="text-[#9D9FA8]">Director · </span>
+                    <span className="text-[#555E58] dark:text-[#9D9FA8]">Director · </span>
                     <span className="font-medium text-[#101114] dark:text-[#F5F5F7]">
                       {tText(d.label, language)}
                     </span>
@@ -205,7 +205,7 @@ export const UserTasteProfileCard: React.FC<UserTasteProfileCardProps> = ({
                 ))}
                 {profile.preferredActors.slice(0, 3).map((a) => (
                   <p key={a.id} className="truncate">
-                    <span className="text-[#9D9FA8]">Cast · </span>
+                    <span className="text-[#555E58] dark:text-[#9D9FA8]">Cast · </span>
                     <span className="font-medium text-[#101114] dark:text-[#F5F5F7]">
                       {tText(a.label, language)}
                     </span>
@@ -232,7 +232,7 @@ export const UserTasteProfileCard: React.FC<UserTasteProfileCardProps> = ({
 
             {profile.preferredThemes.length > 0 && (
               <div className="pt-1">
-                <p className="text-[11px] text-[#9D9FA8] mb-1">
+                <p className="text-[11px] text-[#555E58] dark:text-[#9D9FA8] mb-1">
                   {copy.storyThemesAndMoods}
                 </p>
                 <p className="text-xs text-[#101114] dark:text-[#F5F5F7] leading-relaxed">
@@ -267,7 +267,7 @@ export const UserTasteProfileCard: React.FC<UserTasteProfileCardProps> = ({
                       className="fenzo-btn fenzo-btn-chip is-active min-h-[32px] px-3 py-1 text-xs"
                     >
                       <span>{tText(m.title, language)}</span>
-                      <span aria-hidden="true">×</span>
+                      <AppIcon name="ui.close" size={12} />
                     </button>
                   );
                 })}
@@ -291,7 +291,7 @@ export const UserTasteProfileCard: React.FC<UserTasteProfileCardProps> = ({
                       onClick={() => onRemoveExclusion(id)}
                       className="fenzo-btn fenzo-btn-chip min-h-[32px] px-3 py-1 text-xs"
                     >
-                      <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                      <AppIcon name="ui.reset" size={12} />
                       <span>
                         {tText(m.title, language)} · {actionsCopy.restoreExcluded}
                       </span>
@@ -304,7 +304,7 @@ export const UserTasteProfileCard: React.FC<UserTasteProfileCardProps> = ({
         </div>
       )}
 
-      <p className="text-[11px] text-[#9D9FA8]">{copy.localNote}</p>
+      <p className="text-[11px] text-[#555E58] dark:text-[#9D9FA8]">{copy.localNote}</p>
     </section>
   );
 };

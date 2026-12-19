@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bookmark, Check, Info, Play, Star } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { GENRE_LABELS } from '../../../i18n/translations';
 import { Language, MediaItem, tText } from '../../../types/streaming';
 import { FenzoWordmark } from '../../../components/FenzoWordmark';
@@ -25,7 +25,7 @@ export const OriginalsSpotlightSection: React.FC<OriginalsSpotlightSectionProps>
   watchlist,
   indexLabel = '05',
   totalSectionsLabel,
-  showChapterDivider = true,
+  showChapterDivider = false,
   onPlay,
   onOpenDetails,
   onToggleWatchlist,
@@ -40,10 +40,11 @@ export const OriginalsSpotlightSection: React.FC<OriginalsSpotlightSectionProps>
       indexLabel={indexLabel}
       totalSectionsLabel={totalSectionsLabel}
       showChapterDivider={showChapterDivider}
+      showSignature={false}
+      showCount={false}
       tone="originals"
       eyebrow={copy.originalsKicker}
       title={copy.originalsTitle}
-      subtitle={copy.originalsSubtitle}
       items={items}
       language={language}
       loop={false}
@@ -62,7 +63,7 @@ export const OriginalsSpotlightSection: React.FC<OriginalsSpotlightSectionProps>
           .join(' / ');
 
         return (
-          <article className="fenzo-home-card fenzo-home-rim fenzo-home-surface group relative min-h-[205px] sm:min-h-[230px] overflow-hidden rounded-[20px] bg-[#0B0D0E]">
+          <article className="fenzo-home-card fenzo-home-rim fenzo-home-surface group relative min-h-[205px] sm:min-h-[230px] overflow-hidden rounded-[20px] bg-[#F4F6F5] dark:bg-[#0B0D0E]">
             {/* Full-Bleed Artwork Background */}
             <button
               type="button"
@@ -93,29 +94,26 @@ export const OriginalsSpotlightSection: React.FC<OriginalsSpotlightSectionProps>
             {/* Editorial Foreground Content */}
             <div className="pointer-events-none relative z-10 flex h-full min-h-[205px] sm:min-h-[230px] flex-col justify-between p-4 sm:p-5 text-start">
               <div className="flex items-center justify-between gap-3">
-                <div className="inline-flex items-center gap-2 text-xs font-bold tracking-wide text-[#70E000]">
+                <div className="inline-flex items-center gap-2 text-xs font-bold tracking-wide text-[#2D6200] dark:text-[#70E000]">
                   <FenzoWordmark variant="icon" size="sm" />
                   <span>{copy.originalsKicker}</span>
                 </div>
 
                 {item.quality && (
-                  <span className="font-mono-tabular text-[11px] font-bold tracking-wider text-[#F5F7F5]/85">
+                  <span className="font-mono-tabular text-[11px] font-bold tracking-wider text-[#141815]/85 dark:text-[#F5F7F5]/85">
                     {item.quality}
                   </span>
                 )}
               </div>
 
               <div className="max-w-xl space-y-2 pt-6">
-                <h3 className="text-lg sm:text-xl font-black tracking-tight text-[#F5F7F5] group-hover:text-[#70E000] transition-colors text-balance">
+                <h3 className="text-lg sm:text-xl font-black tracking-tight text-[#141815] dark:text-[#F5F7F5] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors text-balance">
                   {title}
                 </h3>
 
                 <div className="flex flex-wrap items-center gap-2 text-xs text-[#B6BCBE]">
-                  <span className="inline-flex items-center gap-1 font-mono-tabular font-bold text-[#F5F7F5]">
-                    <Star
-                      className="h-3.5 w-3.5 fill-[#70E000] text-[#70E000]"
-                      aria-hidden="true"
-                    />
+                  <span className="inline-flex items-center gap-1 font-mono-tabular font-bold text-[#141815] dark:text-[#F5F7F5]">
+                    <AppIcon name="media.rating" size={14} filled tone="active" />
                     {item.imdbScore}
                   </span>
                   <span aria-hidden="true">·</span>
@@ -138,16 +136,16 @@ export const OriginalsSpotlightSection: React.FC<OriginalsSpotlightSectionProps>
                     onClick={() => onPlay(item)}
                     className="fenzo-home-cta inline-flex min-h-[40px] items-center justify-center gap-2 rounded-[11px] px-4 text-xs sm:text-sm font-black cursor-pointer whitespace-nowrap"
                   >
-                    <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                    <AppIcon name="media.play" size={14} filled stateMotion="play" />
                     <span>{copy.watchAction}</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => onOpenDetails(item)}
-                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-[11px] border border-white/20 bg-[#0B0D0E]/70 backdrop-blur-md px-3.5 text-xs font-bold text-[#F5F7F5] hover:border-[#70E000]/70 hover:text-[#70E000] transition-colors cursor-pointer whitespace-nowrap"
+                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-[11px] border border-[#111412]/20 dark:border-white/20 bg-[#F4F6F5]/70 dark:bg-[#0B0D0E]/70 backdrop-blur-md px-3.5 text-xs font-bold text-[#141815] dark:text-[#F5F7F5] hover:border-[#70E000]/70 hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer whitespace-nowrap"
                   >
-                    <Info className="h-3.5 w-3.5" aria-hidden="true" />
+                    <AppIcon name="media.info" size={14} />
                     <span>{copy.detailsAction}</span>
                   </button>
 
@@ -158,14 +156,14 @@ export const OriginalsSpotlightSection: React.FC<OriginalsSpotlightSectionProps>
                     aria-label={isSaved ? copy.inWatchlist : copy.addWatchlist}
                     className={`flex h-[40px] w-[40px] items-center justify-center rounded-[11px] border backdrop-blur-md transition-colors cursor-pointer ${
                       isSaved
-                        ? 'border-[#70E000] bg-[#70E000]/20 text-[#70E000]'
-                        : 'border-white/20 bg-[#0B0D0E]/70 text-[#F5F7F5] hover:border-[#70E000]/70'
+                        ? 'border-[#70E000] bg-[#70E000]/20 text-[#2D6200] dark:text-[#70E000]'
+                        : 'border-[#111412]/20 dark:border-white/20 bg-[#F4F6F5]/70 dark:bg-[#0B0D0E]/70 text-[#141815] dark:text-[#F5F7F5] hover:border-[#70E000]/70'
                     }`}
                   >
                     {isSaved ? (
-                      <Check className="h-4 w-4" aria-hidden="true" />
+                      <AppIcon name="ui.check" size="xs" />
                     ) : (
-                      <Bookmark className="h-4 w-4" aria-hidden="true" />
+                      <AppIcon name="media.watchlist" size="xs" />
                     )}
                   </button>
                 </div>

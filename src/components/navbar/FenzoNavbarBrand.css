@@ -1,0 +1,414 @@
+/* ==========================================================================
+   FENZO — ORIGINAL NAVBAR BRAND LOOK WITH PRESERVED PREMIUM MOTION
+   - Original order (emblem left, FENZO text right)
+   - Original clean bold wide-tracked typography (matching FenzoWordmark)
+   - Preserves all entrance, ambient edge aura, masked glint, and hover wave animations
+   ========================================================================== */
+
+.fenzo-brand-root {
+  --fenzo-brand-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fenzo-brand-duration: 360ms;
+
+  /* Light Mode (original clean dark ink with subtle green accent on ZO) */
+  --fenzo-wm-base: #101114;
+  --fenzo-wm-accent: #4b4f58;
+  --fenzo-wm-accent-hover: #2d6200;
+  --fenzo-wm-text-glow-hover: 0 0 12px rgba(112, 224, 0, 0.35);
+
+  --fenzo-logo-shadow: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.32));
+  --fenzo-logo-shadow-hover: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.36))
+    drop-shadow(0 0 14px rgba(112, 224, 0, 0.45));
+  --fenzo-logo-aura-opacity: 0.28;
+
+  position: relative;
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 0.625rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  user-select: none;
+  direction: ltr;
+}
+
+/* Dark Mode (original studio white FEN + neon lime #70E000 ZO) */
+html.dark .fenzo-brand-root {
+  --fenzo-wm-base: #f5f5f7;
+  --fenzo-wm-accent: #70e000;
+  --fenzo-wm-accent-hover: #9ef01a;
+  --fenzo-wm-text-glow-hover: 0 0 14px rgba(112, 224, 0, 0.55);
+
+  --fenzo-logo-shadow: drop-shadow(0 0 10px rgba(112, 224, 0, 0.32));
+  --fenzo-logo-shadow-hover: drop-shadow(0 0 18px rgba(112, 224, 0, 0.6));
+  --fenzo-logo-aura-opacity: 0.46;
+}
+
+/* Ensure crisp readability when transparent over dark Hero photography in Light Mode */
+html:not(.dark) .fenzo-brand-root.fenzo-brand-on-hero {
+  --fenzo-wm-base: #f5f5f7;
+  --fenzo-wm-accent: #70e000;
+  --fenzo-wm-accent-hover: #9ef01a;
+  --fenzo-wm-text-glow-hover: 0 0 14px rgba(112, 224, 0, 0.55);
+  --fenzo-logo-shadow: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 10px rgba(112, 224, 0, 0.28));
+}
+
+/* --------------------------------------------------------------------------
+   EMBLEM (Preserved /assets/fenzo-logo.png + scale/fade, aura, masked glint)
+   -------------------------------------------------------------------------- */
+.fenzo-brand-emblem-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    width 300ms var(--fenzo-brand-ease),
+    height 300ms var(--fenzo-brand-ease),
+    transform 300ms var(--fenzo-brand-ease);
+  animation: fenzoBrandEmblemEnter 640ms var(--fenzo-brand-ease) both;
+}
+
+.fenzo-brand-root.is-size-md .fenzo-brand-emblem-wrap {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.fenzo-brand-root.is-size-sm .fenzo-brand-emblem-wrap {
+  width: 2rem;
+  height: 2rem;
+}
+
+@media (min-width: 640px) {
+  .fenzo-brand-root.is-size-md .fenzo-brand-emblem-wrap {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+.fenzo-brand-emblem-aura {
+  position: absolute;
+  inset: -24%;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 46% 50%,
+    rgba(112, 224, 0, 0.34) 0%,
+    rgba(112, 224, 0, 0.08) 46%,
+    transparent 74%
+  );
+  opacity: var(--fenzo-logo-aura-opacity);
+  transform: scale(0.92);
+  transition:
+    opacity 360ms var(--fenzo-brand-ease),
+    transform 360ms var(--fenzo-brand-ease);
+  animation: fenzoBrandAuraBreath 5.2s ease-in-out infinite;
+}
+
+.fenzo-brand-emblem-img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: var(--fenzo-logo-shadow);
+  transition:
+    filter 360ms var(--fenzo-brand-ease),
+    transform 360ms var(--fenzo-brand-ease);
+  will-change: transform, filter;
+}
+
+.fenzo-brand-emblem-glint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: url('/assets/fenzo-logo.png');
+  mask-image: url('/assets/fenzo-logo.png');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.fenzo-brand-emblem-glint::before {
+  content: '';
+  position: absolute;
+  inset: -35%;
+  background: linear-gradient(
+    118deg,
+    transparent 36%,
+    rgba(112, 224, 0, 0.28) 45%,
+    rgba(220, 255, 190, 0.92) 50%,
+    rgba(112, 224, 0, 0.28) 55%,
+    transparent 64%
+  );
+  transform: translate3d(-120%, -18%, 0);
+  animation: fenzoBrandLogoGlint 7.2s cubic-bezier(0.32, 0.04, 0.25, 1) 1.4s infinite;
+  opacity: 0.85;
+}
+
+/* --------------------------------------------------------------------------
+   WORDMARK (Original clean bold typography + staggered entry & emerald sweep)
+   -------------------------------------------------------------------------- */
+.fenzo-brand-wordmark-wrap {
+  position: relative;
+  display: inline-grid;
+  align-items: center;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    font-size 300ms var(--fenzo-brand-ease),
+    letter-spacing 300ms var(--fenzo-brand-ease),
+    transform 300ms var(--fenzo-brand-ease);
+}
+
+.fenzo-brand-root.is-size-md .fenzo-brand-wordmark-wrap {
+  font-size: 1.125rem;
+  letter-spacing: 0.22em;
+}
+
+.fenzo-brand-root.is-size-sm .fenzo-brand-wordmark-wrap {
+  font-size: 1rem;
+  letter-spacing: 0.2em;
+}
+
+@media (min-width: 640px) {
+  .fenzo-brand-root.is-size-md .fenzo-brand-wordmark-wrap {
+    font-size: 1.25rem;
+  }
+}
+
+.fenzo-brand-wordmark-text {
+  grid-area: 1 / 1;
+  display: block;
+  white-space: nowrap;
+}
+
+.fenzo-wm-char {
+  display: inline-block;
+  transition:
+    color var(--fenzo-brand-duration) var(--fenzo-brand-ease),
+    text-shadow var(--fenzo-brand-duration) var(--fenzo-brand-ease),
+    opacity var(--fenzo-brand-duration) var(--fenzo-brand-ease);
+  animation: fenzoBrandLetterEnter 540ms var(--fenzo-brand-ease) both;
+}
+
+.fenzo-wm-char.is-base {
+  color: var(--fenzo-wm-base);
+}
+
+.fenzo-wm-char.is-accent {
+  color: var(--fenzo-wm-accent);
+  animation:
+    fenzoBrandLetterEnter 540ms var(--fenzo-brand-ease) both,
+    fenzoBrandAccentPulse 4.6s ease-in-out 1.4s infinite;
+}
+
+.fenzo-wm-char-0 {
+  animation-delay: 60ms;
+}
+
+.fenzo-wm-char-1 {
+  animation-delay: 120ms;
+}
+
+.fenzo-wm-char-2 {
+  animation-delay: 180ms;
+}
+
+.fenzo-wm-char-3 {
+  animation-delay: 240ms, 1.4s;
+}
+
+.fenzo-wm-char-4 {
+  animation-delay: 300ms, 1.4s;
+}
+
+/* Clipped light-wave overlay passing smoothly across exact glyph shapes */
+.fenzo-brand-wordmark-sweep {
+  grid-area: 1 / 1;
+  display: block;
+  white-space: nowrap;
+  pointer-events: none;
+  color: transparent;
+  background-image: linear-gradient(
+    112deg,
+    transparent 28%,
+    rgba(112, 224, 0, 0.35) 42%,
+    rgba(220, 255, 190, 0.95) 50%,
+    rgba(112, 224, 0, 0.35) 58%,
+    transparent 72%
+  );
+  background-size: 260% 100%;
+  background-position: 155% 0;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0;
+  animation: fenzoBrandTextSweepIdle 8.2s cubic-bezier(0.32, 0.04, 0.25, 1) 2s infinite;
+}
+
+/* --------------------------------------------------------------------------
+   SYNCHRONIZED HOVER & FOCUS INTERACTION
+   -------------------------------------------------------------------------- */
+.group:hover .fenzo-brand-emblem-wrap,
+.group:focus-visible .fenzo-brand-emblem-wrap {
+  transform: scale(1.04);
+}
+
+.group:hover .fenzo-brand-emblem-img,
+.group:focus-visible .fenzo-brand-emblem-img {
+  filter: var(--fenzo-logo-shadow-hover);
+}
+
+.group:hover .fenzo-brand-emblem-aura,
+.group:focus-visible .fenzo-brand-emblem-aura {
+  opacity: 0.85;
+  transform: scale(1.08);
+}
+
+.group:hover .fenzo-brand-emblem-glint::before {
+  animation: fenzoBrandLogoGlintHover 680ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
+.group:hover .fenzo-brand-wordmark-wrap,
+.group:focus-visible .fenzo-brand-wordmark-wrap {
+  transform: translate3d(-1px, 0, 0);
+}
+
+.group:hover .fenzo-wm-char.is-accent,
+.group:focus-visible .fenzo-wm-char.is-accent {
+  color: var(--fenzo-wm-accent-hover);
+  text-shadow: var(--fenzo-wm-text-glow-hover);
+}
+
+.group:hover .fenzo-brand-wordmark-sweep,
+.group:focus-visible .fenzo-brand-wordmark-sweep {
+  animation: fenzoBrandTextSweepHover 720ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
+/* --------------------------------------------------------------------------
+   KEYFRAMES
+   -------------------------------------------------------------------------- */
+@keyframes fenzoBrandEmblemEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translate3d(-2px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fenzoBrandLetterEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes fenzoBrandAccentPulse {
+  0%,
+  100% {
+    text-shadow: 0 0 0 rgba(112, 224, 0, 0);
+  }
+  50% {
+    text-shadow: 0 0 10px rgba(112, 224, 0, 0.36);
+  }
+}
+
+@keyframes fenzoBrandAuraBreath {
+  0%,
+  100% {
+    opacity: var(--fenzo-logo-aura-opacity);
+  }
+  50% {
+    opacity: calc(var(--fenzo-logo-aura-opacity) + 0.16);
+  }
+}
+
+@keyframes fenzoBrandLogoGlint {
+  0%,
+  72% {
+    transform: translate3d(-120%, -18%, 0);
+    opacity: 0;
+  }
+  74% {
+    opacity: 0.85;
+  }
+  92% {
+    transform: translate3d(120%, 18%, 0);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(120%, 18%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes fenzoBrandLogoGlintHover {
+  0% {
+    transform: translate3d(-120%, -18%, 0);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(125%, 18%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes fenzoBrandTextSweepIdle {
+  0%,
+  76% {
+    background-position: 155% 0;
+    opacity: 0;
+  }
+  78% {
+    opacity: 0.9;
+  }
+  96% {
+    background-position: -55% 0;
+    opacity: 0.9;
+  }
+  100% {
+    background-position: -55% 0;
+    opacity: 0;
+  }
+}
+
+@keyframes fenzoBrandTextSweepHover {
+  0% {
+    background-position: 155% 0;
+    opacity: 0.95;
+  }
+  100% {
+    background-position: -55% 0;
+    opacity: 0;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .fenzo-brand-emblem-wrap,
+  .fenzo-brand-emblem-aura,
+  .fenzo-brand-emblem-glint::before,
+  .fenzo-wm-char,
+  .fenzo-brand-wordmark-sweep {
+    animation: none !important;
+  }
+
+  .fenzo-brand-emblem-glint::before,
+  .fenzo-brand-wordmark-sweep {
+    opacity: 0 !important;
+  }
+}

@@ -1,0 +1,589 @@
+/* ==========================================================================
+   FENZO SIGNATURE BUTTON SYSTEM
+   A Unified Premium Button Design System
+   Minimal • Confident • Cinematic • Refined • Memorable
+   ========================================================================== */
+
+:root {
+  /* FENZO Button Color Palette (Light Mode — Platinum Studio Defaults) */
+  --fenzo-btn-primary: #70E000;
+  --fenzo-btn-primary-hover: #9EF01A;
+  --fenzo-btn-primary-active: #62C400;
+  --fenzo-btn-primary-text: #101411;
+
+  --fenzo-btn-bg: #F4F6F5;
+  --fenzo-btn-surface: #FFFFFF;
+  --fenzo-btn-elevated: #FFFFFF;
+  --fenzo-btn-elevated-hover: #F7FAF6;
+  --fenzo-btn-elevated-active: #ECEFED;
+
+  --fenzo-btn-text: #141815;
+  --fenzo-btn-text-secondary: #555E58;
+  --fenzo-btn-text-muted: #707A73;
+
+  --fenzo-btn-border: rgba(17, 20, 18, 0.12);
+  --fenzo-btn-border-hover: rgba(112, 224, 0, 0.65);
+  --fenzo-btn-border-focus: #70E000;
+
+  --fenzo-btn-outline-border: rgba(17, 20, 18, 0.18);
+  --fenzo-btn-outline-hover-text: #2D6200;
+  --fenzo-btn-ghost-hover-bg: rgba(17, 20, 18, 0.055);
+  --fenzo-btn-secondary-shadow: 0 2px 8px -3px rgba(17, 20, 18, 0.08), 0 1px 2px rgba(17, 20, 18, 0.04);
+  --fenzo-btn-secondary-hover-shadow: 0 8px 20px -6px rgba(17, 20, 18, 0.12), 0 0 14px -4px rgba(112, 224, 0, 0.22);
+
+  --fenzo-btn-danger: #DC2626;
+  --fenzo-btn-danger-hover: #B91C1C;
+  --fenzo-btn-danger-bg: rgba(220, 38, 38, 0.08);
+  --fenzo-btn-danger-text: #B91C1C;
+  --fenzo-btn-danger-border: rgba(220, 38, 38, 0.28);
+
+  /* Geometry - Controlled Rectangular with 10px - 12px Corners (NO Pill) */
+  --fenzo-btn-radius-sm: 10px;
+  --fenzo-btn-radius-md: 12px;
+  --fenzo-btn-radius-lg: 12px;
+
+  /* Easing & Timing */
+  --fenzo-btn-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --fenzo-btn-duration: 200ms;
+}
+
+html.dark {
+  --fenzo-btn-primary: #70E000;
+  --fenzo-btn-primary-hover: #7CF500;
+  --fenzo-btn-primary-active: #62C400;
+  --fenzo-btn-primary-text: #080A09;
+
+  --fenzo-btn-bg: #080A09;
+  --fenzo-btn-surface: #17191D;
+  --fenzo-btn-elevated: #202329;
+  --fenzo-btn-elevated-hover: #24272D;
+  --fenzo-btn-elevated-active: #1C1E23;
+
+  --fenzo-btn-text: #F5F5F5;
+  --fenzo-btn-text-secondary: #A0A4AB;
+  --fenzo-btn-text-muted: #6B7280;
+
+  --fenzo-btn-border: rgba(255, 255, 255, 0.10);
+  --fenzo-btn-border-hover: rgba(112, 224, 0, 0.35);
+  --fenzo-btn-border-focus: #70E000;
+
+  --fenzo-btn-outline-border: rgba(255, 255, 255, 0.18);
+  --fenzo-btn-outline-hover-text: #70E000;
+  --fenzo-btn-ghost-hover-bg: rgba(255, 255, 255, 0.06);
+  --fenzo-btn-secondary-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.5), 0 1px 3px 0 rgba(0, 0, 0, 0.3);
+  --fenzo-btn-secondary-hover-shadow: 0 6px 18px -4px rgba(0, 0, 0, 0.6), 0 0 16px -4px rgba(112, 224, 0, 0.15);
+
+  --fenzo-btn-danger: #EF4444;
+  --fenzo-btn-danger-hover: #DC2626;
+  --fenzo-btn-danger-bg: rgba(239, 68, 68, 0.14);
+  --fenzo-btn-danger-text: #FCA5A5;
+  --fenzo-btn-danger-border: rgba(239, 68, 68, 0.38);
+}
+
+/* ==========================================================================
+   KEYFRAME ANIMATIONS
+   ========================================================================== */
+
+@keyframes fenzoBtnSpinnerSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fenzoBtnSweepLight {
+  0% {
+    transform: translate3d(-140%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(240%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fenzoBtnSuccessPop {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   BASE SIGNATURE BUTTON
+   ========================================================================== */
+
+.fenzo-button-base,
+.fenzo-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  white-space: nowrap;
+  vertical-align: middle;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+  transform: translateY(0) scale(1);
+  will-change: transform, box-shadow;
+  transition:
+    transform var(--fenzo-btn-duration) var(--fenzo-btn-ease),
+    background-color var(--fenzo-btn-duration) var(--fenzo-btn-ease),
+    border-color var(--fenzo-btn-duration) var(--fenzo-btn-ease),
+    color 180ms ease,
+    box-shadow var(--fenzo-btn-duration) var(--fenzo-btn-ease),
+    opacity 180ms ease;
+}
+
+/* Diagonal Sheen Pseudo-Element (Micro-Sweep) */
+.fenzo-button-base::after,
+.fenzo-btn::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  bottom: -40%;
+  left: -50%;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: translate3d(-180%, 0, 0) skewX(-22deg);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 1;
+  transition:
+    transform 480ms var(--fenzo-btn-ease),
+    opacity 220ms ease;
+}
+
+html[dir="rtl"] .fenzo-button-base::after,
+html[dir="rtl"] .fenzo-btn::after {
+  left: auto;
+  right: -50%;
+  transform: translate3d(180%, 0, 0) skewX(22deg);
+}
+
+.fenzo-button-base > *,
+.fenzo-btn > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   MICRO-INTERACTION HOVER & PRESS
+   ========================================================================== */
+
+.fenzo-button-base:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading),
+.fenzo-btn:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading) {
+  transform: translateY(-1px);
+}
+
+.fenzo-button-base:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading)::after,
+.fenzo-btn:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading)::after {
+  opacity: 1;
+  transform: translate3d(480%, 0, 0) skewX(-22deg);
+}
+
+html[dir="rtl"] .fenzo-button-base:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading)::after,
+html[dir="rtl"] .fenzo-btn:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading)::after {
+  transform: translate3d(-480%, 0, 0) skewX(22deg);
+}
+
+.fenzo-button-base:active:not(:disabled):not([aria-disabled="true"]):not(.is-loading),
+.fenzo-btn:active:not(:disabled):not([aria-disabled="true"]):not(.is-loading) {
+  transform: scale(0.98);
+  transition-duration: 110ms;
+}
+
+/* Focus Visible */
+.fenzo-button-base:focus-visible,
+.fenzo-btn:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--fenzo-btn-bg),
+    0 0 0 4px var(--fenzo-btn-primary);
+}
+
+/* Disabled State */
+.fenzo-button-base:disabled,
+.fenzo-button-base[aria-disabled="true"],
+.fenzo-btn:disabled,
+.fenzo-btn[aria-disabled="true"] {
+  opacity: 0.42 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Loading State */
+.fenzo-button-base.is-loading,
+.fenzo-btn.is-loading {
+  cursor: wait;
+  pointer-events: none;
+}
+
+.fenzo-button-spinner,
+.fenzo-btn-spinner {
+  width: 1.1em;
+  height: 1.1em;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: fenzoBtnSpinnerSpin 0.7s linear infinite;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Full Width Utility */
+.fenzo-button-full,
+.fenzo-btn-full {
+  width: 100%;
+  display: flex;
+}
+
+/* ==========================================================================
+   STANDARD GEOMETRY & SIZES (Controlled Rectangular 10px-12px)
+   ========================================================================== */
+
+/* Small (sm): 36px height, 10px radius */
+.fenzo-btn-size-sm,
+.fenzo-btn-sm {
+  min-height: 36px;
+  height: 36px;
+  padding: 0 0.875rem;
+  font-size: 0.8125rem; /* 13px */
+  border-radius: var(--fenzo-btn-radius-sm);
+  gap: 0.4rem;
+}
+
+/* Medium (md): 44px - 46px height, 12px radius */
+.fenzo-btn-size-md,
+.fenzo-btn-md {
+  min-height: 44px;
+  height: 44px;
+  padding: 0 1.125rem;
+  font-size: 0.875rem; /* 14px */
+  border-radius: var(--fenzo-btn-radius-md);
+  gap: 0.55rem;
+}
+
+/* Large (lg): 50px - 52px height, 12px radius */
+.fenzo-btn-size-lg,
+.fenzo-btn-lg {
+  min-height: 50px;
+  height: 50px;
+  padding: 0 1.5rem;
+  font-size: 0.9375rem; /* 15px */
+  border-radius: var(--fenzo-btn-radius-lg);
+  gap: 0.65rem;
+}
+
+/* ==========================================================================
+   VARIANTS
+   ========================================================================== */
+
+/* 1. PRIMARY BUTTON */
+.fenzo-btn-variant-primary,
+.fenzo-btn-primary,
+.fenzo-btn-play,
+.fenzo-btn-premium {
+  background-color: var(--fenzo-btn-primary);
+  color: var(--fenzo-btn-primary-text);
+  border-color: var(--fenzo-btn-primary);
+  font-weight: 700;
+  box-shadow:
+    0 4px 14px -3px rgba(112, 224, 0, 0.34),
+    0 2px 6px -1px rgba(17, 20, 18, 0.14);
+}
+
+html.dark .fenzo-btn-variant-primary,
+html.dark .fenzo-btn-primary,
+html.dark .fenzo-btn-play,
+html.dark .fenzo-btn-premium {
+  box-shadow:
+    0 4px 14px -3px rgba(112, 224, 0, 0.30),
+    0 2px 6px -1px rgba(0, 0, 0, 0.4);
+}
+
+.fenzo-btn-variant-primary svg,
+.fenzo-btn-primary svg,
+.fenzo-btn-play svg,
+.fenzo-btn-premium svg {
+  color: var(--fenzo-btn-primary-text);
+}
+
+.fenzo-btn-variant-primary:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading),
+.fenzo-btn-primary:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading),
+.fenzo-btn-play:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading),
+.fenzo-btn-premium:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading) {
+  background-color: var(--fenzo-btn-primary-hover);
+  border-color: var(--fenzo-btn-primary-hover);
+  color: var(--fenzo-btn-primary-text);
+  box-shadow:
+    0 0 20px rgba(112, 224, 0, 0.36),
+    0 8px 24px -4px rgba(112, 224, 0, 0.28);
+}
+
+.fenzo-btn-variant-primary:active:not(:disabled):not([aria-disabled="true"]):not(.is-loading),
+.fenzo-btn-primary:active:not(:disabled):not([aria-disabled="true"]):not(.is-loading),
+.fenzo-btn-play:active:not(:disabled):not([aria-disabled="true"]):not(.is-loading),
+.fenzo-btn-premium:active:not(:disabled):not([aria-disabled="true"]):not(.is-loading) {
+  background-color: var(--fenzo-btn-primary-active);
+  border-color: var(--fenzo-btn-primary-active);
+}
+
+/* 2. SECONDARY BUTTON */
+.fenzo-btn-variant-secondary,
+.fenzo-btn-secondary {
+  background-color: var(--fenzo-btn-elevated);
+  color: var(--fenzo-btn-text);
+  border-color: var(--fenzo-btn-border);
+  box-shadow: var(--fenzo-btn-secondary-shadow);
+}
+
+.fenzo-btn-variant-secondary svg,
+.fenzo-btn-secondary svg {
+  color: var(--fenzo-btn-text);
+}
+
+.fenzo-btn-variant-secondary:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading),
+.fenzo-btn-secondary:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading) {
+  background-color: var(--fenzo-btn-elevated-hover);
+  border-color: var(--fenzo-btn-border-hover);
+  color: var(--fenzo-btn-text);
+  box-shadow: var(--fenzo-btn-secondary-hover-shadow);
+}
+
+html.dark .fenzo-btn-variant-secondary:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading),
+html.dark .fenzo-btn-secondary:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading) {
+  color: #FFFFFF;
+}
+
+.fenzo-btn-variant-secondary:active:not(:disabled):not([aria-disabled="true"]):not(.is-loading),
+.fenzo-btn-secondary:active:not(:disabled):not([aria-disabled="true"]):not(.is-loading) {
+  background-color: var(--fenzo-btn-elevated-active);
+}
+
+/* 3. OUTLINE BUTTON */
+.fenzo-btn-variant-outline,
+.fenzo-btn-outline {
+  background-color: transparent;
+  color: var(--fenzo-btn-text);
+  border-color: var(--fenzo-btn-outline-border);
+  box-shadow: none;
+}
+
+.fenzo-btn-variant-outline svg,
+.fenzo-btn-outline svg {
+  color: var(--fenzo-btn-text);
+}
+
+.fenzo-btn-variant-outline:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading),
+.fenzo-btn-outline:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading) {
+  background-color: rgba(112, 224, 0, 0.08);
+  border-color: var(--fenzo-btn-primary);
+  color: var(--fenzo-btn-outline-hover-text);
+  box-shadow:
+    0 0 18px rgba(112, 224, 0, 0.18),
+    0 4px 12px -4px rgba(17, 20, 18, 0.12);
+}
+
+html.dark .fenzo-btn-variant-outline:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading),
+html.dark .fenzo-btn-outline:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading) {
+  background-color: rgba(112, 224, 0, 0.06);
+  box-shadow:
+    0 0 20px rgba(112, 224, 0, 0.22),
+    0 4px 14px -3px rgba(0, 0, 0, 0.4);
+}
+
+.fenzo-btn-variant-outline:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading) svg,
+.fenzo-btn-outline:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading) svg {
+  color: var(--fenzo-btn-outline-hover-text);
+}
+
+.fenzo-btn-variant-outline:active:not(:disabled):not([aria-disabled="true"]):not(.is-loading),
+.fenzo-btn-outline:active:not(:disabled):not([aria-disabled="true"]):not(.is-loading) {
+  background-color: rgba(112, 224, 0, 0.14);
+  border-color: var(--fenzo-btn-primary-active);
+}
+
+/* 4. GHOST BUTTON */
+.fenzo-btn-variant-ghost,
+.fenzo-btn-ghost {
+  background-color: transparent;
+  color: var(--fenzo-btn-text-secondary);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.fenzo-btn-variant-ghost svg,
+.fenzo-btn-ghost svg {
+  color: var(--fenzo-btn-text-secondary);
+}
+
+.fenzo-btn-variant-ghost:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading),
+.fenzo-btn-ghost:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading) {
+  background-color: var(--fenzo-btn-ghost-hover-bg);
+  color: var(--fenzo-btn-text);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+html.dark .fenzo-btn-variant-ghost:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading),
+html.dark .fenzo-btn-ghost:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading) {
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.3);
+}
+
+.fenzo-btn-variant-ghost:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading) svg,
+.fenzo-btn-ghost:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading) svg {
+  color: var(--fenzo-btn-text);
+}
+
+.fenzo-btn-variant-ghost:active:not(:disabled):not([aria-disabled="true"]):not(.is-loading),
+.fenzo-btn-ghost:active:not(:disabled):not([aria-disabled="true"]):not(.is-loading) {
+  background-color: rgba(17, 20, 18, 0.09);
+}
+
+html.dark .fenzo-btn-variant-ghost:active:not(:disabled):not([aria-disabled="true"]):not(.is-loading),
+html.dark .fenzo-btn-ghost:active:not(:disabled):not([aria-disabled="true"]):not(.is-loading) {
+  background-color: rgba(255, 255, 255, 0.09);
+}
+
+/* 5. DANGER / DESTRUCTIVE BUTTON */
+.fenzo-btn-variant-danger,
+.fenzo-btn-danger,
+.fenzo-btn-destructive {
+  background-color: var(--fenzo-btn-danger-bg);
+  color: var(--fenzo-btn-danger-text);
+  border-color: var(--fenzo-btn-danger-border);
+  box-shadow: 0 2px 8px -2px rgba(220, 38, 38, 0.14);
+}
+
+.fenzo-btn-variant-danger svg,
+.fenzo-btn-danger svg,
+.fenzo-btn-destructive svg {
+  color: var(--fenzo-btn-danger-text);
+}
+
+.fenzo-btn-variant-danger:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading),
+.fenzo-btn-danger:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading),
+.fenzo-btn-destructive:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading) {
+  background-color: var(--fenzo-btn-danger);
+  border-color: var(--fenzo-btn-danger);
+  color: #FFFFFF;
+  box-shadow:
+    0 0 18px rgba(220, 38, 38, 0.30),
+    0 8px 20px -4px rgba(220, 38, 38, 0.25);
+}
+
+.fenzo-btn-variant-danger:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading) svg,
+.fenzo-btn-danger:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading) svg,
+.fenzo-btn-destructive:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading) svg {
+  color: #FFFFFF;
+}
+
+.fenzo-btn-variant-danger:active:not(:disabled):not([aria-disabled="true"]):not(.is-loading),
+.fenzo-btn-danger:active:not(:disabled):not([aria-disabled="true"]):not(.is-loading),
+.fenzo-btn-destructive:active:not(:disabled):not([aria-disabled="true"]):not(.is-loading) {
+  background-color: var(--fenzo-btn-danger-hover);
+  border-color: var(--fenzo-btn-danger-hover);
+}
+
+/* 6. ICON BUTTON (Controlled Square Geometry, 10px-12px Radius) */
+.fenzo-icon-button,
+.fenzo-btn-icon {
+  padding: 0 !important;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fenzo-icon-button-sm,
+.fenzo-btn-icon.fenzo-btn-size-sm,
+.fenzo-btn-icon.fenzo-btn-sm {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  border-radius: var(--fenzo-btn-radius-sm);
+}
+
+.fenzo-icon-button-md,
+.fenzo-btn-icon.fenzo-btn-size-md,
+.fenzo-btn-icon.fenzo-btn-md,
+.fenzo-btn-icon {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  border-radius: var(--fenzo-btn-radius-md);
+}
+
+.fenzo-icon-button-lg,
+.fenzo-btn-icon.fenzo-btn-size-lg,
+.fenzo-btn-icon.fenzo-btn-lg {
+  width: 50px;
+  height: 50px;
+  min-height: 50px;
+  border-radius: var(--fenzo-btn-radius-lg);
+}
+
+.fenzo-icon-button svg,
+.fenzo-btn-icon svg {
+  transition: transform var(--fenzo-btn-duration) var(--fenzo-btn-ease);
+}
+
+.fenzo-icon-button:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading) svg,
+.fenzo-btn-icon:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading) svg {
+  transform: scale(1.08);
+}
+
+/* 7. SUCCESS STATE FEEDBACK */
+.fenzo-button-base.is-success,
+.fenzo-btn.is-success {
+  background-color: rgba(112, 224, 0, 0.18) !important;
+  border-color: var(--fenzo-btn-primary) !important;
+  color: var(--fenzo-btn-primary) !important;
+  box-shadow: 0 0 18px rgba(112, 224, 0, 0.35) !important;
+  animation: fenzoBtnSuccessPop 300ms var(--fenzo-btn-ease);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .fenzo-button-base,
+  .fenzo-button-base::after,
+  .fenzo-btn,
+  .fenzo-btn::after,
+  .fenzo-icon-button svg,
+  .fenzo-btn-icon svg {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

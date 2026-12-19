@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertCircle, EyeOff, Heart, RotateCcw } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language, MediaItem, tText } from '../../../types/streaming';
 import { ExpandableMovieCard } from '../../../components/MovieCard';
 import {
@@ -73,7 +73,7 @@ export const RecommendationCarouselSection: React.FC<RecommendationCarouselSecti
 
   if (error && items.length === 0) {
     return (
-      <section id={id} className="relative scroll-mt-20 px-4 sm:px-6 lg:px-10">
+      <section id={id} className="relative scroll-mt-20 w-full px-3 sm:px-5 lg:px-6">
         <div className="mb-4 flex items-center gap-2.5">
           <span
             aria-hidden="true"
@@ -85,7 +85,7 @@ export const RecommendationCarouselSection: React.FC<RecommendationCarouselSecti
         </div>
         <div className="fenzo-surface flex flex-wrap items-center justify-between gap-4 rounded-2xl px-5 py-5 text-xs sm:text-sm">
           <div className="flex items-center gap-2.5 text-[#191A1F]/80 dark:text-[#A0A4AB]">
-            <AlertCircle className="h-4 w-4 text-[#70E000] shrink-0" aria-hidden="true" />
+            <AppIcon name="ui.error" size="xs" tone="active" className="shrink-0" />
             <span>{error}</span>
           </div>
           {onRetry && (
@@ -94,7 +94,7 @@ export const RecommendationCarouselSection: React.FC<RecommendationCarouselSecti
               onClick={onRetry}
               className="fenzo-btn fenzo-btn-secondary min-h-[36px] px-3.5 text-xs"
             >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <AppIcon name="ui.reset" size={14} />
               <span>{language === 'fa' ? 'تلاش مجدد' : language === 'ar' ? 'إعادة المحاولة' : 'Retry'}</span>
             </button>
           )}
@@ -118,8 +118,8 @@ export const RecommendationCarouselSection: React.FC<RecommendationCarouselSecti
       getItemImageUrl={(rec) => rec.movie.poster}
       onItemActivate={(rec) => onOpenDetails(rec.movie)}
       emptySlot={
-        <div className="px-4 sm:px-6 lg:px-10">
-          <div className="fenzo-surface rounded-2xl px-5 py-6 text-xs sm:text-sm text-[#9D9FA8]">
+        <div className="w-full px-3 sm:px-5 lg:px-6">
+          <div className="fenzo-surface rounded-2xl px-5 py-6 text-xs sm:text-sm text-[#555E58] dark:text-[#9D9FA8]">
             {emptyMessage || copy.sections.emptySection}
           </div>
         </div>
@@ -139,7 +139,7 @@ export const RecommendationCarouselSection: React.FC<RecommendationCarouselSecti
               onPlay={onPlay}
               onToggleWatchlist={onToggleWatchlist}
             />
-            <p className="mt-1.5 text-[11px] leading-snug text-[#9D9FA8] line-clamp-2">
+            <p className="mt-1.5 text-[11px] leading-snug text-[#555E58] dark:text-[#9D9FA8] line-clamp-2">
               {tText(rec.explanation.primary, language)}
             </p>
 
@@ -154,9 +154,12 @@ export const RecommendationCarouselSection: React.FC<RecommendationCarouselSecti
                       isFavorited ? 'is-active' : ''
                     }`}
                   >
-                    <Heart
-                      className={`h-3 w-3 ${isFavorited ? 'fill-current text-[#70E000]' : ''}`}
-                      aria-hidden="true"
+                    <AppIcon
+                      name="media.like"
+                      size={12}
+                      filled={isFavorited}
+                      tone={isFavorited ? 'active' : 'inherit'}
+                      stateMotion="favorite"
                     />
                     <span>
                       {isFavorited ? copy.actions.favoritedMovie : copy.actions.favoriteMovie}
@@ -170,7 +173,7 @@ export const RecommendationCarouselSection: React.FC<RecommendationCarouselSecti
                     onClick={() => onExcludeMovie(rec.movie.id)}
                     className="fenzo-btn fenzo-btn-ghost min-h-[28px] px-2 text-[11px]"
                   >
-                    <EyeOff className="h-3 w-3" aria-hidden="true" />
+                    <AppIcon name="ui.eyeOff" size={12} />
                     <span>{copy.actions.notForMe}</span>
                   </button>
                 )}

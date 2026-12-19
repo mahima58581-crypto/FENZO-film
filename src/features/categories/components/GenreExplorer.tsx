@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Compass } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language } from '../../../types/streaming';
 import { CategoryDefinition } from '../models/categoryModel';
 import { CATEGORY_DISCOVERY_COPY } from '../utils/categoryCopy';
@@ -43,34 +43,34 @@ export const GenreExplorer: React.FC<GenreExplorerProps> = ({
       className="scroll-mt-24 space-y-6"
     >
       {/* Editorial Section Header with Interactive Sort Tabs */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.08] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#111412]/[0.08] dark:border-white/[0.08] pb-4">
         <div className="space-y-1.5">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#70E000]">
-            <span className="font-mono-tabular text-[#70E000]">02</span>
+          <div className="flex items-center gap-2 text-xs font-bold text-[#2D6200] dark:text-[#70E000]">
+            <span className="font-mono-tabular text-[#2D6200] dark:text-[#70E000]">02</span>
             <span aria-hidden="true" className="h-px w-5 bg-[#70E000]/50" />
-            <Compass className="h-3.5 w-3.5 text-[#70E000]" aria-hidden="true" />
+            <AppIcon name="nav.explore" size={14} tone="active" />
             <span>{copy.hero.genreKicker}</span>
           </div>
           <h2
             id="fenzo-genre-explorer-heading"
-            className="text-2xl sm:text-3xl font-black tracking-tight text-[#F5F7F5] text-balance"
+            className="text-2xl sm:text-3xl font-black tracking-tight text-[#141815] dark:text-[#F5F7F5] text-balance"
           >
             {editorialCopy.genreSectionTitle}
           </h2>
-          <p className="text-xs sm:text-sm text-[#92999A] max-w-2xl">
+          <p className="text-xs sm:text-sm text-[#555E58] dark:text-[#92999A] max-w-2xl">
             {editorialCopy.genreSectionSubtitle}
           </p>
         </div>
 
         {!hideSortControls && (
-          <div className="inline-flex items-center gap-1 self-start sm:self-auto rounded-[12px] border border-white/10 bg-[#111416] p-1 shrink-0">
+          <div className="inline-flex items-center gap-1 self-start sm:self-auto rounded-[12px] border border-[#111412]/10 dark:border-white/10 bg-[#F4F6F5] dark:bg-[#111416] p-1 shrink-0">
             <button
               type="button"
               onClick={() => setSortMode('curated')}
               className={`min-h-[34px] rounded-[9px] px-3 text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
                 sortMode === 'curated'
                   ? 'bg-[#70E000] text-[#0B0D0E]'
-                  : 'text-[#92999A] hover:text-[#F5F7F5]'
+                  : 'text-[#555E58] dark:text-[#92999A] hover:text-[#141815] dark:hover:text-[#F5F7F5]'
               }`}
             >
               {editorialCopy.genreDefaultSort}
@@ -81,7 +81,7 @@ export const GenreExplorer: React.FC<GenreExplorerProps> = ({
               className={`min-h-[34px] rounded-[9px] px-3 text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
                 sortMode === 'count'
                   ? 'bg-[#70E000] text-[#0B0D0E]'
-                  : 'text-[#92999A] hover:text-[#F5F7F5]'
+                  : 'text-[#555E58] dark:text-[#92999A] hover:text-[#141815] dark:hover:text-[#F5F7F5]'
               }`}
             >
               {editorialCopy.genreMostTitlesSort}

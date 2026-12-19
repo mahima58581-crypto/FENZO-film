@@ -1,5 +1,4 @@
 import React from 'react';
-import { Crown } from 'lucide-react';
 import { getInitials } from '../utils/roomHelpers';
 
 interface ParticipantAvatarProps {
@@ -11,7 +10,7 @@ interface ParticipantAvatarProps {
 }
 
 const SIZE_CLASSES = {
-  sm: 'h-7 w-7 text-[10px]',
+  sm: 'h-7 w-7 text-[11px]',
   md: 'h-9 w-9 text-xs',
   lg: 'h-11 w-11 text-sm',
 };
@@ -26,10 +25,10 @@ export const ParticipantAvatar: React.FC<ParticipantAvatarProps> = ({
   return (
     <div className="relative inline-flex shrink-0">
       <div
-        className={`${SIZE_CLASSES[size]} relative overflow-hidden rounded-[5px] flex items-center justify-center font-bold tracking-tight ${
+        className={`${SIZE_CLASSES[size]} relative overflow-hidden rounded-full flex items-center justify-center font-semibold tracking-tight ${
           isHost
-            ? 'bg-gradient-to-br from-[#191A1F] to-[#101114] text-[#70E000] border border-[#70E000]/80 shadow-[0_0_12px_-3px_rgba(112,224,0,0.45)]'
-            : 'bg-gradient-to-br from-[#191A1F] to-[#101114] text-[#F5F5F7] border border-[#9D9FA8]/55'
+            ? 'bg-[#ECEFED] dark:bg-[#202329] text-[#2D6200] dark:text-[#70E000] ring-1 ring-[#70E000]/55'
+            : 'bg-[#E5E9E6] dark:bg-[#24272D] text-[#141815] dark:text-[#F5F5F5] ring-1 ring-[#111412]/10 dark:ring-white/10'
         }`}
       >
         {avatarUrl ? (
@@ -44,23 +43,12 @@ export const ParticipantAvatar: React.FC<ParticipantAvatarProps> = ({
         )}
       </div>
 
-      {isHost && (
-        <span
-          aria-hidden="true"
-          className="absolute -top-1.5 -end-1.5 flex h-4 w-4 items-center justify-center rounded-[3px] bg-[#101114] border border-[#70E000] text-[#70E000] shadow-[0_0_8px_rgba(112,224,0,0.5)]"
-        >
-          <Crown className="h-2.5 w-2.5" />
-        </span>
-      )}
-
-      {!isHost && (
-        <span
-          aria-hidden="true"
-          className={`absolute -bottom-0.5 -end-0.5 h-2.5 w-2.5 rounded-[2px] border border-[#101114] ${
-            isOnline ? 'bg-[#70E000]' : 'bg-[#9D9FA8]'
-          }`}
-        />
-      )}
+      <span
+        aria-hidden="true"
+        className={`absolute bottom-0 end-0 h-2 w-2 rounded-full ring-2 ring-[#17191D] ${
+          isOnline ? 'bg-[#70E000]' : 'bg-[#A0A4AB]/50'
+        }`}
+      />
     </div>
   );
 };

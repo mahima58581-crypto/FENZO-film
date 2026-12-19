@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Search, Sparkles, X } from 'lucide-react';
 import { POPULAR_SEARCHES } from '../../data/catalog';
 import { RatingSystemId } from '../../features/content-rating/models/contentRatingModel';
 import { catalogSearchService } from '../../features/search/services/searchService';
 import { isRtlLanguage, Language, MediaItem, ScreenView, tText } from '../../types/streaming';
 import { MediaImage } from '../MediaImage';
+import { AppIcon, FenzoIconName } from '../icons';
 import { NAVBAR_COPY } from './navConfig';
 
 interface NavbarSearchExpandProps {
@@ -35,7 +35,7 @@ export const NavbarSearchExpand: React.FC<NavbarSearchExpandProps> = ({
 }) => {
   const copy = NAVBAR_COPY[language];
   const isRtl = isRtlLanguage(language);
-  const DirectionalArrow = isRtl ? ArrowLeft : ArrowRight;
+  const directionalArrowName: FenzoIconName = isRtl ? 'ui.back' : 'ui.forward';
 
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -152,7 +152,13 @@ export const NavbarSearchExpand: React.FC<NavbarSearchExpandProps> = ({
             : 'fenzo-btn-secondary'
         }`}
       >
-        <Search className="h-4 w-4 shrink-0" />
+        <AppIcon
+          name="nav.search"
+          size="md"
+          interactive
+          stateMotion={activeScreen === 'search' ? 'search' : undefined}
+          className="shrink-0"
+        />
         <span className="hidden sm:inline">{copy.searchLabel}</span>
       </button>
 
@@ -163,15 +169,15 @@ export const NavbarSearchExpand: React.FC<NavbarSearchExpandProps> = ({
             animate={{ opacity: 1, width: 'min(84vw, 370px)' }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, width: 120 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute end-0 top-1/2 -translate-y-1/2 z-40 flex items-center h-9 sm:h-10 rounded-[10px] bg-[#191A1F] backdrop-blur-2xl border border-[#9D9FA8]/70 shadow-[0_14px_36px_-8px_rgba(16,17,20,0.9)]"
+            className="absolute end-0 top-1/2 -translate-y-1/2 z-40 flex items-center h-9 sm:h-10 rounded-[10px] bg-white dark:bg-[#191A1F] backdrop-blur-2xl border border-[#9D9FA8]/70 shadow-[0_14px_36px_-8px_rgba(16,17,20,0.9)]"
           >
             <button
               type="button"
               onClick={() => submitSearch()}
               aria-label={copy.searchLabel}
-              className="flex h-full items-center ps-3 pe-2 text-[#C4C8D0] shrink-0 cursor-pointer"
+              className="flex h-full items-center ps-3 pe-2 text-[#3D4540] dark:text-[#C4C8D0] shrink-0 cursor-pointer"
             >
-              <Search className="h-4 w-4" />
+              <AppIcon name="nav.search" size="sm" interactive stateMotion="search" />
             </button>
 
             <input
@@ -182,7 +188,7 @@ export const NavbarSearchExpand: React.FC<NavbarSearchExpandProps> = ({
               onKeyDown={handleInputKeyDown}
               placeholder={copy.searchPlaceholder}
               aria-label={copy.searchLabel}
-              className="w-full min-w-0 bg-transparent text-xs sm:text-[13px] text-[#F5F5F7] placeholder:text-[#9D9FA8] focus:outline-none"
+              className="w-full min-w-0 bg-transparent text-xs sm:text-[13px] text-[#141815] dark:text-[#F5F5F7] placeholder:text-[#555E58] dark:placeholder:text-[#9D9FA8] focus:outline-none"
             />
 
             {query ? (
@@ -195,7 +201,7 @@ export const NavbarSearchExpand: React.FC<NavbarSearchExpandProps> = ({
                 aria-label={copy.clearSearch}
                 className="fenzo-btn fenzo-btn-icon fenzo-btn-on-dark h-7 w-7 shrink-0 me-1"
               >
-                <X className="h-3.5 w-3.5" />
+                <AppIcon name="ui.close" size="xs" interactive />
               </button>
             ) : (
               <button
@@ -204,7 +210,7 @@ export const NavbarSearchExpand: React.FC<NavbarSearchExpandProps> = ({
                 aria-label={copy.closeSearch}
                 className="fenzo-btn fenzo-btn-icon fenzo-btn-on-dark h-7 w-7 shrink-0 me-1"
               >
-                <X className="h-3.5 w-3.5" />
+                <AppIcon name="ui.close" size="xs" interactive />
               </button>
             )}
           </motion.div>
@@ -219,7 +225,7 @@ export const NavbarSearchExpand: React.FC<NavbarSearchExpandProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.98 }}
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute end-0 top-full mt-2 w-[min(92vw,400px)] overflow-hidden rounded-2xl border border-[#9D9FA8]/30 bg-[#F5F5F7]/98 dark:bg-[#191A1F]/98 backdrop-blur-2xl shadow-[0_24px_56px_-12px_rgba(16,17,20,0.92)] z-50"
+            className="absolute end-0 top-full mt-2 w-[min(92vw,400px)] overflow-hidden rounded-2xl border border-[#111412]/10 dark:border-[#9D9FA8]/30 bg-white/98 dark:bg-[#191A1F]/98 backdrop-blur-2xl shadow-[0_22px_52px_-14px_rgba(17,20,18,0.2)] dark:shadow-[0_24px_56px_-12px_rgba(16,17,20,0.92)] z-50"
           >
             {query.trim() ? (
               <div className="p-2">
@@ -238,8 +244,8 @@ export const NavbarSearchExpand: React.FC<NavbarSearchExpandProps> = ({
                           }}
                           className={`flex w-full items-center gap-3 p-2 rounded-[10px] text-start transition-colors cursor-pointer ${
                             isHighlighted
-                              ? 'bg-[#101114] text-[#F5F5F7] ring-1 ring-[#9D9FA8]'
-                              : 'hover:bg-[#101114]/10 dark:hover:bg-[#101114]'
+                              ? 'bg-[#ECEFED] dark:bg-[#101114] text-[#141815] dark:text-[#F5F5F7] ring-1 ring-[#4FAD00]/45 dark:ring-[#9D9FA8]'
+                              : 'hover:bg-[#F4F6F5] dark:hover:bg-[#101114]'
                           }`}
                         >
                           <MediaImage
@@ -260,8 +266,9 @@ export const NavbarSearchExpand: React.FC<NavbarSearchExpandProps> = ({
                               <span>{entry.matchedDetail}</span>
                             </p>
                           </div>
-                          <span className="font-mono-tabular text-[11px] font-semibold text-[#3E414A] dark:text-[#70E000] shrink-0">
-                            ★ {entry.item.imdbScore}
+                          <span className="inline-flex items-center gap-1 font-mono-tabular text-[11px] font-semibold text-[#3E414A] dark:text-[#70E000] shrink-0">
+                            <AppIcon name="media.rating" size={11} filled />
+                            <span>{entry.item.imdbScore}</span>
                           </span>
                         </button>
                       );
@@ -282,7 +289,7 @@ export const NavbarSearchExpand: React.FC<NavbarSearchExpandProps> = ({
                     <span className="truncate">
                       {copy.viewAllResults} «{query.trim()}»
                     </span>
-                    <DirectionalArrow className="fenzo-btn-arrow h-3.5 w-3.5 shrink-0" />
+                    <AppIcon name={directionalArrowName} size="xs" className="fenzo-btn-arrow shrink-0" />
                   </button>
                 </div>
               </div>
@@ -315,10 +322,10 @@ export const NavbarSearchExpand: React.FC<NavbarSearchExpandProps> = ({
                     }}
                     className="fenzo-btn fenzo-btn-ghost px-2.5 py-1 text-xs"
                   >
-                    <Sparkles className="h-3.5 w-3.5 text-[#70E000]" />
+                    <AppIcon name="ui.ai" size={16} tone="active" />
                     <span>{copy.smartAiDiscovery}</span>
                   </button>
-                  <span className="text-[10px] text-[#9D9FA8] hidden sm:inline">
+                  <span className="text-[10px] text-[#555E58] dark:text-[#9D9FA8] hidden sm:inline">
                     {copy.searchHint}
                   </span>
                 </div>

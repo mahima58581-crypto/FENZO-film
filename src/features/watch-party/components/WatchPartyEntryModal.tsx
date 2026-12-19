@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ChevronRight, Film, KeyRound, Plus, Users, X } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language, MediaItem, tText } from '../../../types/streaming';
 import { MediaImage } from '../../../components/MediaImage';
 import { useWatchParty } from '../hooks/useWatchParty';
@@ -88,10 +88,10 @@ export const WatchPartyEntryModal: React.FC<WatchPartyEntryModalProps> = ({ lang
 
         <div className="p-5 sm:p-7 max-h-[88vh] overflow-y-auto no-scrollbar space-y-6">
           {/* Header */}
-          <div className="flex items-start justify-between gap-4 pb-4 border-b border-white/[0.08]">
+          <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#111412]/[0.08] dark:border-white/[0.08]">
             <div className="flex items-start gap-3">
               {media && (
-                <div className="hidden sm:block h-20 w-14 shrink-0 overflow-hidden rounded-[9px] border border-[#70E000]/45 bg-[#0B0D0E]">
+                <div className="hidden sm:block h-20 w-14 shrink-0 overflow-hidden rounded-[9px] border border-[#70E000]/45 bg-[#F4F6F5] dark:bg-[#0B0D0E]">
                   <MediaImage
                     src={media.poster}
                     alt={tText(media.title, language)}
@@ -100,13 +100,13 @@ export const WatchPartyEntryModal: React.FC<WatchPartyEntryModalProps> = ({ lang
                 </div>
               )}
               <div>
-                <p className="text-[11px] font-bold tracking-[0.14em] text-[#70E000]">
+                <p className="text-[11px] font-bold tracking-[0.14em] text-[#2D6200] dark:text-[#70E000]">
                   {copy.common.brandTag}
                 </p>
-                <h2 className="mt-1 text-xl sm:text-2xl font-black text-[#F5F7F5]">
+                <h2 className="mt-1 text-xl sm:text-2xl font-black text-[#141815] dark:text-[#F5F7F5]">
                   {copy.common.watchTogether}
                 </h2>
-                <p className="mt-0.5 text-xs sm:text-sm text-[#92999A]">
+                <p className="mt-0.5 text-xs sm:text-sm text-[#555E58] dark:text-[#92999A]">
                   {media ? tText(media.title, language) : copy.common.watchTogetherSubtitle}
                 </p>
               </div>
@@ -116,9 +116,9 @@ export const WatchPartyEntryModal: React.FC<WatchPartyEntryModalProps> = ({ lang
               type="button"
               onClick={closeEntryModal}
               aria-label={copy.common.close}
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] border border-white/12 bg-[#111416] text-[#92999A] hover:border-[#70E000]/50 hover:text-[#F5F7F5] cursor-pointer"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] border border-[#111412]/12 dark:border-white/12 bg-[#F4F6F5] dark:bg-[#111416] text-[#555E58] dark:text-[#92999A] hover:border-[#70E000]/50 hover:text-[#141815] dark:hover:text-[#F5F7F5] cursor-pointer"
             >
-              <X className="h-4 w-4" aria-hidden="true" />
+              <AppIcon name="ui.close" size="xs" />
             </button>
           </div>
 
@@ -132,22 +132,22 @@ export const WatchPartyEntryModal: React.FC<WatchPartyEntryModalProps> = ({ lang
               className="fenzo-wp-card group flex flex-col justify-between gap-4 p-5 text-start cursor-pointer border-[#70E000]/35 hover:border-[#70E000]"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-[11px] bg-[#0B0D0E] border border-[#70E000]/55 text-[#70E000]">
-                  <Plus className="h-5 w-5" aria-hidden="true" />
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-[11px] bg-[#F4F6F5] dark:bg-[#0B0D0E] border border-[#70E000]/55 text-[#2D6200] dark:text-[#70E000]">
+                  <AppIcon name="ui.plus" size="md" />
                 </span>
-                <Film className="h-4 w-4 text-[#92999A] group-hover:text-[#70E000] transition-colors" aria-hidden="true" />
+                <AppIcon name="nav.movies" size="xs" className="text-[#555E58] dark:text-[#92999A] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors" />
               </div>
               <div>
-                <h3 className="text-base font-extrabold text-[#F5F7F5] group-hover:text-[#70E000] transition-colors">
+                <h3 className="text-base font-extrabold text-[#141815] dark:text-[#F5F7F5] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors">
                   {copy.common.createRoom}
                 </h3>
-                <p className="mt-1 text-xs text-[#92999A] leading-relaxed">
+                <p className="mt-1 text-xs text-[#555E58] dark:text-[#92999A] leading-relaxed">
                   {copy.create.subtitle}
                 </p>
               </div>
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#70E000]">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#2D6200] dark:text-[#70E000]">
                 <span>{copy.common.createRoom}</span>
-                <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1 rtl:rotate-180" aria-hidden="true" />
+                <AppIcon name="ui.chevronRight" size={14} className="transition-transform group-hover:translate-x-1 rtl:rotate-180" />
               </div>
             </button>
 
@@ -157,22 +157,22 @@ export const WatchPartyEntryModal: React.FC<WatchPartyEntryModalProps> = ({ lang
               className="fenzo-wp-card group flex flex-col justify-between gap-4 p-5 text-start cursor-pointer"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-[11px] bg-[#0B0D0E] border border-white/15 text-[#F5F7F5]">
-                  <KeyRound className="h-5 w-5 text-[#70E000]" aria-hidden="true" />
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-[11px] bg-[#F4F6F5] dark:bg-[#0B0D0E] border border-[#111412]/15 dark:border-white/15 text-[#141815] dark:text-[#F5F7F5]">
+                  <AppIcon name="party.code" size="md" tone="active" />
                 </span>
-                <Users className="h-4 w-4 text-[#92999A] group-hover:text-[#F5F7F5] transition-colors" aria-hidden="true" />
+                <AppIcon name="party.participants" size="xs" className="text-[#555E58] dark:text-[#92999A] group-hover:text-[#141815] dark:group-hover:text-[#F5F7F5] transition-colors" />
               </div>
               <div>
-                <h3 className="text-base font-extrabold text-[#F5F7F5]">
+                <h3 className="text-base font-extrabold text-[#141815] dark:text-[#F5F7F5]">
                   {copy.common.joinRoom}
                 </h3>
-                <p className="mt-1 text-xs text-[#92999A] leading-relaxed">
+                <p className="mt-1 text-xs text-[#555E58] dark:text-[#92999A] leading-relaxed">
                   {copy.join.subtitle}
                 </p>
               </div>
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#F5F7F5]">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#141815] dark:text-[#F5F7F5]">
                 <span>{copy.common.joinRoom}</span>
-                <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1 rtl:rotate-180" aria-hidden="true" />
+                <AppIcon name="ui.chevronRight" size={14} className="transition-transform group-hover:translate-x-1 rtl:rotate-180" />
               </div>
             </button>
           </div>

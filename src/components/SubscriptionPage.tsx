@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AlertCircle, RotateCcw } from 'lucide-react';
+import { AppIcon } from './icons';
 import { AccountPlanId, SUBSCRIPTION_PLANS, SubscriptionPlanConfig } from '../data/subscription';
 import { Language, UserAccount } from '../types/streaming';
 import { SubscriptionSkeleton, useDelayedLoading } from './Skeleton';
@@ -39,7 +39,7 @@ export const SubscriptionPage: React.FC<SubscriptionPageProps> = ({
   }
 
   if (isLoading) {
-    return <div className="min-h-screen bg-[#101114]" aria-busy="true" />;
+    return <div className="min-h-screen bg-[#F4F6F5] dark:bg-[#101114]" aria-busy="true" />;
   }
 
   if (error) {
@@ -53,13 +53,13 @@ export const SubscriptionPage: React.FC<SubscriptionPageProps> = ({
       language === 'fa' ? 'تلاش مجدد' : language === 'ar' ? 'إعادة المحاولة' : 'Try Again';
 
     return (
-      <div className="min-h-screen bg-[#101114] px-4 sm:px-6 lg:px-10 py-20">
+      <div className="min-h-screen bg-[#F4F6F5] dark:bg-[#101114] px-4 sm:px-6 lg:px-10 py-20">
         <div className="fenzo-surface mx-auto max-w-lg rounded-3xl p-8 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#202329] text-[#70E000] ring-1 ring-white/10">
-            <AlertCircle className="h-6 w-6" aria-hidden="true" />
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#ECEFED] dark:bg-[#202329] text-[#2D6200] dark:text-[#70E000] ring-1 ring-[#111412]/10 dark:ring-white/10">
+            <AppIcon name="ui.error" size="xl" />
           </div>
-          <h2 className="mt-4 text-lg font-bold text-[#F5F5F7]">{errorTitle}</h2>
-          <p className="mt-2 text-sm text-[#9D9FA8]">{error}</p>
+          <h2 className="mt-4 text-lg font-bold text-[#141815] dark:text-[#F5F5F7]">{errorTitle}</h2>
+          <p className="mt-2 text-sm text-[#555E58] dark:text-[#9D9FA8]">{error}</p>
           {onRetry && (
             <MagneticButton
               variant="custom"
@@ -67,7 +67,7 @@ export const SubscriptionPage: React.FC<SubscriptionPageProps> = ({
               onClick={onRetry}
               className="fenzo-btn fenzo-btn-primary mt-6 min-h-[42px] px-5 text-xs sm:text-sm"
             >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              <AppIcon name="ui.reset" size="xs" />
               <span>{retryLabel}</span>
             </MagneticButton>
           )}
@@ -90,11 +90,11 @@ export const SubscriptionPage: React.FC<SubscriptionPageProps> = ({
   };
 
   return (
-    <div className="bg-[#101114] pb-16 md:pb-0 fenzo-loaded-reveal">
+    <div className="bg-[#F4F6F5] dark:bg-[#101114] pb-16 md:pb-0 fenzo-loaded-reveal">
       {account.isSignedIn && account.planId && onNavigateToMembership && (
         <div className="bg-gradient-to-r from-[#3E414A]/22 to-[#191A1F] border-b border-[#9D9FA8]/25 py-2.5 px-4 text-center text-xs sm:text-sm">
           <div className="w-full mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-            <span className="text-[#70E000] font-semibold">
+            <span className="text-[#2D6200] dark:text-[#70E000] font-semibold">
               {language === 'fa'
                 ? 'اشتراک فعال شما برقرار است.'
                 : language === 'ar'
@@ -114,7 +114,7 @@ export const SubscriptionPage: React.FC<SubscriptionPageProps> = ({
                   ? 'عرض مركز العضوية'
                   : 'Open Membership Center'}
               </span>
-              <span aria-hidden="true" className="fenzo-btn-arrow rtl:rotate-180 inline-block">→</span>
+              <AppIcon name="ui.forward" size={14} className="fenzo-btn-arrow rtl:rotate-180" />
             </MagneticButton>
           </div>
         </div>

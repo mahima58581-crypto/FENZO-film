@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Film, Loader2, Pause, Play, Star } from 'lucide-react';
+import { AppIcon } from './icons';
 import { FenzoClip, Language, MediaItem, tText } from '../types/streaming';
 import { GENRE_LABELS, UI_COPY } from '../i18n/translations';
 import { DISCOVER_COPY } from '../features/discover/utils/discoverCopy';
@@ -163,7 +163,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({
             className="h-full w-full object-cover opacity-22 blur-3xl scale-110 transition-opacity duration-700"
           />
         )}
-        <div className="absolute inset-0 bg-[#0B0D0E]/86" />
+        <div className="absolute inset-0 bg-[#F4F6F5]/86 dark:bg-[#0B0D0E]/86" />
         <div
           className="absolute inset-0"
           style={{
@@ -220,14 +220,14 @@ export const VideoCard: React.FC<VideoCardProps> = ({
           )}
 
           {/* Upper Editorial Header Strip — unboxed typographic hierarchy */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-2 px-4 pt-3.5 sm:px-5 sm:pt-4 text-[11px] font-medium text-[#92999A]">
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-2 px-4 pt-3.5 sm:px-5 sm:pt-4 text-[11px] font-medium text-[#555E58] dark:text-[#92999A]">
             <div className="flex items-center gap-1.5 min-w-0 truncate">
-              <span className="text-[#F5F7F5]/90 font-semibold truncate">
+              <span className="text-[#141815]/90 dark:text-[#F5F7F5]/90 font-semibold truncate">
                 {tText(clip.creatorSource, language)}
               </span>
             </div>
             <div className="flex items-center gap-1.5 shrink-0 font-mono-tabular">
-              <span className="text-[#70E000] font-semibold">
+              <span className="text-[#2D6200] dark:text-[#70E000] font-semibold">
                 {hasVideoStream ? discoverCopy.videoPreviewLabel : discoverCopy.editorialPosterNote}
               </span>
               <span aria-hidden="true">·</span>
@@ -254,7 +254,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({
                       onOpenDetails();
                     }}
                     aria-label={tText(media.title, language)}
-                    className="relative h-16 w-11 shrink-0 overflow-hidden rounded-[9px] border border-white/15 bg-[#181C1E] shadow-lg transition-transform duration-200 hover:scale-[1.03] hover:border-[#70E000]/60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000]"
+                    className="relative h-16 w-11 shrink-0 overflow-hidden rounded-[9px] border border-[#111412]/15 dark:border-white/15 bg-white dark:bg-[#181C1E] shadow-lg transition-transform duration-200 hover:scale-[1.03] hover:border-[#70E000]/60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000]"
                   >
                     {!thumbError ? (
                       <img
@@ -265,8 +265,8 @@ export const VideoCard: React.FC<VideoCardProps> = ({
                         className="h-full w-full object-cover"
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center text-[#92999A]">
-                        <Film className="h-4 w-4" />
+                      <div className="flex h-full w-full items-center justify-center text-[#555E58] dark:text-[#92999A]">
+                        <AppIcon name="nav.movies" size="xs" />
                       </div>
                     )}
                   </button>
@@ -274,14 +274,14 @@ export const VideoCard: React.FC<VideoCardProps> = ({
                   <div className="min-w-0 flex-1 space-y-1">
                     {/* Unboxed Typographic Metadata + Signature Green Rating */}
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-medium">
-                      <span className="font-bold text-[#70E000]">{typeLabel}</span>
-                      <span aria-hidden="true" className="text-[#92999A]/60">·</span>
-                      <span className="text-[#F5F7F5]/90">{kindLabel}</span>
-                      <span aria-hidden="true" className="text-[#92999A]/60">·</span>
-                      <span className="font-mono-tabular text-[#92999A]">{media.year}</span>
-                      <span aria-hidden="true" className="text-[#92999A]/60">·</span>
-                      <span className="inline-flex items-center gap-1 font-mono-tabular font-bold text-[#70E000]">
-                        <Star className="h-3 w-3 fill-[#70E000] text-[#70E000]" aria-hidden="true" />
+                      <span className="font-bold text-[#2D6200] dark:text-[#70E000]">{typeLabel}</span>
+                      <span aria-hidden="true" className="text-[#555E58]/60 dark:text-[#92999A]/60">·</span>
+                      <span className="text-[#141815]/90 dark:text-[#F5F7F5]/90">{kindLabel}</span>
+                      <span aria-hidden="true" className="text-[#555E58]/60 dark:text-[#92999A]/60">·</span>
+                      <span className="font-mono-tabular text-[#555E58] dark:text-[#92999A]">{media.year}</span>
+                      <span aria-hidden="true" className="text-[#555E58]/60 dark:text-[#92999A]/60">·</span>
+                      <span className="inline-flex items-center gap-1 font-mono-tabular font-bold text-[#2D6200] dark:text-[#70E000]">
+                        <AppIcon name="media.rating" size={12} filled className="text-[#2D6200] dark:text-[#70E000]" />
                         <span>{media.imdbScore}</span>
                       </span>
                     </div>
@@ -294,17 +294,17 @@ export const VideoCard: React.FC<VideoCardProps> = ({
                       }}
                       className="block text-start group cursor-pointer focus-visible:outline-none"
                     >
-                      <h2 className="text-lg sm:text-xl font-black tracking-tight text-[#F5F7F5] group-hover:text-[#70E000] transition-colors line-clamp-1 text-balance">
+                      <h2 className="text-lg sm:text-xl font-black tracking-tight text-[#141815] dark:text-[#F5F7F5] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors line-clamp-1 text-balance">
                         {tText(media.title, language)}
                       </h2>
                     </button>
 
-                    <div className="flex flex-wrap items-center gap-x-1.5 text-[11px] font-medium text-[#92999A] truncate">
+                    <div className="flex flex-wrap items-center gap-x-1.5 text-[11px] font-medium text-[#555E58] dark:text-[#92999A] truncate">
                       {genreNames && <span>{genreNames}</span>}
                       {seriesSeasonLabel && (
                         <>
                           {genreNames && <span aria-hidden="true">·</span>}
-                          <span className="text-[#F5F7F5]/85">{seriesSeasonLabel}</span>
+                          <span className="text-[#141815]/85 dark:text-[#F5F7F5]/85">{seriesSeasonLabel}</span>
                         </>
                       )}
                     </div>
@@ -312,7 +312,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({
                 </div>
 
                 {/* Editorial Synopsis */}
-                <p className="text-xs sm:text-[13px] text-[#F5F7F5]/85 line-clamp-2 leading-relaxed max-w-[38ch]">
+                <p className="text-xs sm:text-[13px] text-[#141815]/85 dark:text-[#F5F7F5]/85 line-clamp-2 leading-relaxed max-w-[38ch]">
                   {descriptionText}
                 </p>
 
@@ -331,9 +331,9 @@ export const VideoCard: React.FC<VideoCardProps> = ({
                     className="fenzo-discover-cta inline-flex min-h-[40px] items-center justify-center gap-2 rounded-[12px] px-4 py-2 text-xs sm:text-[13px] font-black cursor-pointer whitespace-nowrap"
                   >
                     {isLaunching ? (
-                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      <AppIcon name="ui.loading" size="xs" className="animate-spin" />
                     ) : (
-                      <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                      <AppIcon name="media.play" size="xs" filled stateMotion="play" />
                     )}
                     <span>{isLaunching ? discoverCopy.openingPlayer : copy.watchFull}</span>
                   </button>
@@ -354,12 +354,12 @@ export const VideoCard: React.FC<VideoCardProps> = ({
                   type="button"
                   onClick={() => setLocalPlaySignal((prev) => prev + 1)}
                   aria-label={isPaused ? copy.playVideo : copy.pauseVideo}
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#181C1E]/95 text-[#F5F7F5] border border-white/12 hover:border-[#70E000]/65 hover:text-[#70E000] transition-colors cursor-pointer"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-white/95 dark:bg-[#181C1E]/95 text-[#141815] dark:text-[#F5F7F5] border border-[#111412]/12 dark:border-white/12 hover:border-[#70E000]/65 hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
                 >
                   {isPaused ? (
-                    <Play className="h-3.5 w-3.5 fill-current ms-0.5" />
+                    <AppIcon name="player.play" size={14} filled stateMotion="play" className="ms-0.5" />
                   ) : (
-                    <Pause className="h-3.5 w-3.5 fill-current" />
+                    <AppIcon name="player.pause" size={14} filled stateMotion="play" />
                   )}
                 </button>
                 <div className="flex-1 min-w-0">

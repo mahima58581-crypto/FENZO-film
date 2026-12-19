@@ -199,13 +199,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   onPrev={goPrev}
                   onNext={goNext}
                 />
-                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] bg-[#70E000]/15 hover:bg-[#70E000]/25 border border-[#70E000]/30 hover:border-[#70E000]/60 backdrop-blur-md shadow-[0_8px_24px_-6px_rgba(112,224,0,0.2)] transition-all duration-300 font-mono-tabular text-xs font-medium text-[#A0A4AB]">
-                  <span className="text-[#70E000] font-bold">
-                    {String(safeIndex + 1).padStart(2, '0')}
-                  </span>
-                  <span className="text-white/25">/</span>
-                  <span>{String(allEntries.length).padStart(2, '0')}</span>
-                </div>
               </div>
             </div>
           </div>

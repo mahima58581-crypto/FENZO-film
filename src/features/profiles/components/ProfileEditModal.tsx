@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { X, Check } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Language } from '../../../types/streaming';
 import { Profile, ProfileAccentColor, ProfileType } from '../models/profileModel';
 import { PROFILES_COPY } from '../utils/profileCopy';
@@ -73,7 +73,7 @@ export const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
   const accentOptions: { id: ProfileAccentColor; bgClass: string; label: string; darkCheck?: boolean }[] = [
     { id: 'yellow', bgClass: 'bg-[#70E000]', label: 'Neon Lime', darkCheck: true },
     { id: 'blue', bgClass: 'bg-[#3E414A]', label: 'Titanium Steel' },
-    { id: 'purple', bgClass: 'bg-[#191A1F]', label: 'Graphite Gray' },
+    { id: 'purple', bgClass: 'bg-white dark:bg-[#191A1F]', label: 'Graphite Gray' },
     { id: 'emerald', bgClass: 'bg-[#9D9FA8]', label: 'Ash Silver', darkCheck: true },
     { id: 'rose', bgClass: 'bg-[#F5F5F7]', label: 'Platinum White', darkCheck: true },
   ];
@@ -107,7 +107,7 @@ export const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
             aria-label={copy.cancel}
             className="fenzo-btn fenzo-btn-icon h-9 w-9"
           >
-            <X className="h-4 w-4" />
+            <AppIcon name="ui.close" size="xs" />
           </MagneticButton>
         </div>
 
@@ -147,8 +147,8 @@ export const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                   >
                     <MediaImage src={url} alt={`Avatar ${idx}`} className="h-full w-full" />
                     {selected && (
-                      <div className="absolute inset-0 bg-[#3E414A]/45 flex items-center justify-center text-[#F5F5F7]">
-                        <Check className="h-5 w-5 stroke-[3]" />
+                      <div className="absolute inset-0 bg-[#141815]/55 dark:bg-[#3E414A]/45 flex items-center justify-center text-white dark:text-[#F5F5F7]">
+                        <AppIcon name="ui.check" size="md" />
                       </div>
                     )}
                   </button>
@@ -209,7 +209,7 @@ export const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                   }`}
                 >
                   {accentColor === opt.id && (
-                    <Check className={`h-4 w-4 ${opt.darkCheck ? 'text-[#101114]' : 'text-[#F5F5F7]'}`} />
+                    <AppIcon name="ui.check" size="xs" className={opt.darkCheck ? 'text-[#101114]' : 'text-[#141815] dark:text-[#F5F5F7]'} />
                   )}
                 </button>
               ))}

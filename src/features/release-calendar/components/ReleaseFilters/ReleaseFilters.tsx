@@ -1,5 +1,5 @@
 import React from 'react';
-import { RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
+import { AppIcon } from '../../../../components/icons';
 import { GENRE_LABELS } from '../../../../i18n/translations';
 import { GenreId, Language } from '../../../../types/streaming';
 import {
@@ -56,7 +56,7 @@ export const ReleaseFilters: React.FC<ReleaseFiltersProps> = ({
     filters.followedOnly;
 
   const selectClass =
-    'h-10 rounded-xl bg-[#191A1F]/6 dark:bg-[#101114] px-3 text-xs font-medium text-[#101114] dark:text-[#F5F5F7] ring-1 ring-[#9D9FA8]/25 dark:ring-[#9D9FA8]/25 focus:outline-none focus:ring-2 focus:ring-[#9D9FA8] cursor-pointer';
+    'h-10 rounded-xl bg-[#111412]/6 dark:bg-[#101114] px-3 text-xs font-medium text-[#101114] dark:text-[#F5F5F7] ring-1 ring-[#9D9FA8]/25 dark:ring-[#9D9FA8]/25 focus:outline-none focus:ring-2 focus:ring-[#9D9FA8] cursor-pointer';
 
   return (
     <section
@@ -66,14 +66,14 @@ export const ReleaseFilters: React.FC<ReleaseFiltersProps> = ({
       <div className="flex flex-wrap items-center gap-3">
         {/* Search Input */}
         <div className="relative flex-1 min-w-[220px]">
-          <Search className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#9D9FA8]" />
+          <AppIcon name="nav.search" size="xs" stateMotion="search" className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-[#555E58] dark:text-[#9D9FA8]" />
           <input
             type="search"
             value={filters.query}
             onChange={(e) => onChangeFilter('query', e.target.value)}
             placeholder={copy.filters.searchPlaceholder}
             aria-label={copy.filters.searchPlaceholder}
-            className="h-10 w-full rounded-xl bg-[#191A1F]/6 dark:bg-[#101114] ps-10 pe-3.5 text-xs sm:text-sm text-[#101114] dark:text-[#F5F5F7] placeholder-[#9D9FA8]/70 ring-1 ring-[#9D9FA8]/25 dark:ring-[#9D9FA8]/25 focus:outline-none focus:ring-2 focus:ring-[#9D9FA8]"
+            className="h-10 w-full rounded-xl bg-[#111412]/6 dark:bg-[#101114] ps-10 pe-3.5 text-xs sm:text-sm text-[#101114] dark:text-[#F5F5F7] placeholder-[#707A73]/70 dark:placeholder-[#9D9FA8]/70 ring-1 ring-[#9D9FA8]/25 dark:ring-[#9D9FA8]/25 focus:outline-none focus:ring-2 focus:ring-[#9D9FA8]"
           />
         </div>
 
@@ -86,7 +86,7 @@ export const ReleaseFilters: React.FC<ReleaseFiltersProps> = ({
             filters.followedOnly ? 'is-active' : ''
           }`}
         >
-          <SlidersHorizontal className="h-3.5 w-3.5" />
+          <AppIcon name="ui.filter" size={14} />
           <span>{copy.filters.followedOnly}</span>
         </button>
 
@@ -96,12 +96,12 @@ export const ReleaseFilters: React.FC<ReleaseFiltersProps> = ({
             onClick={onReset}
             className="fenzo-btn fenzo-btn-secondary h-10 px-3 text-xs"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <AppIcon name="ui.reset" size={14} />
             <span>{copy.filters.reset}</span>
           </button>
         )}
 
-        <span className="ms-auto font-mono-tabular text-xs text-[#9D9FA8]">
+        <span className="ms-auto font-mono-tabular text-xs text-[#555E58] dark:text-[#9D9FA8]">
           {formatLocalizedNumber(resultsCount, language)} {copy.filters.resultsCount}
         </span>
       </div>

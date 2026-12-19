@@ -35,8 +35,8 @@ export const VideoProgress: React.FC<VideoProgressProps> = ({
 
   return (
     <div dir="ltr" className="w-full select-none">
-      <div className="mb-1 flex items-center justify-between text-[11px] font-mono-tabular text-[#92999A]">
-        <span className="font-semibold text-[#F5F7F5]">{formatDuration(currentTime)}</span>
+      <div className="mb-1 flex items-center justify-between text-[11px] font-mono-tabular text-[#555E58] dark:text-[#92999A]">
+        <span className="font-semibold text-[#141815] dark:text-[#F5F7F5]">{formatDuration(currentTime)}</span>
         <span>{formatDuration(safeDuration)}</span>
       </div>
 
@@ -63,7 +63,7 @@ export const VideoProgress: React.FC<VideoProgressProps> = ({
         }}
         className="group relative flex h-5 w-full items-center cursor-pointer focus-visible:outline-none"
       >
-        <div className="relative h-[3px] group-hover:h-[5px] w-full overflow-hidden rounded-full bg-[#202426] transition-all duration-150">
+        <div className="relative h-[3px] group-hover:h-[5px] w-full overflow-hidden rounded-full bg-[#ECEFED] dark:bg-[#202426] transition-all duration-150">
           <div
             className="absolute inset-y-0 left-0 bg-[#92999A]/35 transition-[width] duration-200"
             style={{ width: `${Math.min(100, bufferedPercent)}%` }}

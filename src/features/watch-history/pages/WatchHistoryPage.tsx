@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, CheckCircle2, Clock, Film, History, Play, RotateCcw, Trash2, Tv, X } from 'lucide-react';
+import { AppIcon } from '../../../components/icons';
 import { Episode, Language, MediaItem, tText } from '../../../types/streaming';
 import { MediaImage } from '../../../components/MediaImage';
 import { useDelayedLoading, WatchHistorySkeleton } from '../../../components/Skeleton';
@@ -175,8 +175,8 @@ export const WatchHistoryPage: React.FC<WatchHistoryPageProps> = ({
     return (
       <div className="fenzo-shell py-20">
         <div className="fenzo-surface mx-auto max-w-lg rounded-3xl p-8 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3E414A]/15 dark:bg-[#202329] text-[#70E000] ring-1 ring-white/10">
-            <AlertCircle className="h-6 w-6" aria-hidden="true" />
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3E414A]/15 dark:bg-[#202329] text-[#2D6200] dark:text-[#70E000] ring-1 ring-[#111412]/10 dark:ring-white/10">
+            <AppIcon name="ui.error" size="xl" />
           </div>
           <h2 className="mt-4 text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">{errorTitle}</h2>
           <p className="mt-2 text-sm text-[#191A1F]/75 dark:text-[#9D9FA8]">{error}</p>
@@ -188,7 +188,7 @@ export const WatchHistoryPage: React.FC<WatchHistoryPageProps> = ({
               onClick={onRetry}
               className="fenzo-btn fenzo-btn-primary mt-6 min-h-[42px] px-5 text-xs sm:text-sm"
             >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              <AppIcon name="ui.reset" size="xs" />
               <span>{retryLabel}</span>
             </MagneticButton>
           )}
@@ -222,11 +222,11 @@ export const WatchHistoryPage: React.FC<WatchHistoryPageProps> = ({
           <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#101114] dark:text-[#F5F5F7]">
             {copy.title}
           </h1>
-          <p className="mt-1.5 text-sm text-[#9D9FA8]">{copy.subtitle}</p>
+          <p className="mt-1.5 text-sm text-[#555E58] dark:text-[#9D9FA8]">{copy.subtitle}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="inline-flex items-center gap-1 rounded-[6px] bg-[#191A1F]/8 dark:bg-[#101114] p-1 border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25">
+          <div className="inline-flex items-center gap-1 rounded-[6px] bg-[#111412]/8 dark:bg-[#101114] p-1 border border-[#9D9FA8]/25 dark:border-[#9D9FA8]/25">
             {(
               [
                 { id: 'all', label: copy.filterAll },
@@ -261,7 +261,7 @@ export const WatchHistoryPage: React.FC<WatchHistoryPageProps> = ({
               onClick={() => setConfirmOpen(true)}
               className="fenzo-btn fenzo-btn-secondary min-h-[42px] px-4 text-xs"
             >
-              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <AppIcon name="ui.trash" size={14} />
               <span>{copy.clearAll}</span>
             </MagneticButton>
           )}
@@ -271,12 +271,12 @@ export const WatchHistoryPage: React.FC<WatchHistoryPageProps> = ({
       {visibleEntries.length === 0 ? (
         <div className="fenzo-surface mt-14 mx-auto max-w-md rounded-3xl p-8 sm:p-10 text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#3E414A]/12 dark:bg-[#191A1F] text-[#3E414A] dark:text-[#70E000] ring-1 ring-[#9D9FA8]/25">
-            <History className="h-6 w-6" aria-hidden="true" />
+            <AppIcon name="profile.history" size="xl" />
           </div>
           <h2 className="mt-4 text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">
             {copy.emptyTitle}
           </h2>
-          <p className="mt-2 text-sm text-[#9D9FA8] leading-relaxed">
+          <p className="mt-2 text-sm text-[#555E58] dark:text-[#9D9FA8] leading-relaxed">
             {copy.emptyBody}
           </p>
           <MagneticButton
@@ -311,7 +311,7 @@ export const WatchHistoryPage: React.FC<WatchHistoryPageProps> = ({
                 <button
                   type="button"
                   onClick={() => onResume(media, episode, entry.seasonNumber)}
-                  className="relative w-full sm:w-48 aspect-video shrink-0 overflow-hidden rounded-xl bg-[#101114] cursor-pointer"
+                  className="relative w-full sm:w-48 aspect-video shrink-0 overflow-hidden rounded-xl bg-[#F4F6F5] dark:bg-[#101114] cursor-pointer"
                 >
                   <MediaImage
                     src={thumb}
@@ -319,12 +319,12 @@ export const WatchHistoryPage: React.FC<WatchHistoryPageProps> = ({
                     titleFallback={title}
                     className="h-full w-full transition-transform duration-300 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-[#101114]/40 flex items-center justify-center">
+                  <div className="absolute inset-0 bg-[#F4F6F5]/40 dark:bg-[#101114]/40 flex items-center justify-center">
                     <span className="fenzo-player-play-chamber flex h-10 w-10 items-center justify-center">
-                      <Play className="h-4 w-4 fill-current ms-0.5" aria-hidden="true" />
+                      <AppIcon name="media.play" size="xs" filled stateMotion="play" className="ms-0.5" />
                     </span>
                   </div>
-                  <div className="absolute inset-x-0 bottom-0 h-1.5 bg-[#191A1F]/90">
+                  <div className="absolute inset-x-0 bottom-0 h-1.5 bg-white/90 dark:bg-[#191A1F]/90">
                     <div
                       className="h-full bg-gradient-to-r from-[#9D9FA8] to-[#70E000]"
                       style={{ width: `${Math.max(4, Math.min(100, entry.progressPercent))}%` }}
@@ -336,12 +336,12 @@ export const WatchHistoryPage: React.FC<WatchHistoryPageProps> = ({
                   <div>
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#9D9FA8]">
+                        <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#555E58] dark:text-[#9D9FA8]">
                           <span className="inline-flex items-center gap-1 font-semibold text-[#3E414A] dark:text-[#70E000]">
                             {media.type === 'series' ? (
-                              <Tv className="h-3 w-3" aria-hidden="true" />
+                              <AppIcon name="nav.series" size={12} />
                             ) : (
-                              <Film className="h-3 w-3" aria-hidden="true" />
+                              <AppIcon name="nav.movies" size={12} />
                             )}
                             {media.type === 'series' ? copy.seriesLabel : copy.movieLabel}
                           </span>
@@ -355,7 +355,7 @@ export const WatchHistoryPage: React.FC<WatchHistoryPageProps> = ({
                           )}
                           <span aria-hidden="true">·</span>
                           <span className="inline-flex items-center gap-1 font-mono-tabular">
-                            <Clock className="h-3 w-3" aria-hidden="true" />
+                            <AppIcon name="media.duration" size={12} />
                             {formatWatchedDateTime(entry.lastWatchedAt, language)}
                           </span>
                         </div>
@@ -369,7 +369,7 @@ export const WatchHistoryPage: React.FC<WatchHistoryPageProps> = ({
                         </button>
 
                         {entry.episodeTitle && (
-                          <p className="mt-0.5 text-xs text-[#9D9FA8] truncate">
+                          <p className="mt-0.5 text-xs text-[#555E58] dark:text-[#9D9FA8] truncate">
                             {tText(entry.episodeTitle, language)}
                           </p>
                         )}
@@ -384,7 +384,7 @@ export const WatchHistoryPage: React.FC<WatchHistoryPageProps> = ({
                         title={copy.remove}
                         className="fenzo-btn fenzo-btn-icon h-8 w-8 shrink-0"
                       >
-                        <X className="h-4 w-4" aria-hidden="true" />
+                        <AppIcon name="ui.close" size="xs" />
                       </MagneticButton>
                     </div>
                   </div>
@@ -393,11 +393,11 @@ export const WatchHistoryPage: React.FC<WatchHistoryPageProps> = ({
                     <div className="flex items-center gap-2 text-xs font-mono-tabular">
                       {entry.completed ? (
                         <span className="inline-flex items-center gap-1 font-semibold text-[#3E414A] dark:text-[#70E000]">
-                          <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          <AppIcon name="ui.success" size={14} />
                           {copy.completed}
                         </span>
                       ) : (
-                        <span className="text-[#9D9FA8]">
+                        <span className="text-[#555E58] dark:text-[#9D9FA8]">
                           {entry.progressPercent}% · {remainingMin} {remainingUnit}
                         </span>
                       )}
@@ -420,7 +420,7 @@ export const WatchHistoryPage: React.FC<WatchHistoryPageProps> = ({
                         onClick={() => onResume(media, episode, entry.seasonNumber)}
                         className="fenzo-btn fenzo-btn-play min-h-[38px] px-3.5 text-xs"
                       >
-                        <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                        <AppIcon name="media.play" size={14} filled stateMotion="play" />
                         <span>{entry.completed ? copy.watchAgain : copy.resume}</span>
                       </MagneticButton>
                     </div>
@@ -450,7 +450,7 @@ export const WatchHistoryPage: React.FC<WatchHistoryPageProps> = ({
             >
               {copy.confirmTitle}
             </h2>
-            <p className="mt-2 text-sm text-[#9D9FA8] leading-relaxed">
+            <p className="mt-2 text-sm text-[#555E58] dark:text-[#9D9FA8] leading-relaxed">
               {copy.confirmBody}
             </p>
             <div className="mt-6 flex items-center justify-end gap-2.5">

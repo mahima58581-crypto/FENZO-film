@@ -1,20 +1,5 @@
 import React from 'react';
-import {
-  Captions,
-  Gauge,
-  Maximize,
-  Minimize,
-  Pause,
-  Play,
-  RectangleHorizontal,
-  RotateCcw,
-  RotateCw,
-  SkipForward,
-  SlidersHorizontal,
-  Volume1,
-  Volume2,
-  VolumeX,
-} from 'lucide-react';
+import { AppIcon, FenzoIconName } from '../../../components/icons';
 import { Language, SubtitleLang } from '../../../types/streaming';
 import { PLAYER_COPY } from '../data/playerCopy';
 import { PlayerMode, PlayerPopoverType, PlayerSettingsTab, TimelineThumbnailCue } from '../types';
@@ -80,8 +65,12 @@ export const PlayerBottomBar: React.FC<PlayerBottomBarProps> = ({
 }) => {
   const copy = PLAYER_COPY[language];
 
-  const VolumeIcon =
-    isMuted || volume === 0 ? VolumeX : volume < 0.5 ? Volume1 : Volume2;
+  const volumeIconName: FenzoIconName =
+    isMuted || volume === 0
+      ? 'player.mute'
+      : volume < 0.5
+      ? 'player.volumeLow'
+      : 'player.volumeHigh';
 
   return (
     <div
@@ -111,11 +100,13 @@ export const PlayerBottomBar: React.FC<PlayerBottomBarProps> = ({
             aria-label={isPlaying ? copy.pause : copy.play}
             className="fenzo-btn fenzo-btn-play h-11 w-11 !p-0 shrink-0"
           >
-            {isPlaying ? (
-              <Pause className="h-5 w-5 fill-current" aria-hidden="true" />
-            ) : (
-              <Play className="h-5 w-5 fill-current ms-0.5" aria-hidden="true" />
-            )}
+            <AppIcon
+              name={isPlaying ? 'player.pause' : 'player.play'}
+              size="lg"
+              filled
+              stateMotion="play"
+              className={isPlaying ? '' : 'ms-0.5'}
+            />
           </button>
 
           <button
@@ -125,7 +116,7 @@ export const PlayerBottomBar: React.FC<PlayerBottomBarProps> = ({
             title={copy.rewind10}
             className="fenzo-btn fenzo-btn-icon fenzo-btn-on-dark h-10 w-10 shrink-0"
           >
-            <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            <AppIcon name="player.skipBackward" size="md" interactive />
           </button>
 
           <button
@@ -135,7 +126,7 @@ export const PlayerBottomBar: React.FC<PlayerBottomBarProps> = ({
             title={copy.forward10}
             className="fenzo-btn fenzo-btn-icon fenzo-btn-on-dark h-10 w-10 shrink-0"
           >
-            <RotateCw className="h-4 w-4" aria-hidden="true" />
+            <AppIcon name="player.skipForward" size="md" interactive />
           </button>
 
           {/* Volume Control */}
@@ -147,7 +138,7 @@ export const PlayerBottomBar: React.FC<PlayerBottomBarProps> = ({
               title={isMuted ? copy.unmute : copy.mute}
               className="fenzo-btn fenzo-btn-icon fenzo-btn-on-dark h-10 w-10 shrink-0"
             >
-              <VolumeIcon className="h-4 w-4" aria-hidden="true" />
+              <AppIcon name={volumeIconName} size="md" interactive />
             </button>
             <input
               type="range"
@@ -180,7 +171,7 @@ export const PlayerBottomBar: React.FC<PlayerBottomBarProps> = ({
               onClick={onNextEpisode}
               className="fenzo-btn fenzo-btn-primary min-h-[40px] px-3 text-xs whitespace-nowrap"
             >
-              <SkipForward className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <AppIcon name="player.nextEpisode" size="sm" className="shrink-0" />
               <span className="hidden lg:inline">{copy.nextEpisode}</span>
             </button>
           )}
@@ -195,7 +186,13 @@ export const PlayerBottomBar: React.FC<PlayerBottomBarProps> = ({
               activePopover === 'subtitles' || subtitleLang !== 'off' ? 'fenzo-btn-icon-gold' : ''
             }`}
           >
-            <Captions className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <AppIcon
+              name="player.subtitles"
+              size="md"
+              active={activePopover === 'subtitles' || subtitleLang !== 'off'}
+              interactive
+              className="shrink-0"
+            />
           </button>
 
           {/* Quality Quick Selector */}
@@ -208,7 +205,7 @@ export const PlayerBottomBar: React.FC<PlayerBottomBarProps> = ({
               activePopover === 'quality' ? 'is-active' : ''
             }`}
           >
-            <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <AppIcon name="player.settings" size="xs" className="shrink-0" />
             <span>{qualityLabel}</span>
           </button>
 
@@ -222,7 +219,7 @@ export const PlayerBottomBar: React.FC<PlayerBottomBarProps> = ({
               activePopover === 'settings' ? 'is-active' : ''
             }`}
           >
-            <Gauge className="h-3.5 w-3.5 shrink-0 hidden sm:block" aria-hidden="true" />
+            <AppIcon name="player.speed" size="xs" className="shrink-0 hidden sm:block" />
             <span>{playbackSpeed}x</span>
           </button>
 
@@ -236,7 +233,12 @@ export const PlayerBottomBar: React.FC<PlayerBottomBarProps> = ({
               playerMode === 'theater' ? 'fenzo-btn-icon-gold' : ''
             }`}
           >
-            <RectangleHorizontal className="h-4 w-4" aria-hidden="true" />
+            <AppIcon
+              name="player.theater"
+              size="md"
+              active={playerMode === 'theater'}
+              interactive
+            />
           </button>
 
           {/* Fullscreen Toggle */}
@@ -247,11 +249,11 @@ export const PlayerBottomBar: React.FC<PlayerBottomBarProps> = ({
             title={playerMode === 'fullscreen' ? copy.exitFullscreen : copy.fullscreen}
             className="fenzo-btn fenzo-btn-icon fenzo-btn-on-dark h-10 w-10"
           >
-            {playerMode === 'fullscreen' ? (
-              <Minimize className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Maximize className="h-4 w-4" aria-hidden="true" />
-            )}
+            <AppIcon
+              name={playerMode === 'fullscreen' ? 'player.fullscreenExit' : 'player.fullscreenEnter'}
+              size="md"
+              interactive
+            />
           </button>
         </div>
       </div>
