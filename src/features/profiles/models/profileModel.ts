@@ -1,8 +1,19 @@
-import { Language, UserPreferences } from '../../../types/streaming';
+import { Language, LocalizedText, UserPreferences } from '../../../types/streaming';
 
 export type ProfileType = 'adult' | 'teen' | 'kids';
 
+export type ProfileTier = 'standard' | 'premium';
+
 export type ProfileAccentColor = 'yellow' | 'blue' | 'purple' | 'emerald' | 'rose';
+
+export interface ProfilePortraitAsset {
+  id: string;
+  url: string;
+  tier: ProfileTier;
+  recommendedType: ProfileType;
+  label: LocalizedText;
+  editionNote: LocalizedText;
+}
 
 export interface Profile {
   id: string;
@@ -11,6 +22,7 @@ export interface Profile {
   avatarUrl: string;
   accentColor: ProfileAccentColor;
   profileType: ProfileType;
+  tier?: ProfileTier;
   isKids: boolean;
   language: Language;
   pinCodeHash: string | null;
@@ -18,6 +30,7 @@ export interface Profile {
   createdAt: number;
   updatedAt: number;
   isDefault?: boolean;
+  isOwner?: boolean;
 }
 
 export interface ProfileCreationInput {
@@ -25,6 +38,7 @@ export interface ProfileCreationInput {
   avatarUrl: string;
   accentColor: ProfileAccentColor;
   profileType: ProfileType;
+  tier?: ProfileTier;
   isKids: boolean;
   language: Language;
   pinCode?: string;

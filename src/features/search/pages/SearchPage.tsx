@@ -6,7 +6,6 @@ import {
   UserTasteProfileModel,
 } from '../../recommendations/models/recommendationModel';
 import { ActiveFilterChips } from '../components/ActiveFilterChips';
-import { FenzoAiDiscoverySection } from '../components/FenzoAiDiscoverySection';
 import { SearchFilters } from '../components/SearchFilters';
 import { SearchHero } from '../components/SearchHero';
 import { SearchHistory } from '../components/SearchHistory';
@@ -28,6 +27,7 @@ export interface SearchPageProps {
   onRemoveSearchHistory?: (term: string) => void;
   onClearSearchHistory: () => void;
   onSelectCategoryRoute?: (routeSlug: string) => void;
+  onBackToHome?: () => void;
   onOpenDetails: (item: MediaItem) => void;
   onPlay: (item: MediaItem) => void;
   onToggleWatchlist: (id: string) => void;
@@ -45,6 +45,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({
   onAddSearchHistory,
   onRemoveSearchHistory,
   onClearSearchHistory,
+  onBackToHome,
   onOpenDetails,
   onPlay,
   onToggleWatchlist,
@@ -71,87 +72,95 @@ export const SearchPage: React.FC<SearchPageProps> = ({
     (state.appliedFilters.ageTier !== 'all' ? 1 : 0) +
     (state.appliedFilters.runtime !== 'all' ? 1 : 0);
 
-  const trendingStartingItems = state.enrichedCatalog.filter((item) => item.trending);
+  const showResultsSection =
+    state.searchMode === 'ai'
+      ? state.hasActiveAiSession
+      : state.isQueryOrFilterActive || state.isDebouncing || Boolean(state.searchError);
 
-  const jumpToAiSection = () => {
-    document
-      .getElementById('fenzo-ai-discovery-section')
-      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const isLoadingActive =
+    state.searchMode === 'ai' ? state.aiLoading : state.isDebouncing;
+  const activeError =
+    state.searchMode === 'ai' ? state.aiError : state.searchError;
+  const activeErrorStatus =
+    state.searchMode === 'ai' ? state.aiErrorStatus : state.searchErrorStatus;
+
+  const latestAiTurn =
+    state.aiTurns.length > 0 ? state.aiTurns[state.aiTurns.length - 1] : null;
+
+  const focusSearchInput = () => {
+    const input = document.getElementById(
+      'fenzo-search-main-input'
+    ) as HTMLInputElement | null;
+    if (!input) return;
+    input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    window.setTimeout(() => {
+      input.focus();
+      const end = input.value.length;
+      if (typeof input.setSelectionRange === 'function') {
+        input.setSelectionRange(end, end);
+      }
+    }, 180);
   };
 
   return (
-    <div className="pb-28 md:pb-20">
-      {/* 1. Cinematic Search Hero */}
+    <div className="min-h-[65vh] pb-24 md:pb-16">
+      {/* 1. Compact Signature Search Hero */}
       <SearchHero
         language={language}
         query={state.queryInput}
-        isLoading={state.isDebouncing}
+        searchMode={state.searchMode}
+        isLoading={isLoadingActive}
         suggestionsOpen={state.suggestionsOpen}
         suggestions={state.liveSuggestions}
         highlightedIndex={state.highlightedSuggestionIdx}
         onQueryChange={state.setQueryInput}
-        onFocus={() => state.setSuggestionsOpen(true)}
+        onToggleMode={() => {
+          const nextMode = state.searchMode === 'ai' ? 'catalog' : 'ai';
+          state.setSearchMode(nextMode);
+          state.setSuggestionsOpen(false);
+          if (nextMode === 'ai' && state.queryInput.trim()) {
+            void state.runAiDiscovery(state.queryInput.trim());
+          }
+        }}
+        onFocus={() => {
+          if (state.searchMode === 'catalog') state.setSuggestionsOpen(true);
+        }}
         onBlur={() => window.setTimeout(() => state.setSuggestionsOpen(false), 160)}
-        onClear={() => state.removeAppliedFilter({ query: '' })}
-        onSubmit={() => state.submitSearchTerm()}
+        onClear={state.clearUnifiedSearch}
+        onSubmit={() => state.submitUnifiedSearch()}
+        onSubmitAiPrompt={state.submitAiPromptFromBar}
         onHighlightChange={state.setHighlightedSuggestionIdx}
         onSelectSuggestion={(item) => {
           state.setSuggestionsOpen(false);
           onOpenDetails(item);
         }}
         onEscapeSuggestions={() => state.setSuggestionsOpen(false)}
-        onJumpToAi={jumpToAiSection}
       />
 
-      <div className="fenzo-shell space-y-12 pt-8 sm:pt-10">
-        {/* 2. Search History & Popular Terms */}
-        {!state.isQueryOrFilterActive && !state.isEmptyCatalog && (
-          <SearchHistory
-            language={language}
-            searchHistory={searchHistory}
-            hasCatalogItems={!state.isEmptyCatalog}
-            onSelectTerm={(term) => state.submitSearchTerm(term)}
-            onRemoveTerm={(term) => onRemoveSearchHistory?.(term)}
-            onClearHistory={onClearSearchHistory}
-          />
-        )}
+      {/* 2. Unified Content Container */}
+      <div className="fenzo-shell space-y-6 pt-6 sm:pt-7">
+        {/* Horizontal Filter & Sort Toolbar (always aligned cleanly) */}
+        {!state.isEmptyCatalog && (
+          <div className="space-y-3">
+            <SearchFilters
+              language={language}
+              ratingSystem={ratingSystem}
+              appliedFilters={state.appliedFilters}
+              metadata={state.availableMetadata}
+              hasActiveFilters={state.hasActiveFilters}
+              sortBy={state.sortBy}
+              layoutMode={state.layoutMode}
+              showViewControls={showResultsSection}
+              onSetFilter={(key, value) => {
+                if (state.searchMode === 'ai') state.setSearchMode('catalog');
+                state.setAppliedFilter(key, value);
+              }}
+              onChangeSort={state.setSortBy}
+              onChangeLayout={state.setLayoutMode}
+              onClearFilters={state.clearFiltersKeepQuery}
+            />
 
-        {/* 3. Interactive Search Results & Advanced Filters (shown when searching or filtering) */}
-        {(state.isQueryOrFilterActive || state.isDebouncing || Boolean(state.searchError)) && (
-          <SearchResults
-            language={language}
-            ratingSystem={ratingSystem}
-            isEmptyCatalog={state.isEmptyCatalog}
-            isLoading={state.isDebouncing}
-            searchError={state.searchError}
-            isQueryOrFilterActive={state.isQueryOrFilterActive}
-            totalCount={state.results.length}
-            visibleResults={state.visibleResults}
-            initialTrendingItems={
-              trendingStartingItems.length > 0
-                ? trendingStartingItems
-                : state.enrichedCatalog.slice(0, 10)
-            }
-            hasMoreResults={state.hasMoreResults}
-            watchlist={watchlist}
-            metadata={state.availableMetadata}
-            sortBy={state.sortBy}
-            layoutMode={state.layoutMode}
-            desktopFiltersOpen={state.desktopFiltersOpen}
-            activeFiltersCount={activeFilterCount}
-            onToggleDesktopFilters={() =>
-              state.setDesktopFiltersOpen((prev) => !prev)
-            }
-            onOpenMobileFilters={() => state.setMobileFiltersOpen(true)}
-            onChangeSort={state.setSortBy}
-            onChangeLayout={state.setLayoutMode}
-            onLoadMore={state.loadMoreResults}
-            onResetFilters={state.clearAllFilters}
-            onRetrySearch={state.retrySearch}
-            onOpenDetails={onOpenDetails}
-            onPlay={onPlay}
-            onToggleWatchlist={onToggleWatchlist}
-            activeChipsSlot={
+            {state.searchMode === 'catalog' && (
               <ActiveFilterChips
                 language={language}
                 ratingSystem={ratingSystem}
@@ -159,44 +168,65 @@ export const SearchPage: React.FC<SearchPageProps> = ({
                 onRemovePatch={state.removeAppliedFilter}
                 onClearAll={state.clearAllFilters}
               />
-            }
-            filtersSlot={
-              <SearchFilters
-                language={language}
-                ratingSystem={ratingSystem}
-                draftFilters={state.draftFilters}
-                metadata={state.availableMetadata}
-                hasActiveFilters={state.hasActiveFilters}
-                desktopOpen={state.desktopFiltersOpen}
-                mobileOpen={state.mobileFiltersOpen}
-                onCloseMobile={() => state.setMobileFiltersOpen(false)}
-                onUpdateDraft={state.updateDraftFilter}
-                onToggleDraftGenre={state.toggleDraftGenre}
-                onApplyFilters={state.applyDraftFilters}
-                onClearAll={state.clearFiltersKeepQuery}
-              />
-            }
+            )}
+          </div>
+        )}
+
+        {/* Compact Pre-Search Discovery (when no search/filter is active) */}
+        {!showResultsSection && !state.isEmptyCatalog && (
+          <SearchHistory
+            language={language}
+            searchHistory={searchHistory}
+            hasCatalogItems={!state.isEmptyCatalog}
+            genreCategories={state.genreCategories}
+            onSelectTerm={(term) => {
+              state.setSearchMode('catalog');
+              state.submitSearchTerm(term);
+            }}
+            onRemoveTerm={(term) => onRemoveSearchHistory?.(term)}
+            onClearHistory={onClearSearchHistory}
+            onSelectGenre={(genreId) => {
+              state.setSearchMode('catalog');
+              state.setAppliedFilter('genres', [genreId]);
+            }}
           />
         )}
 
-        {/* 4. Conversational FENZO AI Story Discovery */}
-        <FenzoAiDiscoverySection
-          language={language}
-          ratingSystem={ratingSystem}
-          promptInput={state.aiPromptInput}
-          isLoading={state.aiLoading}
-          isEmptyCatalog={state.isEmptyCatalog}
-          turns={state.aiTurns}
-          watchlist={watchlist}
-          onChangePrompt={state.setAiPromptInput}
-          onSubmitPrompt={(p) => void state.runAiDiscovery(p)}
-          onRefineIntent={(patch) => void state.refineLatestAiIntent(patch)}
-          onApplyToMainCatalog={state.applyLatestAiToMainCatalog}
-          onResetSession={state.resetAiSession}
-          onOpenDetails={onOpenDetails}
-          onPlay={onPlay}
-          onToggleWatchlist={onToggleWatchlist}
-        />
+        {/* Unified Search Results (Catalog + Natural Language Story Match) */}
+        {showResultsSection && (
+          <SearchResults
+            language={language}
+            ratingSystem={ratingSystem}
+            searchMode={state.searchMode}
+            isEmptyCatalog={state.isEmptyCatalog}
+            isLoading={isLoadingActive}
+            searchError={activeError}
+            searchErrorStatus={activeErrorStatus}
+            queryText={state.debouncedQuery}
+            totalCount={state.results.length}
+            visibleResults={state.visibleResults}
+            hasMoreResults={state.hasMoreResults}
+            aiTurn={latestAiTurn}
+            watchlist={watchlist}
+            layoutMode={state.layoutMode}
+            activeFiltersCount={activeFilterCount}
+            onLoadMore={state.loadMoreResults}
+            onClearSearch={state.clearAllFilters}
+            onResetFilters={state.clearFiltersKeepQuery}
+            onRetrySearch={
+              state.searchMode === 'ai'
+                ? () => void state.retryAiDiscovery()
+                : state.retrySearch
+            }
+            onRefineAiIntent={(patch) => void state.refineLatestAiIntent(patch)}
+            onApplyAiToCatalog={state.applyLatestAiToMainCatalog}
+            onBackToSearch={focusSearchInput}
+            onBackToHome={onBackToHome}
+            onOpenDetails={onOpenDetails}
+            onPlay={onPlay}
+            onToggleWatchlist={onToggleWatchlist}
+          />
+        )}
       </div>
     </div>
   );

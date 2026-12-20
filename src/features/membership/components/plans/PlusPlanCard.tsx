@@ -265,19 +265,15 @@ export const PlusPlanCard: React.FC<SubscriptionTierCardProps> = ({
             variant="custom"
             magneticStrength="medium"
             onClick={() => onSelect(plan)}
-            className="fenzo-plus-cta relative w-full min-h-[46px] rounded-xl px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#141815] dark:text-[#F5F7F5] bg-gradient-to-r from-[#172215] via-[#202426] to-[#172215] border border-[#70E000]/55 hover:border-[#70E000] flex items-center justify-between gap-3 overflow-hidden transition-all duration-200 cursor-pointer shadow-[0_8px_24px_-12px_rgba(112,224,0,0.45)]"
+            className="fenzo-btn fenzo-btn-subscribe fenzo-btn-lg w-full justify-between"
           >
-            <span
-              aria-hidden="true"
-              className="fenzo-plus-cta-glint pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-[#70E000]/28 to-transparent"
-            />
-            <span className="relative truncate">
+            <span className="truncate">
               {isCurrentPlan ? renewActionLabel : labels.selectCta}
             </span>
             <AppIcon
               name={directionalArrow}
               size="xs"
-              className="relative shrink-0 text-[#2D6200] dark:text-[#70E000] transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
+              className="fenzo-btn-arrow shrink-0"
             />
           </MagneticButton>
         </div>

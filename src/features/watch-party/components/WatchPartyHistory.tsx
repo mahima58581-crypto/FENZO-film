@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { AppIcon } from '../../../components/icons';
+import { FenzoHexagonLoader } from '../../../components/loading';
 import { CATALOG } from '../../../data/catalog';
 import { Language, tText } from '../../../types/streaming';
 import { MediaImage } from '../../../components/MediaImage';
@@ -210,7 +211,7 @@ export const WatchPartyHistory: React.FC<WatchPartyHistoryProps> = ({
                           }`}
                         >
                           {isBusy ? (
-                            <AppIcon name="ui.loading" size={14} className="animate-spin" />
+                            <FenzoHexagonLoader size="xs" showLabel={false} showDots={false} />
                           ) : (
                             <AppIcon name="media.play" size={14} filled stateMotion="play" />
                           )}

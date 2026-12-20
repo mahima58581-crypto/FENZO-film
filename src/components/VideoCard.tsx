@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { AppIcon } from './icons';
+import { FenzoHexagonLoader } from './loading';
 import { FenzoClip, Language, MediaItem, tText } from '../types/streaming';
 import { GENRE_LABELS, UI_COPY } from '../i18n/translations';
 import { DISCOVER_COPY } from '../features/discover/utils/discoverCopy';
@@ -331,7 +332,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({
                     className="fenzo-discover-cta inline-flex min-h-[40px] items-center justify-center gap-2 rounded-[12px] px-4 py-2 text-xs sm:text-[13px] font-black cursor-pointer whitespace-nowrap"
                   >
                     {isLaunching ? (
-                      <AppIcon name="ui.loading" size="xs" className="animate-spin" />
+                      <FenzoHexagonLoader size="xs" showLabel={false} showDots={false} />
                     ) : (
                       <AppIcon name="media.play" size="xs" filled stateMotion="play" />
                     )}

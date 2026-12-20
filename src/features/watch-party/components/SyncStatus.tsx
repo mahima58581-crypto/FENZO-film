@@ -1,5 +1,6 @@
 import React from 'react';
 import { AppIcon } from '../../../components/icons';
+import { FenzoHexagonLoader } from '../../../components/loading';
 import { Language } from '../../../types/streaming';
 import { SyncConnectionStatus } from '../types/watchParty';
 import { WATCH_PARTY_COPY } from '../utils/watchPartyCopy';
@@ -31,7 +32,7 @@ export const SyncStatus: React.FC<SyncStatusProps> = ({
   if (status === 'connecting') {
     return (
       <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#555E58] dark:text-[#A0A4AB]">
-        <AppIcon name="ui.loading" size={15} tone="default" className="animate-spin shrink-0" />
+        <FenzoHexagonLoader size="xs" showLabel={false} showDots={false} />
         <span>{copy.syncStates.connecting}</span>
       </span>
     );
@@ -40,7 +41,7 @@ export const SyncStatus: React.FC<SyncStatusProps> = ({
   if (status === 'reconnecting') {
     return (
       <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-300">
-        <AppIcon name="party.sync" size={15} className="animate-spin shrink-0" />
+        <FenzoHexagonLoader size="xs" speed="fast" showLabel={false} showDots={false} />
         <span>{copy.syncStates.reconnecting}</span>
       </span>
     );

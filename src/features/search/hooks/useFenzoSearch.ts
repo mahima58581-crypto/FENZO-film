@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GenreId, Language, MediaItem } from '../../../types/streaming';
 import { RatingSystemId } from '../../content-rating/models/contentRatingModel';
 import { categoryDiscoveryService } from '../../categories/services/categoryDiscoveryService';
@@ -6,6 +6,11 @@ import {
   aiDiscoveryService,
   AiDiscoveryResult,
 } from '../../fenzo-ai/services/aiDiscoveryService';
+import {
+  extractErrorStatusCode,
+  isOfflineConnectionError,
+} from '../../../utils/serverError';
+import { useNetworkStatus } from '../../../hooks/useNetworkStatus';
 import { UserSearchIntent } from '../../fenzo-ai/engine/intentAnalyzer';
 import { SearchFilterState, SearchSortOption } from '../models/searchModel';
 import {
@@ -78,15 +83,27 @@ export function useFenzoSearch({
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [visibleCount, setVisibleCount] = useState(PAGE_BATCH_SIZE);
   const [searchError, setSearchError] = useState<string | null>(null);
+  const [searchErrorStatus, setSearchErrorStatus] = useState<number | null>(null);
   const [searchEpoch, setSearchEpoch] = useState(0);
+  const network = useNetworkStatus();
+  const prevRecoveryCountRef = useRef(network.recoveryCount);
 
   // Live dropdown state
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const [highlightedSuggestionIdx, setHighlightedSuggestionIdx] = useState(-1);
 
+  // Unified Search Mode ('catalog' direct search vs 'ai' natural-language story match)
+  const [searchMode, setSearchMode] = useState<'catalog' | 'ai'>('catalog');
+
   // AI discovery state
   const [aiPromptInput, setAiPromptInput] = useState('');
   const [aiLoading, setAiLoading] = useState(false);
+  const [aiError, setAiError] = useState<string | null>(null);
+  const [aiErrorStatus, setAiErrorStatus] = useState<number | null>(null);
+  const [lastAiRequest, setLastAiRequest] = useState<{
+    prompt: string;
+    override?: Partial<UserSearchIntent>;
+  } | null>(null);
   const [aiTurns, setAiTurns] = useState<AiDiscoveryTurn[]>([]);
   const [aiOverrideIntent, setAiOverrideIntent] = useState<Partial<UserSearchIntent> | undefined>(
     undefined
@@ -102,8 +119,12 @@ export function useFenzoSearch({
     }
   }, [initialQuery]);
 
-  // Debounce text input cleanly (200ms)
+  // Debounce text input cleanly (200ms) for direct catalog search mode
   useEffect(() => {
+    if (searchMode === 'ai') {
+      setIsDebouncing(false);
+      return;
+    }
     if (queryInput === debouncedQuery) {
       setIsDebouncing(false);
       return;
@@ -117,7 +138,7 @@ export function useFenzoSearch({
       setIsDebouncing(false);
     }, 200);
     return () => window.clearTimeout(timer);
-  }, [queryInput, debouncedQuery]);
+  }, [queryInput, debouncedQuery, searchMode]);
 
   const enrichedCatalog = useMemo(
     () => catalogSearchService.enrichForSearch(catalog, ratingSystem),
@@ -156,9 +177,9 @@ export function useFenzoSearch({
 
   const isQueryOrFilterActive = Boolean(debouncedQuery.trim()) || hasActiveFilters;
 
-  const { results, computationError } = useMemo(() => {
+  const { results, computationError, computationErrorStatus } = useMemo(() => {
     if (!isQueryOrFilterActive) {
-      return { results: [], computationError: null };
+      return { results: [], computationError: null, computationErrorStatus: null };
     }
     try {
       const found = catalogSearchService.searchCatalog(
@@ -167,16 +188,21 @@ export function useFenzoSearch({
         sortBy,
         language
       );
-      return { results: found, computationError: null };
+      return { results: found, computationError: null, computationErrorStatus: null };
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Search error';
-      return { results: [], computationError: msg };
+      return {
+        results: [],
+        computationError: msg,
+        computationErrorStatus: extractErrorStatusCode(err),
+      };
     }
   }, [enrichedCatalog, appliedFilters, sortBy, language, isQueryOrFilterActive, searchEpoch]);
 
   useEffect(() => {
     setSearchError(computationError);
-  }, [computationError]);
+    setSearchErrorStatus(computationErrorStatus);
+  }, [computationError, computationErrorStatus]);
 
   // Persist URL query parameters cleanly while on /search
   useEffect(() => {
@@ -215,6 +241,35 @@ export function useFenzoSearch({
     },
     [queryInput, onAddSearchHistory]
   );
+
+  const setAppliedFilter = useCallback(
+    <K extends keyof SearchFilterState>(key: K, value: SearchFilterState[K]) => {
+      if (key === 'query' && typeof value === 'string') {
+        setQueryInput(value);
+        setDebouncedQuery(value);
+      }
+      setAppliedFilters((prev) => ({ ...prev, [key]: value }));
+      setDraftFilters((prev) => ({ ...prev, [key]: value }));
+      setVisibleCount(PAGE_BATCH_SIZE);
+    },
+    []
+  );
+
+  const toggleAppliedGenre = useCallback((genreId: GenreId) => {
+    setAppliedFilters((prev) => {
+      const nextGenres = prev.genres.includes(genreId)
+        ? prev.genres.filter((g) => g !== genreId)
+        : [...prev.genres, genreId];
+      return { ...prev, genres: nextGenres };
+    });
+    setDraftFilters((prev) => {
+      const nextGenres = prev.genres.includes(genreId)
+        ? prev.genres.filter((g) => g !== genreId)
+        : [...prev.genres, genreId];
+      return { ...prev, genres: nextGenres };
+    });
+    setVisibleCount(PAGE_BATCH_SIZE);
+  }, []);
 
   const updateDraftFilter = useCallback(
     <K extends keyof SearchFilterState>(key: K, value: SearchFilterState[K]) => {
@@ -265,6 +320,11 @@ export function useFenzoSearch({
     setDraftFilters(next);
     setSortBy('relevance');
     setVisibleCount(PAGE_BATCH_SIZE);
+    setAiTurns([]);
+    setAiPromptInput('');
+    setAiOverrideIntent(undefined);
+    setAiError(null);
+    setAiErrorStatus(null);
   }, []);
 
   const clearFiltersKeepQuery = useCallback(() => {
@@ -283,7 +343,10 @@ export function useFenzoSearch({
       const targetPrompt = (promptText ?? aiPromptInput).trim();
       if (!targetPrompt) return;
       setAiPromptInput(targetPrompt);
+      setLastAiRequest({ prompt: targetPrompt, override });
       setAiLoading(true);
+      setAiError(null);
+      setAiErrorStatus(null);
       try {
         const result = await aiDiscoveryService.discoverByPrompt({
           prompt: targetPrompt,
@@ -303,12 +366,51 @@ export function useFenzoSearch({
             createdAt: Date.now(),
           },
         ]);
+      } catch (err: unknown) {
+        if (isOfflineConnectionError(err)) {
+          void network.reportNetworkFailure(err);
+        }
+        setAiError(err instanceof Error ? err.message : 'Unable to run AI discovery.');
+        setAiErrorStatus(extractErrorStatusCode(err));
       } finally {
         setAiLoading(false);
       }
     },
-    [aiPromptInput, catalog, userId, watchlistIds, watchHistoryIds]
+    [aiPromptInput, catalog, network, userId, watchlistIds, watchHistoryIds]
   );
+
+  const retryAiDiscovery = useCallback(async () => {
+    if (lastAiRequest) {
+      await runAiDiscovery(lastAiRequest.prompt, lastAiRequest.override);
+    } else if (aiPromptInput.trim()) {
+      await runAiDiscovery(aiPromptInput);
+    }
+  }, [lastAiRequest, aiPromptInput, runAiDiscovery]);
+
+  // Auto-retry failed search / AI requests upon verified connectivity recovery while keeping user input intact
+  useEffect(() => {
+    if (network.recoveryCount > prevRecoveryCountRef.current) {
+      prevRecoveryCountRef.current = network.recoveryCount;
+      if (network.isOnline) {
+        if (searchError) {
+          setSearchError(null);
+          setSearchErrorStatus(null);
+          setSearchEpoch((e) => e + 1);
+        }
+        if (aiError && (lastAiRequest || aiPromptInput.trim())) {
+          void retryAiDiscovery();
+        }
+      }
+    }
+  }, [
+    aiError,
+    aiPromptInput,
+    lastAiRequest,
+    network.isOnline,
+    network.recoveryCount,
+    retryAiDiscovery,
+    searchError,
+  ]);
 
   const refineLatestAiIntent = useCallback(
     async (patch: Partial<UserSearchIntent>) => {
@@ -353,6 +455,7 @@ export function useFenzoSearch({
           ? intent.releaseYear
           : null,
     };
+    setSearchMode('catalog');
     setQueryInput('');
     setDebouncedQuery('');
     setAppliedFilters(nextFilters);
@@ -365,6 +468,48 @@ export function useFenzoSearch({
         ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }, [aiTurns]);
+
+  const submitUnifiedSearch = useCallback(
+    (term?: string) => {
+      const target = (term ?? queryInput).trim();
+      setSuggestionsOpen(false);
+      if (searchMode === 'ai') {
+        if (!target) return;
+        setQueryInput(target);
+        setAiPromptInput(target);
+        void runAiDiscovery(target);
+        return;
+      }
+      submitSearchTerm(target);
+    },
+    [queryInput, runAiDiscovery, searchMode, submitSearchTerm]
+  );
+
+  const submitAiPromptFromBar = useCallback(
+    (promptText: string) => {
+      const clean = promptText.trim();
+      if (!clean) return;
+      setSearchMode('ai');
+      setQueryInput(clean);
+      setAiPromptInput(clean);
+      setSuggestionsOpen(false);
+      void runAiDiscovery(clean);
+    },
+    [runAiDiscovery]
+  );
+
+  const clearUnifiedSearch = useCallback(() => {
+    setQueryInput('');
+    setDebouncedQuery('');
+    setAppliedFilters((prev) => ({ ...prev, query: '' }));
+    setDraftFilters((prev) => ({ ...prev, query: '' }));
+    setAiTurns([]);
+    setAiPromptInput('');
+    setAiOverrideIntent(undefined);
+    setAiError(null);
+    setAiErrorStatus(null);
+    setSuggestionsOpen(false);
+  }, []);
 
   const genreCategories = useMemo(
     () => categoryDiscoveryService.getGenreCategories(catalog, ratingSystem),
@@ -379,15 +524,23 @@ export function useFenzoSearch({
     return collections.find((c) => c.id === 'hidden-gems')?.items ?? [];
   }, [catalog, ratingSystem]);
 
+  const hasActiveAiSession =
+    searchMode === 'ai' && (aiLoading || aiTurns.length > 0 || Boolean(aiError));
+
   return {
+    searchMode,
+    setSearchMode,
+    hasActiveAiSession,
     queryInput,
     setQueryInput,
     debouncedQuery,
     isDebouncing,
     isEmptyCatalog: catalog.length === 0,
     searchError,
+    searchErrorStatus,
     retrySearch: () => {
       setSearchError(null);
+      setSearchErrorStatus(null);
       setSearchEpoch((e) => e + 1);
     },
     enrichedCatalog,
@@ -414,6 +567,11 @@ export function useFenzoSearch({
     hasMoreResults,
     loadMoreResults,
     submitSearchTerm,
+    submitUnifiedSearch,
+    submitAiPromptFromBar,
+    clearUnifiedSearch,
+    setAppliedFilter,
+    toggleAppliedGenre,
     updateDraftFilter,
     toggleDraftGenre,
     applyDraftFilters,
@@ -424,11 +582,20 @@ export function useFenzoSearch({
     aiPromptInput,
     setAiPromptInput,
     aiLoading,
+    aiError,
+    aiErrorStatus,
+    retryAiDiscovery,
     aiTurns,
     aiOverrideIntent,
     runAiDiscovery,
     refineLatestAiIntent,
-    resetAiSession,
+    resetAiSession: () => {
+      setAiTurns([]);
+      setAiPromptInput('');
+      setAiOverrideIntent(undefined);
+      setAiError(null);
+      setAiErrorStatus(null);
+    },
     applyLatestAiToMainCatalog,
     // Discovery
     genreCategories,

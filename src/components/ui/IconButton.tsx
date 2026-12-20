@@ -1,5 +1,6 @@
 import React from 'react';
 import { ButtonVariant, ButtonSize } from './Button';
+import { FenzoHexagonLoader } from '../loading/FenzoHexagonLoaders';
 import './button.css';
 
 export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -9,6 +10,7 @@ export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonEl
   size?: ButtonSize;
   loading?: boolean;
   active?: boolean;
+  onDark?: boolean;
   tooltip?: string;
   href?: string;
   target?: string;
@@ -21,7 +23,10 @@ const VARIANT_MAP: Record<ButtonVariant, string> = {
   secondary: 'fenzo-btn-variant-secondary',
   outline: 'fenzo-btn-variant-outline',
   ghost: 'fenzo-btn-variant-ghost',
+  icon: 'fenzo-btn-variant-icon',
   danger: 'fenzo-btn-variant-danger',
+  play: 'fenzo-btn-variant-play',
+  subscribe: 'fenzo-btn-variant-subscribe',
 };
 
 const SIZE_MAP: Record<ButtonSize, string> = {
@@ -39,6 +44,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
       size = 'md',
       loading = false,
       active = false,
+      onDark = false,
       disabled = false,
       tooltip,
       href,
@@ -58,19 +64,27 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
     const composedClassName = [
       'fenzo-button-base',
       'fenzo-icon-button',
-      VARIANT_MAP[variant] || VARIANT_MAP.secondary,
-      SIZE_MAP[size] || SIZE_MAP.md,
+      VARIANT_MAP[variant] ?? VARIANT_MAP.secondary,
+      SIZE_MAP[size] ?? SIZE_MAP.md,
+      onDark ? 'fenzo-btn-on-dark' : '',
       loading ? 'is-loading' : '',
-      active ? 'is-active ring-1 ring-[#70E000]/60' : '',
+      active ? 'is-active' : '',
       className,
     ]
       .filter(Boolean)
       .join(' ');
 
-    const innerContent = loading ? (
-      <span className="fenzo-button-spinner" aria-hidden="true" />
-    ) : (
-      icon || children
+    const innerContent = (
+      <>
+        <span className="fenzo-btn-content" aria-hidden={loading || undefined}>
+          {icon ?? children}
+        </span>
+        {loading && (
+          <span className="fenzo-btn-spinner-overlay" aria-hidden="true">
+            <FenzoHexagonLoader size="xs" showLabel={false} showDots={false} />
+          </span>
+        )}
+      </>
     );
 
     if (href !== undefined) {
@@ -88,7 +102,11 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
           aria-busy={loading || undefined}
           tabIndex={isInteractiveDisabled ? -1 : 0}
           className={composedClassName}
-          onClick={isInteractiveDisabled ? (e) => e.preventDefault() : (onClick as unknown as React.MouseEventHandler<HTMLAnchorElement>)}
+          onClick={
+            isInteractiveDisabled
+              ? (e) => e.preventDefault()
+              : (onClick as unknown as React.MouseEventHandler<HTMLAnchorElement>)
+          }
           {...(rest as unknown as React.AnchorHTMLAttributes<HTMLAnchorElement>)}
         >
           {innerContent}

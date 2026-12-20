@@ -1,4 +1,5 @@
 import React from 'react';
+import { FenzoDoubleLayerLoader, FenzoShieldLoader } from '../loading';
 import { MovieGridSkeleton } from './MovieGridSkeleton';
 import { ShimmerEffect, SkeletonBase, SkeletonStagger } from './SkeletonBase';
 
@@ -14,7 +15,9 @@ export const ProfileSkeleton: React.FC<{ className?: string }> = React.memo(
       {/* Profile Identity Header Card */}
       <ShimmerEffect className="rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="flex items-center gap-5">
-          <SkeletonBase rounded="lg" className="h-20 w-20 sm:h-24 sm:w-24 shrink-0" />
+          <div className="flex h-20 w-20 sm:h-24 sm:w-24 shrink-0 items-center justify-center rounded-2xl border border-[#70E000]/20 bg-[#080B09]">
+            <FenzoShieldLoader size="sm" showLabel={false} showDots={false} />
+          </div>
           <div className="space-y-2.5 min-w-0">
             <SkeletonBase rounded="sm" stagger={1} className="h-6 sm:h-7 w-44 sm:w-56" />
             <SkeletonBase rounded="xs" stagger={2} className="h-4 w-48 max-w-full" />
@@ -58,9 +61,14 @@ export const WatchlistSkeleton: React.FC<{ count?: number; className?: string }>
       className={`fenzo-shell pt-8 pb-28 md:pb-16 pointer-events-none select-none ${className}`}
     >
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#111412]/10 dark:border-white/10 pb-6">
-        <div className="space-y-2">
-          <SkeletonBase rounded="sm" className="h-7 sm:h-8 w-44" />
-          <SkeletonBase rounded="xs" stagger={1} className="h-4 w-72 max-w-full" />
+        <div className="flex items-center gap-3.5">
+          <div className="rounded-xl border border-[#70E000]/20 bg-[#080B09] p-1.5">
+            <FenzoDoubleLayerLoader size="xs" showLabel={false} showDots={false} />
+          </div>
+          <div className="space-y-2">
+            <SkeletonBase rounded="sm" className="h-7 sm:h-8 w-44" />
+            <SkeletonBase rounded="xs" stagger={1} className="h-4 w-72 max-w-full" />
+          </div>
         </div>
         <SkeletonBase rounded="xs" stagger={2} className="h-5 w-20" />
       </div>
@@ -161,7 +169,9 @@ export const SubscriptionSkeleton: React.FC<{ className?: string }> = React.memo
               </div>
             </div>
             <div className="lg:col-span-5">
-              <SkeletonBase rounded="lg" tone="on-dark" stagger={1} className="aspect-[16/10] w-full" />
+              <div className="flex aspect-[16/10] w-full items-center justify-center rounded-xl border border-[#70E000]/20 bg-[#080B09]">
+                <FenzoShieldLoader size="md" showLabel showDots />
+              </div>
             </div>
           </div>
         </ShimmerEffect>

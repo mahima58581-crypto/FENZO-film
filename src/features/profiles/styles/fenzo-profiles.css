@@ -1,0 +1,329 @@
+/* ==========================================================================
+   FENZO — PREMIUM CINEMATIC PROFILE CARDS
+   Luxury Cinematic + Futuristic Minimalism
+   Brand Tokens:
+   - Background:     #080B09
+   - Secondary:      #111713
+   - Primary Accent: #70E000
+   - Text:           #F5F7F4
+   - Muted Text:     #A0AAA2
+   ========================================================================== */
+
+:root {
+  --fz-prof-bg: #080B09;
+  --fz-prof-surface: #111713;
+  --fz-prof-accent: #70E000;
+  --fz-prof-text: #F5F7F4;
+  --fz-prof-muted: #A0AAA2;
+  --fz-prof-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fz-prof-fast: 180ms;
+  --fz-prof-med: 380ms;
+  --fz-prof-cinema: 520ms;
+}
+
+/* Full-screen Profile Selection Stage */
+.fenzo-profile-stage {
+  background-color: #080B09;
+  color: #F5F7F4;
+  background-image:
+    radial-gradient(ellipse 74% 48% at 50% 8%, rgba(112, 224, 0, 0.055) 0%, rgba(17, 23, 19, 0.42) 48%, rgba(8, 11, 9, 0) 80%),
+    radial-gradient(ellipse 52% 40% at 84% 88%, rgba(24, 38, 28, 0.45) 0%, rgba(8, 11, 9, 0) 70%),
+    radial-gradient(ellipse 46% 36% at 14% 84%, rgba(17, 23, 19, 0.55) 0%, rgba(8, 11, 9, 0) 70%);
+}
+
+/* Shared Card Container */
+.fenzo-profile-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #111713;
+  border: 1px solid rgba(245, 247, 244, 0.10);
+  transition:
+    transform var(--fz-prof-med) var(--fz-prof-ease),
+    opacity var(--fz-prof-med) var(--fz-prof-ease),
+    filter var(--fz-prof-med) var(--fz-prof-ease),
+    border-color var(--fz-prof-med) var(--fz-prof-ease),
+    box-shadow var(--fz-prof-med) var(--fz-prof-ease);
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+  box-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.88);
+}
+
+/* Standard Card Tier — Minimal & Refined */
+.fenzo-profile-card--standard {
+  border-color: rgba(245, 247, 244, 0.11);
+}
+
+.fenzo-profile-card--standard:hover,
+.fenzo-profile-card--standard:focus-visible {
+  transform: translateY(-6px);
+  border-color: rgba(245, 247, 244, 0.30);
+  box-shadow:
+    0 28px 56px -22px rgba(0, 0, 0, 0.94),
+    0 0 26px -14px rgba(245, 247, 244, 0.14);
+}
+
+/* Premium Card Tier — Brushed Metallic Collector Frame & Restrained Lime Aura */
+.fenzo-profile-card--premium {
+  border-color: rgba(220, 232, 222, 0.24);
+  box-shadow:
+    0 24px 56px -20px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(17, 23, 19, 0.95) inset,
+    0 0 34px -18px rgba(112, 224, 0, 0.18);
+}
+
+.fenzo-profile-card--premium::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1px;
+  background: linear-gradient(
+    145deg,
+    rgba(245, 247, 244, 0.38) 0%,
+    rgba(112, 224, 0, 0.18) 28%,
+    rgba(245, 247, 244, 0.06) 60%,
+    rgba(112, 224, 0, 0.28) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.72;
+  transition: opacity var(--fz-prof-med) var(--fz-prof-ease);
+}
+
+.fenzo-profile-card--premium:hover,
+.fenzo-profile-card--premium:focus-visible {
+  transform: translateY(-8px);
+  border-color: rgba(112, 224, 0, 0.50);
+  box-shadow:
+    0 34px 72px -20px rgba(0, 0, 0, 0.96),
+    0 0 42px -16px rgba(112, 224, 0, 0.28);
+}
+
+.fenzo-profile-card--premium:hover::before,
+.fenzo-profile-card--premium:focus-visible::before {
+  opacity: 1;
+}
+
+/* Active Profile Subtle Highlight Frame */
+.fenzo-profile-card.is-active {
+  border-color: rgba(112, 224, 0, 0.52);
+  box-shadow:
+    0 26px 60px -20px rgba(0, 0, 0, 0.95),
+    0 0 36px -16px rgba(112, 224, 0, 0.26);
+}
+
+/* Cinematic Selection Choreography */
+.fenzo-profile-card.is-selecting {
+  transform: translateY(-10px) scale(1.04);
+  border-color: #70E000;
+  z-index: 12;
+  box-shadow:
+    0 38px 80px -18px rgba(0, 0, 0, 0.98),
+    0 0 48px -12px rgba(112, 224, 0, 0.38);
+}
+
+.fenzo-profile-card.is-dimmed {
+  opacity: 0.36;
+  filter: saturate(0.55) brightness(0.76);
+  transform: scale(0.965);
+}
+
+/* Portrait Artwork Zoom & Ambient Shift */
+.fenzo-profile-portrait {
+  transition:
+    transform var(--fz-prof-cinema) var(--fz-prof-ease),
+    filter var(--fz-prof-med) var(--fz-prof-ease);
+  will-change: transform;
+}
+
+.fenzo-profile-card:hover .fenzo-profile-portrait,
+.fenzo-profile-card:focus-visible .fenzo-profile-portrait,
+.fenzo-profile-card.is-selecting .fenzo-profile-portrait {
+  transform: scale(1.055);
+}
+
+/* Subtle Bottom Scrim for Sharp Typography */
+.fenzo-profile-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(8, 11, 9, 0.96) 0%,
+    rgba(8, 11, 9, 0.72) 26%,
+    rgba(8, 11, 9, 0.22) 52%,
+    rgba(8, 11, 9, 0) 72%
+  );
+}
+
+/* Subtle Ambient Lime Edge Shift inside Premium Card */
+.fenzo-profile-aura {
+  background: radial-gradient(
+    ellipse 80% 52% at 50% 100%,
+    rgba(112, 224, 0, 0.14) 0%,
+    rgba(112, 224, 0, 0) 70%
+  );
+  opacity: 0;
+  transition: opacity var(--fz-prof-med) var(--fz-prof-ease);
+}
+
+.fenzo-profile-card--premium:hover .fenzo-profile-aura,
+.fenzo-profile-card--premium:focus-visible .fenzo-profile-aura,
+.fenzo-profile-card.is-active .fenzo-profile-aura,
+.fenzo-profile-card.is-selecting .fenzo-profile-aura {
+  opacity: 1;
+}
+
+/* Diagonal Metallic-Lime Light Sweep on Selection / Premium Hover */
+@keyframes fenzo-profile-light-sweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(160%, 0, 0) skewX(-18deg);
+  }
+}
+
+.fenzo-profile-sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.fenzo-profile-sweep::after {
+  content: '';
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 56%;
+  background: linear-gradient(
+    90deg,
+    rgba(112, 224, 0, 0) 0%,
+    rgba(245, 247, 244, 0.16) 45%,
+    rgba(112, 224, 0, 0.24) 52%,
+    rgba(245, 247, 244, 0.08) 60%,
+    rgba(112, 224, 0, 0) 100%
+  );
+  opacity: 0;
+  transform: translate3d(-120%, 0, 0) skewX(-18deg);
+}
+
+.fenzo-profile-card.is-selecting .fenzo-profile-sweep::after {
+  animation: fenzo-profile-light-sweep 620ms var(--fz-prof-ease) forwards;
+}
+
+.fenzo-profile-card--premium:hover .fenzo-profile-sweep::after {
+  animation: fenzo-profile-light-sweep 760ms var(--fz-prof-ease) forwards;
+}
+
+/* Precision Metallic Corner Brackets (Premium Cards) */
+.fenzo-profile-bracket {
+  position: absolute;
+  z-index: 5;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  border-color: rgba(245, 247, 244, 0.34);
+  transition: border-color var(--fz-prof-med) var(--fz-prof-ease), opacity var(--fz-prof-med) var(--fz-prof-ease);
+}
+
+.fenzo-profile-card--premium:hover .fenzo-profile-bracket,
+.fenzo-profile-card--premium.is-active .fenzo-profile-bracket,
+.fenzo-profile-card--premium.is-selecting .fenzo-profile-bracket {
+  border-color: #70E000;
+}
+
+/* Bottom Meta Reveal on Hover */
+.fenzo-profile-action-hint {
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  transition:
+    opacity 260ms var(--fz-prof-ease),
+    transform 260ms var(--fz-prof-ease);
+}
+
+.fenzo-profile-card:hover .fenzo-profile-action-hint,
+.fenzo-profile-card:focus-visible .fenzo-profile-action-hint,
+.fenzo-profile-card.is-active .fenzo-profile-action-hint {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Add Profile Architectural Tile */
+.fenzo-profile-add-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(17, 23, 19, 0.85) 0%, rgba(8, 11, 9, 0.92) 100%);
+  border: 1px dashed rgba(245, 247, 244, 0.18);
+  transition:
+    transform var(--fz-prof-med) var(--fz-prof-ease),
+    border-color var(--fz-prof-med) var(--fz-prof-ease),
+    background-color var(--fz-prof-med) var(--fz-prof-ease),
+    opacity var(--fz-prof-med) var(--fz-prof-ease),
+    box-shadow var(--fz-prof-med) var(--fz-prof-ease);
+}
+
+.fenzo-profile-add-card:hover,
+.fenzo-profile-add-card:focus-visible {
+  transform: translateY(-6px);
+  border-color: rgba(112, 224, 0, 0.56);
+  background: linear-gradient(160deg, rgba(20, 29, 22, 0.94) 0%, rgba(8, 11, 9, 0.98) 100%);
+  box-shadow:
+    0 28px 56px -24px rgba(0, 0, 0, 0.92),
+    0 0 32px -18px rgba(112, 224, 0, 0.24);
+}
+
+.fenzo-profile-add-card.is-dimmed {
+  opacity: 0.32;
+  transform: scale(0.965);
+}
+
+/* Smooth Stage Exit Fade when entering chosen profile */
+.fenzo-profile-stage.is-exiting {
+  opacity: 0;
+  filter: blur(4px);
+  transition: opacity 320ms var(--fz-prof-ease), filter 320ms var(--fz-prof-ease);
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .fenzo-profile-card,
+  .fenzo-profile-portrait,
+  .fenzo-profile-aura,
+  .fenzo-profile-bracket,
+  .fenzo-profile-action-hint,
+  .fenzo-profile-add-card,
+  .fenzo-profile-stage.is-exiting {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .fenzo-profile-sweep::after {
+    display: none !important;
+  }
+}

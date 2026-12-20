@@ -28,6 +28,8 @@ export interface SkeletonBaseProps {
   tone?: SkeletonTone;
   width?: string | number;
   height?: string | number;
+  glow?: boolean;
+  style?: React.CSSProperties;
 }
 
 export const SkeletonBase: React.FC<SkeletonBaseProps> = React.memo(
@@ -38,6 +40,8 @@ export const SkeletonBase: React.FC<SkeletonBaseProps> = React.memo(
     tone = 'default',
     width,
     height,
+    glow = false,
+    style,
   }) => {
     const toneClass =
       tone === 'accent'
@@ -46,9 +50,10 @@ export const SkeletonBase: React.FC<SkeletonBaseProps> = React.memo(
         ? 'fenzo-skeleton-on-dark'
         : '';
 
-    const inlineStyle =
-      width !== undefined || height !== undefined
+    const inlineStyle: React.CSSProperties | undefined =
+      width !== undefined || height !== undefined || style
         ? {
+            ...style,
             ...(width !== undefined ? { width } : {}),
             ...(height !== undefined ? { height } : {}),
           }
@@ -58,7 +63,7 @@ export const SkeletonBase: React.FC<SkeletonBaseProps> = React.memo(
       <div
         aria-hidden="true"
         style={inlineStyle}
-        className={`fenzo-skeleton ${RADIUS_CLASSES[rounded]} ${STAGGER_CLASSES[stagger]} ${toneClass} ${className}`}
+        className={`fenzo-skeleton ${RADIUS_CLASSES[rounded]} ${STAGGER_CLASSES[stagger]} ${toneClass} ${glow ? 'fenzo-skeleton-glow' : ''} ${className}`}
       />
     );
   }

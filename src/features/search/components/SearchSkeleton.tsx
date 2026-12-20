@@ -1,6 +1,6 @@
 import React from 'react';
 import { DiscoveryLayoutMode } from '../models/searchModel';
-import { SearchResultsSkeleton } from '../../../components/Skeleton';
+import { SearchSkeleton as BaseSearchSkeleton } from '../../../components/Skeleton';
 
 interface SearchSkeletonProps {
   layoutMode: DiscoveryLayoutMode;
@@ -17,7 +17,7 @@ export const SearchSkeleton: React.FC<SearchSkeletonProps> = ({
   showPagination = true,
   statusLabel,
 }) => (
-  <SearchResultsSkeleton
+  <BaseSearchSkeleton
     layoutMode={layoutMode}
     count={count}
     includeHeader={includeHeader}

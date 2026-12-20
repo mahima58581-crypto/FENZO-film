@@ -155,9 +155,9 @@ export const SubscriptionCard: React.FC<SubscriptionCardProps> = ({
           variant="custom"
           magneticStrength={isAnnual || isFeatured ? 'strong' : 'medium'}
           onClick={() => onSelect(plan)}
-          className={`fenzo-btn w-full min-h-[48px] px-5 py-2.5 gap-2.5 text-sm justify-between rounded-[12px] ${
+          className={`fenzo-btn fenzo-btn-lg w-full justify-between ${
             isAnnual || isFeatured
-              ? 'fenzo-btn-primary'
+              ? 'fenzo-btn-subscribe'
               : 'fenzo-btn-secondary fenzo-btn-on-dark'
           }`}
         >

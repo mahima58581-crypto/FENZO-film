@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { AppIcon } from '../../../components/icons';
 import { Language, MediaItem, tText } from '../../../types/streaming';
 import { CategoryPageSkeleton, useDelayedLoading } from '../../../components/Skeleton';
+import { FenzoServerErrorPage } from '../../../components/errors';
 import { RatingSystemId } from '../../content-rating/models/contentRatingModel';
 import {
   RecommendationSectionsBundle,
@@ -38,7 +39,9 @@ export interface CategoryDiscoveryPageProps {
   tasteProfile?: UserTasteProfileModel | null;
   isLoading?: boolean;
   error?: string | null;
+  errorStatus?: number | null;
   onRetry?: () => void;
+  onBackToHome?: () => void;
   onCategoryRouteChange?: (categorySlug: string | null) => void;
   onOpenDetails: (item: MediaItem) => void;
   onPlay: (item: MediaItem) => void;
@@ -108,7 +111,9 @@ export const CategoryDiscoveryPage: React.FC<CategoryDiscoveryPageProps> = ({
   tasteProfile = null,
   isLoading = false,
   error = null,
+  errorStatus = null,
   onRetry,
+  onBackToHome,
   onCategoryRouteChange,
   onOpenDetails,
   onPlay,
@@ -218,37 +223,14 @@ export const CategoryDiscoveryPage: React.FC<CategoryDiscoveryPageProps> = ({
   }
 
   if (error && catalog.length === 0) {
-    const errorTitle =
-      language === 'fa'
-        ? 'خطا در بارگذاری دسته‌بندی‌ها'
-        : language === 'ar'
-        ? 'تعذر تحميل التصنيفات'
-        : 'Unable to load categories';
-    const retryLabel =
-      language === 'fa' ? 'تلاش مجدد' : language === 'ar' ? 'إعادة المحاولة' : 'Try Again';
-
     return (
-      <div className="fenzo-collections-canvas min-h-screen fenzo-shell py-20">
-        <div className="fenzo-collections-surface mx-auto max-w-lg rounded-3xl p-8 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#ECEFED] dark:bg-[#202426] text-[#2D6200] dark:text-[#70E000] border border-[#111412]/10 dark:border-white/10">
-            <AppIcon name="ui.error" size="xl" />
-          </div>
-          <h2 className="mt-4 text-lg font-bold text-[#141815] dark:text-[#F5F7F5]">{errorTitle}</h2>
-          <p className="mt-2 text-sm text-[#555E58] dark:text-[#92999A]">{error}</p>
-          {onRetry && (
-            <MagneticButton
-              type="button"
-              variant="custom"
-              magneticStrength="strong"
-              onClick={onRetry}
-              className="fenzo-collections-cta mt-6 inline-flex min-h-[42px] items-center gap-2 rounded-[12px] px-5 text-xs sm:text-sm font-black"
-            >
-              <AppIcon name="ui.reset" size="xs" />
-              <span>{retryLabel}</span>
-            </MagneticButton>
-          )}
-        </div>
-      </div>
+      <FenzoServerErrorPage
+        language={language}
+        error={error}
+        statusCode={errorStatus}
+        onRetry={onRetry}
+        onBackToHome={onBackToHome}
+      />
     );
   }
 

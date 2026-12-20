@@ -12,6 +12,8 @@ import { HeroSection } from './hero/HeroSection';
 import { ScrollReveal } from './ScrollReveal';
 import { MagneticButton } from './ui/MagneticButton';
 import { HomepageSkeleton, useDelayedLoading } from './Skeleton';
+import { FenzoDoubleLayerLoader } from './loading';
+import { FenzoServerErrorPage } from './errors';
 import { RatingSystemId } from '../features/content-rating/models/contentRatingModel';
 import { RecommendationSectionsBundle } from '../features/recommendations/models/recommendationModel';
 import { SeriesFollowState } from '../features/notifications/models/notificationModel';
@@ -46,9 +48,11 @@ interface HomeScreenProps {
   followedSeriesMap?: Record<string, SeriesFollowState>;
   isLoading?: boolean;
   error?: string | null;
+  errorStatus?: number | null;
   onRetry?: () => void;
   recommendationsLoading?: boolean;
   recommendationsError?: string | null;
+  recommendationsErrorStatus?: number | null;
   onRetryRecommendations?: () => void;
   onOpenDetails: (item: MediaItem) => void;
   onPlay: (item: MediaItem) => void;
@@ -82,9 +86,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   followedSeriesMap = {},
   isLoading = false,
   error = null,
+  errorStatus = null,
   onRetry,
   recommendationsLoading = false,
   recommendationsError = null,
+  recommendationsErrorStatus = null,
   onRetryRecommendations,
   onOpenDetails,
   onPlay,
@@ -144,40 +150,24 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   }
 
   if (isLoading && catalog.length === 0) {
-    return <div className="min-h-screen bg-[#F5F5F7] dark:bg-transparent" aria-busy="true" />;
+    return (
+      <div
+        className="min-h-screen flex items-center justify-center bg-[#080B09]"
+        aria-busy="true"
+      >
+        <FenzoDoubleLayerLoader size="lg" language={language} showLabel showDots />
+      </div>
+    );
   }
 
   if (error && catalog.length === 0) {
-    const errorTitle =
-      language === 'fa'
-        ? 'خطا در بارگذاری صفحه اصلی'
-        : language === 'ar'
-        ? 'تعذر تحميل الصفحة الرئيسية'
-        : 'Unable to load FENZO catalog';
-    const retryText =
-      language === 'fa' ? 'تلاش مجدد' : language === 'ar' ? 'إعادة المحاولة' : 'Try Again';
-
     return (
-      <div className="fenzo-shell py-20">
-        <div className="fenzo-surface mx-auto max-w-lg rounded-3xl p-8 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3E414A]/15 dark:bg-[#202329] text-[#2D6200] dark:text-[#70E000] ring-1 ring-[#111412]/10 dark:ring-white/10">
-            <AppIcon name="ui.error" size="xl" />
-          </div>
-          <h2 className="mt-4 text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">{errorTitle}</h2>
-          <p className="mt-2 text-sm text-[#191A1F]/75 dark:text-[#9D9FA8]">{error}</p>
-          {onRetry && (
-            <MagneticButton
-              variant="custom"
-              magneticStrength="strong"
-              onClick={onRetry}
-              className="fenzo-btn fenzo-btn-primary mt-6 min-h-[42px] px-5 text-xs sm:text-sm"
-            >
-              <AppIcon name="ui.reset" size="xs" />
-              <span>{retryText}</span>
-            </MagneticButton>
-          )}
-        </div>
-      </div>
+      <FenzoServerErrorPage
+        language={language}
+        error={error}
+        statusCode={errorStatus}
+        onRetry={onRetry}
+      />
     );
   }
 
@@ -255,6 +245,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               watchlist={watchlist}
               isLoading={recommendationsLoading}
               error={recommendationsError}
+              errorStatus={recommendationsErrorStatus}
               indexLabel={nextChapter()}
               totalSectionsLabel={totalSectionsLabel}
               showChapterDivider={false}

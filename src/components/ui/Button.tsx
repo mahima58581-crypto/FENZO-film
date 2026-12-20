@@ -1,8 +1,18 @@
 import React from 'react';
 import { AppIcon } from '../icons';
+import { FenzoHexagonLoader } from '../loading/FenzoHexagonLoaders';
 import './button.css';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
+export type ButtonVariant =
+  | 'primary'
+  | 'secondary'
+  | 'outline'
+  | 'ghost'
+  | 'icon'
+  | 'danger'
+  | 'play'
+  | 'subscribe';
+
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -13,8 +23,9 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   icon?: React.ReactNode;
   iconStart?: React.ReactNode;
   iconEnd?: React.ReactNode;
-  iconPosition?: 'start' | 'end';
+  iconPosition?: 'start' | 'end' | 'left' | 'right';
   fullWidth?: boolean;
+  onDark?: boolean;
   showArrow?: boolean;
   success?: boolean;
   href?: string;
@@ -28,7 +39,10 @@ const VARIANT_MAP: Record<ButtonVariant, string> = {
   secondary: 'fenzo-btn-variant-secondary',
   outline: 'fenzo-btn-variant-outline',
   ghost: 'fenzo-btn-variant-ghost',
+  icon: 'fenzo-btn-variant-icon',
   danger: 'fenzo-btn-variant-danger',
+  play: 'fenzo-btn-variant-play',
+  subscribe: 'fenzo-btn-variant-subscribe',
 };
 
 const SIZE_MAP: Record<ButtonSize, string> = {
@@ -49,6 +63,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       iconEnd,
       iconPosition = 'start',
       fullWidth = false,
+      onDark = false,
       showArrow = false,
       success = false,
       href,
@@ -64,16 +79,18 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const isInteractiveDisabled = disabled || loading;
+    const isEndPosition = iconPosition === 'end' || iconPosition === 'right';
 
-    // Resolve icons
-    const leadingIcon = iconStart || (iconPosition === 'start' ? icon : undefined);
-    const trailingIcon = iconEnd || (iconPosition === 'end' ? icon : undefined);
+    const leadingIcon = iconStart ?? (!isEndPosition ? icon : undefined);
+    const trailingIcon = iconEnd ?? (isEndPosition ? icon : undefined);
+    const isIconOnly = variant === 'icon';
 
     const composedClassName = [
       'fenzo-button-base',
-      VARIANT_MAP[variant] || VARIANT_MAP.primary,
-      SIZE_MAP[size] || SIZE_MAP.md,
+      VARIANT_MAP[variant] ?? VARIANT_MAP.primary,
+      SIZE_MAP[size] ?? SIZE_MAP.md,
       fullWidth ? 'fenzo-button-full' : '',
+      onDark ? 'fenzo-btn-on-dark' : '',
       loading ? 'is-loading' : '',
       success ? 'is-success' : '',
       className,
@@ -83,30 +100,44 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const innerContent = (
       <>
-        {loading ? (
-          <span className="fenzo-button-spinner" aria-hidden="true" />
-        ) : success ? (
-          <AppIcon name="ui.check" size={size === 'sm' ? 'xs' : 'sm'} className="text-[#2D6200] dark:text-[#70E000] shrink-0" />
-        ) : leadingIcon ? (
-          <span className="inline-flex items-center justify-center shrink-0" aria-hidden="true">
-            {leadingIcon}
+        <span className="fenzo-btn-content" aria-hidden={loading || undefined}>
+          {success ? (
+            <AppIcon
+              name="ui.check"
+              size={size === 'sm' ? 'xs' : 'sm'}
+              className="fenzo-btn-icon-lead shrink-0"
+            />
+          ) : isIconOnly ? (
+            <span className="inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              {leadingIcon ?? trailingIcon ?? children}
+            </span>
+          ) : leadingIcon ? (
+            <span className="fenzo-btn-icon-lead inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              {leadingIcon}
+            </span>
+          ) : null}
+
+          {!isIconOnly && children !== undefined && children !== null && <span>{children}</span>}
+
+          {!isIconOnly && trailingIcon && (
+            <span className="fenzo-btn-icon-end inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              {trailingIcon}
+            </span>
+          )}
+
+          {!isIconOnly && showArrow && (
+            <AppIcon
+              name="ui.forward"
+              size={size === 'sm' ? 'xs' : 'sm'}
+              className="fenzo-btn-arrow shrink-0 rtl:rotate-180"
+            />
+          )}
+        </span>
+
+        {loading && (
+          <span className="fenzo-btn-spinner-overlay" aria-hidden="true">
+            <FenzoHexagonLoader size="xs" showLabel={false} showDots={false} />
           </span>
-        ) : null}
-
-        {children && <span>{children}</span>}
-
-        {!loading && trailingIcon && (
-          <span className="inline-flex items-center justify-center shrink-0" aria-hidden="true">
-            {trailingIcon}
-          </span>
-        )}
-
-        {!loading && showArrow && (
-          <AppIcon
-            name="ui.forward"
-            size={size === 'sm' ? 'xs' : 'sm'}
-            className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 rtl:rotate-180"
-          />
         )}
       </>
     );
@@ -124,7 +155,11 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           aria-busy={loading || undefined}
           tabIndex={isInteractiveDisabled ? -1 : 0}
           className={composedClassName}
-          onClick={isInteractiveDisabled ? (e) => e.preventDefault() : (onClick as unknown as React.MouseEventHandler<HTMLAnchorElement>)}
+          onClick={
+            isInteractiveDisabled
+              ? (e) => e.preventDefault()
+              : (onClick as unknown as React.MouseEventHandler<HTMLAnchorElement>)
+          }
           {...(rest as unknown as React.AnchorHTMLAttributes<HTMLAnchorElement>)}
         >
           {innerContent}

@@ -125,12 +125,34 @@ export const FENZOClipsPage: React.FC<FENZOClipsPageProps> = ({
   } | null>(null);
   const [commentCounts, setCommentCounts] = useState<Record<string, number>>({});
 
-  const feedClips = useMemo(() => FENZO_CLIPS, []);
+  const [clipRounds, setClipRounds] = useState(10);
+
+  const feedClips = useMemo(() => {
+    const base = FENZO_CLIPS;
+    const list: FenzoClip[] = [];
+    for (let round = 0; round < clipRounds; round++) {
+      for (const clip of base) {
+        list.push({
+          ...clip,
+          id: round === 0 ? clip.id : `${clip.id}_inf_${round}`,
+          likesCount: clip.likesCount + round * 17,
+          sharesCount: clip.sharesCount + round * 5,
+        });
+      }
+    }
+    return list;
+  }, [clipRounds]);
 
   const activeIndex = Math.min(
     feedIndices[activeFeed] ?? 0,
     Math.max(0, feedClips.length - 1)
   );
+
+  useEffect(() => {
+    if (activeIndex >= feedClips.length - 6) {
+      setClipRounds((prev) => Math.min(prev + 10, 300));
+    }
+  }, [activeIndex, feedClips.length]);
 
   // Persist active feed + per-feed scroll index across Details navigation
   useEffect(() => {

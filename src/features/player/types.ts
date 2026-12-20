@@ -1,14 +1,27 @@
 import { LocalizedText, SubtitleLang, SubtitleSize } from '../../types/streaming';
 
-export type PlayerMode = 'standard' | 'theater' | 'fullscreen';
+export type PlayerMode = 'standard' | 'theater' | 'immersive' | 'fullscreen';
 
 export type PlaybackEngineType = 'html5' | 'hls' | 'dash';
 
-export type PlayerPopoverType = 'settings' | 'subtitles' | 'audio' | 'quality' | null;
+export type PlayerPopoverType = 'settings' | 'subtitles' | 'audio' | 'quality' | 'info' | null;
 
 export type PlayerSettingsTab = 'speed' | 'quality' | 'subtitles' | 'audio';
 
 export type PlayerStatus = 'loading' | 'ready' | 'playing' | 'paused' | 'buffering' | 'ended' | 'error';
+
+export type SubtitlePosition = 'bottom' | 'raised' | 'high';
+
+export type SubtitleBackdropOpacity = 'transparent' | 'soft' | 'cinema';
+
+export type PlayerErrorCode =
+  | 'missing_source'
+  | 'unsupported_format'
+  | 'network_error'
+  | 'playback_failed'
+  | 'access_denied'
+  | 'subscription_expired'
+  | 'fullscreen_error';
 
 export interface QualityOption {
   id: string;
@@ -41,6 +54,11 @@ export interface TimelineThumbnailCue {
   imageUrl: string;
 }
 
+export interface SegmentTimestamp {
+  startSeconds: number;
+  endSeconds: number;
+}
+
 export interface PlaybackManifest {
   mediaId: string;
   episodeId?: string;
@@ -57,17 +75,30 @@ export interface PlaybackManifest {
    * Keep null when unavailable — never fabricate fake thumbnails.
    */
   thumbnailCues: TimelineThumbnailCue[] | null;
+  /**
+   * Optional real intro/recap timestamps provided by a backend manifest.
+   * Keep null/undefined when unavailable so Skip buttons only appear for real data.
+   */
+  introSegment?: SegmentTimestamp | null;
+  recapSegment?: SegmentTimestamp | null;
 }
 
 export interface SubtitleAppearance {
   size: SubtitleSize;
-  backdropOpacity: 'transparent' | 'soft' | 'cinema';
+  position: SubtitlePosition;
+  backdropOpacity: SubtitleBackdropOpacity;
 }
 
 export interface PlayerErrorState {
-  code: 'missing_source' | 'unsupported_format' | 'network_error' | 'playback_failed' | 'fullscreen_error';
+  code: PlayerErrorCode;
   message: string;
   recoverable: boolean;
+}
+
+export interface SeekFeedbackState {
+  direction: 'back' | 'forward';
+  amountSeconds: number;
+  nonce: number;
 }
 
 export interface PlaybackProgressRecord {
@@ -77,4 +108,18 @@ export interface PlaybackProgressRecord {
   currentTime: number;
   duration: number;
   updatedAt: number;
+}
+
+export interface PlayerPreferencesRecord {
+  volume?: number;
+  isMuted?: boolean;
+  playbackSpeed?: number;
+  subtitlePosition?: SubtitlePosition;
+  subtitleBackdrop?: SubtitleBackdropOpacity;
+  ambientLighting?: boolean;
+}
+
+export interface EpisodeNavTarget {
+  episode: import('../../types/streaming').Episode;
+  seasonNumber: number;
 }

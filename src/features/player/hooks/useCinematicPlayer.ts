@@ -3,25 +3,35 @@ import {
   Episode,
   Language,
   PlaybackSession,
-  SubtitleLang,
   UserPreferences,
 } from '../../../types/streaming';
 import { PLAYER_COPY } from '../data/playerCopy';
 import {
   canPlayManifestSource,
   createPlaybackManifest,
+  isLowPerformanceDevice,
+  isPictureInPictureSupported,
+  loadPlayerPreferences,
   mapMediaErrorToState,
+  savePlayerPreferences,
 } from '../services/playbackEngine';
 import { playbackProgressService } from '../services/playbackProgressService';
 import { useMediaTracks } from '../../media-tracks/hooks/useMediaTracks';
 import {
+  EpisodeNavTarget,
   PlaybackManifest,
   PlayerErrorState,
   PlayerMode,
   PlayerStatus,
+  SeekFeedbackState,
   SubtitleAppearance,
+  SubtitleBackdropOpacity,
+  SubtitlePosition,
 } from '../types';
 import { clampSeekTime, isEffectivelyFinished } from '../utils/timeFormat';
+import { useNetworkStatus } from '../../../hooks/useNetworkStatus';
+
+const NEXT_EPISODE_COUNTDOWN_SECONDS = 10;
 
 interface UseCinematicPlayerOptions {
   session: PlaybackSession;
@@ -48,6 +58,9 @@ export function useCinematicPlayer({
   const stageRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
+  const savedPrefs = useMemo(() => loadPlayerPreferences(), []);
+  const isLowPerf = useMemo(() => isLowPerformanceDevice(), []);
+
   const manifest: PlaybackManifest = useMemo(
     () =>
       createPlaybackManifest(
@@ -61,24 +74,47 @@ export function useCinematicPlayer({
   );
 
   const [status, setStatus] = useState<PlayerStatus>('loading');
+  const [hasStartedPlayback, setHasStartedPlayback] = useState(false);
   const [errorState, setErrorState] = useState<PlayerErrorState | null>(null);
   const [transientNotice, setTransientNotice] = useState<string | null>(null);
   const [resumedNoticeSeconds, setResumedNoticeSeconds] = useState<number | null>(null);
+  const [seekFeedback, setSeekFeedback] = useState<SeekFeedbackState | null>(null);
 
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [bufferedPercent, setBufferedPercent] = useState(0);
-  const [volume, setVolume] = useState(0.8);
-  const [isMuted, setIsMuted] = useState(false);
-  const [playbackSpeed, setPlaybackSpeed] = useState<number>(preferences.defaultSpeed || 1);
+  const [volume, setVolume] = useState<number>(() =>
+    typeof savedPrefs.volume === 'number' && savedPrefs.volume >= 0 && savedPrefs.volume <= 1
+      ? savedPrefs.volume
+      : 0.8
+  );
+  const [isMuted, setIsMuted] = useState<boolean>(() => Boolean(savedPrefs.isMuted));
+  const [playbackSpeed, setPlaybackSpeedState] = useState<number>(() => {
+    const allowed = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
+    if (typeof savedPrefs.playbackSpeed === 'number' && allowed.includes(savedPrefs.playbackSpeed)) {
+      return savedPrefs.playbackSpeed;
+    }
+    return allowed.includes(preferences.defaultSpeed) ? preferences.defaultSpeed : 1;
+  });
   const [selectedQualityId, setSelectedQualityId] = useState<string>(
     manifest.qualities[0]?.id || 'auto'
   );
   const [activeCueText, setActiveCueText] = useState<string>('');
-  const [subtitleBackdrop, setSubtitleBackdrop] = useState<
-    SubtitleAppearance['backdropOpacity']
-  >('cinema');
+  const [subtitleBackdrop, setSubtitleBackdrop] = useState<SubtitleBackdropOpacity>(
+    savedPrefs.subtitleBackdrop || 'cinema'
+  );
+  const [subtitlePosition, setSubtitlePosition] = useState<SubtitlePosition>(
+    savedPrefs.subtitlePosition || 'bottom'
+  );
+  const [ambientEnabled, setAmbientEnabledState] = useState<boolean>(() => {
+    if (isLowPerf) return false;
+    return savedPrefs.ambientLighting !== false;
+  });
+
   const [playerMode, setPlayerMode] = useState<PlayerMode>('standard');
+  const [isPipSupported, setIsPipSupported] = useState(false);
+  const [isPipActive, setIsPipActive] = useState(false);
+  const [nextEpisodeCountdown, setNextEpisodeCountdown] = useState<number | null>(null);
   const [reloadNonce, setReloadNonce] = useState(0);
 
   const mediaTracks = useMediaTracks({
@@ -99,9 +135,10 @@ export function useCinematicPlayer({
   const subtitleAppearance: SubtitleAppearance = useMemo(
     () => ({
       size: mediaTracks.subtitleSize,
+      position: subtitlePosition,
       backdropOpacity: subtitleBackdrop,
     }),
-    [mediaTracks.subtitleSize, subtitleBackdrop]
+    [mediaTracks.subtitleSize, subtitlePosition, subtitleBackdrop]
   );
 
   const setSubtitleAppearance = useCallback(
@@ -110,25 +147,52 @@ export function useCinematicPlayer({
         | Partial<SubtitleAppearance>
         | ((prev: SubtitleAppearance) => SubtitleAppearance)
     ) => {
-      const next =
-        typeof updater === 'function'
-          ? updater({ size: mediaTracks.subtitleSize, backdropOpacity: subtitleBackdrop })
-          : { size: mediaTracks.subtitleSize, backdropOpacity: subtitleBackdrop, ...updater };
-      if (next.size !== mediaTracks.subtitleSize) {
+      const current: SubtitleAppearance = {
+        size: mediaTracks.subtitleSize,
+        position: subtitlePosition,
+        backdropOpacity: subtitleBackdrop,
+      };
+      const next = typeof updater === 'function' ? updater(current) : { ...current, ...updater };
+
+      if (next.size !== current.size) {
         mediaTracks.setSubtitleSize(next.size);
       }
-      if (next.backdropOpacity !== subtitleBackdrop) {
+      if (next.position !== current.position) {
+        setSubtitlePosition(next.position);
+        savePlayerPreferences({ subtitlePosition: next.position });
+      }
+      if (next.backdropOpacity !== current.backdropOpacity) {
         setSubtitleBackdrop(next.backdropOpacity);
+        savePlayerPreferences({ subtitleBackdrop: next.backdropOpacity });
       }
     },
-    [mediaTracks, subtitleBackdrop]
+    [mediaTracks, subtitleBackdrop, subtitlePosition]
+  );
+
+  const setPlaybackSpeed = useCallback((speed: number) => {
+    setPlaybackSpeedState(speed);
+    savePlayerPreferences({ playbackSpeed: speed });
+  }, []);
+
+  const setAmbientEnabled = useCallback(
+    (enabled: boolean) => {
+      if (isLowPerf) return;
+      setAmbientEnabledState(enabled);
+      savePlayerPreferences({ ambientLighting: enabled });
+    },
+    [isLowPerf]
   );
 
   const pendingSeekRef = useRef<number | null>(null);
+  const preservedResumeSecondsRef = useRef<number | null>(null);
   const initialAutoplayPendingRef = useRef<boolean>(true);
   const lastSavedClockRef = useRef<number>(0);
+  const lastTimeUpdateRef = useRef<number>(0);
   const noticeTimeoutRef = useRef<number | null>(null);
-  const modeBeforeFullscreenRef = useRef<'standard' | 'theater'>('standard');
+  const seekFeedbackTimerRef = useRef<number | null>(null);
+  const modeBeforeFullscreenRef = useRef<'standard' | 'theater' | 'immersive'>('standard');
+  const network = useNetworkStatus();
+  const prevRecoveryCountRef = useRef<number>(network.recoveryCount);
 
   const activeSourceUrl = useMemo(() => {
     const chosen = manifest.qualities.find((q) => q.id === selectedQualityId && q.available);
@@ -143,39 +207,48 @@ export function useCinematicPlayer({
     noticeTimeoutRef.current = window.setTimeout(() => {
       setTransientNotice(null);
       noticeTimeoutRef.current = null;
-    }, 2800);
+    }, 2600);
+  }, []);
+
+  const triggerSeekFeedback = useCallback((direction: 'back' | 'forward', amountSeconds: number) => {
+    setSeekFeedback({ direction, amountSeconds: Math.abs(amountSeconds), nonce: Date.now() });
+    if (seekFeedbackTimerRef.current !== null) {
+      window.clearTimeout(seekFeedbackTimerRef.current);
+    }
+    seekFeedbackTimerRef.current = window.setTimeout(() => {
+      setSeekFeedback(null);
+      seekFeedbackTimerRef.current = null;
+    }, 750);
   }, []);
 
   useEffect(() => {
     return () => {
-      if (noticeTimeoutRef.current !== null) {
-        window.clearTimeout(noticeTimeoutRef.current);
-      }
+      if (noticeTimeoutRef.current !== null) window.clearTimeout(noticeTimeoutRef.current);
+      if (seekFeedbackTimerRef.current !== null) window.clearTimeout(seekFeedbackTimerRef.current);
     };
   }, []);
 
-  // Determine Next Episode if playing a TV series episode
-  const nextEpisodeInfo = useMemo(() => {
+  // Determine Previous & Next Episode for series playback
+  const { previousEpisodeInfo, nextEpisodeInfo } = useMemo<{
+    previousEpisodeInfo: EpisodeNavTarget | null;
+    nextEpisodeInfo: EpisodeNavTarget | null;
+  }>(() => {
     if (session.media.type !== 'series' || !session.media.seasons || !session.episode) {
-      return null;
+      return { previousEpisodeInfo: null, nextEpisodeInfo: null };
     }
-    for (let sIdx = 0; sIdx < session.media.seasons.length; sIdx++) {
-      const season = session.media.seasons[sIdx];
-      const epIdx = season.episodes.findIndex((e) => e.id === session.episode?.id);
-      if (epIdx !== -1) {
-        if (epIdx + 1 < season.episodes.length) {
-          return { episode: season.episodes[epIdx + 1], seasonNumber: season.seasonNumber };
-        }
-        if (
-          sIdx + 1 < session.media.seasons.length &&
-          session.media.seasons[sIdx + 1].episodes.length > 0
-        ) {
-          const nextS = session.media.seasons[sIdx + 1];
-          return { episode: nextS.episodes[0], seasonNumber: nextS.seasonNumber };
-        }
+    const seasons = session.media.seasons;
+    const flat: EpisodeNavTarget[] = [];
+    for (const season of seasons) {
+      for (const ep of season.episodes) {
+        flat.push({ episode: ep, seasonNumber: season.seasonNumber });
       }
     }
-    return null;
+    const idx = flat.findIndex((item) => item.episode.id === session.episode?.id);
+    if (idx === -1) return { previousEpisodeInfo: null, nextEpisodeInfo: null };
+    return {
+      previousEpisodeInfo: idx > 0 ? flat[idx - 1] : null,
+      nextEpisodeInfo: idx + 1 < flat.length ? flat[idx + 1] : null,
+    };
   }, [session.media, session.episode]);
 
   const persistCurrentProgress = useCallback(
@@ -214,16 +287,69 @@ export function useCinematicPlayer({
     ]
   );
 
-  // Determine resume target on session load
+  // Sync PiP support once video ref mounts
+  useEffect(() => {
+    const video = videoRef.current;
+    setIsPipSupported(isPictureInPictureSupported(video));
+    if (!video) return;
+
+    const onEnterPip = () => setIsPipActive(true);
+    const onLeavePip = () => setIsPipActive(false);
+
+    video.addEventListener('enterpictureinpicture', onEnterPip);
+    video.addEventListener('leavepictureinpicture', onLeavePip);
+    return () => {
+      video.removeEventListener('enterpictureinpicture', onEnterPip);
+      video.removeEventListener('leavepictureinpicture', onLeavePip);
+    };
+  }, [activeSourceUrl]);
+
+  // Monitor verified network disconnection for online streams (pauses, preserves position, recovers automatically)
+  useEffect(() => {
+    if (session.offlineBundle) return;
+
+    if (network.isOffline) {
+      const video = videoRef.current;
+      const livePos =
+        video && Number.isFinite(video.currentTime) && video.currentTime > 0
+          ? video.currentTime
+          : currentTime;
+      if (livePos > 0) {
+        preservedResumeSecondsRef.current = livePos;
+      }
+      persistCurrentProgress(livePos, video?.duration || duration);
+      if (video && !video.paused) {
+        video.pause();
+      }
+      setStatus('error');
+      setErrorState({
+        code: 'network_error',
+        message: copy.errors.network_error,
+        recoverable: true,
+      });
+    }
+  }, [
+    copy.errors.network_error,
+    currentTime,
+    duration,
+    network.isOffline,
+    persistCurrentProgress,
+    session.offlineBundle,
+  ]);
+
+  // Reset state & determine resume target on session load
   useEffect(() => {
     initialAutoplayPendingRef.current = true;
     setErrorState(null);
     setStatus('loading');
+    setHasStartedPlayback(false);
+    setNextEpisodeCountdown(null);
     setCurrentTime(0);
     setDuration(0);
     setBufferedPercent(0);
     setActiveCueText('');
     setResumedNoticeSeconds(null);
+    lastTimeUpdateRef.current = 0;
 
     if (!activeSourceUrl) {
       setStatus('error');
@@ -232,6 +358,12 @@ export function useCinematicPlayer({
         message: copy.errors.missing_source,
         recoverable: false,
       });
+      return;
+    }
+
+    if (preservedResumeSecondsRef.current !== null && preservedResumeSecondsRef.current > 0.5) {
+      pendingSeekRef.current = preservedResumeSecondsRef.current;
+      preservedResumeSecondsRef.current = null;
       return;
     }
 
@@ -263,7 +395,7 @@ export function useCinematicPlayer({
     const video = videoRef.current;
     if (!video || !activeSourceUrl) return;
 
-    if (!canPlayManifestSource(video, manifest.mimeType)) {
+    if (!canPlayManifestSource(video, manifest.mimeType, activeSourceUrl)) {
       setStatus('error');
       setErrorState({
         code: 'unsupported_format',
@@ -284,7 +416,8 @@ export function useCinematicPlayer({
               maxEnd = Math.max(maxEnd, ranges.end(i));
             }
           }
-          setBufferedPercent(Math.min(100, (maxEnd / video.duration) * 100));
+          const nextPercent = Math.min(100, (maxEnd / video.duration) * 100);
+          setBufferedPercent((prev) => (Math.abs(prev - nextPercent) >= 0.5 ? nextPercent : prev));
         }
       } catch {
         // Ignore buffered read exceptions
@@ -309,10 +442,12 @@ export function useCinematicPlayer({
           : clampSeekTime(pendingSeekRef.current, vidDur);
         video.currentTime = target;
         setCurrentTime(target);
+        lastTimeUpdateRef.current = target;
         pendingSeekRef.current = null;
       }
 
       syncBuffered();
+      setIsPipSupported(isPictureInPictureSupported(video));
     };
 
     const handleCanPlay = () => {
@@ -321,31 +456,48 @@ export function useCinematicPlayer({
         initialAutoplayPendingRef.current = false;
         const playAttempt = video.play();
         if (playAttempt) {
-          playAttempt.catch(() => {
-            // Autoplay with audio blocked by browser policy: pause cleanly or allow one-tap play
-            setStatus('paused');
-          });
+          playAttempt
+            .then(() => {
+              setHasStartedPlayback(true);
+            })
+            .catch(() => {
+              setStatus('paused');
+            });
         }
       }
     };
 
-    const handlePlay = () => setStatus('playing');
+    const handlePlay = () => {
+      setStatus('playing');
+      setHasStartedPlayback(true);
+      setNextEpisodeCountdown(null);
+    };
+
     const handlePause = () => {
       if (!video.ended) {
         setStatus('paused');
+        setCurrentTime(video.currentTime);
         persistCurrentProgress(video.currentTime, video.duration);
       }
     };
+
     const handleWaiting = () => setStatus('buffering');
-    const handlePlaying = () => setStatus('playing');
+    const handlePlaying = () => {
+      setStatus('playing');
+      setHasStartedPlayback(true);
+    };
 
     const handleTimeUpdate = () => {
-      setCurrentTime(video.currentTime);
-      syncBuffered();
-      const now = Date.now();
-      if (now - lastSavedClockRef.current >= 3000) {
-        lastSavedClockRef.current = now;
-        persistCurrentProgress(video.currentTime, video.duration);
+      const nowTime = video.currentTime;
+      if (Math.abs(nowTime - lastTimeUpdateRef.current) >= 0.25 || nowTime === 0) {
+        lastTimeUpdateRef.current = nowTime;
+        setCurrentTime(nowTime);
+        syncBuffered();
+      }
+      const clock = Date.now();
+      if (clock - lastSavedClockRef.current >= 4000) {
+        lastSavedClockRef.current = clock;
+        persistCurrentProgress(nowTime, video.duration);
       }
     };
 
@@ -353,15 +505,29 @@ export function useCinematicPlayer({
 
     const handleEnded = () => {
       setStatus('ended');
+      setCurrentTime(Number.isFinite(video.duration) ? video.duration : currentTime);
       persistCurrentProgress(video.duration, video.duration);
       if (nextEpisodeInfo && preferences.autoplayNext && !session.isTrailer) {
-        onSelectEpisode(nextEpisodeInfo.episode, nextEpisodeInfo.seasonNumber);
+        setNextEpisodeCountdown(NEXT_EPISODE_COUNTDOWN_SECONDS);
       }
     };
 
     const handleError = () => {
+      const livePos = Number.isFinite(video.currentTime) && video.currentTime > 0
+        ? video.currentTime
+        : currentTime;
+      if (livePos > 0) {
+        preservedResumeSecondsRef.current = livePos;
+      }
+      persistCurrentProgress(livePos, video.duration);
       setStatus('error');
-      setErrorState(mapMediaErrorToState(video.error, copy.errors));
+      const offline =
+        network.isOffline ||
+        (typeof navigator !== 'undefined' && navigator.onLine === false);
+      if (!offline && !session.offlineBundle) {
+        void network.reportNetworkFailure();
+      }
+      setErrorState(mapMediaErrorToState(video.error, copy.errors, offline && !session.offlineBundle));
     };
 
     video.addEventListener('loadstart', handleLoadStart);
@@ -391,6 +557,21 @@ export function useCinematicPlayer({
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeSourceUrl, manifest.mimeType, reloadNonce]);
+
+  // Next Episode countdown tick (series only)
+  useEffect(() => {
+    if (nextEpisodeCountdown === null || !nextEpisodeInfo) return;
+    if (nextEpisodeCountdown <= 0) {
+      setNextEpisodeCountdown(null);
+      persistCurrentProgress();
+      onSelectEpisode(nextEpisodeInfo.episode, nextEpisodeInfo.seasonNumber);
+      return;
+    }
+    const id = window.setTimeout(() => {
+      setNextEpisodeCountdown((prev) => (prev !== null ? prev - 1 : null));
+    }, 1000);
+    return () => window.clearTimeout(id);
+  }, [nextEpisodeCountdown, nextEpisodeInfo, onSelectEpisode, persistCurrentProgress]);
 
   // Save final progress on unmount
   useEffect(() => {
@@ -423,7 +604,7 @@ export function useCinematicPlayer({
     video.playbackRate = playbackSpeed;
   }, [playbackSpeed]);
 
-  // Sync real HTML5 WebVTT <track> cues for luxury subtitle overlay
+  // Sync real HTML5 WebVTT <track> cues
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -488,10 +669,15 @@ export function useCinematicPlayer({
     if (video.paused || video.ended) {
       if (video.ended) {
         video.currentTime = 0;
+        setCurrentTime(0);
+        lastTimeUpdateRef.current = 0;
+        setNextEpisodeCountdown(null);
       }
       const p = video.play();
       if (p) {
-        p.catch(() => {
+        p.then(() => {
+          setHasStartedPlayback(true);
+        }).catch(() => {
           setStatus('error');
           setErrorState({
             code: 'playback_failed',
@@ -512,10 +698,12 @@ export function useCinematicPlayer({
       const maxDur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : duration;
       const clamped = clampSeekTime(targetSeconds, maxDur);
       video.currentTime = clamped;
+      lastTimeUpdateRef.current = clamped;
       setCurrentTime(clamped);
+      if (nextEpisodeCountdown !== null) setNextEpisodeCountdown(null);
       persistCurrentProgress(clamped, maxDur);
     },
-    [duration, persistCurrentProgress]
+    [duration, nextEpisodeCountdown, persistCurrentProgress]
   );
 
   const seekBy = useCallback(
@@ -523,15 +711,17 @@ export function useCinematicPlayer({
       const video = videoRef.current;
       const base = video ? video.currentTime : currentTime;
       seekTo(base + deltaSeconds);
+      triggerSeekFeedback(deltaSeconds < 0 ? 'back' : 'forward', Math.abs(deltaSeconds));
     },
-    [currentTime, seekTo]
+    [currentTime, seekTo, triggerSeekFeedback]
   );
 
   const setVolumeSafe = useCallback((nextVal: number) => {
     const clamped = Math.max(0, Math.min(1, Number(nextVal.toFixed(2))));
     setVolume(clamped);
-    if (clamped > 0) setIsMuted(false);
-    else setIsMuted(true);
+    const nextMuted = clamped === 0;
+    setIsMuted(nextMuted);
+    savePlayerPreferences({ volume: clamped, isMuted: nextMuted });
   }, []);
 
   const adjustVolume = useCallback(
@@ -544,10 +734,14 @@ export function useCinematicPlayer({
 
   const toggleMute = useCallback(() => {
     setIsMuted((prev) => {
+      const next = !prev;
+      let nextVol = volume;
       if (prev && volume === 0) {
+        nextVol = 0.5;
         setVolume(0.5);
       }
-      return !prev;
+      savePlayerPreferences({ volume: nextVol, isMuted: next });
+      return next;
     });
   }, [volume]);
 
@@ -579,6 +773,21 @@ export function useCinematicPlayer({
     });
   }, []);
 
+  const toggleImmersiveMode = useCallback(async () => {
+    if (document.fullscreenElement) {
+      try {
+        await document.exitFullscreen();
+      } catch {
+        // Ignore
+      }
+    }
+    setPlayerMode((prev) => {
+      const next = prev === 'immersive' ? 'standard' : 'immersive';
+      modeBeforeFullscreenRef.current = next;
+      return next;
+    });
+  }, []);
+
   const exitFullscreen = useCallback(async () => {
     if (document.fullscreenElement) {
       try {
@@ -601,7 +810,12 @@ export function useCinematicPlayer({
     }
 
     if (playerMode !== 'fullscreen') {
-      modeBeforeFullscreenRef.current = playerMode === 'theater' ? 'theater' : 'standard';
+      modeBeforeFullscreenRef.current =
+        playerMode === 'theater'
+          ? 'theater'
+          : playerMode === 'immersive'
+          ? 'immersive'
+          : 'standard';
     }
 
     try {
@@ -613,26 +827,100 @@ export function useCinematicPlayer({
         showTransientNotice(copy.errors.fullscreen_error);
       }
     } catch {
-      // Clean fallback to expanded theater mode if browser blocks fullscreen
       setPlayerMode('theater');
       showTransientNotice(copy.errors.fullscreen_error);
     }
   }, [copy.errors.fullscreen_error, exitFullscreen, playerMode, showTransientNotice]);
 
-  const retryPlayback = useCallback(() => {
+  const togglePictureInPicture = useCallback(async () => {
+    const video = videoRef.current;
+    if (!video || !isPipSupported) return;
+    try {
+      if (document.pictureInPictureElement) {
+        await document.exitPictureInPicture();
+      } else {
+        await video.requestPictureInPicture();
+      }
+    } catch {
+      // Safe no-op if browser blocks PiP
+    }
+  }, [isPipSupported]);
+
+  const executeReloadAtPreservedPosition = useCallback(() => {
+    const video = videoRef.current;
+    const savedPos =
+      preservedResumeSecondsRef.current ??
+      (video && Number.isFinite(video.currentTime) && video.currentTime > 0
+        ? video.currentTime
+        : currentTime > 0
+        ? currentTime
+        : pendingSeekRef.current);
+
+    if (savedPos && savedPos > 0) {
+      preservedResumeSecondsRef.current = savedPos;
+      pendingSeekRef.current = savedPos;
+    }
     setErrorState(null);
     setStatus('loading');
-    const video = videoRef.current;
     if (video && activeSourceUrl) {
-      pendingSeekRef.current = currentTime > 0 ? currentTime : pendingSeekRef.current;
       video.load();
       setReloadNonce((n) => n + 1);
     }
   }, [activeSourceUrl, currentTime]);
 
+  const retryPlayback = useCallback(async (): Promise<boolean> => {
+    if (errorState?.code === 'network_error' && !session.offlineBundle) {
+      const online = await network.checkConnection();
+      if (!online) {
+        return false;
+      }
+    }
+    executeReloadAtPreservedPosition();
+    return true;
+  }, [errorState?.code, executeReloadAtPreservedPosition, network, session.offlineBundle]);
+
+  // Automatic playback recovery once verified online restoration occurs
+  useEffect(() => {
+    if (session.offlineBundle) {
+      prevRecoveryCountRef.current = network.recoveryCount;
+      return;
+    }
+    if (network.recoveryCount > prevRecoveryCountRef.current) {
+      prevRecoveryCountRef.current = network.recoveryCount;
+      if (errorState?.code === 'network_error' && network.isOnline) {
+        executeReloadAtPreservedPosition();
+      }
+    }
+  }, [
+    errorState?.code,
+    executeReloadAtPreservedPosition,
+    network.isOnline,
+    network.recoveryCount,
+    session.offlineBundle,
+  ]);
+
+  const playNextEpisode = useCallback(() => {
+    if (!nextEpisodeInfo) return;
+    setNextEpisodeCountdown(null);
+    persistCurrentProgress();
+    onSelectEpisode(nextEpisodeInfo.episode, nextEpisodeInfo.seasonNumber);
+  }, [nextEpisodeInfo, onSelectEpisode, persistCurrentProgress]);
+
+  const playPreviousEpisode = useCallback(() => {
+    if (!previousEpisodeInfo) return;
+    setNextEpisodeCountdown(null);
+    persistCurrentProgress();
+    onSelectEpisode(previousEpisodeInfo.episode, previousEpisodeInfo.seasonNumber);
+  }, [previousEpisodeInfo, onSelectEpisode, persistCurrentProgress]);
+
+  const cancelNextEpisodeCountdown = useCallback(() => {
+    setNextEpisodeCountdown(null);
+  }, []);
+
   const isPlaying = status === 'playing';
   const isBuffering = status === 'buffering';
   const isLoading = status === 'loading';
+  const isEnded = status === 'ended';
 
   return {
     stageRef,
@@ -643,9 +931,12 @@ export function useCinematicPlayer({
     isPlaying,
     isLoading,
     isBuffering,
+    isEnded,
+    hasStartedPlayback,
     errorState,
     transientNotice,
     resumedNoticeSeconds,
+    seekFeedback,
     currentTime,
     duration,
     bufferedPercent,
@@ -663,12 +954,19 @@ export function useCinematicPlayer({
     availableAudioCount: mediaTracks.availableAudioCount,
     toggleSubtitles: mediaTracks.toggleSubtitles,
     playerMode,
+    isPipSupported,
+    isPipActive,
+    ambientEnabled,
+    isLowPerf,
+    previousEpisodeInfo,
     nextEpisodeInfo,
+    nextEpisodeCountdown,
     setPlaybackSpeed,
     selectQuality,
     setSubtitleLang,
     setSubtitleAppearance,
     setSelectedAudioId,
+    setAmbientEnabled,
     togglePlay,
     seekTo,
     seekBy,
@@ -676,9 +974,16 @@ export function useCinematicPlayer({
     adjustVolume,
     toggleMute,
     toggleTheaterMode,
+    toggleImmersiveMode,
     toggleFullscreen,
     exitFullscreen,
+    togglePictureInPicture,
+    playNextEpisode,
+    playPreviousEpisode,
+    cancelNextEpisodeCountdown,
     retryPlayback,
     persistCurrentProgress,
+    isNetworkChecking: network.isChecking,
+    preservedPositionSeconds: preservedResumeSecondsRef.current ?? currentTime,
   };
 }

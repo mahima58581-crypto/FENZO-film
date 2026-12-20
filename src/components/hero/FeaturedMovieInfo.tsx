@@ -85,7 +85,11 @@ export const FeaturedMovieInfo: React.FC<FeaturedMovieInfoProps> = ({
       >
         <motion.div variants={itemVariants}>
           <h1
-            onClick={onSelectTitle}
+            data-hero-interactive="true"
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelectTitle();
+            }}
             className="text-2xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight text-[#F5F5F5] hover:text-[#70E000] transition-colors duration-200 cursor-pointer leading-[1.16] text-balance drop-shadow-[0_4px_20px_rgba(16,17,20,0.9)]"
           >
             {titleText}

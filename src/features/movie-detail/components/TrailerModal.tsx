@@ -166,9 +166,10 @@ export const TrailerModal: React.FC<TrailerModalProps> = ({
               <FenzoLoadingScreen
                 visible={isLoading}
                 fullscreen={false}
+                variant="double"
                 language={language}
                 message={copy.loading}
-                className="bg-[#101213]/88 backdrop-blur-sm"
+                className="bg-[#080B09]/90 backdrop-blur-sm"
               />
               <video
                 key={`${trailerUrl}-${retrySeed}`}

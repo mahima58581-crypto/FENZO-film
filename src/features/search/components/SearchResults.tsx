@@ -7,43 +7,42 @@ import { PosterCard } from '../../../components/PosterCard';
 import { AgeRatingBadge } from '../../content-rating/components/AgeRatingBadge';
 import { RatingSystemId } from '../../content-rating/models/contentRatingModel';
 import { EnrichedDiscoveryItem } from '../../categories/models/categoryModel';
+import { UserSearchIntent } from '../../fenzo-ai/engine/intentAnalyzer';
 import {
-  DiscoveryLayoutMode,
-  SearchAvailableMetadata,
-  SearchResultItem,
-  SearchSortOption,
-} from '../models/searchModel';
+  MOOD_LABELS,
+  STORY_CHARACTERISTIC_LABELS,
+} from '../../recommendations/utils/metadataNormalizer';
+import { AiDiscoveryTurn } from '../hooks/useFenzoSearch';
+import { DiscoveryLayoutMode, SearchResultItem } from '../models/searchModel';
 import { SEARCH_DISCOVERY_COPY } from '../utils/searchCopy';
 import { SearchEmptyState } from './SearchEmptyState';
 import { SearchSkeleton } from './SearchSkeleton';
-import { MagneticButton } from '../../../components/ui/MagneticButton';
+import { FenzoServerError } from '../../../components/errors';
 
 interface SearchResultsProps {
   language: Language;
   ratingSystem: RatingSystemId;
+  searchMode: 'catalog' | 'ai';
   isEmptyCatalog: boolean;
   isLoading: boolean;
   searchError: string | null;
-  isQueryOrFilterActive: boolean;
+  searchErrorStatus?: number | null;
+  queryText?: string;
   totalCount: number;
   visibleResults: SearchResultItem[];
-  initialTrendingItems: EnrichedDiscoveryItem[];
   hasMoreResults: boolean;
+  aiTurn: AiDiscoveryTurn | null;
   watchlist: string[];
-  metadata: SearchAvailableMetadata;
-  sortBy: SearchSortOption;
   layoutMode: DiscoveryLayoutMode;
-  desktopFiltersOpen: boolean;
   activeFiltersCount: number;
-  activeChipsSlot?: React.ReactNode;
-  filtersSlot?: React.ReactNode;
-  onToggleDesktopFilters: () => void;
-  onOpenMobileFilters: () => void;
-  onChangeSort: (sort: SearchSortOption) => void;
-  onChangeLayout: (mode: DiscoveryLayoutMode) => void;
   onLoadMore: () => void;
+  onClearSearch: () => void;
   onResetFilters: () => void;
   onRetrySearch: () => void;
+  onRefineAiIntent: (patch: Partial<UserSearchIntent>) => void;
+  onApplyAiToCatalog: () => void;
+  onBackToSearch?: () => void;
+  onBackToHome?: () => void;
   onOpenDetails: (item: MediaItem) => void;
   onPlay: (item: MediaItem) => void;
   onToggleWatchlist: (id: string) => void;
@@ -52,76 +51,193 @@ interface SearchResultsProps {
 export const SearchResults: React.FC<SearchResultsProps> = ({
   language,
   ratingSystem,
+  searchMode,
   isEmptyCatalog,
   isLoading,
   searchError,
-  isQueryOrFilterActive,
+  searchErrorStatus = null,
+  queryText = '',
   totalCount,
   visibleResults,
-  initialTrendingItems,
   hasMoreResults,
+  aiTurn,
   watchlist,
-  metadata,
-  sortBy,
   layoutMode,
-  desktopFiltersOpen,
   activeFiltersCount,
-  activeChipsSlot,
-  filtersSlot,
-  onToggleDesktopFilters,
-  onOpenMobileFilters,
-  onChangeSort,
-  onChangeLayout,
   onLoadMore,
+  onClearSearch,
   onResetFilters,
   onRetrySearch,
+  onRefineAiIntent,
+  onApplyAiToCatalog,
+  onBackToSearch,
+  onBackToHome,
   onOpenDetails,
   onPlay,
   onToggleWatchlist,
 }) => {
   const copy = SEARCH_DISCOVERY_COPY[language].results;
+  const heroCopy = SEARCH_DISCOVERY_COPY[language].hero;
+  const aiCopy = SEARCH_DISCOVERY_COPY[language].ai;
   const filterCopy = SEARCH_DISCOVERY_COPY[language].filters;
 
-  const availableSortOptions: SearchSortOption[] = [
-    'relevance',
-    ...(metadata.years.length > 0 ? (['newest'] as const) : []),
-    ...(metadata.hasImdbScores ? (['highest-rated'] as const) : []),
-    'alphabetical',
-  ];
+  const isAiMode = searchMode === 'ai';
+  const latestIntent = isAiMode ? aiTurn?.result.intent ?? null : null;
 
-  const renderListCard = (item: EnrichedDiscoveryItem, matchedFields: SearchResultItem['matchedFields']) => {
+  const effectiveResults: Array<{
+    item: MediaItem;
+    subtitleNote?: string;
+  }> = isAiMode
+    ? (aiTurn?.result.matches ?? []).map((match) => ({
+        item: match.movie,
+        subtitleNote:
+          match.reasons.length > 0
+            ? match.reasons.map((r) => tText(r, language)).join(' · ')
+            : undefined,
+      }))
+    : visibleResults.map((entry) => ({
+        item: entry.item,
+        subtitleNote:
+          entry.matchedFields.length > 0
+            ? entry.matchedFields.map((f) => tText(f, language)).join(' · ')
+            : undefined,
+      }));
+
+  const effectiveTotalCount = isAiMode
+    ? aiTurn?.result.matches.length ?? 0
+    : totalCount;
+
+  const intentTokens: Array<{
+    id: string;
+    label: string;
+    onRemove: () => void;
+  }> = [];
+
+  if (latestIntent) {
+    if (latestIntent.contentType) {
+      intentTokens.push({
+        id: 'type',
+        label:
+          latestIntent.contentType === 'movie'
+            ? filterCopy.moviesOnly
+            : filterCopy.seriesOnly,
+        onRemove: () => onRefineAiIntent({ contentType: null }),
+      });
+    }
+    for (const g of latestIntent.genres) {
+      intentTokens.push({
+        id: `genre-${g}`,
+        label: GENRE_LABELS[g][language],
+        onRemove: () =>
+          onRefineAiIntent({ genres: latestIntent.genres.filter((x) => x !== g) }),
+      });
+    }
+    for (const eg of latestIntent.excludedGenres) {
+      intentTokens.push({
+        id: `excl-${eg}`,
+        label: `${aiCopy.excludedPrefix}: ${GENRE_LABELS[eg][language]}`,
+        onRemove: () =>
+          onRefineAiIntent({
+            excludedGenres: latestIntent.excludedGenres.filter((x) => x !== eg),
+          }),
+      });
+    }
+    for (const m of latestIntent.moods) {
+      intentTokens.push({
+        id: `mood-${m}`,
+        label: tText(MOOD_LABELS[m], language),
+        onRemove: () =>
+          onRefineAiIntent({ moods: latestIntent.moods.filter((x) => x !== m) }),
+      });
+    }
+    for (const s of latestIntent.storyCharacteristics) {
+      intentTokens.push({
+        id: `story-${s}`,
+        label: tText(STORY_CHARACTERISTIC_LABELS[s], language),
+        onRemove: () =>
+          onRefineAiIntent({
+            storyCharacteristics: latestIntent.storyCharacteristics.filter(
+              (x) => x !== s
+            ),
+          }),
+      });
+    }
+    for (const d of latestIntent.directors) {
+      intentTokens.push({
+        id: `dir-${d}`,
+        label: d,
+        onRemove: () =>
+          onRefineAiIntent({
+            directors: latestIntent.directors.filter((x) => x !== d),
+          }),
+      });
+    }
+    for (const a of latestIntent.actors) {
+      intentTokens.push({
+        id: `act-${a}`,
+        label: a,
+        onRemove: () =>
+          onRefineAiIntent({ actors: latestIntent.actors.filter((x) => x !== a) }),
+      });
+    }
+    if (latestIntent.releaseYear !== null) {
+      intentTokens.push({
+        id: 'year',
+        label: String(latestIntent.releaseYear),
+        onRemove: () => onRefineAiIntent({ releaseYear: null }),
+      });
+    }
+    for (const sim of latestIntent.similarTo) {
+      intentTokens.push({
+        id: `sim-${sim}`,
+        label: `${aiCopy.similarPrefix}: ${sim}`,
+        onRemove: () =>
+          onRefineAiIntent({
+            similarTo: latestIntent.similarTo.filter((x) => x !== sim),
+            similarHintGenres: [],
+            similarHintMoods: [],
+            similarHintCharacteristics: [],
+          }),
+      });
+    }
+  }
+
+  const renderListCard = (item: MediaItem, subtitleNote?: string) => {
     const title = tText(item.title, language);
     const tagline = tText(item.tagline, language);
     const inWatchlist = watchlist.includes(item.id);
     const genresStr = item.genres
       .slice(0, 3)
       .map((g) => GENRE_LABELS[g][language])
-      .join(' / ');
+      .join(' · ');
+
+    const durationMinutes =
+      (item as EnrichedDiscoveryItem).durationMinutes ?? item.durationMinutes ?? 0;
 
     return (
       <article
         key={item.id}
-        className="fenzo-surface fenzo-surface-interactive group flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl p-3.5 sm:p-4"
+        className="group flex flex-col sm:flex-row sm:items-center gap-4 rounded-xl border border-[#111412]/10 dark:border-white/[0.08] bg-white dark:bg-[#111713] p-3.5 transition-colors hover:border-[#70E000]/45"
       >
         <button
           type="button"
           onClick={() => onOpenDetails(item)}
-          className="relative h-28 sm:h-24 w-full sm:w-40 shrink-0 overflow-hidden rounded-xl bg-[#F4F6F5] dark:bg-[#101114] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9D9FA8]"
+          className="relative h-28 sm:h-24 w-full sm:w-40 shrink-0 overflow-hidden rounded-lg bg-[#F4F6F5] dark:bg-[#080B09] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000]"
         >
           <MediaImage
             src={item.backdrop || item.poster}
             alt={title}
             titleFallback={title}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
         </button>
 
-        <div className="min-w-0 flex-1 space-y-1.5">
+        <div className="min-w-0 flex-1 space-y-1">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <button
               type="button"
               onClick={() => onOpenDetails(item)}
-              className="text-start text-base sm:text-lg font-bold text-[#101114] dark:text-[#F5F5F7] hover:text-[#3E414A] dark:hover:text-[#70E000] transition-colors cursor-pointer"
+              className="text-start text-base font-semibold text-[#141815] dark:text-[#F5F7F4] hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
             >
               {title}
             </button>
@@ -133,79 +249,85 @@ export const SearchResults: React.FC<SearchResultsProps> = ({
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#555E58] dark:text-[#9D9FA8]">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#555E58] dark:text-[#A0AAA2]">
             {item.imdbScore && (
               <>
-                <span className="inline-flex items-center gap-1 font-mono-tabular font-semibold text-[#101114] dark:text-[#F5F5F7]">
-                  <AppIcon name="media.rating" size={14} filled className="text-[#2D6200] dark:text-[#70E000]" />
+                <span className="inline-flex items-center gap-1 font-mono-tabular font-semibold text-[#141815] dark:text-[#F5F7F4]">
+                  <AppIcon
+                    name="media.rating"
+                    size={13}
+                    filled
+                    className="text-[#2D6200] dark:text-[#70E000]"
+                  />
                   {item.imdbScore}
                 </span>
                 <span aria-hidden="true">·</span>
               </>
             )}
             <span className="font-mono-tabular">{item.year}</span>
-            <span aria-hidden="true">·</span>
-            <span className="font-mono-tabular">
-              {item.durationMinutes} {copy.minutesUnit}
-            </span>
+            {durationMinutes > 0 && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="font-mono-tabular">
+                  {durationMinutes} {copy.minutesUnit}
+                </span>
+              </>
+            )}
             <span aria-hidden="true">·</span>
             <span>{genresStr}</span>
           </div>
 
-          {matchedFields.length > 0 ? (
-            <p className="text-xs text-[#3E414A] dark:text-[#70E000]">
-              {matchedFields.map((f) => tText(f, language)).join(' · ')}
-            </p>
-          ) : (
-            <p className="text-xs sm:text-sm text-[#191A1F]/80 dark:text-[#9D9FA8] line-clamp-2">
-              {tagline}
-            </p>
-          )}
+          <p className="text-xs text-[#555E58] dark:text-[#A0AAA2] line-clamp-1">
+            {subtitleNote ? (
+              <span className="text-[#2D6200] dark:text-[#70E000]">{subtitleNote}</span>
+            ) : (
+              tagline
+            )}
+          </p>
         </div>
 
-        <div className="flex sm:flex-col lg:flex-row items-center gap-2 shrink-0">
-          <MagneticButton
+        <div className="flex items-center gap-2 shrink-0">
+          <button
             type="button"
-            variant="custom"
-            magneticStrength="medium"
-            onClick={() => onOpenDetails(item)}
-            className="fenzo-btn fenzo-btn-play flex-1 sm:flex-none min-h-[38px] px-4 text-xs"
+            onClick={() => onPlay(item)}
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#70E000] px-3.5 text-xs font-semibold text-[#080B09] hover:bg-[#82EB14] transition-colors cursor-pointer whitespace-nowrap"
           >
-            <AppIcon name="media.play" size={14} filled stateMotion="play" />
+            <AppIcon name="media.play" size={13} filled />
             <span>{copy.playLabel}</span>
-          </MagneticButton>
+          </button>
 
-          <MagneticButton
+          <button
             type="button"
-            variant="custom"
-            magneticStrength="subtle"
             onClick={() => onOpenDetails(item)}
-            className="fenzo-btn fenzo-btn-secondary min-h-[38px] px-3.5 text-xs"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#111412]/10 dark:border-white/[0.08] px-3 text-xs font-medium text-[#141815] dark:text-[#F5F7F4] hover:border-white/[0.18] transition-colors cursor-pointer whitespace-nowrap"
           >
-            <AppIcon name="media.info" size={14} />
             <span>{copy.detailsLabel}</span>
-          </MagneticButton>
+          </button>
 
-          <MagneticButton
+          <button
             type="button"
-            variant="custom"
-            magneticStrength="subtle"
-            maxOffset={3}
             onClick={() => onToggleWatchlist(item.id)}
             aria-label="Toggle watchlist"
             aria-pressed={inWatchlist}
-            className={`fenzo-btn h-[38px] w-[38px] ${
+            className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors cursor-pointer ${
               inWatchlist
-                ? 'fenzo-btn-icon fenzo-btn-icon-gold is-active'
-                : 'fenzo-btn-icon'
+                ? 'border-[#70E000]/45 bg-[#70E000]/12 text-[#2D6200] dark:text-[#70E000]'
+                : 'border-[#111412]/10 dark:border-white/[0.08] text-[#555E58] dark:text-[#A0AAA2] hover:text-[#141815] dark:hover:text-[#F5F7F4]'
             }`}
           >
-            {inWatchlist ? <AppIcon name="ui.check" size="xs" /> : <AppIcon name="media.watchlist" size="xs" />}
-          </MagneticButton>
+            {inWatchlist ? (
+              <AppIcon name="ui.check" size={14} />
+            ) : (
+              <AppIcon name="media.watchlist" size={14} />
+            )}
+          </button>
         </div>
       </article>
     );
   };
+
+  const activeHeading = isAiMode ? aiCopy.kicker : copy.heading;
+  const activeQueryDisplay = (isAiMode ? aiTurn?.prompt : queryText)?.trim() ?? '';
 
   return (
     <section
@@ -213,229 +335,146 @@ export const SearchResults: React.FC<SearchResultsProps> = ({
       aria-labelledby="fenzo-search-results-heading"
       className="space-y-5 scroll-mt-24"
     >
-      {/* Toolbar: Dynamic Heading + Result Count + Filter Trigger + Sort + Grid/List */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#9D9FA8]/22 dark:border-[#9D9FA8]/20 pb-4">
-        <div>
+      {/* Unified Search Results Header */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#111412]/10 dark:border-white/[0.08]">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <h2
             id="fenzo-search-results-heading"
-            className="text-2xl sm:text-3xl font-bold tracking-tight text-[#101114] dark:text-[#F5F5F7]"
+            className="text-xl sm:text-2xl font-bold tracking-tight text-[#141815] dark:text-[#F5F7F4]"
           >
-            {isQueryOrFilterActive ? copy.heading : copy.initialTitle}
+            {activeHeading}
           </h2>
-          <p className="mt-1 text-sm text-[#191A1F]/80 dark:text-[#9D9FA8]">
-            {isQueryOrFilterActive && !isEmptyCatalog ? (
-              <span className="font-mono-tabular font-semibold text-[#3E414A] dark:text-[#70E000]">
-                {totalCount} {totalCount === 1 ? copy.countSingular : copy.countPlural}
-              </span>
-            ) : (
-              copy.initialSubtitle
-            )}
-          </p>
+
+          {!isLoading && !searchError && !isEmptyCatalog && effectiveTotalCount > 0 && (
+            <span className="font-mono-tabular text-xs font-semibold text-[#2D6200] dark:text-[#70E000]">
+              {effectiveTotalCount}{' '}
+              {effectiveTotalCount === 1 ? copy.countSingular : copy.countPlural}
+            </span>
+          )}
+
+          {activeQueryDisplay && (
+            <span className="text-xs text-[#555E58] dark:text-[#A0AAA2] truncate max-w-[260px] sm:max-w-md">
+              “{activeQueryDisplay}”
+            </span>
+          )}
         </div>
 
-        {!isEmptyCatalog && (
-          <div className="flex flex-wrap items-center gap-2.5">
-            {/* Desktop Filter Drawer Toggle */}
-            <MagneticButton
-              type="button"
-              variant="custom"
-              magneticStrength="medium"
-              onClick={onToggleDesktopFilters}
-              aria-expanded={desktopFiltersOpen}
-              className={`hidden md:inline-flex fenzo-btn h-10 px-4 text-xs sm:text-sm ${
-                desktopFiltersOpen || activeFiltersCount > 0
-                  ? 'fenzo-btn-primary'
-                  : 'fenzo-btn-secondary'
-              }`}
-            >
-              <AppIcon name="ui.filter" size="xs" />
-              <span>{filterCopy.toggleButton}</span>
-              {activeFiltersCount > 0 && (
-                <span className="font-mono-tabular inline-flex h-5 min-w-[20px] items-center justify-center rounded-[4px] bg-[#F4F6F5] dark:bg-[#101114] px-1.5 text-[11px] font-bold text-[#2D6200] dark:text-[#70E000] border border-[#9D9FA8]/50">
-                  {activeFiltersCount}
-                </span>
-              )}
-            </MagneticButton>
-
-            {/* Mobile Filter Trigger */}
-            <MagneticButton
-              type="button"
-              variant="custom"
-              magneticStrength="medium"
-              onClick={onOpenMobileFilters}
-              className={`md:hidden fenzo-btn h-10 px-4 text-xs ${
-                activeFiltersCount > 0 ? 'fenzo-btn-primary' : 'fenzo-btn-secondary'
-              }`}
-            >
-              <AppIcon
-                name="ui.filter"
-                size="xs"
-                className={activeFiltersCount > 0 ? 'text-[#101114]' : 'text-[#3E414A] dark:text-[#70E000]'}
-              />
-              <span>{filterCopy.toggleButton}</span>
-              {activeFiltersCount > 0 && (
-                <span className="font-mono-tabular inline-flex h-5 min-w-[20px] items-center justify-center rounded-[4px] bg-[#F4F6F5] dark:bg-[#101114] px-1.5 text-[11px] font-bold text-[#2D6200] dark:text-[#70E000] border border-[#9D9FA8]/50">
-                  {activeFiltersCount}
-                </span>
-              )}
-            </MagneticButton>
-
-            {/* Sort Select */}
-            <select
-              aria-label={copy.sortLabel}
-              value={sortBy}
-              onChange={(e) => onChangeSort(e.target.value as SearchSortOption)}
-              className="fenzo-input h-10 rounded-[5px] px-3 text-xs sm:text-sm font-medium cursor-pointer"
-            >
-              {availableSortOptions.map((opt) => (
-                <option key={opt} value={opt}>
-                  {copy.sortOptions[opt]}
-                </option>
-              ))}
-            </select>
-
-            {/* Grid / List View Switcher */}
-            <div
-              role="group"
-              aria-label="Results view layout"
-              className="inline-flex h-10 items-center gap-1 rounded-[6px] bg-white dark:bg-[#191A1F] p-1 border border-[#9D9FA8]/30"
-            >
-              <MagneticButton
-                type="button"
-                variant="custom"
-                magneticStrength="subtle"
-                maxOffset={3}
-                onClick={() => onChangeLayout('grid')}
-                aria-label={copy.gridView}
-                aria-pressed={layoutMode === 'grid'}
-                className={`fenzo-btn fenzo-btn-chip h-8 w-8 p-0 ${
-                  layoutMode === 'grid'
-                    ? 'is-active'
-                    : 'border-transparent bg-transparent'
-                }`}
-              >
-                <AppIcon name="nav.categories" size="xs" />
-              </MagneticButton>
-              <MagneticButton
-                type="button"
-                variant="custom"
-                magneticStrength="subtle"
-                maxOffset={3}
-                onClick={() => onChangeLayout('list')}
-                aria-label={copy.listView}
-                aria-pressed={layoutMode === 'list'}
-                className={`fenzo-btn fenzo-btn-chip h-8 w-8 p-0 ${
-                  layoutMode === 'list'
-                    ? 'is-active'
-                    : 'border-transparent bg-transparent'
-                }`}
-              >
-                <AppIcon name="ui.list" size="xs" />
-              </MagneticButton>
-            </div>
-          </div>
+        {(activeQueryDisplay || activeFiltersCount > 0 || isAiMode) && (
+          <button
+            type="button"
+            onClick={onClearSearch}
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#111412]/10 dark:border-white/[0.08] px-3 text-xs font-medium text-[#555E58] dark:text-[#A0AAA2] hover:text-[#141815] dark:hover:text-[#F5F7F4] hover:border-white/[0.16] transition-colors cursor-pointer"
+          >
+            <AppIcon name="ui.close" size={12} />
+            <span>{heroCopy.clearSearch}</span>
+          </button>
         )}
       </div>
 
-      {/* Expandable Filter Panel + Active Chips */}
-      {filtersSlot}
-      {activeChipsSlot}
+      {/* Extracted Intent Refinement Row (when AI Story Discovery is active) */}
+      {isAiMode && !isLoading && !searchError && intentTokens.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-[#111412]/10 dark:border-white/[0.08] bg-white/80 dark:bg-[#111713] px-3.5 py-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-medium text-[#555E58] dark:text-[#A0AAA2]">
+              {aiCopy.extractedIntentLabel}:
+            </span>
+            {intentTokens.map((token) => (
+              <button
+                key={token.id}
+                type="button"
+                onClick={token.onRemove}
+                className="inline-flex h-7 items-center gap-1 rounded-lg border border-[#70E000]/35 bg-[#70E000]/10 px-2.5 text-xs font-medium text-[#2D6200] dark:text-[#70E000] hover:bg-[#70E000]/18 transition-colors cursor-pointer"
+              >
+                <span>{token.label}</span>
+                <AppIcon name="ui.close" size={11} />
+              </button>
+            ))}
+          </div>
 
-      {/* State Resolution */}
+          {!isEmptyCatalog && (
+            <button
+              type="button"
+              onClick={onApplyAiToCatalog}
+              className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-[#111412]/10 dark:border-white/[0.08] px-2.5 text-xs font-medium text-[#141815] dark:text-[#F5F7F4] hover:border-[#70E000]/45 transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <AppIcon name="ui.filter" size={12} />
+              <span>{aiCopy.applyToGridButton}</span>
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* State Machine: Empty Catalog -> Server Error -> Skeleton -> Zero Results -> Results Grid */}
       {isEmptyCatalog ? (
         <SearchEmptyState language={language} variant="empty-catalog" />
       ) : searchError ? (
-        <SearchEmptyState
+        <FenzoServerError
+          variant="section"
           language={language}
-          variant="error"
+          error={searchError}
+          statusCode={searchErrorStatus}
           onRetry={onRetrySearch}
+          onBackToHome={onBackToHome}
         />
       ) : isLoading ? (
         <SearchSkeleton
           layoutMode={layoutMode}
-          count={layoutMode === 'list' ? 5 : 10}
+          count={layoutMode === 'list' ? 4 : 10}
           showPagination={false}
           statusLabel={copy.loadingLabel}
         />
-      ) : isQueryOrFilterActive ? (
-        visibleResults.length === 0 ? (
-          <SearchEmptyState
-            language={language}
-            variant="no-results"
-            onResetFilters={onResetFilters}
-          />
-        ) : (
-          <div className="space-y-7 fenzo-loaded-reveal">
-            {layoutMode === 'grid' ? (
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
-                {visibleResults.map((entry) => (
-                  <div key={entry.item.id} className="space-y-1">
-                    <PosterCard
-                      item={entry.item}
-                      language={language}
-                      ratingSystem={ratingSystem}
-                      fluid
-                      isInWatchlist={watchlist.includes(entry.item.id)}
-                      onOpenDetails={onOpenDetails}
-                      onPlay={onPlay}
-                      onToggleWatchlist={onToggleWatchlist}
-                    />
-                    {entry.matchedFields.length > 0 && (
-                      <p className="text-[11px] text-[#3E414A] dark:text-[#70E000] truncate">
-                        {entry.matchedFields.map((f) => tText(f, language)).join(' · ')}
-                      </p>
-                    )}
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="space-y-3">
-                {visibleResults.map((entry) =>
-                  renderListCard(entry.item, entry.matchedFields)
-                )}
-              </div>
-            )}
-
-            {hasMoreResults && (
-              <div className="flex justify-center pt-2">
-                <MagneticButton
-                  type="button"
-                  variant="custom"
-                  magneticStrength="medium"
-                  onClick={onLoadMore}
-                  className="fenzo-btn fenzo-btn-secondary min-h-[44px] px-6 text-xs sm:text-sm"
-                >
-                  {copy.loadMore}
-                </MagneticButton>
-              </div>
-            )}
-          </div>
-        )
+      ) : effectiveResults.length === 0 ? (
+        <SearchEmptyState
+          language={language}
+          variant="no-results"
+          queryText={activeQueryDisplay}
+          hasActiveFilters={!isAiMode && activeFiltersCount > 0}
+          onBackToSearch={onBackToSearch}
+          onBackToHome={onBackToHome}
+          onResetFilters={!isAiMode && activeFiltersCount > 0 ? onResetFilters : undefined}
+        />
       ) : (
-        /* Initial Trending Catalog Shelf */
-        <div
-          className={
-            layoutMode === 'grid'
-              ? 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6'
-              : 'space-y-3'
-          }
-        >
-          {initialTrendingItems.map((item) =>
-            layoutMode === 'grid' ? (
-              <PosterCard
-                key={item.id}
-                item={item}
-                language={language}
-                ratingSystem={ratingSystem}
-                fluid
-                isInWatchlist={watchlist.includes(item.id)}
-                onOpenDetails={onOpenDetails}
-                onPlay={onPlay}
-                onToggleWatchlist={onToggleWatchlist}
-              />
-            ) : (
-              renderListCard(item, [])
-            )
+        <div className="space-y-6">
+          {layoutMode === 'grid' ? (
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
+              {effectiveResults.map((entry) => (
+                <div key={entry.item.id} className="space-y-1.5 min-w-0">
+                  <PosterCard
+                    item={entry.item}
+                    language={language}
+                    ratingSystem={ratingSystem}
+                    fluid
+                    isInWatchlist={watchlist.includes(entry.item.id)}
+                    onOpenDetails={onOpenDetails}
+                    onPlay={onPlay}
+                    onToggleWatchlist={onToggleWatchlist}
+                  />
+                  {entry.subtitleNote && (
+                    <p className="text-[11px] text-[#2D6200] dark:text-[#70E000] truncate">
+                      {entry.subtitleNote}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {effectiveResults.map((entry) =>
+                renderListCard(entry.item, entry.subtitleNote)
+              )}
+            </div>
+          )}
+
+          {!isAiMode && hasMoreResults && (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={onLoadMore}
+                className="inline-flex h-10 items-center justify-center rounded-lg border border-[#111412]/12 dark:border-white/[0.08] bg-white dark:bg-[#111713] px-6 text-xs sm:text-sm font-medium text-[#141815] dark:text-[#F5F7F4] hover:border-[#70E000]/45 hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
+              >
+                {copy.loadMore}
+              </button>
+            </div>
           )}
         </div>
       )}

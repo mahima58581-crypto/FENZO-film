@@ -1,0 +1,162 @@
+/* ==========================================================================
+   FENZO — CINEMATIC PAGE TRANSITION SYSTEM
+   Minimal • Smooth • Dark Canvas (#080B09) • Restrained #70E000 Accent
+   Strictly GPU-composited (transform, opacity, filter)
+   ========================================================================== */
+
+:root {
+  --fenzo-tx-accent: #70E000;
+  --fenzo-tx-bg-dark: #080B09;
+  --fenzo-tx-bg-secondary: #111713;
+  --fenzo-tx-text: #F5F7F4;
+
+  --fenzo-tx-duration-page: 420ms;
+  --fenzo-tx-duration-exit: 190ms;
+  --fenzo-tx-duration-content: 240ms;
+  --fenzo-tx-duration-sweep: 560ms;
+  --fenzo-tx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Prevent horizontal scrollbars & white flashes during page transitions */
+.fenzo-page-transition-stage {
+  position: relative;
+  overflow-x: clip;
+  min-height: 100%;
+  background-color: #F4F6F5;
+}
+
+html.dark .fenzo-page-transition-stage {
+  background-color: var(--fenzo-tx-bg-dark);
+}
+
+/* Animated route frame — GPU-composited, zero layout shift */
+.fenzo-page-transition-frame {
+  position: relative;
+  width: 100%;
+  will-change: transform, opacity, filter;
+}
+
+/* Subtle selective neon-green cinema light sweep */
+@keyframes fenzoCinematicSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-120%, 0, 0) skewX(-16deg);
+  }
+  28% {
+    opacity: 0.72;
+  }
+  65% {
+    opacity: 0.38;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(220%, 0, 0) skewX(-16deg);
+  }
+}
+
+@keyframes fenzoCinematicSweepRtl {
+  0% {
+    opacity: 0;
+    transform: translate3d(120%, 0, 0) skewX(16deg);
+  }
+  28% {
+    opacity: 0.72;
+  }
+  65% {
+    opacity: 0.38;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-220%, 0, 0) skewX(16deg);
+  }
+}
+
+.fenzo-transition-sweep-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  overflow: hidden;
+}
+
+.fenzo-transition-sweep-beam {
+  position: absolute;
+  inset-block: -10%;
+  inset-inline-start: 0;
+  width: 38vw;
+  min-width: 240px;
+  max-width: 560px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(112, 224, 0, 0.045) 40%,
+    rgba(112, 224, 0, 0.09) 50%,
+    rgba(112, 224, 0, 0.03) 62%,
+    transparent 100%
+  );
+  animation: fenzoCinematicSweep var(--fenzo-tx-duration-sweep) var(--fenzo-tx-ease) forwards;
+  will-change: transform, opacity;
+}
+
+html[dir="rtl"] .fenzo-transition-sweep-beam {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  animation-name: fenzoCinematicSweepRtl;
+}
+
+/* Reduced luminance in light mode so sweep stays refined & subtle */
+html.light .fenzo-transition-sweep-beam {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(112, 224, 0, 0.03) 42%,
+    rgba(112, 224, 0, 0.065) 50%,
+    rgba(112, 224, 0, 0.025) 60%,
+    transparent 100%
+  );
+}
+
+/* Subtle dark-canvas hairline flash guard along top edge of stage */
+.fenzo-transition-edge-glow {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  pointer-events: none;
+  z-index: 62;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(112, 224, 0, 0.65) 50%,
+    transparent 100%
+  );
+  opacity: 0;
+  animation: fenzoTransitionEdge 480ms var(--fenzo-tx-ease) forwards;
+}
+
+@keyframes fenzoTransitionEdge {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.25);
+  }
+  30% {
+    opacity: 0.85;
+    transform: scaleX(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+/* Strict accessibility guard */
+@media (prefers-reduced-motion: reduce) {
+  .fenzo-transition-sweep-layer,
+  .fenzo-transition-edge-glow {
+    display: none !important;
+  }
+
+  .fenzo-page-transition-frame {
+    will-change: auto !important;
+  }
+}

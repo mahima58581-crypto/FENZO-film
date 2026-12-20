@@ -262,7 +262,7 @@ export const ElitePlanCard: React.FC<SubscriptionTierCardProps> = ({
               variant="custom"
               magneticStrength="strong"
               onClick={() => onSelect(plan)}
-              className="fenzo-elite-cta w-full min-h-[48px] rounded-xl px-5 py-2.5 text-xs sm:text-sm font-bold text-[#101213] bg-[#70E000] hover:brightness-105 flex items-center justify-between gap-3 transition-all duration-200 cursor-pointer"
+              className="fenzo-btn fenzo-btn-subscribe fenzo-btn-lg w-full justify-between"
             >
               <span className="flex items-center gap-2 min-w-0">
                 <AppIcon name="sub.premium" size="xs" className="shrink-0" />
@@ -273,7 +273,7 @@ export const ElitePlanCard: React.FC<SubscriptionTierCardProps> = ({
               <AppIcon
                 name={directionalArrow}
                 size="xs"
-                className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
+                className="fenzo-btn-arrow shrink-0"
               />
             </MagneticButton>
           </div>

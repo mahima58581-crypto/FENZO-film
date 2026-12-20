@@ -10,6 +10,7 @@ import { ReviewCard } from '../features/ratings-reviews/components/ReviewCard';
 import { ReviewForm } from '../features/ratings-reviews/components/ReviewForm';
 import { MovieReviewRecord } from '../features/ratings-reviews/models/ratingReviewModel';
 import { DISCOVER_COPY } from '../features/discover/utils/discoverCopy';
+import { FenzoInlineServerError } from './errors';
 
 interface ExploreCommentsDrawerProps {
   media: MediaItem | null;
@@ -48,6 +49,7 @@ export const ExploreCommentsDrawer: React.FC<ExploreCommentsDrawerProps> = ({
     loading,
     submitting,
     error,
+    errorStatus,
     actionError,
     clearActionError,
     reload,
@@ -269,16 +271,12 @@ export const ExploreCommentsDrawer: React.FC<ExploreCommentsDrawerProps> = ({
                   ))}
                 </div>
               ) : error ? (
-                <div className="rounded-[18px] bg-white dark:bg-[#181C1E] border border-[#111412]/10 dark:border-white/10 p-5 text-center space-y-3">
-                  <p className="text-xs text-[#555E58] dark:text-[#92999A]">{error}</p>
-                  <button
-                    type="button"
-                    onClick={() => void reload()}
-                    className="inline-flex min-h-[38px] items-center justify-center rounded-[10px] border border-[#111412]/15 dark:border-white/15 bg-[#ECEFED] dark:bg-[#202426] px-4 text-xs font-bold text-[#141815] dark:text-[#F5F7F5] hover:border-[#70E000]/55 cursor-pointer"
-                  >
-                    {copy.retryButton}
-                  </button>
-                </div>
+                <FenzoInlineServerError
+                  language={language}
+                  error={error}
+                  statusCode={errorStatus}
+                  onRetry={reload}
+                />
               ) : reviews.length === 0 ? (
                 <div className="rounded-[18px] bg-white/75 dark:bg-[#181C1E]/75 border border-[#111412]/[0.08] dark:border-white/[0.08] p-6 text-center space-y-1.5">
                   <p className="text-sm font-bold text-[#141815] dark:text-[#F5F7F5]">{copy.emptyReviewsTitle}</p>

@@ -35,13 +35,13 @@ export const SearchSuggestions: React.FC<SearchSuggestionsProps> = ({
           animate={{ opacity: 1, y: 0 }}
           exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
           transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute inset-x-0 top-full mt-2 z-40 overflow-hidden rounded-2xl border border-[#9D9FA8]/28 bg-white/98 dark:bg-[#191A1F]/98 backdrop-blur-2xl shadow-[0_28px_60px_-14px_rgba(16,17,20,0.96)]"
+          className="absolute inset-x-0 top-full mt-2 z-40 overflow-hidden rounded-xl border border-[#111412]/12 dark:border-white/[0.08] bg-white/98 dark:bg-[#111713]/98 backdrop-blur-2xl shadow-[0_24px_56px_-16px_rgba(0,0,0,0.92)]"
         >
-          <div className="px-4 py-2.5 text-xs font-semibold text-[#2D6200] dark:text-[#70E000] border-b border-[#9D9FA8]/20">
+          <div className="px-4 py-2 text-[11px] font-semibold text-[#2D6200] dark:text-[#70E000] border-b border-[#111412]/10 dark:border-white/[0.08]">
             {copy.suggestionsHeader}
           </div>
 
-          <ul className="divide-y divide-[#9D9FA8]/15 max-h-[360px] overflow-y-auto">
+          <ul className="divide-y divide-[#111412]/8 dark:divide-white/[0.06] max-h-[340px] overflow-y-auto">
             {suggestions.map((entry, idx) => {
               const title = tText(entry.item.title, language);
               const isHighlighted = idx === highlightedIndex;
@@ -56,12 +56,12 @@ export const SearchSuggestions: React.FC<SearchSuggestionsProps> = ({
                     }}
                     className={`flex w-full items-center justify-between gap-3 px-4 py-2.5 text-start transition-colors cursor-pointer ${
                       isHighlighted
-                        ? 'bg-[#111412]/8 dark:bg-[#3E414A]/30 text-[#141815] dark:text-[#F5F5F7]'
-                        : 'hover:bg-[#111412]/5 dark:hover:bg-[#3E414A]/18 text-[#141815] dark:text-[#F5F5F7]'
+                        ? 'bg-[#111412]/8 dark:bg-white/[0.06] text-[#141815] dark:text-[#F5F7F4]'
+                        : 'hover:bg-[#111412]/5 dark:hover:bg-white/[0.04] text-[#141815] dark:text-[#F5F7F4]'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="h-12 w-9 shrink-0 overflow-hidden rounded-lg bg-[#F4F6F5] dark:bg-[#101114] ring-1 ring-[#9D9FA8]/25">
+                      <div className="h-12 w-8 shrink-0 overflow-hidden rounded-md bg-[#F4F6F5] dark:bg-[#080B09] border border-[#111412]/10 dark:border-white/[0.08]">
                         <MediaImage
                           src={entry.item.poster}
                           alt={title}
@@ -71,29 +71,30 @@ export const SearchSuggestions: React.FC<SearchSuggestionsProps> = ({
                       </div>
 
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#141815] dark:text-[#F5F5F7] truncate">
+                        <p className="text-sm font-semibold text-[#141815] dark:text-[#F5F7F4] truncate">
                           {title}
                         </p>
-                        <p className="text-xs text-[#555E58] dark:text-[#9D9FA8] truncate">
+                        <p className="text-xs text-[#555E58] dark:text-[#A0AAA2] truncate">
                           <span>{copy.matchedVia[entry.matchedBy]}: </span>
-                          <span className="text-[#141815] dark:text-[#F5F5F7] font-medium">{entry.matchedDetail}</span>
-                          {entry.item.originalTitle &&
-                            entry.item.originalTitle !== title && (
-                              <>
-                                <span aria-hidden="true"> · </span>
-                                <span>{entry.item.originalTitle}</span>
-                              </>
-                            )}
+                          <span className="text-[#141815] dark:text-[#F5F7F4] font-medium">
+                            {entry.matchedDetail}
+                          </span>
+                          {entry.item.originalTitle && entry.item.originalTitle !== title && (
+                            <>
+                              <span aria-hidden="true"> · </span>
+                              <span>{entry.item.originalTitle}</span>
+                            </>
+                          )}
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 shrink-0 text-xs text-[#555E58] dark:text-[#9D9FA8]">
+                    <div className="flex items-center gap-2 shrink-0 text-xs text-[#555E58] dark:text-[#A0AAA2]">
                       <span className="font-mono-tabular">{entry.item.year}</span>
                       {isRtl ? (
-                        <AppIcon name="ui.upLeft" size={14} className="text-[#3D4540] dark:text-[#C4C8D0]" />
+                        <AppIcon name="ui.upLeft" size={14} />
                       ) : (
-                        <AppIcon name="ui.upRight" size={14} className="text-[#3D4540] dark:text-[#C4C8D0]" />
+                        <AppIcon name="ui.upRight" size={14} />
                       )}
                     </div>
                   </button>

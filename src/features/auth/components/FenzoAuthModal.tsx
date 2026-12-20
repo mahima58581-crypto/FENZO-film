@@ -10,7 +10,6 @@ import {
   ShieldCheck,
   ShieldAlert,
   AlertCircle,
-  Loader2,
   RefreshCw,
   Edit3,
   Globe,
@@ -18,6 +17,7 @@ import {
 } from 'lucide-react';
 import { isRtlLanguage, Language, UserAccount } from '../../../types/streaming';
 import { FenzoWordmark } from '../../../components/FenzoWordmark';
+import { Button } from '../../../components/ui/Button';
 import {
   AuthFlowMode,
   AuthProviderStatus,
@@ -473,14 +473,13 @@ export const FenzoAuthModal: React.FC<FenzoAuthModalProps> = ({
                 ))}
               </div>
 
-              <button
-                type="button"
+              <Button
+                variant="icon"
+                size="sm"
                 onClick={onClose}
                 aria-label={copy.closeLabel}
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#101114]/12 text-[#101114] transition-colors hover:bg-[#F4F5F7] dark:border-white/12 dark:text-[#F5F5F7] dark:hover:bg-white/8"
-              >
-                <X className="h-4 w-4" />
-              </button>
+                icon={<X className="h-4 w-4" />}
+              />
             </div>
           </div>
 
@@ -709,40 +708,38 @@ export const FenzoAuthModal: React.FC<FenzoAuthModalProps> = ({
                     </div>
                   )}
 
-                  <button
+                  <Button
                     type="submit"
-                    disabled={submitting || !canSubmitRegisterInfo}
-                    className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#70E000] px-5 text-sm font-bold text-[#0D0F12] transition-all hover:bg-[#7CF006] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-45"
+                    variant="primary"
+                    size="lg"
+                    fullWidth
+                    loading={submitting}
+                    disabled={!canSubmitRegisterInfo}
+                    icon={isRtl ? <ArrowLeft className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
+                    iconPosition="end"
                   >
-                    {submitting ? (
-                      <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        <span>{copy.step1.sendingCta}</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>{copy.step1.continueCta}</span>
-                        {isRtl ? <ArrowLeft className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
-                      </>
-                    )}
-                  </button>
+                    {submitting ? copy.step1.sendingCta : copy.step1.continueCta}
+                  </Button>
 
-                  <button
+                  <Button
                     type="button"
+                    variant="outline"
+                    size="md"
+                    fullWidth
                     onClick={handleTrialBypass}
-                    className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#70E000]/40 bg-[#70E000]/10 px-5 text-xs font-bold text-[#3F8000] transition-all hover:bg-[#70E000]/20 dark:text-[#70E000]"
                   >
-                    <span>⚡ نسخه آزمایشی: ورود سریع بدون نیاز به کد پیامک</span>
-                  </button>
+                    ⚡ نسخه آزمایشی: ورود سریع بدون نیاز به کد پیامک
+                  </Button>
 
                   <div className="pt-1 text-center">
-                    <button
+                    <Button
                       type="button"
+                      variant="ghost"
+                      size="sm"
                       onClick={() => resetForMode('login')}
-                      className="text-xs font-semibold text-[#525660] transition-colors hover:text-[#101114] dark:text-[#9D9FA8] dark:hover:text-[#70E000]"
                     >
                       {copy.step1.switchToLogin}
-                    </button>
+                    </Button>
                   </div>
                 </motion.form>
               )}
@@ -841,32 +838,28 @@ export const FenzoAuthModal: React.FC<FenzoAuthModalProps> = ({
                     </div>
                   )}
 
-                  <button
+                  <Button
                     type="submit"
-                    disabled={submitting || !canSubmitLoginPhone}
-                    className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#70E000] px-5 text-sm font-bold text-[#0D0F12] transition-all hover:bg-[#7CF006] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-45"
+                    variant="primary"
+                    size="lg"
+                    fullWidth
+                    loading={submitting}
+                    disabled={!canSubmitLoginPhone}
+                    icon={isRtl ? <ArrowLeft className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
+                    iconPosition="end"
                   >
-                    {submitting ? (
-                      <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        <span>{copy.step1.sendingCta}</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>{copy.login.sendCodeCta}</span>
-                        {isRtl ? <ArrowLeft className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
-                      </>
-                    )}
-                  </button>
+                    {submitting ? copy.step1.sendingCta : copy.login.sendCodeCta}
+                  </Button>
 
                   <div className="pt-1 text-center">
-                    <button
+                    <Button
                       type="button"
+                      variant="ghost"
+                      size="sm"
                       onClick={() => resetForMode('register')}
-                      className="text-xs font-semibold text-[#525660] transition-colors hover:text-[#101114] dark:text-[#9D9FA8] dark:hover:text-[#70E000]"
                     >
                       {copy.login.switchToRegister}
-                    </button>
+                    </Button>
                   </div>
                 </motion.form>
               )}
@@ -928,60 +921,60 @@ export const FenzoAuthModal: React.FC<FenzoAuthModalProps> = ({
                     </div>
                   )}
 
-                  <button
+                  <Button
                     type="button"
-                    disabled={submitting || otpCode.length !== 6}
+                    variant="primary"
+                    size="lg"
+                    fullWidth
+                    loading={submitting}
+                    disabled={otpCode.length !== 6}
                     onClick={() => void handleVerifyOtp()}
-                    className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#70E000] px-5 text-sm font-bold text-[#0D0F12] transition-all hover:bg-[#7CF006] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-45"
                   >
-                    {submitting ? (
-                      <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        <span>{copy.step2.verifyingCta}</span>
-                      </>
-                    ) : (
-                      <span>{copy.step2.verifyCta}</span>
-                    )}
-                  </button>
+                    {submitting ? copy.step2.verifyingCta : copy.step2.verifyCta}
+                  </Button>
 
-                  <button
+                  <Button
                     type="button"
+                    variant="outline"
+                    size="md"
+                    fullWidth
                     onClick={handleTrialBypass}
-                    className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#70E000]/40 bg-[#70E000]/10 px-5 text-xs font-bold text-[#3F8000] transition-all hover:bg-[#70E000]/20 dark:text-[#70E000]"
                   >
-                    <span>⚡ نسخه آزمایشی: ورود مستقیم بدون کد پیامک</span>
-                  </button>
+                    ⚡ نسخه آزمایشی: ورود مستقیم بدون کد پیامک
+                  </Button>
 
                   <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#101114]/10 pt-4 text-xs dark:border-white/10">
-                    <button
+                    <Button
                       type="button"
+                      variant="ghost"
+                      size="sm"
                       disabled={submitting}
+                      icon={<Edit3 className="h-3.5 w-3.5" />}
                       onClick={() => {
                         setOtpError('');
                         setOtpCode('');
                         if (mode === 'register') setRegisterStep('info');
                         else setLoginStep('phone');
                       }}
-                      className="inline-flex items-center gap-1.5 font-semibold text-[#525660] transition-colors hover:text-[#101114] dark:text-[#9D9FA8] dark:hover:text-white"
                     >
-                      <Edit3 className="h-3.5 w-3.5" />
-                      <span>{copy.step2.editPhoneCta}</span>
-                    </button>
+                      {copy.step2.editPhoneCta}
+                    </Button>
 
                     {resendSeconds > 0 ? (
                       <span className="tabular-nums font-medium text-[#646974] dark:text-[#8E939E]">
                         {copy.step2.resendCountdown} {formatCountdown(resendSeconds)}
                       </span>
                     ) : (
-                      <button
+                      <Button
                         type="button"
+                        variant="ghost"
+                        size="sm"
                         disabled={submitting}
+                        icon={<RefreshCw className="h-3.5 w-3.5" />}
                         onClick={() => void handleRequestOtp(true)}
-                        className="inline-flex items-center gap-1.5 font-bold text-[#3F8000] transition-opacity hover:opacity-80 dark:text-[#70E000]"
                       >
-                        <RefreshCw className="h-3.5 w-3.5" />
-                        <span>{copy.step2.resendCta}</span>
-                      </button>
+                        {copy.step2.resendCta}
+                      </Button>
                     )}
                   </div>
                 </motion.div>
@@ -1200,20 +1193,16 @@ export const FenzoAuthModal: React.FC<FenzoAuthModalProps> = ({
                     </div>
                   )}
 
-                  <button
+                  <Button
                     type="submit"
-                    disabled={submitting || !dobResult?.valid}
-                    className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#70E000] px-5 text-sm font-bold text-[#0D0F12] transition-all hover:bg-[#7CF006] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-45"
+                    variant="primary"
+                    size="lg"
+                    fullWidth
+                    loading={submitting}
+                    disabled={!dobResult?.valid}
                   >
-                    {submitting ? (
-                      <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        <span>{copy.step4.savingCta}</span>
-                      </>
-                    ) : (
-                      <span>{copy.step4.confirmCta}</span>
-                    )}
-                  </button>
+                    {submitting ? copy.step4.savingCta : copy.step4.confirmCta}
+                  </Button>
                 </motion.form>
               )}
 
@@ -1283,14 +1272,17 @@ export const FenzoAuthModal: React.FC<FenzoAuthModalProps> = ({
                     </div>
                   </div>
 
-                  <button
+                  <Button
                     type="button"
+                    variant="primary"
+                    size="lg"
+                    fullWidth
                     onClick={handleEnterFenzo}
-                    className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#70E000] px-6 text-sm font-extrabold tracking-wider text-[#0D0F12] transition-all hover:bg-[#7CF006] active:scale-[0.99]"
+                    icon={isRtl ? <ArrowLeft className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
+                    iconPosition="end"
                   >
-                    <span>{copy.step5.enterCta}</span>
-                    {isRtl ? <ArrowLeft className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
-                  </button>
+                    {copy.step5.enterCta}
+                  </Button>
                 </motion.div>
               )}
             </AnimatePresence>

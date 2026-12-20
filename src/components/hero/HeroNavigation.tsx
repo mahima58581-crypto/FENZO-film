@@ -26,7 +26,11 @@ export const HeroNavigation: React.FC<HeroNavigationProps> = ({
   const nextIconName: FenzoIconName = isRtl ? 'ui.chevronLeft' : 'ui.chevronRight';
 
   return (
-    <div className="inline-flex items-center gap-1.5 p-1 rounded-[12px] bg-[#70E000]/15 hover:bg-[#70E000]/30 border border-[#70E000]/35 hover:border-[#70E000]/70 backdrop-blur-md shadow-[0_8px_24px_-6px_rgba(112,224,0,0.25)] hover:shadow-[0_8px_32px_rgba(112,224,0,0.45)] transition-all duration-300">
+    <div
+      data-hero-interactive="true"
+      onClick={(e) => e.stopPropagation()}
+      className="inline-flex items-center gap-1.5 p-1 rounded-[12px] bg-[#70E000]/15 hover:bg-[#70E000]/30 border border-[#70E000]/35 hover:border-[#70E000]/70 backdrop-blur-md shadow-[0_8px_24px_-6px_rgba(112,224,0,0.25)] hover:shadow-[0_8px_32px_rgba(112,224,0,0.45)] transition-all duration-300"
+    >
       {/* Previous Button */}
       <MagneticButton
         variant="custom"

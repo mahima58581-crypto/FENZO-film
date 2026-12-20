@@ -6,6 +6,8 @@ import {
   InfiniteCinematicCarousel,
   ResponsiveVisibleCards,
 } from '../../../components/InfiniteCarousel';
+import { FenzoDoubleLayerLoader } from '../../../components/loading';
+import { FenzoInlineServerError } from '../../../components/errors';
 import { CarouselRowSkeleton, useDelayedLoading } from '../../../components/Skeleton';
 import { RatingSystemId } from '../../content-rating/models/contentRatingModel';
 import { RecommendedMovieItem } from '../models/recommendationModel';
@@ -23,6 +25,7 @@ interface RecommendationCarouselSectionProps {
   emptyMessage?: string;
   isLoading?: boolean;
   error?: string | null;
+  errorStatus?: number | null;
   onRetry?: () => void;
   actionSlot?: React.ReactNode;
   visibleCards?: ResponsiveVisibleCards;
@@ -46,6 +49,7 @@ export const RecommendationCarouselSection: React.FC<RecommendationCarouselSecti
   emptyMessage,
   isLoading = false,
   error = null,
+  errorStatus = null,
   onRetry,
   actionSlot,
   visibleCards = { base: 2.08, sm: 3.1, md: 4.1, lg: 5.2, xl: 5.2 },
@@ -65,7 +69,11 @@ export const RecommendationCarouselSection: React.FC<RecommendationCarouselSecti
         {showSkeleton ? (
           <CarouselRowSkeleton count={6} variant="compact" showSubtitle={Boolean(subtitle)} showAction={Boolean(actionSlot)} />
         ) : (
-          <div className="min-h-[300px]" aria-hidden="true" />
+          <div className="min-h-[300px] flex items-center justify-center" aria-busy="true">
+            <div className="rounded-2xl border border-[#70E000]/15 bg-[#080B09] p-4">
+              <FenzoDoubleLayerLoader size="sm" showLabel={false} showDots={false} />
+            </div>
+          </div>
         )}
       </section>
     );
@@ -83,22 +91,12 @@ export const RecommendationCarouselSection: React.FC<RecommendationCarouselSecti
             {title}
           </h2>
         </div>
-        <div className="fenzo-surface flex flex-wrap items-center justify-between gap-4 rounded-2xl px-5 py-5 text-xs sm:text-sm">
-          <div className="flex items-center gap-2.5 text-[#191A1F]/80 dark:text-[#A0A4AB]">
-            <AppIcon name="ui.error" size="xs" tone="active" className="shrink-0" />
-            <span>{error}</span>
-          </div>
-          {onRetry && (
-            <button
-              type="button"
-              onClick={onRetry}
-              className="fenzo-btn fenzo-btn-secondary min-h-[36px] px-3.5 text-xs"
-            >
-              <AppIcon name="ui.reset" size={14} />
-              <span>{language === 'fa' ? 'تلاش مجدد' : language === 'ar' ? 'إعادة المحاولة' : 'Retry'}</span>
-            </button>
-          )}
-        </div>
+        <FenzoInlineServerError
+          language={language}
+          error={error}
+          statusCode={errorStatus}
+          onRetry={onRetry}
+        />
       </section>
     );
   }

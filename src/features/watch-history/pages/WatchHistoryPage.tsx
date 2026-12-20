@@ -6,6 +6,7 @@ import { useDelayedLoading, WatchHistorySkeleton } from '../../../components/Ske
 import { WatchHistoryEntry, WatchHistoryFilter } from '../models/watchHistoryModel';
 import { formatWatchedDateTime } from '../services/watchHistoryService';
 import { MagneticButton } from '../../../components/ui/MagneticButton';
+import { FenzoServerErrorPage } from '../../../components/errors';
 
 interface WatchHistoryPageProps {
   catalog: MediaItem[];
@@ -14,6 +15,7 @@ interface WatchHistoryPageProps {
   filter: WatchHistoryFilter;
   isLoading?: boolean;
   error?: string | null;
+  errorStatus?: number | null;
   onRetry?: () => void;
   onChangeFilter: (filter: WatchHistoryFilter) => void;
   onResume: (item: MediaItem, episode?: Episode, seasonNumber?: number) => void;
@@ -133,6 +135,7 @@ export const WatchHistoryPage: React.FC<WatchHistoryPageProps> = ({
   filter,
   isLoading = false,
   error = null,
+  errorStatus = null,
   onRetry,
   onChangeFilter,
   onResume,
@@ -163,37 +166,14 @@ export const WatchHistoryPage: React.FC<WatchHistoryPageProps> = ({
   }
 
   if (error && entries.length === 0) {
-    const errorTitle =
-      language === 'fa'
-        ? 'خطا در بارگذاری تاریخچه تماشا'
-        : language === 'ar'
-        ? 'تعذر تحميل سجل المشاهدة'
-        : 'Unable to load watch history';
-    const retryLabel =
-      language === 'fa' ? 'تلاش مجدد' : language === 'ar' ? 'إعادة المحاولة' : 'Try Again';
-
     return (
-      <div className="fenzo-shell py-20">
-        <div className="fenzo-surface mx-auto max-w-lg rounded-3xl p-8 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3E414A]/15 dark:bg-[#202329] text-[#2D6200] dark:text-[#70E000] ring-1 ring-[#111412]/10 dark:ring-white/10">
-            <AppIcon name="ui.error" size="xl" />
-          </div>
-          <h2 className="mt-4 text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">{errorTitle}</h2>
-          <p className="mt-2 text-sm text-[#191A1F]/75 dark:text-[#9D9FA8]">{error}</p>
-          {onRetry && (
-            <MagneticButton
-              type="button"
-              variant="custom"
-              magneticStrength="strong"
-              onClick={onRetry}
-              className="fenzo-btn fenzo-btn-primary mt-6 min-h-[42px] px-5 text-xs sm:text-sm"
-            >
-              <AppIcon name="ui.reset" size="xs" />
-              <span>{retryLabel}</span>
-            </MagneticButton>
-          )}
-        </div>
-      </div>
+      <FenzoServerErrorPage
+        language={language}
+        error={error}
+        statusCode={errorStatus}
+        onRetry={onRetry}
+        onBackToHome={onExploreCatalog}
+      />
     );
   }
 

@@ -17,11 +17,11 @@ export const CategoryPageSkeleton: React.FC<CategoryPageSkeletonProps> = React.m
       className={`min-h-screen bg-[#F5F5F7] dark:bg-transparent pb-28 md:pb-20 pointer-events-none select-none ${className}`}
     >
       {/* Cinematic Category Hero / Header */}
-      <section className="relative overflow-hidden border-b border-[#111412]/10 dark:border-white/10 bg-white dark:bg-[#17191D]">
+      <section className="relative overflow-hidden border-b border-[#111412]/10 dark:border-white/10 bg-white dark:bg-[#080B09]">
         <SkeletonBase rounded="none" tone="on-dark" className="absolute inset-0 opacity-45" />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#17191D] via-[#17191D]/82 to-[#17191D]/70"
+          className="absolute inset-0 bg-gradient-to-t from-[#080B09] via-[#080B09]/82 to-[#080B09]/70"
         />
 
         <div className="relative fenzo-shell pt-8 pb-10 sm:py-12">

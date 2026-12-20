@@ -4,6 +4,7 @@ import { X, ShieldCheck, FileText } from 'lucide-react';
 import { Language } from '../../../types/streaming';
 import { LegalTopic } from '../types/authTypes';
 import { FENZO_AUTH_COPY } from '../utils/authCopy';
+import { Button } from '../../../components/ui/Button';
 
 interface LegalDocumentModalProps {
   topic: LegalTopic | null;
@@ -73,40 +74,31 @@ export const LegalDocumentModal: React.FC<LegalDocumentModalProps> = ({
                   </p>
                 </div>
               </div>
-              <button
-                type="button"
+              <Button
+                variant="icon"
+                size="sm"
                 onClick={onClose}
                 aria-label={authCopy.closeLabel}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#101114]/12 text-[#101114] transition-colors hover:bg-[#F4F5F7] dark:border-white/12 dark:text-[#F5F5F7] dark:hover:bg-white/8"
-              >
-                <X className="h-4 w-4" />
-              </button>
+                icon={<X className="h-4 w-4" />}
+              />
             </div>
 
             {onSwitchTopic && (
               <div className="flex gap-2 border-b border-[#101114]/8 px-6 py-3 dark:border-white/8">
-                <button
-                  type="button"
+                <Button
+                  size="sm"
+                  variant={topic === 'terms' ? 'primary' : 'ghost'}
                   onClick={() => onSwitchTopic('terms')}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                    topic === 'terms'
-                      ? 'bg-[#70E000] text-[#0D0F12]'
-                      : 'text-[#4B4F58] hover:bg-[#F4F5F7] dark:text-[#9D9FA8] dark:hover:bg-white/8'
-                  }`}
                 >
                   {authCopy.step1.termsLink}
-                </button>
-                <button
-                  type="button"
+                </Button>
+                <Button
+                  size="sm"
+                  variant={topic === 'privacy' ? 'primary' : 'ghost'}
                   onClick={() => onSwitchTopic('privacy')}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                    topic === 'privacy'
-                      ? 'bg-[#70E000] text-[#0D0F12]'
-                      : 'text-[#4B4F58] hover:bg-[#F4F5F7] dark:text-[#9D9FA8] dark:hover:bg-white/8'
-                  }`}
                 >
                   {authCopy.step1.privacyLink}
-                </button>
+                </Button>
               </div>
             )}
 
@@ -124,13 +116,9 @@ export const LegalDocumentModal: React.FC<LegalDocumentModalProps> = ({
             </div>
 
             <div className="flex justify-end border-t border-[#101114]/10 px-6 py-4 dark:border-white/10">
-              <button
-                type="button"
-                onClick={onClose}
-                className="h-10 rounded-xl bg-[#101114] px-5 text-xs font-bold text-white transition-opacity hover:opacity-90 dark:bg-[#70E000] dark:text-[#0D0F12]"
-              >
+              <Button variant="primary" size="sm" onClick={onClose}>
                 {authCopy.closeLabel}
-              </button>
+              </Button>
             </div>
           </motion.div>
         </motion.div>

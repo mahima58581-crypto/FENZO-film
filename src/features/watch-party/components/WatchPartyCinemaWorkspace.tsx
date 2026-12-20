@@ -1,6 +1,7 @@
 import React, { useCallback, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { AppIcon } from '../../../components/icons';
+import { FenzoHexagonLoader } from '../../../components/loading';
 import {
   Episode,
   Language,
@@ -219,11 +220,11 @@ export const WatchPartyCinemaWorkspace: React.FC<WatchPartyCinemaWorkspaceProps>
                 title={copy.syncPlaybackNow}
                 className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-[#ECEFED] dark:bg-[#202329] border border-[#111412]/10 dark:border-white/10 text-xs text-[#555E58] dark:text-[#A0A4AB] hover:text-[#141815] dark:hover:text-[#F5F5F5] hover:border-[#111412]/20 dark:hover:border-white/20 transition-colors cursor-pointer"
               >
-                <AppIcon
-                  name="party.sync"
-                  size={14}
-                  className={sync.isReconnecting ? 'animate-spin text-[#2D6200] dark:text-[#70E000]' : ''}
-                />
+                {sync.isReconnecting ? (
+                  <FenzoHexagonLoader size="xs" speed="fast" showLabel={false} showDots={false} />
+                ) : (
+                  <AppIcon name="party.sync" size={14} />
+                )}
                 <span className="hidden sm:inline">{copy.reconnectNow}</span>
               </button>
 

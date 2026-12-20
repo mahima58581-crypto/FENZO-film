@@ -66,6 +66,8 @@ export interface CheckoutSubmissionResult {
   message: LocalizedText;
   referenceId?: string;
   checkoutUrl?: string;
+  httpStatus?: number;
+  isServerError?: boolean;
 }
 
 /**
@@ -645,12 +647,21 @@ export async function submitSubscriptionCheckout(
       });
 
       if (!response.ok) {
+        const isServer = response.status >= 500 && response.status <= 599;
         return {
           status: 'error',
+          httpStatus: response.status,
+          isServerError: isServer,
           message: {
-            en: 'Unable to reach the payment provider right now. Please try again shortly.',
-            ar: 'تعذر الاتصال بمزود الدفع حالياً. يرجى المحاولة مرة أخرى.',
-            fa: 'ارتباط با درگاه پرداخت در این لحظه برقرار نشد. لطفاً دوباره تلاش کنید.',
+            en: isServer
+              ? 'Sorry, something went wrong on our server. Please try again later.'
+              : 'Unable to reach the payment provider right now. Please try again shortly.',
+            ar: isServer
+              ? 'عذراً، حدث خطأ في الخادم. يرجى المحاولة لاحقاً.'
+              : 'تعذر الاتصال بمزود الدفع حالياً. يرجى المحاولة مرة أخرى.',
+            fa: isServer
+              ? 'متأسفیم، خطایی در سرور رخ داده است. لطفاً بعداً دوباره تلاش کنید.'
+              : 'ارتباط با درگاه پرداخت در این لحظه برقرار نشد. لطفاً دوباره تلاش کنید.',
           },
         };
       }
@@ -685,14 +696,24 @@ export async function submitSubscriptionCheckout(
           },
         };
       }
-    } catch {
+    } catch (err) {
+      const offline =
+        (typeof navigator !== 'undefined' && navigator.onLine === false) ||
+        (err instanceof Error && /offline|network|internet|failed to fetch/i.test(err.message));
       return {
         status: 'error',
-        message: {
-          en: 'Network error while initiating checkout session. No charge was made.',
-          ar: 'حدث خطأ في الشبكة أثناء بدء جلسة الدفع. لم يتم خصم أي مبلغ.',
-          fa: 'خطای شبکه هنگام اتصال به درگاه پرداخت رخ داد. هیچ مبلغی کسر نشد.',
-        },
+        isServerError: !offline,
+        message: offline
+          ? {
+              en: 'Network connection is unavailable while initiating checkout session. No charge was made.',
+              ar: 'انقطع الاتصال بالإنترنت أثناء بدء جلسة الدفع. لم يتم خصم أي مبلغ.',
+              fa: 'اتصال اینترنت هنگام اتصال به درگاه پرداخت قطع شد. هیچ مبلغی کسر نشد.',
+            }
+          : {
+              en: 'Sorry, something went wrong on our server. Please try again later.',
+              ar: 'عذراً، حدث خطأ في الخادم. يرجى المحاولة لاحقاً.',
+              fa: 'متأسفیم، خطایی در سرور رخ داده است. لطفاً بعداً دوباره تلاش کنید.',
+            },
       };
     }
   }

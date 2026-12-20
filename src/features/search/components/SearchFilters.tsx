@@ -1,519 +1,326 @@
-import React, { useEffect } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import React from 'react';
 import { ALL_GENRES } from '../../../data/catalog';
 import { AppIcon } from '../../../components/icons';
 import { GENRE_LABELS } from '../../../i18n/translations';
-import { GenreId, isRtlLanguage, Language, tText } from '../../../types/streaming';
+import { GenreId, Language, tText } from '../../../types/streaming';
 import { DiscoveryRuntimeBucket } from '../../categories/models/categoryModel';
+import { RatingSystemId } from '../../content-rating/models/contentRatingModel';
 import { RATING_SYSTEMS } from '../../content-rating/data/ratingSystems';
-import {
-  NormalizedAgeTier,
-  RatingSystemId,
-} from '../../content-rating/models/contentRatingModel';
 import { COUNTRY_LABELS, LANGUAGE_LABELS } from '../../smart-discovery/data/movieMetadata';
-import { SearchAvailableMetadata, SearchFilterState } from '../models/searchModel';
+import {
+  DiscoveryLayoutMode,
+  SearchAvailableMetadata,
+  SearchFilterState,
+  SearchSortOption,
+} from '../models/searchModel';
 import { SEARCH_DISCOVERY_COPY } from '../utils/searchCopy';
-import { MagneticButton } from '../../../components/ui/MagneticButton';
 
 interface SearchFiltersProps {
   language: Language;
   ratingSystem: RatingSystemId;
-  draftFilters: SearchFilterState;
+  appliedFilters: SearchFilterState;
   metadata: SearchAvailableMetadata;
   hasActiveFilters: boolean;
-  desktopOpen: boolean;
-  mobileOpen: boolean;
-  onCloseMobile: () => void;
-  onUpdateDraft: <K extends keyof SearchFilterState>(
+  sortBy: SearchSortOption;
+  layoutMode: DiscoveryLayoutMode;
+  showViewControls?: boolean;
+  onSetFilter: <K extends keyof SearchFilterState>(
     key: K,
     value: SearchFilterState[K]
   ) => void;
-  onToggleDraftGenre: (genreId: GenreId) => void;
-  onApplyFilters: () => void;
-  onClearAll: () => void;
+  onChangeSort: (sort: SearchSortOption) => void;
+  onChangeLayout: (mode: DiscoveryLayoutMode) => void;
+  onClearFilters: () => void;
 }
 
 export const SearchFilters: React.FC<SearchFiltersProps> = ({
   language,
   ratingSystem,
-  draftFilters,
+  appliedFilters,
   metadata,
   hasActiveFilters,
-  desktopOpen,
-  mobileOpen,
-  onCloseMobile,
-  onUpdateDraft,
-  onToggleDraftGenre,
-  onApplyFilters,
-  onClearAll,
+  sortBy,
+  layoutMode,
+  showViewControls = true,
+  onSetFilter,
+  onChangeSort,
+  onChangeLayout,
+  onClearFilters,
 }) => {
   const copy = SEARCH_DISCOVERY_COPY[language].filters;
-  const isRtl = isRtlLanguage(language);
-  const prefersReducedMotion = useReducedMotion();
+  const rCopy = SEARCH_DISCOVERY_COPY[language].results;
   const ratingSystemConfig = RATING_SYSTEMS[ratingSystem] || RATING_SYSTEMS.US;
 
-  useEffect(() => {
-    if (!mobileOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onCloseMobile();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [mobileOpen, onCloseMobile]);
+  const availableSortOptions: SearchSortOption[] = [
+    'relevance',
+    ...(metadata.years.length > 0 ? (['newest'] as const) : []),
+    ...(metadata.hasImdbScores ? (['highest-rated'] as const) : []),
+    'alphabetical',
+  ];
 
-  const selectClass =
-    'fenzo-input h-10 w-full rounded-xl px-3 text-xs font-medium cursor-pointer';
+  const selectBase =
+    'h-9 rounded-lg border px-2.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000]';
+  const selectInactive =
+    'bg-[#F4F6F5] dark:bg-[#080B09] border-[#111412]/12 dark:border-white/[0.08] text-[#141815] dark:text-[#F5F7F4] hover:border-white/[0.16]';
+  const selectActive =
+    'bg-[#70E000]/12 border-[#70E000]/45 text-[#2D6200] dark:text-[#70E000]';
 
-  const renderFilterBody = () => (
-    <div className="space-y-5">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        {/* Content Type */}
-        <div className="space-y-1.5">
-          <span className="block text-xs font-semibold text-[#191A1F] dark:text-[#9D9FA8]">
-            {copy.contentType}
-          </span>
-          <div className="grid grid-cols-3 gap-1 rounded-[6px] bg-white dark:bg-[#191A1F] p-1 border border-[#9D9FA8]/30">
-            {(
-              [
-                { id: 'all', label: copy.allTypes },
-                { id: 'movie', label: copy.moviesOnly },
-                { id: 'series', label: copy.seriesOnly },
-              ] as const
-            ).map((opt) => (
-              <MagneticButton
+  const hasGenre = appliedFilters.genres.length > 0;
+  const selectedGenre: string = hasGenre ? appliedFilters.genres[0] : 'all';
+
+  return (
+    <div
+      role="region"
+      aria-label={copy.toggleButton}
+      className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 rounded-xl border border-[#111412]/10 dark:border-white/[0.08] bg-white/90 dark:bg-[#111713] px-3 py-2.5"
+    >
+      {/* Left / Start: Scrollable Horizontal Filter Row */}
+      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 min-w-0">
+        {/* Content Type Segmented Pills */}
+        <div
+          role="group"
+          aria-label={copy.contentType}
+          className="inline-flex h-9 items-center rounded-lg border border-[#111412]/10 dark:border-white/[0.08] bg-[#F4F6F5] dark:bg-[#080B09] p-0.5 shrink-0"
+        >
+          {(
+            [
+              { id: 'all', label: copy.allTypes },
+              { id: 'movie', label: copy.moviesOnly },
+              { id: 'series', label: copy.seriesOnly },
+            ] as const
+          ).map((opt) => {
+            const active = appliedFilters.contentType === opt.id;
+            return (
+              <button
                 key={opt.id}
                 type="button"
-                variant="custom"
-                magneticStrength="subtle"
-                maxOffset={3}
-                aria-pressed={draftFilters.contentType === opt.id}
-                onClick={() => onUpdateDraft('contentType', opt.id)}
-                className={`fenzo-btn fenzo-btn-chip h-8 text-xs font-semibold ${
-                  draftFilters.contentType === opt.id ? 'is-active' : ''
+                aria-pressed={active}
+                onClick={() => onSetFilter('contentType', opt.id)}
+                className={`h-7 rounded-md px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  active
+                    ? 'bg-[#70E000] text-[#080B09] font-semibold'
+                    : 'text-[#555E58] dark:text-[#A0AAA2] hover:text-[#141815] dark:hover:text-[#F5F7F4]'
                 }`}
               >
                 {opt.label}
-              </MagneticButton>
-            ))}
-          </div>
-        </div>
-
-        {/* Country (only when metadata exists) */}
-        {metadata.countries.length > 0 && (
-          <div className="space-y-1.5">
-            <label
-              htmlFor="fenzo-search-country"
-              className="block text-xs font-semibold text-[#191A1F] dark:text-[#9D9FA8]"
-            >
-              {copy.countryLabel}
-            </label>
-            <select
-              id="fenzo-search-country"
-              value={draftFilters.country}
-              onChange={(e) => onUpdateDraft('country', e.target.value)}
-              className={selectClass}
-            >
-              <option value="all">{copy.allCountries}</option>
-              {metadata.countries.map((c) => (
-                <option key={c} value={c}>
-                  {COUNTRY_LABELS[c] ? tText(COUNTRY_LABELS[c], language) : c}
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
-
-        {/* Original Language (only when metadata exists) */}
-        {metadata.languages.length > 0 && (
-          <div className="space-y-1.5">
-            <label
-              htmlFor="fenzo-search-lang"
-              className="block text-xs font-semibold text-[#191A1F] dark:text-[#9D9FA8]"
-            >
-              {copy.originalLanguageLabel}
-            </label>
-            <select
-              id="fenzo-search-lang"
-              value={draftFilters.language}
-              onChange={(e) => onUpdateDraft('language', e.target.value)}
-              className={selectClass}
-            >
-              <option value="all">{copy.allLanguages}</option>
-              {metadata.languages.map((l) => (
-                <option key={l} value={l}>
-                  {LANGUAGE_LABELS[l] ? tText(LANGUAGE_LABELS[l], language) : l}
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
-
-        {/* Audio Language (hidden unless per-title audio metadata exists) */}
-        {metadata.audioLanguages.length > 0 && (
-          <div className="space-y-1.5">
-            <label
-              htmlFor="fenzo-search-audio"
-              className="block text-xs font-semibold text-[#191A1F] dark:text-[#9D9FA8]"
-            >
-              {copy.audioLanguageLabel}
-            </label>
-            <select
-              id="fenzo-search-audio"
-              value={draftFilters.audioLanguage}
-              onChange={(e) => onUpdateDraft('audioLanguage', e.target.value)}
-              className={selectClass}
-            >
-              <option value="all">{copy.allLanguages}</option>
-              {metadata.audioLanguages.map((al) => (
-                <option key={al} value={al}>
-                  {al}
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
-
-        {/* Subtitle Language (hidden unless per-title subtitle metadata exists) */}
-        {metadata.subtitleLanguages.length > 0 && (
-          <div className="space-y-1.5">
-            <label
-              htmlFor="fenzo-search-sub"
-              className="block text-xs font-semibold text-[#191A1F] dark:text-[#9D9FA8]"
-            >
-              {copy.subtitleLanguageLabel}
-            </label>
-            <select
-              id="fenzo-search-sub"
-              value={draftFilters.subtitleLanguage}
-              onChange={(e) => onUpdateDraft('subtitleLanguage', e.target.value)}
-              className={selectClass}
-            >
-              <option value="all">{copy.allLanguages}</option>
-              {metadata.subtitleLanguages.map((sl) => (
-                <option key={sl} value={sl}>
-                  {sl}
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
-
-        {/* Release Status (hidden unless per-title status metadata exists) */}
-        {metadata.releaseStatuses.length > 0 && (
-          <div className="space-y-1.5">
-            <label
-              htmlFor="fenzo-search-status"
-              className="block text-xs font-semibold text-[#191A1F] dark:text-[#9D9FA8]"
-            >
-              {copy.releaseStatusLabel}
-            </label>
-            <select
-              id="fenzo-search-status"
-              value={draftFilters.releaseStatus}
-              onChange={(e) => onUpdateDraft('releaseStatus', e.target.value)}
-              className={selectClass}
-            >
-              <option value="all">{copy.allTypes}</option>
-              {metadata.releaseStatuses.map((st) => (
-                <option key={st} value={st}>
-                  {st}
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
-
-        {/* Age Rating (only when resolved ratings exist) */}
-        {metadata.ageTiers.length > 0 && (
-          <div className="space-y-1.5">
-            <label
-              htmlFor="fenzo-search-age"
-              className="block text-xs font-semibold text-[#191A1F] dark:text-[#9D9FA8]"
-            >
-              {copy.ageRatingLabel} ({ratingSystem})
-            </label>
-            <select
-              id="fenzo-search-age"
-              value={draftFilters.ageTier}
-              onChange={(e) =>
-                onUpdateDraft('ageTier', e.target.value as 'all' | NormalizedAgeTier)
-              }
-              className={selectClass}
-            >
-              <option value="all">{copy.allAges}</option>
-              {metadata.ageTiers.map((tier) => (
-                <option key={tier} value={tier}>
-                  {ratingSystemConfig.tiers[tier]?.code ?? tier}
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
-
-        {/* Runtime */}
-        <div className="space-y-1.5">
-          <label
-            htmlFor="fenzo-search-runtime"
-            className="block text-xs font-semibold text-[#191A1F] dark:text-[#9D9FA8]"
-          >
-            {copy.runtimeLabel}
-          </label>
-          <select
-            id="fenzo-search-runtime"
-            value={draftFilters.runtime}
-            onChange={(e) =>
-              onUpdateDraft('runtime', e.target.value as DiscoveryRuntimeBucket)
-            }
-            className={selectClass}
-          >
-            {(['all', 'short', 'medium', 'long'] as DiscoveryRuntimeBucket[]).map(
-              (bucket) => (
-                <option key={bucket} value={bucket}>
-                  {copy.runtimeOptions[bucket]}
-                </option>
-              )
-            )}
-          </select>
-        </div>
-
-        {/* Exact Release Year */}
-        {metadata.years.length > 0 && (
-          <div className="space-y-1.5">
-            <label
-              htmlFor="fenzo-search-year"
-              className="block text-xs font-semibold text-[#191A1F] dark:text-[#9D9FA8]"
-            >
-              {copy.yearExactLabel}
-            </label>
-            <select
-              id="fenzo-search-year"
-              value={
-                draftFilters.yearExact === 'all' ? 'all' : String(draftFilters.yearExact)
-              }
-              onChange={(e) =>
-                onUpdateDraft(
-                  'yearExact',
-                  e.target.value === 'all' ? 'all' : Number(e.target.value)
-                )
-              }
-              className={selectClass}
-            >
-              <option value="all">{copy.allYears}</option>
-              {metadata.years.map((yr) => (
-                <option key={yr} value={yr}>
-                  {yr}
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
-
-        {/* Year Range */}
-        {metadata.years.length > 1 && (
-          <div className="space-y-1.5">
-            <span className="block text-xs font-semibold text-[#191A1F] dark:text-[#9D9FA8]">
-              {copy.yearRangeLabel}
-            </span>
-            <div className="grid grid-cols-2 gap-2">
-              <input
-                type="number"
-                min={metadata.minYear}
-                max={metadata.maxYear}
-                placeholder={`${copy.yearFrom} (${metadata.minYear})`}
-                aria-label={copy.yearFrom}
-                value={draftFilters.yearFrom ?? ''}
-                onChange={(e) =>
-                  onUpdateDraft(
-                    'yearFrom',
-                    e.target.value ? Number(e.target.value) : null
-                  )
-                }
-                className={selectClass}
-              />
-              <input
-                type="number"
-                min={metadata.minYear}
-                max={metadata.maxYear}
-                placeholder={`${copy.yearTo} (${metadata.maxYear})`}
-                aria-label={copy.yearTo}
-                value={draftFilters.yearTo ?? ''}
-                onChange={(e) =>
-                  onUpdateDraft(
-                    'yearTo',
-                    e.target.value ? Number(e.target.value) : null
-                  )
-                }
-                className={selectClass}
-              />
-            </div>
-          </div>
-        )}
-
-        {/* Minimum Rating (only when catalog carries IMDb scores) */}
-        {metadata.hasImdbScores && (
-          <div className="space-y-1.5">
-            <label
-              htmlFor="fenzo-search-min-rating"
-              className="block text-xs font-semibold text-[#191A1F] dark:text-[#9D9FA8]"
-            >
-              {copy.minRatingLabel}
-            </label>
-            <select
-              id="fenzo-search-min-rating"
-              value={draftFilters.minRating === null ? '' : String(draftFilters.minRating)}
-              onChange={(e) =>
-                onUpdateDraft(
-                  'minRating',
-                  e.target.value ? Number(e.target.value) : null
-                )
-              }
-              className={selectClass}
-            >
-              <option value="">{copy.anyRating}</option>
-              <option value="7.5">7.5+</option>
-              <option value="8.0">8.0+</option>
-              <option value="8.5">8.5+</option>
-            </select>
-          </div>
-        )}
-      </div>
-
-      {/* Multi-Genre Selection */}
-      <div className="space-y-2 pt-3 border-t border-[#9D9FA8]/22 dark:border-[#9D9FA8]/20">
-        <span className="block text-xs font-semibold text-[#191A1F] dark:text-[#9D9FA8]">
-          {copy.genresLabel}
-        </span>
-        <div className="flex flex-wrap gap-1.5">
-          {ALL_GENRES.map((genreId) => {
-            const selected = draftFilters.genres.includes(genreId);
-            return (
-              <MagneticButton
-                key={genreId}
-                type="button"
-                variant="custom"
-                magneticStrength="subtle"
-                maxOffset={3}
-                aria-pressed={selected}
-                onClick={() => onToggleDraftGenre(genreId)}
-                className={`fenzo-btn fenzo-btn-chip min-h-[34px] px-3 text-xs font-semibold ${
-                  selected ? 'is-active' : ''
-                }`}
-              >
-                {GENRE_LABELS[genreId][language]}
-              </MagneticButton>
+              </button>
             );
           })}
         </div>
-      </div>
 
-      {/* Desktop Action Row: Clear All + Apply Filters */}
-      <div className="hidden md:flex items-center justify-end gap-2.5 pt-2 border-t border-[#9D9FA8]/22 dark:border-[#9D9FA8]/20">
-        {hasActiveFilters && (
-          <MagneticButton
-            type="button"
-            variant="custom"
-            magneticStrength="medium"
-            onClick={onClearAll}
-            className="fenzo-btn fenzo-btn-secondary min-h-[40px] px-4 text-xs"
-          >
-            <AppIcon name="ui.reset" size={14} />
-            <span>{copy.clearAll}</span>
-          </MagneticButton>
-        )}
-        <MagneticButton
-          type="button"
-          variant="custom"
-          magneticStrength="strong"
-          onClick={onApplyFilters}
-          className="fenzo-btn fenzo-btn-primary min-h-[40px] px-5 text-xs"
+        {/* Genre Select */}
+        <select
+          aria-label={copy.genresLabel}
+          value={selectedGenre}
+          onChange={(e) => {
+            const val = e.target.value;
+            onSetFilter('genres', val === 'all' ? [] : [val as GenreId]);
+          }}
+          className={`${selectBase} ${hasGenre ? selectActive : selectInactive}`}
         >
-          <AppIcon name="ui.check" size={14} />
-          <span>{copy.applyFilters}</span>
-        </MagneticButton>
-      </div>
-    </div>
-  );
+          <option value="all">{copy.allGenres}</option>
+          {ALL_GENRES.map((genreId) => (
+            <option key={genreId} value={genreId}>
+              {GENRE_LABELS[genreId][language]}
+            </option>
+          ))}
+        </select>
 
-  return (
-    <>
-      {/* Desktop Expandable Filter Panel */}
-      <AnimatePresence initial={false}>
-        {desktopOpen && (
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="fenzo-surface hidden md:block rounded-2xl p-5"
+        {/* Release Year Select */}
+        {metadata.years.length > 0 && (
+          <select
+            aria-label={copy.yearExactLabel}
+            value={
+              appliedFilters.yearExact === 'all'
+                ? 'all'
+                : String(appliedFilters.yearExact)
+            }
+            onChange={(e) =>
+              onSetFilter(
+                'yearExact',
+                e.target.value === 'all' ? 'all' : Number(e.target.value)
+              )
+            }
+            className={`${selectBase} ${
+              appliedFilters.yearExact !== 'all' ? selectActive : selectInactive
+            }`}
           >
-            {renderFilterBody()}
-          </motion.div>
+            <option value="all">{copy.allYears}</option>
+            {metadata.years.map((yr) => (
+              <option key={yr} value={yr}>
+                {yr}
+              </option>
+            ))}
+          </select>
         )}
-      </AnimatePresence>
 
-      {/* Mobile Slide-Over Filter Drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={copy.mobileTitle}
-            className="fenzo-modal-backdrop fixed inset-0 z-50 md:hidden flex justify-end"
-            onClick={onCloseMobile}
+        {/* Minimum Rating Select (only when catalog has IMDb scores) */}
+        {metadata.hasImdbScores && (
+          <select
+            aria-label={copy.minRatingLabel}
+            value={
+              appliedFilters.minRating === null
+                ? ''
+                : String(appliedFilters.minRating)
+            }
+            onChange={(e) =>
+              onSetFilter(
+                'minRating',
+                e.target.value ? Number(e.target.value) : null
+              )
+            }
+            className={`${selectBase} ${
+              appliedFilters.minRating !== null ? selectActive : selectInactive
+            }`}
           >
-            <motion.div
-              initial={prefersReducedMotion ? false : { x: isRtl ? '-100%' : '100%' }}
-              animate={{ x: 0 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { x: isRtl ? '-100%' : '100%' }}
-              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="fenzo-modal-panel h-full w-full max-w-sm overflow-y-auto p-5 flex flex-col justify-between gap-6 border-0"
+            <option value="">{copy.anyRating}</option>
+            <option value="7.5">IMDb 7.5+</option>
+            <option value="8.0">IMDb 8.0+</option>
+            <option value="8.5">IMDb 8.5+</option>
+          </select>
+        )}
+
+        {/* Original Language Select */}
+        {metadata.languages.length > 0 && (
+          <select
+            aria-label={copy.originalLanguageLabel}
+            value={appliedFilters.language}
+            onChange={(e) => onSetFilter('language', e.target.value)}
+            className={`${selectBase} ${
+              appliedFilters.language !== 'all' ? selectActive : selectInactive
+            }`}
+          >
+            <option value="all">{copy.allLanguages}</option>
+            {metadata.languages.map((l) => (
+              <option key={l} value={l}>
+                {LANGUAGE_LABELS[l] ? tText(LANGUAGE_LABELS[l], language) : l}
+              </option>
+            ))}
+          </select>
+        )}
+
+        {/* Country Select */}
+        {metadata.countries.length > 0 && (
+          <select
+            aria-label={copy.countryLabel}
+            value={appliedFilters.country}
+            onChange={(e) => onSetFilter('country', e.target.value)}
+            className={`${selectBase} ${
+              appliedFilters.country !== 'all' ? selectActive : selectInactive
+            }`}
+          >
+            <option value="all">{copy.allCountries}</option>
+            {metadata.countries.map((c) => (
+              <option key={c} value={c}>
+                {COUNTRY_LABELS[c] ? tText(COUNTRY_LABELS[c], language) : c}
+              </option>
+            ))}
+          </select>
+        )}
+
+        {/* Runtime Select */}
+        <select
+          aria-label={copy.runtimeLabel}
+          value={appliedFilters.runtime}
+          onChange={(e) =>
+            onSetFilter('runtime', e.target.value as DiscoveryRuntimeBucket)
+          }
+          className={`${selectBase} ${
+            appliedFilters.runtime !== 'all' ? selectActive : selectInactive
+          }`}
+        >
+          {(['all', 'short', 'medium', 'long'] as DiscoveryRuntimeBucket[]).map(
+            (bucket) => (
+              <option key={bucket} value={bucket}>
+                {copy.runtimeOptions[bucket]}
+              </option>
+            )
+          )}
+        </select>
+
+        {/* Age Rating Select */}
+        {metadata.ageTiers.length > 0 && (
+          <select
+            aria-label={copy.ageRatingLabel}
+            value={appliedFilters.ageTier}
+            onChange={(e) =>
+              onSetFilter('ageTier', e.target.value as SearchFilterState['ageTier'])
+            }
+            className={`${selectBase} ${
+              appliedFilters.ageTier !== 'all' ? selectActive : selectInactive
+            }`}
+          >
+            <option value="all">{copy.allAges}</option>
+            {metadata.ageTiers.map((tier) => (
+              <option key={tier} value={tier}>
+                {ratingSystemConfig.tiers[tier]?.code ?? tier}
+              </option>
+            ))}
+          </select>
+        )}
+      </div>
+
+      {/* Right / End: Reset + Sort + View Layout */}
+      <div className="flex items-center justify-between lg:justify-end gap-2 shrink-0 pt-1 lg:pt-0 border-t lg:border-t-0 border-[#111412]/8 dark:border-white/[0.06]">
+        {hasActiveFilters && (
+          <button
+            type="button"
+            onClick={onClearFilters}
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/[0.08] px-2.5 text-xs font-medium text-[#2D6200] dark:text-[#70E000] hover:bg-[#70E000]/10 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <AppIcon name="ui.reset" size={13} />
+            <span>{copy.resetShort}</span>
+          </button>
+        )}
+
+        <select
+          aria-label={rCopy.sortLabel}
+          value={sortBy}
+          onChange={(e) => onChangeSort(e.target.value as SearchSortOption)}
+          className={`${selectBase} ${selectInactive}`}
+        >
+          {availableSortOptions.map((opt) => (
+            <option key={opt} value={opt}>
+              {rCopy.sortOptions[opt]}
+            </option>
+          ))}
+        </select>
+
+        {showViewControls && (
+          <div
+            role="group"
+            aria-label="Results view layout"
+            className="inline-flex h-9 items-center gap-0.5 rounded-lg border border-[#111412]/10 dark:border-white/[0.08] bg-[#F4F6F5] dark:bg-[#080B09] p-0.5 shrink-0"
+          >
+            <button
+              type="button"
+              onClick={() => onChangeLayout('grid')}
+              aria-label={rCopy.gridView}
+              aria-pressed={layoutMode === 'grid'}
+              className={`inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors cursor-pointer ${
+                layoutMode === 'grid'
+                  ? 'bg-[#70E000] text-[#080B09]'
+                  : 'text-[#555E58] dark:text-[#A0AAA2] hover:text-[#141815] dark:hover:text-[#F5F7F4]'
+              }`}
             >
-              <div className="space-y-5">
-                <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#9D9FA8]/22 dark:border-[#9D9FA8]/20">
-                  <div className="flex items-center gap-2 text-base font-bold text-[#101114] dark:text-[#F5F5F7]">
-                    <AppIcon name="ui.filter" size="xs" className="text-[#3E414A] dark:text-[#70E000]" />
-                    <span>{copy.mobileTitle}</span>
-                  </div>
-                  <MagneticButton
-                    type="button"
-                    variant="custom"
-                    magneticStrength="subtle"
-                    onClick={onCloseMobile}
-                    aria-label="Close"
-                    className="fenzo-btn fenzo-btn-icon h-9 w-9"
-                  >
-                    <AppIcon name="ui.close" size="xs" />
-                  </MagneticButton>
-                </div>
-
-                {renderFilterBody()}
-              </div>
-
-              <div className="sticky bottom-0 pt-3 pb-safe bg-[#F5F5F7] dark:bg-[#101114]/95 border-t border-[#9D9FA8]/22 dark:border-[#9D9FA8]/20 flex items-center gap-2.5">
-                <MagneticButton
-                  type="button"
-                  variant="custom"
-                  magneticStrength="medium"
-                  onClick={onClearAll}
-                  className="fenzo-btn fenzo-btn-secondary min-h-[44px] px-4 text-xs"
-                >
-                  {copy.clearAll}
-                </MagneticButton>
-                <MagneticButton
-                  type="button"
-                  variant="custom"
-                  magneticStrength="strong"
-                  onClick={onApplyFilters}
-                  className="fenzo-btn fenzo-btn-primary flex-1 min-h-[44px] px-5 text-sm"
-                >
-                  {copy.applyFilters}
-                </MagneticButton>
-              </div>
-            </motion.div>
+              <AppIcon name="nav.categories" size="xs" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeLayout('list')}
+              aria-label={rCopy.listView}
+              aria-pressed={layoutMode === 'list'}
+              className={`inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors cursor-pointer ${
+                layoutMode === 'list'
+                  ? 'bg-[#70E000] text-[#080B09]'
+                  : 'text-[#555E58] dark:text-[#A0AAA2] hover:text-[#141815] dark:hover:text-[#F5F7F4]'
+              }`}
+            >
+              <AppIcon name="ui.list" size="xs" />
+            </button>
           </div>
         )}
-      </AnimatePresence>
-    </>
+      </div>
+    </div>
   );
 };

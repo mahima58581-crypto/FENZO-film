@@ -7,6 +7,7 @@ import { FeaturedMovieInfo } from './FeaturedMovieInfo';
 import { HeroActionButtons } from './HeroActionButtons';
 import { HeroNavigation } from './HeroNavigation';
 import { SingleCardHeroSlot } from './SingleCardHeroSlot';
+import { FenzoLightPass } from './FenzoLightPass';
 import {
   HeroEntry,
   buildHeroScheduleEntries,
@@ -33,6 +34,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const isRtl = isRtlLanguage(language);
   const heroRef = useRef<HTMLElement>(null);
   const touchStartXRef = useRef<number | null>(null);
+  const didSwipeRef = useRef(false);
 
   const { allEntries } = useMemo(
     () => buildHeroScheduleEntries(catalog),
@@ -51,10 +53,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     target: heroRef,
     offset: ['start start', 'end start'],
   });
-  const backgroundY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
-  const backgroundScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.07]);
+  const backgroundY = useTransform(scrollYProgress, [0, 1], ['0%', '15%']);
+  const backgroundScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
 
-  // Track viewport visibility to pause auto-advance when scrolled past hero
   useEffect(() => {
     const el = heroRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
@@ -78,7 +79,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     setActiveIndex((prev) => (prev - 1 + allEntries.length) % allEntries.length);
   }, [allEntries.length]);
 
-  // Smooth Auto-Advance paused while hovering, interacting, or when hero is off-screen
   useEffect(() => {
     if (allEntries.length <= 1 || isPaused || !isInViewport || prefersReducedMotion) return;
     const timer = window.setInterval(goNext, AUTO_ADVANCE_MS);
@@ -102,6 +102,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   };
 
   const handleTouchStart = (e: React.TouchEvent<HTMLElement>) => {
+    didSwipeRef.current = false;
     touchStartXRef.current = e.touches[0]?.clientX ?? null;
   };
 
@@ -111,6 +112,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     const delta = endX - touchStartXRef.current;
     touchStartXRef.current = null;
     if (Math.abs(delta) < 48) return;
+    didSwipeRef.current = true;
     if (delta > 0) {
       if (isRtl) goNext();
       else goPrev();
@@ -118,6 +120,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       if (isRtl) goPrev();
       else goNext();
     }
+  };
+
+  const handleHeroCanvasClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (didSwipeRef.current) {
+      didSwipeRef.current = false;
+      return;
+    }
+    const target = e.target as HTMLElement | null;
+    if (target?.closest('button, a, [role="button"], [data-hero-interactive="true"]')) {
+      return;
+    }
+    onOpenDetails(activeEntry.media);
   };
 
   return (
@@ -130,10 +144,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       onKeyDown={handleKeyDown}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative -mt-14 md:-mt-[74px] w-full h-[100dvh] min-h-[680px] sm:min-h-[740px] lg:min-h-[820px] overflow-hidden bg-[#17191D] focus:outline-none"
+      className="relative -mt-14 md:-mt-[74px] w-full min-h-[100dvh] md:h-[100dvh] md:min-h-[680px] overflow-hidden bg-[#101114] focus:outline-none"
     >
-      <div className="relative w-full h-full min-h-[100dvh] flex flex-col justify-end">
-        {/* Full-Bleed Cinema Backdrop & Layered Gradients */}
+      <div
+        onClick={handleHeroCanvasClick}
+        className="relative w-full h-full min-h-[100dvh] md:min-h-[680px] flex flex-col justify-end cursor-pointer"
+      >
         <HeroBackground
           activeMedia={activeEntry.media}
           language={language}
@@ -142,12 +158,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           backgroundScale={backgroundScale}
         />
 
-        {/* Hero Content Container */}
-        <div className="relative z-10 fenzo-shell w-full pt-24 sm:pt-28 lg:pt-32 pb-10 sm:pb-14 lg:pb-16 xl:pb-20">
-          {/* Main Asymmetric Grid: Start Side (Info + CTAs) | End Side (Poster Card) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-8 lg:gap-12 w-full">
-            {/* Start Column (Right in Persian RTL) */}
-            <div className="lg:col-span-5 space-y-5 min-w-0">
+        <FenzoLightPass triggerKey={activeEntryKey} prefersReducedMotion={prefersReducedMotion} />
+
+        <div
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          className="relative z-10 w-full px-3 sm:px-5 lg:px-6 pt-32 sm:pt-40 lg:pt-48 pb-8 sm:pb-12 lg:pb-14"
+        >
+          <div className="w-full grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] items-end justify-between gap-8 lg:gap-12">
+            <div className="space-y-5 sm:space-y-6 max-w-2xl">
               <FeaturedMovieInfo
                 media={activeEntry.media}
                 activeDay={activeEntry.day}
@@ -158,28 +177,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onSelectTitle={() => onOpenDetails(activeEntry.media)}
               />
 
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                <HeroActionButtons
-                  language={language}
-                  onWatchOnline={() => onOpenDetails(activeEntry.media)}
-                />
-
-                <div className="lg:hidden">
-                  <HeroNavigation
-                    language={language}
-                    activeKey={activeEntryKey}
-                    autoAdvanceMs={AUTO_ADVANCE_MS}
-                    isPaused={isPaused}
-                    prefersReducedMotion={prefersReducedMotion}
-                    onPrev={goPrev}
-                    onNext={goNext}
-                  />
-                </div>
-              </div>
+              <HeroActionButtons
+                language={language}
+                onWatchOnline={() => onPlay(activeEntry.media)}
+                onViewDetails={() => onOpenDetails(activeEntry.media)}
+              />
             </div>
 
-            {/* End Column (Left in Persian RTL): Desktop Navigation + Floating Vertical Poster Cards */}
-            <div className="lg:col-span-7 min-w-0 flex flex-col gap-4">
+            <div className="flex items-end justify-center lg:justify-end">
               <SingleCardHeroSlot
                 activeEntry={activeEntry}
                 language={language}
@@ -188,19 +193,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onMouseEnter={() => setIsPaused(true)}
                 onMouseLeave={() => setIsPaused(false)}
               />
-
-              <div className="hidden lg:flex items-center justify-between gap-4 pt-1">
-                <HeroNavigation
-                  language={language}
-                  activeKey={activeEntryKey}
-                  autoAdvanceMs={AUTO_ADVANCE_MS}
-                  isPaused={isPaused}
-                  prefersReducedMotion={prefersReducedMotion}
-                  onPrev={goPrev}
-                  onNext={goNext}
-                />
-              </div>
             </div>
+          </div>
+
+          <div className="pt-6 sm:pt-8 w-full flex justify-center">
+            <HeroNavigation
+              language={language}
+              activeKey={activeEntryKey}
+              autoAdvanceMs={AUTO_ADVANCE_MS}
+              isPaused={isPaused}
+              prefersReducedMotion={prefersReducedMotion}
+              onPrev={goPrev}
+              onNext={goNext}
+            />
           </div>
         </div>
       </div>

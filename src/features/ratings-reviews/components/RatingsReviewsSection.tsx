@@ -8,6 +8,9 @@ import { RatingSummaryPanel } from './RatingSummaryPanel';
 import { RatingSelector } from './RatingSelector';
 import { ReviewForm } from './ReviewForm';
 import { ReviewCard } from './ReviewCard';
+import { CinematicContentTransition } from '../../../components/transitions';
+import { ReviewSkeleton } from '../../../components/Skeleton';
+import { FenzoInlineServerError } from '../../../components/errors';
 
 interface RatingsReviewsSectionProps {
   movieId: string;
@@ -40,6 +43,7 @@ export const RatingsReviewsSection: React.FC<RatingsReviewsSectionProps> = ({
     loading,
     submitting,
     error,
+    errorStatus,
     actionError,
     clearActionError,
     reload,
@@ -110,26 +114,14 @@ export const RatingsReviewsSection: React.FC<RatingsReviewsSectionProps> = ({
       )}
 
       {loading ? (
-        <div className="fenzo-surface rounded-3xl p-12 flex flex-col items-center justify-center gap-3 text-sm text-[#191A1F]/75 dark:text-[#9D9FA8]">
-          <AppIcon name="ui.loading" size="xl" className="animate-spin text-[#3E414A] dark:text-[#70E000]" />
-          <span>{copy.loadingText}</span>
-        </div>
+        <ReviewSkeleton showSummary count={2} />
       ) : error ? (
-        <div className="fenzo-surface rounded-3xl p-10 text-center space-y-3">
-          <AppIcon name="ui.error" size={28} className="mx-auto text-[#2D6200] dark:text-[#70E000]" />
-          <h3 className="text-base font-bold text-[#101114] dark:text-[#F5F5F7]">
-            {copy.errorTitle}
-          </h3>
-          <p className="text-xs sm:text-sm text-[#191A1F]/75 dark:text-[#9D9FA8]">{error}</p>
-          <button
-            type="button"
-            onClick={() => void reload()}
-            className="fenzo-btn fenzo-btn-primary min-h-[40px] px-4 py-2 text-xs"
-          >
-            <AppIcon name="party.sync" size={14} />
-            <span>{copy.retryButton}</span>
-          </button>
-        </div>
+        <FenzoInlineServerError
+          language={language}
+          error={error}
+          statusCode={errorStatus}
+          onRetry={reload}
+        />
       ) : (
         <div className="space-y-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -200,31 +192,33 @@ export const RatingsReviewsSection: React.FC<RatingsReviewsSectionProps> = ({
               </div>
             </div>
 
-            {filteredReviews.length === 0 ? (
-              <div className="fenzo-surface rounded-3xl p-12 text-center space-y-2">
-                <h4 className="text-base font-bold text-[#101114] dark:text-[#F5F5F7]">
-                  {copy.emptyReviewsTitle}
-                </h4>
-                <p className="text-xs sm:text-sm text-[#191A1F]/75 dark:text-[#9D9FA8] max-w-md mx-auto">
-                  {copy.emptyReviewsDesc}
-                </p>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {filteredReviews.map((review) => (
-                  <ReviewCard
-                    key={review.id}
-                    review={review}
-                    language={language}
-                    currentUserId={userId}
-                    onEdit={(rev) => setEditingReview(rev)}
-                    onDelete={deleteReview}
-                    onToggleHelpful={toggleHelpful}
-                    onReport={reportReview}
-                  />
-                ))}
-              </div>
-            )}
+            <CinematicContentTransition contentKey={`${filterOption}-${filteredReviews.length === 0 ? 'empty' : 'list'}`}>
+              {filteredReviews.length === 0 ? (
+                <div className="fenzo-surface rounded-3xl p-12 text-center space-y-2">
+                  <h4 className="text-base font-bold text-[#101114] dark:text-[#F5F5F7]">
+                    {copy.emptyReviewsTitle}
+                  </h4>
+                  <p className="text-xs sm:text-sm text-[#191A1F]/75 dark:text-[#9D9FA8] max-w-md mx-auto">
+                    {copy.emptyReviewsDesc}
+                  </p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {filteredReviews.map((review) => (
+                    <ReviewCard
+                      key={review.id}
+                      review={review}
+                      language={language}
+                      currentUserId={userId}
+                      onEdit={(rev) => setEditingReview(rev)}
+                      onDelete={deleteReview}
+                      onToggleHelpful={toggleHelpful}
+                      onReport={reportReview}
+                    />
+                  ))}
+                </div>
+              )}
+            </CinematicContentTransition>
           </div>
         </div>
       )}

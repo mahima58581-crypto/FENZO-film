@@ -1,5 +1,6 @@
 import React from 'react';
 import { AppIcon } from '../icons';
+import { FenzoHexagonLoader } from '../loading/FenzoHexagonLoaders';
 
 export type MagneticPreset = 'subtle' | 'medium' | 'strong' | 'none';
 
@@ -12,8 +13,10 @@ export type FenzoButtonVariant =
   | 'chip'
   | 'nav'
   | 'destructive'
+  | 'danger'
   | 'play'
   | 'premium'
+  | 'subscribe'
   | 'subscription'
   | 'trailer'
   | 'fab';
@@ -66,9 +69,11 @@ const VARIANT_CLASSES: Record<FenzoButtonVariant, string> = {
   chip: 'fenzo-btn fenzo-btn-chip',
   nav: 'fenzo-btn fenzo-btn-nav',
   destructive: 'fenzo-btn fenzo-btn-destructive',
+  danger: 'fenzo-btn fenzo-btn-danger',
   play: 'fenzo-btn fenzo-btn-play',
-  premium: 'fenzo-btn fenzo-btn-premium',
-  subscription: 'fenzo-btn fenzo-btn-premium',
+  premium: 'fenzo-btn fenzo-btn-subscribe',
+  subscribe: 'fenzo-btn fenzo-btn-subscribe',
+  subscription: 'fenzo-btn fenzo-btn-subscribe',
   trailer: 'fenzo-btn fenzo-btn-secondary',
   fab: 'fenzo-btn fenzo-btn-icon fenzo-btn-icon-gold',
 };
@@ -78,6 +83,7 @@ function getDefaultPreset(variant: FenzoButtonVariant): MagneticPreset {
     case 'primary':
     case 'play':
     case 'premium':
+    case 'subscribe':
     case 'subscription':
       return 'strong';
     case 'icon':
@@ -90,6 +96,7 @@ function getDefaultPreset(variant: FenzoButtonVariant): MagneticPreset {
     case 'outline':
     case 'trailer':
     case 'destructive':
+    case 'danger':
     default:
       return 'medium';
   }
@@ -165,21 +172,26 @@ export const FenzoButton = React.forwardRef<HTMLButtonElement, FenzoButtonProps>
         style={mergedStyle}
         {...rest}
       >
-        {loading ? (
-          <span className="fenzo-btn-spinner" aria-hidden="true" />
-        ) : iconStart ? (
-          <span className="fenzo-btn-icon-lead inline-flex items-center justify-center shrink-0" aria-hidden="true">
-            {iconStart}
+        <span className="fenzo-btn-content" aria-hidden={loading || undefined}>
+          {iconStart ? (
+            <span className="fenzo-btn-icon-lead inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              {iconStart}
+            </span>
+          ) : null}
+          {children}
+          {iconEnd && (
+            <span className="fenzo-btn-icon-end inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              {iconEnd}
+            </span>
+          )}
+          {showArrow && (
+            <AppIcon name="ui.forward" size="xs" className="fenzo-btn-arrow shrink-0 rtl:rotate-180" />
+          )}
+        </span>
+        {loading && (
+          <span className="fenzo-btn-spinner-overlay" aria-hidden="true">
+            <FenzoHexagonLoader size="xs" showLabel={false} showDots={false} />
           </span>
-        ) : null}
-        {children}
-        {!loading && iconEnd && (
-          <span className="fenzo-btn-icon-end inline-flex items-center justify-center shrink-0" aria-hidden="true">
-            {iconEnd}
-          </span>
-        )}
-        {!loading && showArrow && (
-          <AppIcon name="ui.forward" size="xs" className="fenzo-btn-arrow shrink-0 rtl:rotate-180" />
         )}
       </button>
     );

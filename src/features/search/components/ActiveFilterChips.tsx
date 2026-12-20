@@ -7,7 +7,6 @@ import { RATING_SYSTEMS } from '../../content-rating/data/ratingSystems';
 import { COUNTRY_LABELS, LANGUAGE_LABELS } from '../../smart-discovery/data/movieMetadata';
 import { SearchFilterState } from '../models/searchModel';
 import { SEARCH_DISCOVERY_COPY } from '../utils/searchCopy';
-import { MagneticButton } from '../../../components/ui/MagneticButton';
 
 interface ActiveFilterChipsProps {
   language: Language;
@@ -111,34 +110,28 @@ export const ActiveFilterChips: React.FC<ActiveFilterChipsProps> = ({
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="text-xs font-semibold text-[#555E58] dark:text-[#9D9FA8]">
+      <span className="text-xs font-medium text-[#555E58] dark:text-[#A0AAA2]">
         {copy.activePrefix}
       </span>
       {chips.map((chip) => (
-        <MagneticButton
+        <button
           key={chip.id}
-          variant="custom"
-          magneticStrength="subtle"
-          maxOffset={3}
           type="button"
           onClick={chip.onClear}
-          className="fenzo-btn fenzo-btn-chip is-active min-h-[32px] px-2.5 text-xs font-medium"
+          className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-[#70E000]/35 bg-[#70E000]/10 px-2.5 text-xs font-medium text-[#2D6200] dark:text-[#70E000] hover:bg-[#70E000]/18 transition-colors cursor-pointer whitespace-nowrap"
         >
           <span>{chip.label}</span>
-          <AppIcon name="ui.close" size={12} className="text-[#141815] dark:text-[#F5F5F7]" />
-        </MagneticButton>
+          <AppIcon name="ui.close" size={11} />
+        </button>
       ))}
-      <MagneticButton
-        variant="custom"
-        magneticStrength="subtle"
-        maxOffset={3}
+      <button
         type="button"
         onClick={onClearAll}
-        className="fenzo-btn fenzo-btn-ghost min-h-[32px] px-2.5 text-xs font-semibold text-[#3E414A] dark:text-[#70E000]"
+        className="inline-flex h-7 items-center gap-1 rounded-lg px-2 text-xs font-medium text-[#555E58] dark:text-[#A0AAA2] hover:text-[#141815] dark:hover:text-[#F5F7F4] transition-colors cursor-pointer whitespace-nowrap"
       >
         <AppIcon name="ui.reset" size={12} />
         <span>{copy.clearAll}</span>
-      </MagneticButton>
+      </button>
     </div>
   );
 };

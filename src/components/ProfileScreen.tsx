@@ -12,6 +12,8 @@ import {
 import { USER_AVATAR_URL } from '../data/catalog';
 import { UI_COPY } from '../i18n/translations';
 import { MediaImage } from './MediaImage';
+import { FenzoShieldLoader } from './loading';
+import { FenzoServerErrorPage } from './errors';
 import { PosterCard } from './PosterCard';
 import { ProfileSkeleton, useDelayedLoading } from './Skeleton';
 import { EpisodeNotification } from '../features/notifications/models/notificationModel';
@@ -21,6 +23,16 @@ import { UserTasteProfileModel } from '../features/recommendations/models/recomm
 import { UserTasteProfileCard } from '../features/recommendations/components/UserTasteProfileCard';
 import { RECOMMENDATIONS_COPY } from '../features/recommendations/utils/recommendationsCopy';
 import { MagneticButton } from './ui/MagneticButton';
+import { Profile } from '../features/profiles/models/profileModel';
+import { ProfileCard } from '../features/profiles/components/ProfileCard';
+import { AddProfileCard } from '../features/profiles/components/AddProfileCard';
+import { ProfileLimitIndicator } from '../features/profiles/components/ProfileLimitIndicator';
+import { ProfileLimitGuard } from '../features/profiles/components/ProfileLimitGuard';
+import {
+  ProfileLimitSnapshot,
+  SubscriptionAccessService,
+} from '../features/profiles/services/SubscriptionAccessService';
+import { PROFILES_COPY } from '../features/profiles/utils/profileCopy';
 
 interface ProfileScreenProps {
   catalog: MediaItem[];
@@ -36,7 +48,9 @@ interface ProfileScreenProps {
   explicitFavoriteGenres?: GenreId[];
   isLoading?: boolean;
   error?: string | null;
+  errorStatus?: number | null;
   onRetry?: () => void;
+  onBackToHome?: () => void;
   onToggleFavoriteGenre?: (genreId: GenreId) => void;
   onToggleFavoriteMovie?: (movieId: string) => void;
   onRemoveMovieExclusion?: (movieId: string) => void;
@@ -55,6 +69,14 @@ interface ProfileScreenProps {
   onUpdateAccount?: (patch: Partial<UserAccount>) => void;
   onShowToast?: (msg: string) => void;
   onNavigateToMembership?: () => void;
+  onOpenProfiles?: () => void;
+  profiles?: Profile[];
+  activeProfileId?: string | null;
+  limitSnapshot?: ProfileLimitSnapshot;
+  onSelectProfile?: (profileId: string, pin?: string) => boolean;
+  onOpenCreateProfile?: () => void;
+  onOpenEditProfile?: (profile: Profile) => void;
+  onLimitReached?: (snapshot: ProfileLimitSnapshot) => void;
 }
 
 export const ProfileScreen: React.FC<ProfileScreenProps> = ({
@@ -71,7 +93,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   explicitFavoriteGenres = [],
   isLoading = false,
   error = null,
+  errorStatus = null,
   onRetry,
+  onBackToHome,
   onToggleFavoriteGenre,
   onToggleFavoriteMovie,
   onRemoveMovieExclusion,
@@ -90,13 +114,24 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   onUpdateAccount,
   onShowToast,
   onNavigateToMembership,
+  onOpenProfiles,
+  profiles = [],
+  activeProfileId = null,
+  limitSnapshot,
+  onSelectProfile,
+  onOpenCreateProfile,
+  onOpenEditProfile,
+  onLimitReached,
 }) => {
   const copy = UI_COPY[language].profile;
   const authCopy = UI_COPY[language].auth;
   const notifCopy = UI_COPY[language].notifications;
   const tasteCopy = RECOMMENDATIONS_COPY[language].profile;
+  const profilesCopy = PROFILES_COPY[language] || PROFILES_COPY.en;
+  const resolvedLimitSnapshot =
+    limitSnapshot ?? SubscriptionAccessService.getLimitSnapshot(account, profiles);
   const showSkeleton = useDelayedLoading(Boolean(isLoading), 110);
-  const [activeTab, setActiveTab] = useState<'watchlist' | 'continue' | 'history' | 'taste' | 'notifications'>('watchlist');
+  const [activeTab, setActiveTab] = useState<'profiles' | 'watchlist' | 'continue' | 'history' | 'taste' | 'notifications'>('watchlist');
   const DEFAULT_COVER_POS = { x: 50, y: 50, zoom: 1 };
   const activeCoverPos = account.coverPosition ?? DEFAULT_COVER_POS;
 
@@ -353,37 +388,25 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
     return <ProfileSkeleton />;
   }
 
-  if (error && !tasteProfile && watchlistItems.length === 0 && historyItems.length === 0) {
-    const errorTitle =
-      language === 'fa'
-        ? 'خطا در بارگذاری پروفایل'
-        : language === 'ar'
-        ? 'تعذر تحميل الملف الشخصي'
-        : 'Unable to load profile';
-    const retryLabel =
-      language === 'fa' ? 'تلاش مجدد' : language === 'ar' ? 'إعادة المحاولة' : 'Try Again';
-
+  if (isLoading && !tasteProfile && watchlistItems.length === 0 && historyItems.length === 0) {
     return (
-      <div className="fenzo-shell py-20">
-        <div className="fenzo-surface mx-auto max-w-lg rounded-3xl p-8 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3E414A]/15 dark:bg-[#202329] text-[#2D6200] dark:text-[#70E000] ring-1 ring-[#111412]/10 dark:ring-white/10">
-            <AppIcon name="ui.error" size="xl" />
-          </div>
-          <h2 className="mt-4 text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">{errorTitle}</h2>
-          <p className="mt-2 text-sm text-[#191A1F]/75 dark:text-[#9D9FA8]">{error}</p>
-          {onRetry && (
-            <MagneticButton
-              variant="custom"
-              magneticStrength="strong"
-              onClick={onRetry}
-              className="fenzo-btn fenzo-btn-primary mt-6 min-h-[42px] px-5 text-xs sm:text-sm"
-            >
-              <AppIcon name="ui.reset" size="xs" />
-              <span>{retryLabel}</span>
-            </MagneticButton>
-          )}
+      <div className="min-h-[70vh] flex items-center justify-center" aria-busy="true">
+        <div className="rounded-2xl border border-[#70E000]/20 bg-[#080B09] px-8 py-6">
+          <FenzoShieldLoader size="md" language={language} showLabel showDots />
         </div>
       </div>
+    );
+  }
+
+  if (error && !tasteProfile && watchlistItems.length === 0 && historyItems.length === 0) {
+    return (
+      <FenzoServerErrorPage
+        language={language}
+        error={error}
+        statusCode={errorStatus}
+        onRetry={onRetry}
+        onBackToHome={onBackToHome}
+      />
     );
   }
 
@@ -486,6 +509,20 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 { id: 'history', label: `${copy.historyTab} (${historyItems.length})` },
                 { id: 'taste', label: tasteCopy.title },
                 { id: 'notifications', label: `${notifCopy.title} (${notifications.length})` },
+                ...(profiles.length > 0
+                  ? [
+                      {
+                        id: 'profiles' as const,
+                        label: `${
+                          language === 'fa'
+                            ? 'پروفایل‌ها'
+                            : language === 'ar'
+                            ? 'الملفات'
+                            : 'Profiles'
+                        } (${resolvedLimitSnapshot.currentCount}/${resolvedLimitSnapshot.maxProfiles})`,
+                      },
+                    ]
+                  : []),
               ] as const
             ).map((tab) => (
               <MagneticButton
@@ -502,6 +539,18 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 {tab.label}
               </MagneticButton>
             ))}
+
+            {onOpenProfiles && (
+              <MagneticButton
+                variant="custom"
+                magneticStrength="medium"
+                onClick={onOpenProfiles}
+                className="fenzo-btn fenzo-btn-primary min-h-[42px] px-4 py-2 text-xs sm:text-sm"
+              >
+                <AppIcon name="profile.account" size="xs" />
+                <span>{profilesCopy.backToProfiles}</span>
+              </MagneticButton>
+            )}
 
             <MagneticButton
               variant="custom"
@@ -598,6 +647,70 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         </div>
 
         <div className="mt-6">
+          {activeTab === 'profiles' && profiles.length > 0 && (
+            <div className="rounded-2xl bg-[#080B09] border border-white/[0.08] p-5 sm:p-8 space-y-6">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#F5F7F4]">
+                    {profilesCopy.whoIsWatching}
+                  </h2>
+                  <p className="mt-1 text-xs sm:text-sm text-[#A0AAA2]">
+                    {profilesCopy.chooseProfileSubtitle}
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <ProfileLimitIndicator
+                    snapshot={resolvedLimitSnapshot}
+                    language={language}
+                    compact
+                  />
+                  {onOpenProfiles && (
+                    <button
+                      type="button"
+                      onClick={onOpenProfiles}
+                      className="inline-flex items-center gap-2 min-h-[40px] px-4 rounded-lg border border-white/14 bg-[#111713] text-xs font-medium text-[#F5F7F4] hover:border-[#70E000]/60 hover:text-[#70E000] transition-colors cursor-pointer"
+                    >
+                      <span>{profilesCopy.manageProfiles}</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
+                {profiles.map((prof) => (
+                  <ProfileCard
+                    key={prof.id}
+                    profile={prof}
+                    language={language}
+                    isActive={activeProfileId === prof.id}
+                    onSelect={(selected) => {
+                      if (selected.pinCodeHash && onOpenProfiles) {
+                        onOpenProfiles();
+                        return;
+                      }
+                      onSelectProfile?.(selected.id);
+                    }}
+                    onEdit={onOpenEditProfile}
+                  />
+                ))}
+                {onOpenCreateProfile && (
+                  <ProfileLimitGuard
+                    snapshot={resolvedLimitSnapshot}
+                    language={language}
+                    onAllowed={onOpenCreateProfile}
+                    onLimitReached={onLimitReached}
+                  >
+                    {({ isAtLimit, shouldPromptUpgrade, trigger }) =>
+                      !isAtLimit || shouldPromptUpgrade ? (
+                        <AddProfileCard language={language} onClick={trigger} />
+                      ) : null
+                    }
+                  </ProfileLimitGuard>
+                )}
+              </div>
+            </div>
+          )}
+
           {activeTab === 'watchlist' && (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
               {watchlistItems.map((item) => (

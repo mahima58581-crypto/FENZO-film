@@ -1,4 +1,5 @@
 import React from 'react';
+import { FenzoDoubleLayerLoader } from '../loading';
 import { CarouselRowSkeleton } from './MovieGridSkeleton';
 import { ShimmerEffect, SkeletonBase, SkeletonStagger } from './SkeletonBase';
 
@@ -13,16 +14,20 @@ export const MovieDetailsSkeleton: React.FC<MovieDetailsSkeletonProps> = React.m
       aria-busy="true"
       aria-live="polite"
       aria-label="Loading movie details"
-      className={`pb-24 md:pb-16 bg-[#F5F5F7] dark:bg-[#17191D] pointer-events-none select-none ${className}`}
+      className={`pb-24 md:pb-16 bg-[#F5F5F7] dark:bg-[#080B09] pointer-events-none select-none ${className}`}
     >
       {/* 1. Large Cinematic Hero Backdrop + Poster + Metadata + Actions */}
-      <section className="relative min-h-[540px] sm:min-h-[610px] lg:min-h-[680px] flex items-end overflow-hidden bg-white dark:bg-[#17191D]">
+      <section className="relative min-h-[540px] sm:min-h-[610px] lg:min-h-[680px] flex items-end overflow-hidden bg-white dark:bg-[#080B09]">
         <SkeletonBase rounded="none" tone="on-dark" className="absolute inset-0 opacity-60" />
 
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#17191D] via-[#17191D]/78 to-[#17191D]/45"
+          className="absolute inset-0 bg-gradient-to-t from-[#080B09] via-[#080B09]/78 to-[#080B09]/45"
         />
+
+        <div className="pointer-events-none absolute top-24 inset-x-0 z-10 flex justify-center">
+          <FenzoDoubleLayerLoader size="md" showLabel showDots />
+        </div>
 
         <div className="relative z-10 fenzo-shell pt-24 pb-10 sm:pb-14">
           {/* Top Back Action */}

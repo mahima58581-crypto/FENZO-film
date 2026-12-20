@@ -1,7 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Language, UserAccount } from '../../../types/streaming';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { UserAccount } from '../../../types/streaming';
 import { Profile, ProfileCreationInput, ProfileUpdateInput } from '../models/profileModel';
-import { profileService } from '../services/profileService';
+import { ProfileLimitError, profileService } from '../services/profileService';
+import {
+  ProfileCreationGuardResult,
+  SubscriptionAccessService,
+} from '../services/SubscriptionAccessService';
 
 export function useProfiles(account: UserAccount) {
   const accountId = account.email || 'layla@fenzocinema.com';
@@ -12,17 +16,19 @@ export function useProfiles(account: UserAccount) {
     if (storedActive && list.some((p) => p.id === storedActive)) {
       return storedActive;
     }
-    const def = list.find((p) => p.isDefault) || list[0];
+    const def = list.find((p) => p.isOwner) || list.find((p) => p.isDefault) || list[0];
     return def ? def.id : null;
   });
 
   const [pinModalProfile, setPinModalProfile] = useState<Profile | null>(null);
+  const [upgradeDialogOpen, setUpgradeDialogOpen] = useState(false);
+  const [profileError, setProfileError] = useState<string | null>(null);
 
   useEffect(() => {
     const list = profileService.getProfiles(accountId);
     setProfiles(list);
     if (!activeProfileId || !list.some((p) => p.id === activeProfileId)) {
-      const def = list.find((p) => p.isDefault) || list[0];
+      const def = list.find((p) => p.isOwner) || list.find((p) => p.isDefault) || list[0];
       if (def) {
         setActiveProfileId(def.id);
         profileService.setActiveProfileId(def.id);
@@ -31,6 +37,28 @@ export function useProfiles(account: UserAccount) {
   }, [accountId, activeProfileId]);
 
   const activeProfile = profiles.find((p) => p.id === activeProfileId) || profiles[0] || null;
+
+  const limitSnapshot = useMemo(
+    () => SubscriptionAccessService.getLimitSnapshot(account, profiles),
+    [account, profiles]
+  );
+
+  const canCreateProfile = useCallback(
+    (candidateName?: string): ProfileCreationGuardResult =>
+      SubscriptionAccessService.canCreateProfile(account, profiles, candidateName),
+    [account, profiles]
+  );
+
+  const canDeleteProfile = useCallback(
+    (profile: Profile): boolean => SubscriptionAccessService.canDeleteProfile(profile, profiles),
+    [profiles]
+  );
+
+  const isPrimaryOwner = useCallback(
+    (profile: Profile): boolean =>
+      SubscriptionAccessService.isPrimaryOwnerProfile(profile, profiles),
+    [profiles]
+  );
 
   const selectProfile = useCallback(
     (profileId: string, pinInput?: string): boolean => {
@@ -57,30 +85,61 @@ export function useProfiles(account: UserAccount) {
   );
 
   const createProfile = useCallback(
-    (input: ProfileCreationInput): Profile => {
-      const created = profileService.createProfile(accountId, input, account.planId);
-      setProfiles(profileService.getProfiles(accountId));
-      return created;
+    (input: ProfileCreationInput): Profile | null => {
+      setProfileError(null);
+      try {
+        const created = profileService.createProfile(accountId, input, account);
+        const updated = profileService.getProfiles(accountId);
+        setProfiles(updated);
+        return created;
+      } catch (err) {
+        if (err instanceof ProfileLimitError) {
+          setProfileError(err.localizedMessage.ar);
+          if (err.code === 'limit_reached' && limitSnapshot.isFreePlan) {
+            setUpgradeDialogOpen(true);
+          }
+          throw err;
+        }
+        throw err;
+      }
     },
-    [accountId, account.planId]
+    [accountId, account, limitSnapshot.isFreePlan]
   );
 
   const updateProfile = useCallback(
     (input: ProfileUpdateInput): void => {
-      const updated = profileService.updateProfile(accountId, input);
-      setProfiles(updated);
+      setProfileError(null);
+      try {
+        const updated = profileService.updateProfile(accountId, input);
+        setProfiles(updated);
+      } catch (err) {
+        if (err instanceof ProfileLimitError) {
+          setProfileError(err.localizedMessage.ar);
+        }
+        throw err;
+      }
     },
     [accountId]
   );
 
   const deleteProfile = useCallback(
-    (profileId: string): void => {
-      const updated = profileService.deleteProfile(accountId, profileId);
-      setProfiles(updated);
-      if (activeProfileId === profileId && updated.length > 0) {
-        const nextId = updated[0].id;
-        setActiveProfileId(nextId);
-        profileService.setActiveProfileId(nextId);
+    (profileId: string): boolean => {
+      setProfileError(null);
+      try {
+        const updated = profileService.deleteProfile(accountId, profileId);
+        setProfiles(updated);
+        if (activeProfileId === profileId && updated.length > 0) {
+          const next = updated.find((p) => p.isOwner) || updated[0];
+          setActiveProfileId(next.id);
+          profileService.setActiveProfileId(next.id);
+        }
+        return true;
+      } catch (err) {
+        if (err instanceof ProfileLimitError) {
+          setProfileError(err.localizedMessage.ar);
+          return false;
+        }
+        throw err;
       }
     },
     [accountId, activeProfileId]
@@ -102,14 +161,23 @@ export function useProfiles(account: UserAccount) {
     profiles,
     activeProfile,
     activeProfileId,
+    subscriptionPlan: limitSnapshot.subscriptionPlan,
+    limitSnapshot,
+    maxProfilesAllowed: limitSnapshot.maxProfiles,
     pinModalProfile,
     setPinModalProfile,
+    upgradeDialogOpen,
+    setUpgradeDialogOpen,
+    profileError,
+    clearProfileError: () => setProfileError(null),
+    canCreateProfile,
+    canDeleteProfile,
+    isPrimaryOwner,
     selectProfile,
     createProfile,
     updateProfile,
     deleteProfile,
     setDefaultProfile,
     refreshProfiles,
-    maxProfilesAllowed: profileService.getMaxProfilesForPlan(account.planId),
   };
 }

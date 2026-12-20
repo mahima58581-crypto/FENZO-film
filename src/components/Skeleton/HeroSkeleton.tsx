@@ -9,7 +9,7 @@ export const HeroSkeleton: React.FC<HeroSkeletonProps> = React.memo(({ className
   <section
     aria-busy="true"
     aria-label="Loading featured showcase"
-    className={`relative -mt-14 md:-mt-[74px] w-full overflow-hidden bg-white dark:bg-[#17191D] pointer-events-none select-none ${className}`}
+    className={`relative -mt-14 md:-mt-[74px] w-full overflow-hidden bg-white dark:bg-[#080B09] pointer-events-none select-none ${className}`}
   >
     <div className="relative min-h-[640px] sm:min-h-[680px] lg:min-h-[760px] flex flex-col justify-end">
       {/* Cinematic Backdrop Shimmer Surface */}
@@ -18,11 +18,11 @@ export const HeroSkeleton: React.FC<HeroSkeletonProps> = React.memo(({ className
       {/* Layered Contrast Gradients Matching Real HeroSection */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#17191D] via-[#17191D]/72 to-[#17191D]/45"
+        className="absolute inset-0 bg-gradient-to-t from-[#080B09] via-[#080B09]/74 to-[#080B09]/45"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#17191D]/92 via-[#17191D]/45 to-transparent rtl:bg-gradient-to-l"
+        className="absolute inset-0 bg-gradient-to-r from-[#080B09]/92 via-[#080B09]/45 to-transparent rtl:bg-gradient-to-l"
       />
 
       {/* Content Container Matching HeroSection Grid */}

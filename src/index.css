@@ -1,11 +1,14 @@
 @import "tailwindcss";
-@import "./styles/fenzo-buttons.css";
 @import "./components/ui/button.css";
+@import "./styles/fenzo-buttons.css";
 @import "./features/watch-party/styles/watch-party.css";
 @import "./components/MovieCard/ExpandableMovieCard.css";
 @import "./components/Skeleton/FenzoSkeleton.css";
 @import "./components/InfiniteCarousel/InfiniteCinematicCarousel.css";
 @import "./components/loading/fenzo-loading.css";
+@import "./components/transitions/fenzo-transitions.css";
+@import "./features/player/styles/fenzo-player.css";
+@import "./features/profiles/styles/fenzo-profiles.css";
 @import "./components/CinematicBackground.css";
 @import "./components/icons/iconStyles.css";
 @import "./features/membership/components/plans/membership-plans.css";

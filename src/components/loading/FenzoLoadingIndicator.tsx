@@ -1,5 +1,6 @@
 import React from 'react';
 import { Language } from '../../types/streaming';
+import { FenzoHexagonLoader } from './FenzoHexagonLoaders';
 
 export const FENZO_LOADING_MESSAGES: Record<Language, string[]> = {
   en: ['Preparing your cinema experience', 'Loading FENZO'],
@@ -45,12 +46,13 @@ export const FenzoLoadingIndicator: React.FC<FenzoLoadingIndicatorProps> = ({
       <div
         role="status"
         aria-live="polite"
-        className={`inline-flex items-center gap-3 rounded-lg bg-white/95 dark:bg-[#080A09]/92 px-3.5 py-2 border border-[#111412]/10 dark:border-white/10 shadow-[0_10px_28px_rgba(17,20,18,0.12)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.8)] ${className}`}
+        className={`inline-flex items-center gap-3 rounded-xl bg-[#080B09]/92 px-3.5 py-2 border border-[#70E000]/20 shadow-[0_12px_32px_rgba(0,0,0,0.8)] ${className}`}
       >
+        <FenzoHexagonLoader size="xs" showLabel={false} showDots={false} />
         <div
           dir="ltr"
           aria-hidden="true"
-          className="relative h-[2px] w-14 overflow-hidden rounded-full bg-[#111412]/12 dark:bg-white/10"
+          className="relative h-[2px] w-14 overflow-hidden rounded-full bg-white/10"
         >
           {hasRealProgress ? (
             <div
@@ -64,7 +66,7 @@ export const FenzoLoadingIndicator: React.FC<FenzoLoadingIndicatorProps> = ({
           )}
         </div>
         {label && (
-          <span className="text-xs font-medium tracking-wide text-[#555E58] dark:text-[#A0A4AB]">{label}</span>
+          <span className="text-xs font-medium tracking-wide text-[#A0AAA2]">{label}</span>
         )}
       </div>
     );
@@ -80,7 +82,7 @@ export const FenzoLoadingIndicator: React.FC<FenzoLoadingIndicatorProps> = ({
       <div
         dir="ltr"
         aria-hidden="true"
-        className="relative h-[2px] w-full bg-[#111412]/12 dark:bg-white/10 rounded-full"
+        className="relative h-[2px] w-full bg-white/12 rounded-full"
       >
         {hasRealProgress ? (
           <div
@@ -102,7 +104,7 @@ export const FenzoLoadingIndicator: React.FC<FenzoLoadingIndicatorProps> = ({
       {/* Quiet aligned metadata row: subtle label + real 00%..100% readout */}
       {(label || (showPercentage && hasRealProgress)) && (
         <div
-          className={`mt-3.5 flex w-full items-center text-[11px] tracking-[0.14em] text-[#555E58] dark:text-[#A0A4AB] ${
+          className={`mt-3.5 flex w-full items-center text-[11px] tracking-[0.14em] text-[#A0AAA2] ${
             label && showPercentage && hasRealProgress
               ? 'justify-between gap-4'
               : 'justify-center'
@@ -112,7 +114,7 @@ export const FenzoLoadingIndicator: React.FC<FenzoLoadingIndicatorProps> = ({
           {showPercentage && hasRealProgress && (
             <span
               dir="ltr"
-              className="font-mono tabular-nums text-[11px] font-medium tracking-[0.18em] text-[#2D6200] dark:text-[#70E000] shrink-0"
+              className="font-mono tabular-nums text-[11px] font-medium tracking-[0.18em] text-[#70E000] shrink-0"
             >
               {formattedPercent}
             </span>

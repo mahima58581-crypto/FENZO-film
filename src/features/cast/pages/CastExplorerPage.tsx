@@ -3,6 +3,7 @@ import { Language } from '../../../types/streaming';
 import { AppIcon } from '../../../components/icons';
 import { CATALOG } from '../../../data/catalog';
 import { ScrollReveal } from '../../../components/ScrollReveal';
+import { CastSkeleton } from '../../../components/Skeleton';
 import { CastExplorerSections, PersonDepartment } from '../models/castModel';
 import { castService } from '../services/castService';
 import { CAST_EXPLORER_COPY } from '../utils/castCopy';
@@ -14,6 +15,7 @@ interface CastExplorerPageProps {
   language: Language;
   sections: CastExplorerSections;
   favoritePersonIds: string[];
+  isLoading?: boolean;
   onSelectPerson: (personId: string) => void;
   onToggleFavoritePerson: (personId: string) => void;
 }
@@ -22,6 +24,7 @@ export const CastExplorerPage: React.FC<CastExplorerPageProps> = ({
   language,
   sections,
   favoritePersonIds,
+  isLoading = false,
   onSelectPerson,
   onToggleFavoritePerson,
 }) => {
@@ -36,6 +39,14 @@ export const CastExplorerPage: React.FC<CastExplorerPageProps> = ({
     if (!isFiltering) return [];
     return castService.searchPeople(query, departmentFilter);
   }, [isFiltering, query, departmentFilter]);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-[#F5F5F7] dark:bg-[#101213] pt-20 pb-24 md:pb-16">
+        <CastSkeleton mode="explorer" count={5} />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#F5F5F7] dark:bg-[#101213] text-[#101114] dark:text-[#F5F7F5] pb-24 md:pb-16 fenzo-loaded-reveal">

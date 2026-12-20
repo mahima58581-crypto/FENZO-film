@@ -27,7 +27,9 @@ interface CategoriesPageProps {
   tasteProfile?: UserTasteProfileModel | null;
   isLoading?: boolean;
   error?: string | null;
+  errorStatus?: number | null;
   onRetry?: () => void;
+  onBackToHome?: () => void;
   onCategoryRouteChange?: (categorySlug: string | null) => void;
   onClearInitialGenre?: () => void;
   onOpenDetails: (item: MediaItem) => void;
@@ -80,7 +82,9 @@ export const CategoriesPage: React.FC<CategoriesPageProps> = ({
   tasteProfile = null,
   isLoading = false,
   error = null,
+  errorStatus = null,
   onRetry,
+  onBackToHome,
   onCategoryRouteChange,
   onClearInitialGenre,
   onOpenDetails,
@@ -102,7 +106,9 @@ export const CategoriesPage: React.FC<CategoriesPageProps> = ({
       tasteProfile={tasteProfile}
       isLoading={isLoading}
       error={error}
+      errorStatus={errorStatus}
       onRetry={onRetry}
+      onBackToHome={onBackToHome}
       onCategoryRouteChange={(slug) => {
         if (!slug) onClearInitialGenre?.();
         onCategoryRouteChange?.(slug);

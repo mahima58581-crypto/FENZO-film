@@ -8,7 +8,12 @@ export interface SearchDiscoveryCopy {
     title: string;
     subtitle: string;
     aiJumpCta: string;
+    aiModeToggle: string;
+    catalogModeToggle: string;
+    clearSearch: string;
+    examplesLabel: string;
     placeholder: string;
+    aiPlaceholder: string;
     clearAria: string;
     searchButton: string;
     suggestionsHeader: string;
@@ -47,12 +52,14 @@ export interface SearchDiscoveryCopy {
     mobileTitle: string;
     applyFilters: string;
     clearAll: string;
+    resetShort: string;
     activePrefix: string;
     contentType: string;
     allTypes: string;
     moviesOnly: string;
     seriesOnly: string;
     genresLabel: string;
+    allGenres: string;
     countryLabel: string;
     allCountries: string;
     originalLanguageLabel: string;
@@ -101,6 +108,7 @@ export interface SearchDiscoveryCopy {
     clearHistory: string;
     removeEntryAria: string;
     popularTitle: string;
+    categoriesTitle: string;
   };
   explorer: {
     title: string;
@@ -122,12 +130,16 @@ export interface SearchDiscoveryCopy {
 export const SEARCH_DISCOVERY_COPY: Record<Language, SearchDiscoveryCopy> = {
   en: {
     hero: {
-      kicker: 'FENZO Search & Discovery Studio',
+      kicker: 'FENZO Discovery',
       title: 'Discover Your Next Story',
-      subtitle:
-        'Search across international, Arabic, and Iranian cinema by title, cast, director, language, or mood—or describe what you want in natural language.',
-      aiJumpCta: 'Try AI Story Discovery',
-      placeholder: 'Search titles, actors, directors, countries, languages, or keywords...',
+      subtitle: 'Discover movies and series tailored to your taste.',
+      aiJumpCta: 'AI Story Match',
+      aiModeToggle: 'AI Discovery',
+      catalogModeToggle: 'Direct Search',
+      clearSearch: 'Clear search',
+      examplesLabel: 'Story prompts',
+      placeholder: "Search for a movie or describe what you'd love to watch...",
+      aiPlaceholder: 'Describe mood, twist, genre, or a title you liked...',
       clearAria: 'Clear search query',
       searchButton: 'Search',
       suggestionsHeader: 'Live Catalog Matches',
@@ -142,20 +154,20 @@ export const SEARCH_DISCOVERY_COPY: Record<Language, SearchDiscoveryCopy> = {
       },
     },
     ai: {
-      kicker: 'FENZO AI · Deterministic Intent Analyzer',
-      title: "Tell FENZO What You're Looking For",
+      kicker: 'AI Story Discovery',
+      title: 'AI Story Discovery',
       subtitle: 'Describe the story you want. Let FENZO find the closest matches.',
-      prototypeBadge: 'Local Intent Engine · Ready for NestJS AI Provider',
+      prototypeBadge: 'Smart Story Match',
       inputPlaceholder:
         'Describe mood, genre, ending, cast, director, or a title you liked...',
       submitButton: 'Find Matches',
-      refineButton: 'Refine Session',
-      newSessionButton: 'New Session',
+      refineButton: 'Refine',
+      newSessionButton: 'Clear AI',
       editQueryLabel: 'Edit or refine request',
       examplesLabel: 'Example Discovery Prompts',
-      extractedIntentLabel: 'Detected Criteria (Click to remove)',
-      applyToGridButton: 'Filter Main Catalog With Intent',
-      whyMatchedLabel: 'Why this matched',
+      extractedIntentLabel: 'Matched criteria',
+      applyToGridButton: 'Use as Catalog Filters',
+      whyMatchedLabel: 'Why it fits',
       noMatchesText:
         'No titles matched every constraint of this prompt. Try removing a restriction or switching genres.',
       emptyCatalogText:
@@ -163,11 +175,10 @@ export const SEARCH_DISCOVERY_COPY: Record<Language, SearchDiscoveryCopy> = {
       excludedPrefix: 'Exclude',
       similarPrefix: 'Similar to',
       examples: [
-        'Find a mystery movie with an unexpected ending.',
-        'I want a complex crime series.',
+        'I want a mystery movie with an unexpected ending.',
+        'An action movie packed with suspense.',
+        'A mini-series worth watching.',
         'Recommend something similar to Inception.',
-        'Find a family-friendly adventure movie.',
-        'Show me a science-fiction movie with a psychological story.',
       ],
     },
     filters: {
@@ -175,34 +186,36 @@ export const SEARCH_DISCOVERY_COPY: Record<Language, SearchDiscoveryCopy> = {
       mobileTitle: 'Refine Search Filters',
       applyFilters: 'Apply Filters',
       clearAll: 'Clear All',
-      activePrefix: 'Active Filters:',
-      contentType: 'Content Type',
+      resetShort: 'Reset',
+      activePrefix: 'Active:',
+      contentType: 'Type',
       allTypes: 'All',
       moviesOnly: 'Movies',
-      seriesOnly: 'TV Series',
-      genresLabel: 'Genres',
+      seriesOnly: 'Series',
+      genresLabel: 'Genre',
+      allGenres: 'All Genres',
       countryLabel: 'Country',
       allCountries: 'All Countries',
-      originalLanguageLabel: 'Original Language',
+      originalLanguageLabel: 'Language',
       allLanguages: 'All Languages',
       audioLanguageLabel: 'Audio Language',
       subtitleLanguageLabel: 'Subtitle Language',
       releaseStatusLabel: 'Release Status',
-      yearExactLabel: 'Release Year',
+      yearExactLabel: 'Year',
       allYears: 'Any Year',
       yearRangeLabel: 'Year Range',
       yearFrom: 'From',
       yearTo: 'To',
-      minRatingLabel: 'Minimum Rating',
+      minRatingLabel: 'Rating',
       anyRating: 'Any Rating',
-      ageRatingLabel: 'Age Classification',
-      allAges: 'All Ratings',
+      ageRatingLabel: 'Age Rating',
+      allAges: 'All Ages',
       runtimeLabel: 'Runtime',
       runtimeOptions: {
         all: 'Any Duration',
-        short: 'Short (< 90 min)',
-        medium: 'Standard (90–135 min)',
-        long: 'Extended (> 135 min)',
+        short: 'Short (< 90m)',
+        medium: 'Standard (90–135m)',
+        long: 'Extended (> 135m)',
       },
     },
     results: {
@@ -243,6 +256,7 @@ export const SEARCH_DISCOVERY_COPY: Record<Language, SearchDiscoveryCopy> = {
       clearHistory: 'Clear History',
       removeEntryAria: 'Remove search term',
       popularTitle: 'Popular Searches',
+      categoriesTitle: 'Trending Categories',
     },
     explorer: {
       title: 'Discovery Explorer',
@@ -264,12 +278,16 @@ export const SEARCH_DISCOVERY_COPY: Record<Language, SearchDiscoveryCopy> = {
   },
   ar: {
     hero: {
-      kicker: 'استوديو البحث والاكتشاف من FENZO',
-      title: 'اكتشف قصتك التالية',
-      subtitle:
-        'ابحث في السينما العالمية والعربية والإيرانية بالعنوان أو الممثلين أو المخرج أو اللغة، أو صف ما تبحث عنه بلغة طبيعية.',
-      aiJumpCta: 'جرّب الاكتشاف الذكي',
-      placeholder: 'ابحث عن عنوان، ممثل، مخرج، دولة، لغة أو كلمة مفتاحية...',
+      kicker: 'بحث FENZO السينمائي',
+      title: 'اكتشف قصتك القادمة',
+      subtitle: 'اكتشف الأفلام والمسلسلات التي تناسب ذوقك.',
+      aiJumpCta: 'بحث ذكي بالوصف',
+      aiModeToggle: 'بحث ذكي',
+      catalogModeToggle: 'بحث مباشر',
+      clearSearch: 'مسح البحث',
+      examplesLabel: 'جرّب وصفاً:',
+      placeholder: 'ابحث عن فيلم أو صف لنا ما تحب مشاهدته...',
+      aiPlaceholder: 'صف القصة أو المزاج أو النهاية التي تبحث عنها...',
       clearAria: 'مسح نص البحث',
       searchButton: 'بحث',
       suggestionsHeader: 'اقتراحات مباشرة من الدليل',
@@ -284,29 +302,28 @@ export const SEARCH_DISCOVERY_COPY: Record<Language, SearchDiscoveryCopy> = {
       },
     },
     ai: {
-      kicker: 'FENZO AI · محلل نوايا محلي حتمي',
-      title: 'أخبر FENZO بما تبحث عنه',
+      kicker: 'اكتشاف ذكي بالوصف',
+      title: 'اكتشاف ذكي بالوصف',
       subtitle: 'صف القصة التي تريدها، ودع FENZO يعثر على أقرب الأعمال تطابقاً.',
-      prototypeBadge: 'محلل محلي حتمي · جاهز للربط لاحقاً بخادم NestJS',
+      prototypeBadge: 'مطابقة ذكية',
       inputPlaceholder: 'صف المزاج، التصنيف، النهاية، المخرج أو عملاً أعجبك...',
-      submitButton: 'ابحث عن التطابقات',
-      refineButton: 'تنقيح الجلسة',
-      newSessionButton: 'جلسة جديدة',
+      submitButton: 'بحث',
+      refineButton: 'تحديث',
+      newSessionButton: 'مسح الوصف',
       editQueryLabel: 'عدّل أو نقّح طلبك',
       examplesLabel: 'أمثلة لوصف البحث',
-      extractedIntentLabel: 'المعايير المستخرجة (انقر للإزالة)',
-      applyToGridButton: 'تطبيق المعايير على الدليل الرئيسي',
+      extractedIntentLabel: 'المعايير المستخرجة',
+      applyToGridButton: 'تحويل إلى فلاتر الدليل',
       whyMatchedLabel: 'سبب التطابق',
       noMatchesText: 'لم يطابق أي عمل جميع قيود هذا الوصف. جرّب تخفيف بعض الشروط.',
       emptyCatalogText: 'الدليل فارغ حالياً ولا يمكن عرض نتائج للبحث الطبيعي.',
       excludedPrefix: 'استبعاد',
       similarPrefix: 'مشابه لـ',
       examples: [
-        'ابحث عن فيلم غموض بنهاية غير متوقعة.',
-        'أريد مسلسل جريمة معقد.',
+        'أريد فيلماً غامضاً بنهاية غير متوقعة.',
+        'فيلم أكشن مليء بالإثارة.',
+        'مسلسل قصير يستحق المشاهدة.',
         'اقترح عملاً مشابهاً لفيلم Inception.',
-        'ابحث عن فيلم مغامرة عائلي.',
-        'أرني فيلم خيال علمي بقصة نفسية.',
       ],
     },
     filters: {
@@ -314,25 +331,27 @@ export const SEARCH_DISCOVERY_COPY: Record<Language, SearchDiscoveryCopy> = {
       mobileTitle: 'تخصيص فلاتر البحث',
       applyFilters: 'تطبيق الفلاتر',
       clearAll: 'مسح الكل',
+      resetShort: 'إعادة ضبط',
       activePrefix: 'الفلاتر النشطة:',
-      contentType: 'نوع المحتوى',
+      contentType: 'النوع',
       allTypes: 'الكل',
       moviesOnly: 'أفلام',
       seriesOnly: 'مسلسلات',
       genresLabel: 'التصنيفات',
+      allGenres: 'كل التصنيفات',
       countryLabel: 'الدولة',
       allCountries: 'كل الدول',
-      originalLanguageLabel: 'اللغة الأصلية',
+      originalLanguageLabel: 'اللغة',
       allLanguages: 'كل اللغات',
       audioLanguageLabel: 'لغة الصوت',
       subtitleLanguageLabel: 'لغة الترجمة',
       releaseStatusLabel: 'حالة الإصدار',
-      yearExactLabel: 'سنة الإصدار',
+      yearExactLabel: 'السنة',
       allYears: 'كل السنوات',
       yearRangeLabel: 'نطاق السنوات',
       yearFrom: 'من',
       yearTo: 'إلى',
-      minRatingLabel: 'الحد الأدنى للتقييم',
+      minRatingLabel: 'التقييم',
       anyRating: 'أي تقييم',
       ageRatingLabel: 'التصنيف العمري',
       allAges: 'جميع الأعمار',
@@ -378,6 +397,7 @@ export const SEARCH_DISCOVERY_COPY: Record<Language, SearchDiscoveryCopy> = {
       clearHistory: 'مسح السجل',
       removeEntryAria: 'إزالة عبارة البحث',
       popularTitle: 'عمليات البحث الشائعة',
+      categoriesTitle: 'التصنيفات الشائعة',
     },
     explorer: {
       title: 'مستكشف التصنيفات',
@@ -397,12 +417,16 @@ export const SEARCH_DISCOVERY_COPY: Record<Language, SearchDiscoveryCopy> = {
   },
   fa: {
     hero: {
-      kicker: 'استودیوی جستجو و کشف FENZO',
+      kicker: 'جستجوی سینمایی FENZO',
       title: 'داستان بعدی خود را کشف کنید',
-      subtitle:
-        'در سینمای ایران، عرب و جهان بر اساس عنوان، بازیگر، کارگردان، کشور یا زبان جستجو کنید—یا حال‌وهوای داستان دلخواه‌تان را به زبان طبیعی توصیف کنید.',
-      aiJumpCta: 'کشف هوشمند داستان',
-      placeholder: 'جستجوی عنوان، بازیگر، کارگردان، کشور، زبان یا کلیدواژه...',
+      subtitle: 'فیلم‌ها و سریال‌هایی را کشف کنید که با سلیقه شما هم‌خوان است.',
+      aiJumpCta: 'جستجوی هوشمند داستان',
+      aiModeToggle: 'جستجوی هوشمند',
+      catalogModeToggle: 'جستجوی مستقیم',
+      clearSearch: 'پاک کردن جستجو',
+      examplesLabel: 'نمونه توصیف:',
+      placeholder: 'نام فیلم را بنویسید یا داستانی که دوست دارید ببینید توصیف کنید...',
+      aiPlaceholder: 'حال‌وهوا، ژانر یا پایانی که می‌خواهید را بنویسید...',
       clearAria: 'پاک کردن جستجو',
       searchButton: 'جستجو',
       suggestionsHeader: 'پیشنهادهای زنده از کاتالوگ',
@@ -417,19 +441,19 @@ export const SEARCH_DISCOVERY_COPY: Record<Language, SearchDiscoveryCopy> = {
       },
     },
     ai: {
-      kicker: 'FENZO AI · تحلیل‌گر قطعی نیت جستجو',
-      title: 'به FENZO بگویید دنبال چه چیزی هستید',
+      kicker: 'کشف هوشمند داستان',
+      title: 'کشف هوشمند داستان',
       subtitle: 'داستانی که می‌خواهید را توصیف کنید تا FENZO نزدیک‌ترین آثار را پیدا کند.',
-      prototypeBadge: 'موتور محلی بدون سرور · آماده اتصال به NestJS',
+      prototypeBadge: 'تطبیق هوشمند',
       inputPlaceholder:
         'ژانر، فضا، نوع پایان، کارگردان یا فیلمی که دوست داشتید را بنویسید...',
-      submitButton: 'یافتن آثار هم‌خوان',
-      refineButton: 'اصلاح نتایج',
-      newSessionButton: 'جلسه جدید',
+      submitButton: 'جستجو',
+      refineButton: 'به‌روزرسانی',
+      newSessionButton: 'پاک کردن توصیف',
       editQueryLabel: 'ویرایش یا دقیق‌تر کردن درخواست',
       examplesLabel: 'نمونه درخواست‌های کشف',
-      extractedIntentLabel: 'معیارهای استخراج‌شده (برای حذف کلیک کنید)',
-      applyToGridButton: 'اعمال معیارها روی کاتالوگ اصلی',
+      extractedIntentLabel: 'معیارهای استخراج‌شده',
+      applyToGridButton: 'تبدیل به فیلترهای کاتالوگ',
       whyMatchedLabel: 'دلیل تطابق',
       noMatchesText:
         'هیچ اثری با تمام قیدهای این درخواست هم‌خوان نبود. برخی محدودیت‌ها را کم کنید.',
@@ -437,11 +461,10 @@ export const SEARCH_DISCOVERY_COPY: Record<Language, SearchDiscoveryCopy> = {
       excludedPrefix: 'حذف',
       similarPrefix: 'مشابه',
       examples: [
-        'یه فیلم معمایی با پایان غیرمنتظره پیدا کن.',
-        'یه سریال جنایی پیچیده می‌خوام.',
+        'یک فیلم معمایی با پایان غیرمنتظره می‌خواهم.',
+        'یک فیلم اکشن و پرهیجان.',
+        'یک سریال کوتاه که ارزش دیدن داشته باشد.',
         'چیزی شبیه Inception پیشنهاد بده.',
-        'یک فیلم ماجراجویی خانوادگی پیدا کن.',
-        'یه فیلم علمی‌تخیلی با داستان روان‌شناختی نشون بده.',
       ],
     },
     filters: {
@@ -449,25 +472,27 @@ export const SEARCH_DISCOVERY_COPY: Record<Language, SearchDiscoveryCopy> = {
       mobileTitle: 'فیلترهای پیشرفته جستجو',
       applyFilters: 'اعمال فیلترها',
       clearAll: 'پاک کردن همه',
+      resetShort: 'بازنشانی',
       activePrefix: 'فیلترهای فعال:',
-      contentType: 'نوع محتوا',
+      contentType: 'نوع',
       allTypes: 'همه',
       moviesOnly: 'فیلم‌ها',
       seriesOnly: 'سریال‌ها',
       genresLabel: 'ژانرها',
+      allGenres: 'همه ژانرها',
       countryLabel: 'کشور',
       allCountries: 'همه کشورها',
-      originalLanguageLabel: 'زبان اصلی',
+      originalLanguageLabel: 'زبان',
       allLanguages: 'همه زبان‌ها',
       audioLanguageLabel: 'زبان صدا',
       subtitleLanguageLabel: 'زبان زیرنویس',
       releaseStatusLabel: 'وضعیت انتشار',
-      yearExactLabel: 'سال انتشار',
+      yearExactLabel: 'سال',
       allYears: 'همه سال‌ها',
       yearRangeLabel: 'بازه سال',
       yearFrom: 'از',
       yearTo: 'تا',
-      minRatingLabel: 'حداقل امتیاز',
+      minRatingLabel: 'امتیاز',
       anyRating: 'همه امتیازها',
       ageRatingLabel: 'رده‌بندی سنی',
       allAges: 'همه رده‌ها',
@@ -515,6 +540,7 @@ export const SEARCH_DISCOVERY_COPY: Record<Language, SearchDiscoveryCopy> = {
       clearHistory: 'پاک‌کردن تاریخچه',
       removeEntryAria: 'حذف مورد از تاریخچه',
       popularTitle: 'جستجوهای پرطرفدار',
+      categoriesTitle: 'ژانرهای پرطرفدار',
     },
     explorer: {
       title: 'کاوشگر ژانرها',

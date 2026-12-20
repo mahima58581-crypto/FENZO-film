@@ -239,6 +239,14 @@ async function startServer() {
     next();
   });
 
+  // 0. Connectivity Health Check (non-cached ping for genuine online verification)
+  app.get('/api/health', (_req: Request, res: Response) => {
+    res.status(200).json({ ok: true, service: 'fenzo' });
+  });
+  app.head('/api/health', (_req: Request, res: Response) => {
+    res.status(200).end();
+  });
+
   // 1. SMS Provider Status (never exposes secrets)
   app.get('/api/auth/provider-status', (_req: Request, res: Response) => {
     const { smsConfigured } = getSmsConfig();

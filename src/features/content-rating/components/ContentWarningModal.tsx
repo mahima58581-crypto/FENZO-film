@@ -179,7 +179,7 @@ export const ContentWarningModal: React.FC<ContentWarningModalProps> = ({
             variant="custom"
             magneticStrength="strong"
             onClick={() => onConfirm(dontAskAgain)}
-            className="fenzo-btn fenzo-btn-primary min-h-[42px] px-5 py-2 text-xs sm:text-sm"
+            className="fenzo-btn fenzo-btn-play fenzo-btn-md"
           >
             <AppIcon name="media.play" size={14} filled stateMotion="play" />
             <span>{copy.continuePlayback}</span>

@@ -1,82 +1,125 @@
 import { profileService, generateDefaultProfiles } from '../services/profileService';
 
 export function runProfilesTests() {
-  const accountId = 'test-family@fenzo.tv';
-  const profiles = generateDefaultProfiles(accountId);
-  
-  if (profiles.length !== 3) {
-    throw new Error('Default profiles count should be 3');
+  const freeAccountId = 'test-free@fenzo.tv';
+  const freeProfiles = generateDefaultProfiles(freeAccountId);
+
+  if (freeProfiles.length !== 3) {
+    throw new Error(`Default profiles count should be 3, got ${freeProfiles.length}`);
   }
 
-  // Verify max limit is 3
-  const maxAllowed = profileService.getMaxProfilesForPlan('cinema');
-  if (maxAllowed !== 3) {
-    throw new Error(`Max profiles allowed should be 3, got ${maxAllowed}`);
+  // Verify Free = 5 and Premium = 10 limits
+  const freeMax = profileService.getMaxProfilesForPlan('free');
+  const premiumMax = profileService.getMaxProfilesForPlan('cinema');
+  if (freeMax !== 5) {
+    throw new Error(`Free max profiles should be 5, got ${freeMax}`);
+  }
+  if (premiumMax !== 10) {
+    throw new Error(`Premium max profiles should be 10, got ${premiumMax}`);
   }
 
-  // Deleting one profile leaves 2, allowing a new one to be created up to 3
-  const deletedOne = profileService.deleteProfile(accountId, profiles[2].id);
-  if (deletedOne.length !== 2) {
-    throw new Error('Should have 2 profiles after deleting one');
+  // Owner profile must not be deletable
+  const owner = freeProfiles.find((p) => p.isOwner) || freeProfiles[0];
+  let threwOnOwnerDelete = false;
+  try {
+    profileService.deleteProfile(freeAccountId, owner.id);
+  } catch {
+    threwOnOwnerDelete = true;
+  }
+  if (!threwOnOwnerDelete) {
+    throw new Error('Expected deleteProfile to protect the primary owner profile');
   }
 
-  const newProf = profileService.createProfile(
-    accountId,
+  // Create up to 5 on Free plan
+  const prof4 = profileService.createProfile(
+    freeAccountId,
     {
-      name: 'Baby Leo',
-      avatarUrl: 'https://example.com/avatar.jpg',
+      name: 'Member Four',
+      avatarUrl: 'https://example.com/avatar4.jpg',
       accentColor: 'rose',
       profileType: 'kids',
       isKids: true,
       language: 'en',
       pinCode: '1234',
     },
-    'cinema'
+    'free'
+  );
+  profileService.createProfile(
+    freeAccountId,
+    {
+      name: 'Member Five',
+      avatarUrl: 'https://example.com/avatar5.jpg',
+      accentColor: 'yellow',
+      profileType: 'adult',
+      isKids: false,
+      language: 'en',
+    },
+    'free'
   );
 
-  if (!newProf || newProf.name !== 'Baby Leo' || !newProf.isKids) {
-    throw new Error('Failed to create new kids profile');
-  }
-
-  // Attempting to create a 4th profile should throw
-  let threwAtLimit = false;
+  // Attempting to create a 6th profile on Free should throw
+  let threwAtFreeLimit = false;
   try {
     profileService.createProfile(
-      accountId,
+      freeAccountId,
       {
-        name: 'Fourth Profile',
-        avatarUrl: 'https://example.com/avatar.jpg',
+        name: 'Sixth Profile',
+        avatarUrl: 'https://example.com/avatar6.jpg',
         accentColor: 'yellow',
         profileType: 'adult',
         isKids: false,
         language: 'en',
       },
-      'cinema'
+      'free'
     );
   } catch {
-    threwAtLimit = true;
+    threwAtFreeLimit = true;
+  }
+  if (!threwAtFreeLimit) {
+    throw new Error('Expected createProfile to reject when Free plan reaches 5 profiles');
   }
 
-  if (!threwAtLimit) {
-    throw new Error('Expected createProfile to reject when at 3 profiles');
+  // Deleting an eligible profile updates capacity and allows creating a replacement
+  const afterDelete = profileService.deleteProfile(freeAccountId, prof4.id);
+  if (afterDelete.length !== 4) {
+    throw new Error(`Should have 4 profiles after deleting eligible profile, got ${afterDelete.length}`);
   }
 
-  const updated = profileService.updateProfile(accountId, {
-    id: newProf.id,
-    name: 'Leo Kids',
-  });
+  const replacement = profileService.createProfile(
+    freeAccountId,
+    {
+      name: 'Leo Kids',
+      avatarUrl: 'https://example.com/leo.jpg',
+      accentColor: 'rose',
+      profileType: 'kids',
+      isKids: true,
+      language: 'en',
+      pinCode: '1234',
+    },
+    'free'
+  );
 
-  const found = updated.find((p) => p.id === newProf.id);
-  if (!found || found.name !== 'Leo Kids') {
-    throw new Error('Failed to update profile name');
-  }
-
-  const verified = profileService.verifyPin(found, '1234');
+  const verified = profileService.verifyPin(replacement, '1234');
   if (!verified) {
     throw new Error('PIN verification failed');
   }
 
-  console.log('ALL FENZO MULTI-PROFILE SYSTEM TESTS PASSED');
+  // Premium plan allows creating profiles past 5 up to 10
+  profileService.createProfile(
+    freeAccountId,
+    {
+      name: 'Premium Six',
+      avatarUrl: 'https://example.com/p6.jpg',
+      accentColor: 'yellow',
+      profileType: 'adult',
+      isKids: false,
+      language: 'en',
+    },
+    'premium'
+  );
+
+  console.log('ALL FENZO SUBSCRIPTION PROFILE LIMIT TESTS PASSED');
 }
 
 runProfilesTests();
+

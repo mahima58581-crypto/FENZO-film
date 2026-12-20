@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { FenzoWordmark } from './FenzoWordmark';
+import { FenzoHexagonLoader } from './loading';
 import {
   hasImageFailed,
   isImageCached,
@@ -110,8 +111,15 @@ export const MediaImage: React.FC<MediaImageProps> = ({
       {!loaded && (
         <div
           aria-hidden="true"
-          className="fenzo-skeleton fenzo-skeleton-on-dark absolute inset-0"
-        />
+          className="fenzo-skeleton fenzo-skeleton-on-dark absolute inset-0 flex items-center justify-center"
+        >
+          <FenzoHexagonLoader
+            size="sm"
+            showLabel={false}
+            showDots={false}
+            className="opacity-70"
+          />
+        </div>
       )}
       <img
         ref={imgRef}

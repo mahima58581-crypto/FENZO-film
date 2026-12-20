@@ -21,6 +21,32 @@ export const serviceWorkerService = {
       installListeners.forEach((cb) => cb(false));
     });
 
+    const isDevOrPreview =
+      Boolean(import.meta.env.DEV) ||
+      window.location.hostname.startsWith('ais-dev-') ||
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1';
+
+    if (isDevOrPreview) {
+      navigator.serviceWorker
+        .getRegistrations()
+        .then((regs) => Promise.all(regs.map((r) => r.unregister())))
+        .catch(() => undefined);
+      if ('caches' in window) {
+        caches
+          .keys()
+          .then((keys) =>
+            Promise.all(
+              keys
+                .filter((k) => k.startsWith('fenzo-offline-shell'))
+                .map((k) => caches.delete(k))
+            )
+          )
+          .catch(() => undefined);
+      }
+      return;
+    }
+
     const registerSw = () => {
       navigator.serviceWorker
         .register('/sw.js', { scope: '/' })

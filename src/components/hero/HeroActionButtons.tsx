@@ -1,7 +1,6 @@
 import React from 'react';
 import { AppIcon } from '../icons';
 import { Language } from '../../types/streaming';
-import { Button } from '../ui/Button';
 import { HERO_COPY } from './heroScheduleData';
 
 interface HeroActionButtonsProps {
@@ -18,23 +17,28 @@ export const HeroActionButtons: React.FC<HeroActionButtonsProps> = ({
 
   return (
     <div className="flex flex-wrap items-center gap-3 pt-1">
-      {/* Primary Action: تماشای آنلاین */}
-      <Button
-        variant="primary"
-        size="md"
+      {/* Signature FENZO Neon-Green Play Button */}
+      <button
+        type="button"
         onClick={onWatchOnline}
-        icon={
+        className="group relative inline-flex items-center gap-2.5 rounded-xl bg-[#70E000] px-6 py-3.5 text-sm font-bold text-[#080A09] hover:bg-[#82EB14] active:scale-[0.98] shadow-[0_12px_32px_-8px_rgba(112,224,0,0.48),inset_0_1px_0_rgba(255,255,255,0.45)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer overflow-hidden"
+      >
+        {/* Subtle Light Sweep */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/35 to-transparent"
+        />
+
+        <span className="relative z-10 flex h-6 w-6 items-center justify-center rounded-full bg-[#080A09] text-[#70E000] shadow-sm">
           <AppIcon
             name="media.play"
-            size="sm"
+            size={13}
             filled
-            className="text-[#080A09] shrink-0 transition-transform duration-200 group-hover:scale-110"
+            className="transition-transform duration-200 group-hover:scale-110 group-hover:translate-x-0.5 ms-0.5"
           />
-        }
-      >
-        <span className="whitespace-nowrap font-bold">{copy.watchOnline}</span>
-      </Button>
+        </span>
+        <span className="relative z-10 whitespace-nowrap">{copy.watchOnline}</span>
+      </button>
     </div>
   );
 };
-

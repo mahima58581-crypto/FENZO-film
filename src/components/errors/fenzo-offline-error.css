@@ -1,0 +1,188 @@
+/* ==========================================================================
+   FENZO INTERNET CONNECTION ERROR SYSTEM
+   Dedicated Connectivity Failure Visual Identity (#080B09 / #111713 / #70E000 / #FF2832)
+   GPU-composited subtle glows & reduced-motion compliant.
+   ========================================================================== */
+
+.fenzo-offline-stage {
+  position: relative;
+  overflow: hidden;
+  background-color: #080b09;
+  color: #f5f7f4;
+  border: 1px solid rgba(112, 224, 0, 0.18);
+  box-shadow:
+    0 32px 90px -24px rgba(0, 0, 0, 0.94),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.fenzo-offline-stage--page {
+  border-radius: 26px;
+}
+
+.fenzo-offline-stage--section {
+  border-radius: 22px;
+}
+
+/* Corner metallic neon bevel glints mirroring the FENZO reference artwork */
+.fenzo-offline-corner-tl,
+.fenzo-offline-corner-br {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fenzo-offline-corner-tl {
+  top: 0;
+  left: 0;
+  width: 140px;
+  height: 76px;
+  background: linear-gradient(
+    135deg,
+    rgba(112, 224, 0, 0.24) 0%,
+    rgba(112, 224, 0, 0.04) 42%,
+    transparent 70%
+  );
+  border-bottom: 1px solid rgba(112, 224, 0, 0.28);
+  clip-path: polygon(0 0, 100% 0, 62% 100%, 0 100%);
+}
+
+.fenzo-offline-corner-br {
+  bottom: 0;
+  right: 0;
+  width: 148px;
+  height: 78px;
+  background: linear-gradient(
+    315deg,
+    rgba(112, 224, 0, 0.22) 0%,
+    rgba(112, 224, 0, 0.04) 44%,
+    transparent 72%
+  );
+  border-top: 1px solid rgba(112, 224, 0, 0.26);
+  clip-path: polygon(38% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Cropped upper artwork region (1672x941): globe, slashed signal, red triangle, Ethernet cable & smoke */
+/* Cropping at ~48.8% preserves the horizon beam and eliminates baked-in PNG text cleanly */
+.fenzo-offline-artwork-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 6.25;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse 62% 72% at 50% 62%,
+    rgba(112, 224, 0, 0.14) 0%,
+    rgba(255, 40, 50, 0.08) 40%,
+    #080b09 84%
+  );
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+}
+
+.fenzo-offline-artwork-img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 142%;
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
+  user-select: none;
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .fenzo-offline-artwork-frame {
+    aspect-ratio: 16 / 4.4;
+  }
+
+  .fenzo-offline-artwork-img {
+    width: 100%;
+  }
+}
+
+/* Compact artwork crop for Video Player overlay modal stage */
+.fenzo-offline-overlay-artwork {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  margin-inline: auto;
+  aspect-ratio: 16 / 4.4;
+  overflow: hidden;
+  background: #080b09;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+}
+
+.fenzo-offline-overlay-artwork img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Luminous green-to-crimson horizon beam under the network scene */
+.fenzo-offline-horizon {
+  position: relative;
+  height: 1px;
+  width: min(92%, 680px);
+  margin-inline: auto;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(112, 224, 0, 0.5) 18%,
+    rgba(255, 45, 58, 0.88) 50%,
+    rgba(112, 224, 0, 0.5) 82%,
+    transparent 100%
+  );
+  box-shadow: 0 0 18px rgba(255, 45, 58, 0.42), 0 0 28px rgba(112, 224, 0, 0.25);
+}
+
+.fenzo-offline-pulse-aura {
+  animation: fenzoOfflineAura 4.4s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+@keyframes fenzoOfflineAura {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.fenzo-offline-brand-wing {
+  height: 1px;
+  width: clamp(44px, 14vw, 118px);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(112, 224, 0, 0.85) 55%,
+    rgba(112, 224, 0, 0.2) 100%
+  );
+}
+
+.fenzo-offline-brand-wing--reverse {
+  background: linear-gradient(
+    270deg,
+    transparent 0%,
+    rgba(112, 224, 0, 0.85) 55%,
+    rgba(112, 224, 0, 0.2) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fenzo-offline-pulse-aura {
+    animation: none !important;
+    opacity: 0.88;
+    transform: none;
+  }
+}

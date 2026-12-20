@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'fenzo-offline-shell-v4';
+const CACHE_VERSION = 'fenzo-offline-shell-v5';
 const APP_SHELL_URLS = [
   '/',
   '/index.html',
@@ -38,6 +38,15 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Never intercept dev or preview iframe traffic.
+  if (
+    url.hostname.startsWith('ais-dev-') ||
+    url.hostname === 'localhost' ||
+    url.hostname === '127.0.0.1'
+  ) {
+    return;
+  }
 
   // Never intercept range requests, large video streams, Vite dev endpoints, or AI Studio control-plane/iframe scripts.
   if (

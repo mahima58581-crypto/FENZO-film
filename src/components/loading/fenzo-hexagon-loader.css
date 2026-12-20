@@ -1,0 +1,395 @@
+/* ==========================================================================
+   FENZO — SIGNATURE HEXAGON LOADING SYSTEM
+   Metallic HUD Geometry + Controlled Neon-Green (#70E000) Edge Illumination
+   Color Palette:
+   - Canvas / Void:   #080B09
+   - Secondary:       #111713
+   - Metallic Bezel:  #202820
+   - Accent:          #70E000
+   - Text:            #F5F7F4
+   - Muted Text:      #A0AAA2
+   ========================================================================== */
+
+:root {
+  --fhl-bg: #080b09;
+  --fhl-secondary: #111713;
+  --fhl-metallic: #202820;
+  --fhl-accent: #70e000;
+  --fhl-accent-dim: rgba(112, 224, 0, 0.22);
+  --fhl-text: #f5f7f4;
+  --fhl-muted: #a0aaa2;
+}
+
+/* Smooth perimeter neon beam travel along hexagonal paths (pathLength="100") */
+@keyframes fhl-perimeter-travel {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes fhl-perimeter-reverse {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 100;
+  }
+}
+
+/* Subtle metallic rotation for articulated outer armor rings only (never logo) */
+@keyframes fhl-outer-orbit-cw {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fhl-outer-orbit-ccw {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+/* Subtle oscillatory armor drift for double-layer & rotating variants */
+@keyframes fhl-layer-drift {
+  0%,
+  100% {
+    transform: rotate(-4deg) scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: rotate(4deg) scale(1.015);
+    opacity: 1;
+  }
+}
+
+/* Controlled corner/vent neon breathing */
+@keyframes fhl-vent-pulse {
+  0%,
+  100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Crisp metallic sheen sweep across hexagon bezel */
+@keyframes fhl-metallic-sheen {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: translate3d(-12%, -12%, 0);
+  }
+  50% {
+    opacity: 0.62;
+    transform: translate3d(12%, 12%, 0);
+  }
+}
+
+/* Horizon glint line beneath loader */
+@keyframes fhl-horizon-glint {
+  0%,
+  100% {
+    opacity: 0.68;
+    transform: scaleX(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.06);
+  }
+}
+
+/* Sequential green HUD indicator dots */
+@keyframes fhl-hud-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.88);
+    box-shadow: 0 0 0 rgba(112, 224, 0, 0);
+  }
+  38% {
+    opacity: 1;
+    transform: scale(1.1);
+    box-shadow: 0 0 8px rgba(112, 224, 0, 0.72);
+  }
+}
+
+/* Subtle HUD entrance */
+@keyframes fhl-stage-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.fenzo-hex-root {
+  --fhl-speed: 1;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.fenzo-hex-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  isolation: isolate;
+}
+
+.fenzo-hex-ambient-glow {
+  position: absolute;
+  inset: -12%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at center,
+    rgba(112, 224, 0, 0.14) 0%,
+    rgba(17, 23, 19, 0.08) 46%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.fenzo-hex-svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+/* Central FENZO triangular asset — strictly stable, unrotated, undistorted */
+.fenzo-hex-logo-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.fenzo-hex-logo-img {
+  width: 39%;
+  height: 39%;
+  margin-left: 6%;
+  object-fit: contain;
+  transform: none !important;
+  animation: none !important;
+  filter: drop-shadow(0 0 10px rgba(112, 224, 0, 0.35))
+    drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85));
+}
+
+.fenzo-hex-root[data-size='xs'] .fenzo-hex-logo-img {
+  width: 44%;
+  height: 44%;
+  filter: drop-shadow(0 0 4px rgba(112, 224, 0, 0.45));
+}
+
+.fenzo-hex-root[data-size='sm'] .fenzo-hex-logo-img {
+  width: 41%;
+  height: 41%;
+  filter: drop-shadow(0 0 6px rgba(112, 224, 0, 0.38));
+}
+
+/* Variant Animations */
+.fhl-beam-cw {
+  animation: fhl-perimeter-travel calc(2.4s / var(--fhl-speed, 1)) linear infinite;
+}
+
+.fhl-beam-cw-slow {
+  animation: fhl-perimeter-travel calc(3.2s / var(--fhl-speed, 1)) linear infinite;
+}
+
+.fhl-beam-ccw {
+  animation: fhl-perimeter-reverse calc(2.8s / var(--fhl-speed, 1)) linear infinite;
+}
+
+.fhl-beam-neon {
+  animation: fhl-perimeter-travel calc(1.9s / var(--fhl-speed, 1)) cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.fhl-orbit-cw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fhl-outer-orbit-cw calc(14s / var(--fhl-speed, 1)) linear infinite;
+}
+
+.fhl-orbit-ccw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fhl-outer-orbit-ccw calc(18s / var(--fhl-speed, 1)) linear infinite;
+}
+
+.fhl-layer-drift {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fhl-layer-drift calc(4.2s / var(--fhl-speed, 1)) ease-in-out infinite;
+}
+
+.fhl-vent-pulse-a {
+  animation: fhl-vent-pulse calc(2.2s / var(--fhl-speed, 1)) ease-in-out infinite;
+}
+
+.fhl-vent-pulse-b {
+  animation: fhl-vent-pulse calc(2.2s / var(--fhl-speed, 1)) ease-in-out calc(1.1s / var(--fhl-speed, 1)) infinite;
+}
+
+.fhl-sheen {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fhl-metallic-sheen calc(3.6s / var(--fhl-speed, 1)) ease-in-out infinite;
+}
+
+/* HUD Footer (Horizon glint + LOADING + Dots) */
+.fenzo-hex-hud {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 96px;
+}
+
+.fenzo-hex-horizon {
+  position: relative;
+  height: 1px;
+  width: 92px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(160, 170, 162, 0.22) 25%,
+    rgba(112, 224, 0, 0.65) 50%,
+    rgba(160, 170, 162, 0.22) 75%,
+    transparent 100%
+  );
+}
+
+.fenzo-hex-horizon::after {
+  content: '';
+  position: absolute;
+  inset: -1px 28%;
+  border-radius: 9999px;
+  background: #70e000;
+  box-shadow: 0 0 10px rgba(112, 224, 0, 0.85);
+  animation: fhl-horizon-glint calc(2.2s / var(--fhl-speed, 1)) ease-in-out infinite;
+}
+
+.fenzo-hex-label {
+  color: var(--fhl-muted);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  padding-inline-start: 0.34em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.fenzo-hex-label[data-localized='true'] {
+  letter-spacing: 0.04em;
+  padding-inline-start: 0;
+  text-transform: none;
+}
+
+.fenzo-hex-dots {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+}
+
+.fenzo-hex-dot {
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 9999px;
+  background-color: var(--fhl-accent);
+  animation: fhl-hud-dot calc(1.5s / var(--fhl-speed, 1)) ease-in-out infinite;
+}
+
+/* Progress Rail when numeric progress is passed */
+.fenzo-hex-progress-wrap {
+  margin-top: 0.6rem;
+  width: 100%;
+  max-width: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.fenzo-hex-progress-track {
+  position: relative;
+  height: 2px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: rgba(160, 170, 162, 0.16);
+}
+
+.fenzo-hex-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #3c7d00 0%, #70e000 100%);
+  box-shadow: 0 0 10px rgba(112, 224, 0, 0.65);
+  transition: width 200ms ease-out;
+}
+
+.fenzo-hex-progress-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  color: var(--fhl-accent);
+}
+
+/* Fullscreen Stage Wrapper */
+.fenzo-hex-fullscreen {
+  background-color: #080b09;
+  animation: fhl-stage-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Strict Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  .fhl-beam-cw,
+  .fhl-beam-cw-slow,
+  .fhl-beam-ccw,
+  .fhl-beam-neon,
+  .fhl-orbit-cw,
+  .fhl-orbit-ccw,
+  .fhl-layer-drift,
+  .fhl-vent-pulse-a,
+  .fhl-vent-pulse-b,
+  .fhl-sheen,
+  .fenzo-hex-horizon::after,
+  .fenzo-hex-dot,
+  .fenzo-hex-fullscreen {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .fenzo-hex-dot {
+    opacity: 0.78;
+  }
+}

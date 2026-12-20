@@ -3,6 +3,8 @@ import { AppIcon } from './icons';
 import { AccountPlanId, SUBSCRIPTION_PLANS, SubscriptionPlanConfig } from '../data/subscription';
 import { Language, UserAccount } from '../types/streaming';
 import { SubscriptionSkeleton, useDelayedLoading } from './Skeleton';
+import { FenzoShieldLoader } from './loading';
+import { FenzoServerErrorPage } from './errors';
 import { MagneticButton } from './ui/MagneticButton';
 import { PremiumHero } from './subscription/PremiumHero';
 import { SubscriptionPlans } from './subscription/SubscriptionPlans';
@@ -17,7 +19,9 @@ interface SubscriptionPageProps {
   account: UserAccount;
   isLoading?: boolean;
   error?: string | null;
+  errorStatus?: number | null;
   onRetry?: () => void;
+  onBackToHome?: () => void;
   onApplyPlan: (planId: AccountPlanId, planTitle?: string) => void;
   onNavigateToMembership?: () => void;
 }
@@ -27,7 +31,9 @@ export const SubscriptionPage: React.FC<SubscriptionPageProps> = ({
   account,
   isLoading = false,
   error = null,
+  errorStatus = null,
   onRetry,
+  onBackToHome,
   onApplyPlan,
   onNavigateToMembership,
 }) => {
@@ -39,40 +45,25 @@ export const SubscriptionPage: React.FC<SubscriptionPageProps> = ({
   }
 
   if (isLoading) {
-    return <div className="min-h-screen bg-[#F4F6F5] dark:bg-[#101114]" aria-busy="true" />;
+    return (
+      <div
+        className="min-h-screen flex items-center justify-center bg-[#080B09]"
+        aria-busy="true"
+      >
+        <FenzoShieldLoader size="lg" language={language} showLabel showDots />
+      </div>
+    );
   }
 
   if (error) {
-    const errorTitle =
-      language === 'fa'
-        ? 'خطا در بارگذاری طرح‌های اشتراک'
-        : language === 'ar'
-        ? 'تعذر تحميل باقات الاشتراك'
-        : 'Unable to load subscription plans';
-    const retryLabel =
-      language === 'fa' ? 'تلاش مجدد' : language === 'ar' ? 'إعادة المحاولة' : 'Try Again';
-
     return (
-      <div className="min-h-screen bg-[#F4F6F5] dark:bg-[#101114] px-4 sm:px-6 lg:px-10 py-20">
-        <div className="fenzo-surface mx-auto max-w-lg rounded-3xl p-8 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#ECEFED] dark:bg-[#202329] text-[#2D6200] dark:text-[#70E000] ring-1 ring-[#111412]/10 dark:ring-white/10">
-            <AppIcon name="ui.error" size="xl" />
-          </div>
-          <h2 className="mt-4 text-lg font-bold text-[#141815] dark:text-[#F5F5F7]">{errorTitle}</h2>
-          <p className="mt-2 text-sm text-[#555E58] dark:text-[#9D9FA8]">{error}</p>
-          {onRetry && (
-            <MagneticButton
-              variant="custom"
-              magneticStrength="strong"
-              onClick={onRetry}
-              className="fenzo-btn fenzo-btn-primary mt-6 min-h-[42px] px-5 text-xs sm:text-sm"
-            >
-              <AppIcon name="ui.reset" size="xs" />
-              <span>{retryLabel}</span>
-            </MagneticButton>
-          )}
-        </div>
-      </div>
+      <FenzoServerErrorPage
+        language={language}
+        error={error}
+        statusCode={errorStatus}
+        onRetry={onRetry}
+        onBackToHome={onBackToHome}
+      />
     );
   }
 

@@ -1,0 +1,176 @@
+/* ==========================================================================
+   FENZO SERVER ERROR SYSTEM
+   Dedicated Server Failure Visual Identity (#080B09 / #111713 / #70E000 / #FF2832)
+   GPU-composited subtle glows & reduced-motion compliant.
+   ========================================================================== */
+
+.fenzo-server-error-stage {
+  position: relative;
+  overflow: hidden;
+  background-color: #080b09;
+  color: #f5f7f4;
+  border: 1px solid rgba(112, 224, 0, 0.16);
+  box-shadow:
+    0 32px 90px -24px rgba(0, 0, 0, 0.92),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.fenzo-server-error-stage--page {
+  border-radius: 26px;
+}
+
+.fenzo-server-error-stage--section {
+  border-radius: 22px;
+}
+
+/* Corner metallic neon bevel glints mirroring the FENZO reference artwork */
+.fenzo-server-error-corner-tl,
+.fenzo-server-error-corner-br {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fenzo-server-error-corner-tl {
+  top: 0;
+  left: 0;
+  width: 140px;
+  height: 76px;
+  background: linear-gradient(
+    135deg,
+    rgba(112, 224, 0, 0.24) 0%,
+    rgba(112, 224, 0, 0.04) 42%,
+    transparent 70%
+  );
+  border-bottom: 1px solid rgba(112, 224, 0, 0.28);
+  clip-path: polygon(0 0, 100% 0, 62% 100%, 0 100%);
+}
+
+.fenzo-server-error-corner-br {
+  bottom: 0;
+  right: 0;
+  width: 148px;
+  height: 78px;
+  background: linear-gradient(
+    315deg,
+    rgba(112, 224, 0, 0.22) 0%,
+    rgba(112, 224, 0, 0.04) 44%,
+    transparent 72%
+  );
+  border-top: 1px solid rgba(112, 224, 0, 0.26);
+  clip-path: polygon(38% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Cropped upper artwork region showing the server rack, red warning triangle, smoke & orbital rings */
+.fenzo-server-error-artwork-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 6.8;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse 62% 72% at 50% 62%,
+    rgba(112, 224, 0, 0.12) 0%,
+    rgba(255, 40, 50, 0.07) 38%,
+    #080b09 82%
+  );
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+}
+
+.fenzo-server-error-artwork-img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 145%;
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
+  user-select: none;
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .fenzo-server-error-artwork-frame {
+    aspect-ratio: 16 / 4.75;
+  }
+
+  .fenzo-server-error-artwork-img {
+    width: 100%;
+  }
+}
+
+/* Luminous Horizon Accent Bar matching the red-to-emerald horizon glow in the reference artwork */
+.fenzo-server-error-horizon {
+  position: relative;
+  height: 1px;
+  width: min(92%, 680px);
+  margin-inline: auto;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(112, 224, 0, 0.45) 18%,
+    rgba(255, 45, 58, 0.92) 50%,
+    rgba(112, 224, 0, 0.45) 82%,
+    transparent 100%
+  );
+  box-shadow: 0 0 18px rgba(255, 45, 58, 0.48), 0 0 28px rgba(112, 224, 0, 0.24);
+}
+
+.fenzo-server-error-pulse-aura {
+  animation: fenzoServerAura 4.2s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+@keyframes fenzoServerAura {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+/* Brand mark separator wing lines flanking the FENZO emblem */
+.fenzo-server-error-brand-wing {
+  height: 1px;
+  width: clamp(44px, 14vw, 118px);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(112, 224, 0, 0.85) 55%,
+    rgba(112, 224, 0, 0.2) 100%
+  );
+}
+
+.fenzo-server-error-brand-wing--reverse {
+  background: linear-gradient(
+    270deg,
+    transparent 0%,
+    rgba(112, 224, 0, 0.85) 55%,
+    rgba(112, 224, 0, 0.2) 100%
+  );
+}
+
+/* Inline Server Error compact container */
+.fenzo-inline-server-error {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 65% 90% at 15% 0%, rgba(255, 40, 50, 0.1), transparent 55%),
+    radial-gradient(ellipse 65% 90% at 85% 100%, rgba(112, 224, 0, 0.08), transparent 55%),
+    #080b09;
+  color: #f5f7f4;
+  border: 1px solid rgba(112, 224, 0, 0.22);
+  box-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fenzo-server-error-pulse-aura {
+    animation: none !important;
+    opacity: 0.88;
+    transform: none;
+  }
+}

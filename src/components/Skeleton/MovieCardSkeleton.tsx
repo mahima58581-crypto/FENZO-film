@@ -38,12 +38,12 @@ export const MovieCardSkeleton: React.FC<MovieCardSkeletonProps> = React.memo(
         >
           <div className="fenzo-shimmer fenzo-shimmer-on-dark relative overflow-hidden rounded-[8px]">
             <div className="relative aspect-video w-full">
-              <SkeletonBase rounded="none" stagger={stagger} tone="on-dark" className="h-full w-full" />
-              <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 bg-gradient-to-t from-[#17191D]/95 via-[#17191D]/70 to-transparent">
+              <SkeletonBase rounded="none" stagger={stagger} tone="on-dark" className="h-full w-full fenzo-skeleton-media" />
+              <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 bg-gradient-to-t from-[#080B09]/95 via-[#080B09]/70 to-transparent">
                 <SkeletonBase rounded="xs" stagger={stagger} tone="on-dark" className="h-3.5 w-3/5" />
                 <SkeletonBase rounded="xs" stagger={stagger} tone="on-dark" className="mt-1.5 h-2.5 w-2/5" />
-                <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-[3px] bg-white dark:bg-[#17191D] border border-[#111412]/10 dark:border-white/10">
-                  <div className="h-full w-1/3 rounded-[2px] bg-[#E5E9E6] dark:bg-[#292D32]" />
+                <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-[3px] bg-white dark:bg-[#080B09] border border-[#111412]/10 dark:border-white/[0.08]">
+                  <div className="h-full w-1/3 rounded-[2px] bg-[#DCE2DD] dark:bg-[#27382A]" />
                 </div>
               </div>
             </div>

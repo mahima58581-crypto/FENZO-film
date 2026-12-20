@@ -7,6 +7,7 @@ import {
   membershipService,
 } from '../services/membershipService';
 import { calculateSubscriptionTiming } from '../utils/membershipTiming';
+import { extractErrorStatusCode } from '../../../utils/serverError';
 
 interface UseMembershipOptions {
   userId: string;
@@ -24,6 +25,7 @@ export function useMembership({
   );
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [errorStatus, setErrorStatus] = useState<number | null>(null);
   const [timing, setTiming] = useState<TimingBreakdown>(() =>
     calculateSubscriptionTiming(
       subscription.startsAt,
@@ -38,6 +40,7 @@ export function useMembership({
     try {
       setLoading(true);
       setError(null);
+      setErrorStatus(null);
       const sub = await membershipService.getSubscription(userId);
 
       // If accountPlanId differs from stored plan (e.g. user just checked out a new tier in preview)
@@ -72,6 +75,7 @@ export function useMembership({
       );
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load membership record.');
+      setErrorStatus(extractErrorStatusCode(err));
     } finally {
       setLoading(false);
     }
@@ -213,6 +217,7 @@ export function useMembership({
     timing,
     loading,
     error,
+    errorStatus,
     reload,
     toggleAutoRenew,
     cancelSubscription,

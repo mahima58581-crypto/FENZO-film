@@ -220,10 +220,8 @@ export const EssentialPlanCard: React.FC<SubscriptionTierCardProps> = ({
             variant="custom"
             magneticStrength="medium"
             onClick={() => onSelect(plan)}
-            className={`w-full min-h-[46px] rounded-xl px-5 py-2.5 text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 border transition-all duration-200 cursor-pointer ${
-              isCurrentPlan
-                ? 'bg-[#70E000]/16 dark:bg-[#192414] border-[#70E000]/65 text-[#2D6200] dark:text-[#70E000] hover:bg-[#70E000] hover:text-[#101213]'
-                : 'bg-[#F4F6F5] dark:bg-[#101213] border-[#111412]/15 dark:border-white/15 text-[#141815] dark:text-[#F5F7F5] hover:border-[#70E000] hover:text-[#2D6200] dark:hover:text-[#70E000] hover:bg-[#70E000]/12 dark:hover:bg-[#141A13]'
+            className={`fenzo-btn fenzo-btn-lg w-full justify-between ${
+              isCurrentPlan ? 'fenzo-btn-subscribe' : 'fenzo-btn-secondary fenzo-btn-on-dark'
             }`}
           >
             <span className="truncate">

@@ -1,5 +1,6 @@
 import React from 'react';
 import { DiscoveryLayoutMode } from '../../features/search/models/searchModel';
+import { FenzoNeonLoader } from '../loading';
 import { MovieGridSkeleton } from './MovieGridSkeleton';
 import { ShimmerEffect, SkeletonBase, SkeletonStagger } from './SkeletonBase';
 
@@ -28,6 +29,15 @@ export const SearchResultsSkeleton: React.FC<SearchResultsSkeletonProps> = React
       aria-label={statusLabel}
       className={`space-y-6 pointer-events-none select-none ${className}`}
     >
+      <div className="flex items-center justify-center rounded-2xl border border-[#70E000]/15 bg-[#080B09] py-4 px-5">
+        <FenzoNeonLoader
+          size="sm"
+          label={statusLabel}
+          showLabel
+          showDots
+        />
+      </div>
+
       {/* Optional Search Results Heading & Filter/Sort Toolbar */}
       {includeHeader && (
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#111412]/10 dark:border-white/10 pb-4">

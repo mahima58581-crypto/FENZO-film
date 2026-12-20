@@ -1,4 +1,5 @@
 import React from 'react';
+import { FenzoDoubleLayerLoader } from '../loading';
 import { HeroSkeleton } from './HeroSkeleton';
 import { CarouselRowSkeleton, MovieGridSkeleton } from './MovieGridSkeleton';
 import { ShimmerEffect, SkeletonBase } from './SkeletonBase';
@@ -23,7 +24,10 @@ export const HomepageSkeleton: React.FC<HomepageSkeletonProps> = React.memo(
       <div className="py-8 sm:py-10">
         <div className="fenzo-shell">
           <div className="mb-4 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-3">
+              <div className="rounded-xl border border-[#70E000]/20 bg-[#080B09] p-1.5">
+                <FenzoDoubleLayerLoader size="xs" showLabel={false} showDots={false} />
+              </div>
               <span aria-hidden="true" className="h-5 w-1 rounded-full bg-[#E5E9E6] dark:bg-[#292D32]" />
               <SkeletonBase rounded="sm" className="h-5 w-48" />
             </div>

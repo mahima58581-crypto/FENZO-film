@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AppIcon } from '../icons';
 import { Language } from '../../types/streaming';
-import { FENZO_LOGO_SRC } from '../FenzoWordmark';
+import { FenzoLoader, FenzoLoaderVariant } from './FenzoHexagonLoaders';
 import { FENZO_LOADING_MESSAGES, FenzoLoadingIndicator } from './FenzoLoadingIndicator';
 
 export interface FenzoLoadingScreenProps {
@@ -9,6 +9,8 @@ export interface FenzoLoadingScreenProps {
   visible: boolean;
   /** Fullscreen fixed cinema canvas vs embedded stage container (player/trailer) */
   fullscreen?: boolean;
+  /** Optional hexagonal loader variant (defaults to 'rotating' on fullscreen, 'neon' on embedded stage) */
+  variant?: FenzoLoaderVariant;
   /** Optional subtle caption beneath timeline */
   message?: string;
   /** Optional array of messages */
@@ -35,6 +37,7 @@ type ExitStage = 'active' | 'completing' | 'exiting';
 export const FenzoLoadingScreen: React.FC<FenzoLoadingScreenProps> = ({
   visible,
   fullscreen = true,
+  variant,
   message,
   messages,
   progress = null,
@@ -48,28 +51,16 @@ export const FenzoLoadingScreen: React.FC<FenzoLoadingScreenProps> = ({
   onExited,
   className = '',
 }) => {
-  const logoSrc = FENZO_LOGO_SRC;
-  const initialMaskRef = useRef<HTMLDivElement | null>(null);
-  const ambientMaskRef = useRef<HTMLDivElement | null>(null);
   const onExitedRef = useRef(onExited);
   onExitedRef.current = onExited;
 
   const [shouldRender, setShouldRender] = useState(visible);
   const [exitStage, setExitStage] = useState<ExitStage>('active');
 
+  const resolvedVariant: FenzoLoaderVariant = variant ?? (fullscreen ? 'rotating' : 'neon');
   const activeMessage =
     message ??
     (messages && messages.length > 0 ? messages[0] : FENZO_LOADING_MESSAGES[language][0]);
-
-  // Apply crisp silhouette mask strictly onto the official transparent PNG logo
-  useEffect(() => {
-    const maskValue = `url("${logoSrc}")`;
-    for (const el of [initialMaskRef.current, ambientMaskRef.current]) {
-      if (!el) continue;
-      el.style.webkitMaskImage = maskValue;
-      el.style.maskImage = maskValue;
-    }
-  }, [logoSrc, shouldRender]);
 
   // Phase 06 Completion State Machine: Active -> Completing (280ms) -> Exiting (540ms) -> Unmount
   useEffect(() => {
@@ -126,15 +117,15 @@ export const FenzoLoadingScreen: React.FC<FenzoLoadingScreenProps> = ({
       role="status"
       aria-live="polite"
       aria-label="FENZO Loading"
-      className={`fenzo-ff-shell ${shellStateClass} ${positioningClass} flex flex-col items-center justify-center overflow-hidden bg-[#F4F6F5] dark:bg-[#080A09] select-none ${className}`}
+      className={`fenzo-ff-shell ${shellStateClass} ${positioningClass} flex flex-col items-center justify-center overflow-hidden bg-[#080B09] select-none ${className}`}
     >
-      {/* Single Soft Projector Spotlight Backlighting the 3D Emblem */}
+      {/* Subtle Projector Spotlight Backlighting the Hexagonal HUD */}
       <div
         aria-hidden="true"
-        className="fenzo-ff-spotlight pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_52%_42%_at_50%_46%,rgba(112,224,0,0.16)_0%,rgba(158,240,26,0.06)_38%,rgba(244,246,245,0)_74%)] dark:bg-[radial-gradient(ellipse_48%_38%_at_50%_46%,rgba(112,224,0,0.18)_0%,rgba(79,173,0,0.06)_36%,rgba(8,10,9,0)_72%)]"
+        className="fenzo-ff-spotlight pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_50%_46%,rgba(112,224,0,0.14)_0%,rgba(17,23,19,0.22)_38%,rgba(8,11,9,0)_74%)]"
       />
 
-      {/* Cinema Center Stage — Open Widescreen 2.39:1 Aperture (No Boxy Wireframe Edges) */}
+      {/* Cinema Center Stage */}
       <div
         className={`relative flex flex-col items-center w-full ${
           fullscreen ? 'max-w-[820px]' : 'max-w-[540px]'
@@ -142,40 +133,29 @@ export const FenzoLoadingScreen: React.FC<FenzoLoadingScreenProps> = ({
       >
         <div
           className={`relative w-full aspect-[2.39/1] flex flex-col items-center justify-center ${
-            fullscreen ? 'min-h-[190px] sm:min-h-[290px]' : 'min-h-[140px] sm:min-h-[190px]'
+            fullscreen ? 'min-h-[210px] sm:min-h-[290px]' : 'min-h-[150px] sm:min-h-[195px]'
           }`}
         >
-          {/* Phase 01 — Anamorphic Optical Lens Horizon Flare Behind Center Stage */}
+          {/* Upper & Lower Widescreen Cinema Letterbox Hairlines */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-[44%] -translate-y-1/2 flex items-center justify-center"
+            className="fenzo-ff-curtain-top pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/14 to-transparent"
           >
-            <div className="fenzo-ff-laser-bloom absolute h-3 w-[min(88%,680px)] rounded-full bg-gradient-to-r from-transparent via-[#70E000]/45 to-transparent blur-md" />
-            <div className="fenzo-ff-laser h-px w-[min(94%,740px)] bg-gradient-to-r from-transparent via-[#70E000] to-transparent shadow-[0_0_16px_rgba(112,224,0,0.75)]">
-              <div className="mx-auto h-full w-1/3 bg-gradient-to-r from-transparent via-[#EBFFDB]/90 to-transparent" />
-            </div>
-          </div>
-
-          {/* Phase 02 — Upper & Lower 2.39:1 Widescreen Cinema Letterbox Hairlines */}
-          <div
-            aria-hidden="true"
-            className="fenzo-ff-curtain-top pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#111412]/14 dark:via-white/14 to-transparent"
-          >
-            <span className="absolute inset-x-[26%] top-0 h-px bg-gradient-to-r from-transparent via-[#70E000]/65 dark:via-[#70E000]/55 to-transparent" />
+            <span className="absolute inset-x-[26%] top-0 h-px bg-gradient-to-r from-transparent via-[#70E000]/55 to-transparent" />
           </div>
           <div
             aria-hidden="true"
-            className="fenzo-ff-curtain-bottom pointer-events-none absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#111412]/14 dark:via-white/14 to-transparent"
+            className="fenzo-ff-curtain-bottom pointer-events-none absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/14 to-transparent"
           >
-            <span className="absolute inset-x-[26%] bottom-0 h-px bg-gradient-to-r from-transparent via-[#4FAD00]/60 dark:via-[#4FAD00]/50 to-transparent" />
+            <span className="absolute inset-x-[26%] bottom-0 h-px bg-gradient-to-r from-transparent via-[#4FAD00]/50 to-transparent" />
           </div>
 
           {hasError ? (
             <div className="relative z-10 px-4 sm:px-6 text-center max-w-sm space-y-3">
-              <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-lg border border-[#111412]/12 dark:border-white/10 text-[#2D6200] dark:text-[#70E000]">
+              <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#111713] text-[#70E000]">
                 <AppIcon name="ui.warning" size="xs" />
               </div>
-              <p className="text-xs sm:text-sm text-[#555E58] dark:text-[#A0A4AB] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#A0AAA2] leading-relaxed">
                 {errorMessage ||
                   (language === 'fa'
                     ? 'بارگذاری بیش از حد معمول طول کشید.'
@@ -188,7 +168,7 @@ export const FenzoLoadingScreen: React.FC<FenzoLoadingScreenProps> = ({
                   <button
                     type="button"
                     onClick={onRetry}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#70E000] px-3.5 py-1.5 text-xs font-semibold text-[#101411] hover:brightness-105 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#70E000] px-3.5 py-1.5 text-xs font-semibold text-[#080B09] hover:brightness-105 transition-all cursor-pointer"
                   >
                     <AppIcon name="ui.refresh" size="xs" />
                     <span>
@@ -204,7 +184,7 @@ export const FenzoLoadingScreen: React.FC<FenzoLoadingScreenProps> = ({
                   <button
                     type="button"
                     onClick={onContinue}
-                    className="inline-flex items-center rounded-lg border border-[#111412]/16 dark:border-white/15 px-3.5 py-1.5 text-xs font-medium text-[#555E58] dark:text-[#A0A4AB] hover:border-[#4FAD00] dark:hover:border-[#70E000]/60 hover:text-[#141815] dark:hover:text-white transition-colors cursor-pointer"
+                    className="inline-flex items-center rounded-lg border border-white/15 px-3.5 py-1.5 text-xs font-medium text-[#A0AAA2] hover:border-[#70E000]/60 hover:text-[#F5F7F4] transition-colors cursor-pointer"
                   >
                     {continueLabel ||
                       (language === 'fa'
@@ -218,60 +198,13 @@ export const FenzoLoadingScreen: React.FC<FenzoLoadingScreenProps> = ({
             </div>
           ) : (
             <div className="relative z-10 flex flex-col items-center justify-center">
-              {/* Phase 03 & Phase 04 — Official Transparent FENZO Emblem + Metallic Projector Sweep */}
-              <div className="relative flex flex-col items-center">
-                <div
-                  className={`fenzo-ff-logo relative flex items-center justify-center ${
-                    fullscreen
-                      ? 'h-28 w-28 sm:h-36 sm:w-36 md:h-40 md:w-40'
-                      : 'h-16 w-16 sm:h-24 sm:w-24'
-                  }`}
-                >
-                  <img
-                    src={logoSrc}
-                    alt="FENZO"
-                    decoding="async"
-                    className="h-full w-full object-contain drop-shadow-[0_18px_30px_rgba(17,20,18,0.22)] dark:drop-shadow-[0_22px_42px_rgba(0,0,0,0.96)] dark:drop-shadow-[0_0_26px_rgba(112,224,0,0.28)]"
-                  />
-
-                  {/* Phase 04a: Crisp white-lime metallic projector sweep strictly across emblem silhouette */}
-                  <div
-                    ref={initialMaskRef}
-                    aria-hidden="true"
-                    className="fenzo-logo-mask pointer-events-none absolute inset-0 overflow-hidden mix-blend-screen"
-                  >
-                    <div className="fenzo-ff-sweep-initial absolute -inset-y-4 left-0 w-3/5 bg-gradient-to-r from-transparent via-[#70E000]/85 via-40% to-transparent">
-                      <div className="mx-auto h-full w-1/3 bg-gradient-to-r from-transparent via-[#F0FFE4]/95 to-transparent blur-[1px]" />
-                    </div>
-                  </div>
-
-                  {/* Phase 04b: Quiet periodic specular sheen across logo surface */}
-                  <div
-                    ref={ambientMaskRef}
-                    aria-hidden="true"
-                    className="fenzo-logo-mask pointer-events-none absolute inset-0 overflow-hidden mix-blend-screen"
-                  >
-                    <div className="fenzo-ff-sweep-ambient absolute -inset-y-4 left-0 w-1/2 bg-gradient-to-r from-transparent via-[#70E000]/65 to-transparent blur-[2px]" />
-                  </div>
-                </div>
-
-                {/* Subtle grounded emerald light bounce beneath emblem */}
-                <div
-                  aria-hidden="true"
-                  className="fenzo-ff-floor pointer-events-none -mt-1.5 h-3 w-28 sm:w-36 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(112,224,0,0.26)_0%,transparent_70%)] blur-md"
-                />
-              </div>
-
-              {/* Refined Cinema Title-Card Wordmark */}
-              <span
-                dir="ltr"
-                lang="en"
-                className={`fenzo-ff-title font-en font-bold tracking-[0.48em] ps-[0.48em] text-[#141815] dark:text-[#F5F7F5] ${
-                  fullscreen ? 'mt-4 text-sm sm:text-base' : 'mt-2.5 text-xs'
-                }`}
-              >
-                FEN<span className="text-[#2D6200] dark:text-[#70E000]">ZO</span>
-              </span>
+              <FenzoLoader
+                variant={resolvedVariant}
+                size={fullscreen ? 'lg' : 'md'}
+                language={language}
+                showLabel
+                showDots
+              />
             </div>
           )}
         </div>

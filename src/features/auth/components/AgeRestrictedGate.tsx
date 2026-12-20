@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { ShieldAlert, ArrowLeft, Compass } from 'lucide-react';
 import { Language } from '../../../types/streaming';
 import { FENZO_AUTH_COPY } from '../utils/authCopy';
+import { Button } from '../../../components/ui/Button';
 
 interface AgeRestrictedGateProps {
   language: Language;
@@ -45,22 +46,22 @@ export const AgeRestrictedGate: React.FC<AgeRestrictedGateProps> = ({
         </p>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
-          <button
-            type="button"
+          <Button
+            variant="primary"
+            size="md"
             onClick={onGoHome}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#70E000] px-6 text-sm font-bold text-[#0D0F12] transition-opacity hover:opacity-90"
+            icon={<ArrowLeft className="h-4 w-4 rtl:rotate-180" />}
           >
-            <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
-            <span>{copy.backHomeCta}</span>
-          </button>
-          <button
-            type="button"
+            {copy.backHomeCta}
+          </Button>
+          <Button
+            variant="secondary"
+            size="md"
             onClick={onBrowseSafe}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#101114]/15 bg-[#F4F5F7] px-6 text-sm font-semibold text-[#101114] transition-colors hover:border-[#70E000]/60 dark:border-white/14 dark:bg-white/6 dark:text-[#F5F5F7] dark:hover:border-[#70E000]/55"
+            icon={<Compass className="h-4 w-4" />}
           >
-            <Compass className="h-4 w-4" />
-            <span>{copy.browseSafeCta}</span>
-          </button>
+            {copy.browseSafeCta}
+          </Button>
         </div>
       </motion.div>
     </div>

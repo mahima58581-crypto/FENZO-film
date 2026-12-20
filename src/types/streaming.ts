@@ -228,6 +228,7 @@ export interface UserAccount {
   contentPolicy?: 'adult-allowed' | 'teen-restricted';
   onboardingCompleted?: boolean;
   planId?: 'standard' | 'cinema' | 'signature';
+  subscriptionPlan?: 'free' | 'premium';
   avatarUrl?: string;
   coverUrl?: string;
   coverPosition?: {

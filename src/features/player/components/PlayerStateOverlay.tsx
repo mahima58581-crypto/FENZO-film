@@ -63,9 +63,10 @@ export const PlayerStateOverlay: React.FC<PlayerStateOverlayProps> = ({
       <FenzoLoadingScreen
         visible={isLoading && !errorState}
         fullscreen={false}
+        variant="neon"
         language={language}
         message={copy.loadingStream}
-        className="bg-[#101213]/92 backdrop-blur-sm"
+        className="bg-[#080B09]/92 backdrop-blur-sm"
       />
 
       {/* Buffering State (Custom Sleek Neon Indicator) */}

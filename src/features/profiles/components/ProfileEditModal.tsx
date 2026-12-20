@@ -1,38 +1,54 @@
 import React, { useEffect, useState } from 'react';
 import { AppIcon } from '../../../components/icons';
-import { Language } from '../../../types/streaming';
-import { Profile, ProfileAccentColor, ProfileType } from '../models/profileModel';
+import { isRtlLanguage, Language, tText } from '../../../types/streaming';
+import {
+  Profile,
+  ProfileAccentColor,
+  ProfileTier,
+  ProfileType,
+} from '../models/profileModel';
 import { PROFILES_COPY } from '../utils/profileCopy';
-import { PROFILE_AVATAR_GALLERY } from '../services/profileService';
-import { MediaImage } from '../../../components/MediaImage';
+import { PROFILE_PORTRAIT_GALLERY } from '../data/profilePortraits';
 import { MagneticButton } from '../../../components/ui/MagneticButton';
 
 interface ProfileEditModalProps {
   language: Language;
   editingProfile?: Profile | null;
   onClose: () => void;
+  onValidateName?: (name: string) => string | null;
   onSave: (input: {
     name: string;
     avatarUrl: string;
     accentColor: ProfileAccentColor;
     profileType: ProfileType;
+    tier: ProfileTier;
     isKids: boolean;
     language: Language;
     pinCode?: string;
-  }) => void;
+  }) => boolean | void;
 }
 
 export const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
   language,
   editingProfile = null,
   onClose,
+  onValidateName,
   onSave,
 }) => {
   const copy = PROFILES_COPY[language] || PROFILES_COPY.en;
+  const rtl = isRtlLanguage(language);
+
   const [name, setName] = useState(editingProfile?.name || '');
-  const [avatarUrl, setAvatarUrl] = useState(editingProfile?.avatarUrl || PROFILE_AVATAR_GALLERY[0]);
-  const [accentColor, setAccentColor] = useState<ProfileAccentColor>(editingProfile?.accentColor || 'yellow');
-  const [profileType, setProfileType] = useState<ProfileType>(editingProfile?.profileType || 'adult');
+  const [avatarUrl, setAvatarUrl] = useState(
+    editingProfile?.avatarUrl || PROFILE_PORTRAIT_GALLERY[0].url
+  );
+  const [accentColor, setAccentColor] = useState<ProfileAccentColor>(
+    editingProfile?.accentColor || 'yellow'
+  );
+  const [profileType, setProfileType] = useState<ProfileType>(
+    editingProfile?.profileType || 'adult'
+  );
+  const [tier, setTier] = useState<ProfileTier>(editingProfile?.tier || 'standard');
   const [isKids, setIsKids] = useState(editingProfile?.isKids || false);
   const [profLang, setProfLang] = useState<Language>(editingProfile?.language || language);
   const [pinCode, setPinCode] = useState('');
@@ -48,7 +64,8 @@ export const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) {
+    const trimmed = name.trim();
+    if (!trimmed) {
       setError(
         language === 'fa'
           ? 'لطفاً نام پروفایل را وارد کنید.'
@@ -58,97 +75,167 @@ export const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
       );
       return;
     }
-    onSave({
-      name: name.trim(),
+    if (onValidateName) {
+      const validationError = onValidateName(trimmed);
+      if (validationError) {
+        setError(validationError);
+        return;
+      }
+    }
+    const result = onSave({
+      name: trimmed,
       avatarUrl,
       accentColor,
       profileType,
+      tier,
       isKids: profileType === 'kids' || isKids,
       language: profLang,
       pinCode: pinCode.trim() ? pinCode.trim() : undefined,
     });
+    if (result === false) return;
     onClose();
   };
 
-  const accentOptions: { id: ProfileAccentColor; bgClass: string; label: string; darkCheck?: boolean }[] = [
-    { id: 'yellow', bgClass: 'bg-[#70E000]', label: 'Neon Lime', darkCheck: true },
-    { id: 'blue', bgClass: 'bg-[#3E414A]', label: 'Titanium Steel' },
-    { id: 'purple', bgClass: 'bg-white dark:bg-[#191A1F]', label: 'Graphite Gray' },
-    { id: 'emerald', bgClass: 'bg-[#9D9FA8]', label: 'Ash Silver', darkCheck: true },
-    { id: 'rose', bgClass: 'bg-[#F5F5F7]', label: 'Platinum White', darkCheck: true },
-  ];
-
   return (
     <div
+      dir={rtl ? 'rtl' : 'ltr'}
       role="dialog"
       aria-modal="true"
       onClick={onClose}
-      className="fenzo-modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#080B09]/85 backdrop-blur-md p-4 overflow-y-auto"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="fenzo-modal-panel relative w-full max-w-lg rounded-3xl p-6 sm:p-8 space-y-6"
+        className="relative w-full max-w-2xl rounded-2xl border border-white/12 bg-[#111713] p-6 sm:p-8 space-y-6 shadow-[0_32px_80px_-20px_rgba(0,0,0,0.96)]"
       >
+        {/* Top Specular Hairline */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#9D9FA8]/65 to-transparent"
+          className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#70E000]/45 to-transparent"
         />
 
-        <div className="flex items-start justify-between gap-4 border-b border-[#9D9FA8]/25 dark:border-[#9D9FA8]/20 pb-4">
-          <div>
-            <h2 className="text-xl font-bold text-[#101114] dark:text-[#F5F5F7]">
-              {editingProfile ? copy.editProfileTitle : copy.createProfileTitle}
-            </h2>
-          </div>
+        <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+          <h2 className="text-xl font-semibold text-[#F5F7F4]">
+            {editingProfile ? copy.editProfileTitle : copy.createProfileTitle}
+          </h2>
           <MagneticButton
             variant="custom"
             magneticStrength="subtle"
             onClick={onClose}
             aria-label={copy.cancel}
-            className="fenzo-btn fenzo-btn-icon h-9 w-9"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-[#080B09] text-[#A0AAA2] hover:text-[#F5F7F4] hover:border-[#70E000]/55 transition-colors cursor-pointer"
           >
             <AppIcon name="ui.close" size="xs" />
           </MagneticButton>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5 max-h-[70vh] overflow-y-auto no-scrollbar pe-1">
-          <div>
-            <label className="block text-xs font-semibold text-[#101114] dark:text-[#F5F5F7] mb-1.5">
-              {profileType === 'kids' ? copy.kidsType : profileType === 'teen' ? copy.teenType : copy.adultType} Name
-            </label>
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => {
-                setName(e.target.value);
-                setError(null);
-              }}
-              placeholder={copy.profileNamePlaceholder}
-              maxLength={32}
-              className="fenzo-input w-full h-12 px-4 rounded-xl text-sm"
-            />
+        <form onSubmit={handleSubmit} className="space-y-5 max-h-[72vh] overflow-y-auto no-scrollbar pe-1">
+          {/* Name + Edition Selector */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-medium text-[#A0AAA2] mb-1.5">
+                {profileType === 'kids'
+                  ? copy.kidsType
+                  : profileType === 'teen'
+                  ? copy.teenType
+                  : copy.adultType}
+              </label>
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  setError(null);
+                }}
+                placeholder={copy.profileNamePlaceholder}
+                maxLength={32}
+                className="w-full h-11 px-4 rounded-xl bg-[#080B09] text-sm text-[#F5F7F4] placeholder-[#A0AAA2]/60 border border-white/12 focus:outline-none focus:border-[#70E000]"
+              />
+            </div>
+
+            <div>
+              <span className="block text-xs font-medium text-[#A0AAA2] mb-1.5">
+                {copy.tierFieldLabel}
+              </span>
+              <div className="grid grid-cols-2 gap-1.5 p-1 h-11 rounded-xl bg-[#080B09] border border-white/10">
+                {(['standard', 'premium'] as const).map((option) => {
+                  const active = tier === option;
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      onClick={() => setTier(option)}
+                      className={`h-full rounded-lg text-xs font-medium transition-all duration-200 cursor-pointer flex items-center justify-center gap-1.5 ${
+                        active
+                          ? option === 'premium'
+                            ? 'bg-[#70E000] text-[#080B09] font-semibold'
+                            : 'bg-[#1D281F] text-[#F5F7F4]'
+                          : 'text-[#A0AAA2] hover:text-[#F5F7F4]'
+                      }`}
+                    >
+                      {option === 'premium' && (
+                        <svg
+                          aria-hidden="true"
+                          width="9"
+                          height="9"
+                          viewBox="0 0 12 12"
+                          fill="none"
+                          className={active ? 'text-[#080B09]' : 'text-[#70E000]'}
+                        >
+                          <path d="M6 0.5L11.5 6L6 11.5L0.5 6L6 0.5Z" fill="currentColor" />
+                        </svg>
+                      )}
+                      <span>{option === 'premium' ? copy.premiumLabel : copy.standardLabel}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
+          {/* Curated 3:4 Cinematic Portrait Gallery */}
           <div>
-            <label className="block text-xs font-semibold text-[#101114] dark:text-[#F5F5F7] mb-2">
+            <label className="block text-xs font-medium text-[#A0AAA2] mb-2.5">
               {copy.avatarGalleryTitle}
             </label>
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
-              {PROFILE_AVATAR_GALLERY.map((url, idx) => {
-                const selected = avatarUrl === url;
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3">
+              {PROFILE_PORTRAIT_GALLERY.map((asset) => {
+                const selected = avatarUrl === asset.url;
                 return (
                   <button
-                    key={idx}
+                    key={asset.id}
                     type="button"
-                    onClick={() => setAvatarUrl(url)}
-                    className={`relative h-16 w-16 rounded-2xl overflow-hidden ring-2 transition-all cursor-pointer ${
-                      selected ? 'ring-[#9D9FA8] dark:ring-[#70E000] scale-105 shadow-md' : 'ring-[#9D9FA8]/25 dark:ring-[#9D9FA8]/25 opacity-75 hover:opacity-100'
+                    onClick={() => {
+                      setAvatarUrl(asset.url);
+                      setTier(asset.tier);
+                      setAccentColor(asset.tier === 'premium' ? 'yellow' : 'blue');
+                    }}
+                    title={tText(asset.label, language)}
+                    className={`group relative aspect-[3/4] w-full rounded-xl overflow-hidden border transition-all duration-200 cursor-pointer ${
+                      selected
+                        ? 'border-[#70E000] ring-1 ring-[#70E000]/60 shadow-[0_0_20px_-8px_rgba(112,224,0,0.45)]'
+                        : 'border-white/10 opacity-75 hover:opacity-100 hover:border-white/30'
                     }`}
                   >
-                    <MediaImage src={url} alt={`Avatar ${idx}`} className="h-full w-full" />
+                    <img
+                      src={asset.url}
+                      alt={tText(asset.label, language)}
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-[#080B09]/85 via-transparent to-transparent"
+                    />
+                    {asset.tier === 'premium' && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-1.5 start-1.5 h-2 w-2 rotate-45 bg-[#70E000]"
+                      />
+                    )}
                     {selected && (
-                      <div className="absolute inset-0 bg-[#141815]/55 dark:bg-[#3E414A]/45 flex items-center justify-center text-white dark:text-[#F5F5F7]">
-                        <AppIcon name="ui.check" size="md" />
+                      <div className="absolute bottom-1.5 end-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#70E000] text-[#080B09]">
+                        <AppIcon name="ui.check" size={11} />
                       </div>
                     )}
                   </button>
@@ -157,10 +244,11 @@ export const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Profile Type, Language & PIN */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#101114] dark:text-[#F5F5F7] mb-1.5">
-                Profile Type
+              <label className="block text-xs font-medium text-[#A0AAA2] mb-1.5">
+                {language === 'fa' ? 'نوع پروفایل' : language === 'ar' ? 'نوع الملف' : 'Profile Type'}
               </label>
               <select
                 value={profileType}
@@ -169,7 +257,7 @@ export const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                   setProfileType(t);
                   setIsKids(t === 'kids');
                 }}
-                className="fenzo-input w-full h-11 px-3 rounded-xl text-xs font-semibold"
+                className="w-full h-11 px-3 rounded-xl bg-[#080B09] text-xs font-medium text-[#F5F7F4] border border-white/12 focus:outline-none focus:border-[#70E000]"
               >
                 <option value="adult">{copy.adultType}</option>
                 <option value="teen">{copy.teenType}</option>
@@ -178,78 +266,52 @@ export const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#101114] dark:text-[#F5F5F7] mb-1.5">
-                Preferred Language
+              <label className="block text-xs font-medium text-[#A0AAA2] mb-1.5">
+                {language === 'fa' ? 'زبان نمایش' : language === 'ar' ? 'لغة العرض' : 'Language'}
               </label>
               <select
                 value={profLang}
                 onChange={(e) => setProfLang(e.target.value as Language)}
-                className="fenzo-input w-full h-11 px-3 rounded-xl text-xs font-semibold"
+                className="w-full h-11 px-3 rounded-xl bg-[#080B09] text-xs font-medium text-[#F5F7F4] border border-white/12 focus:outline-none focus:border-[#70E000]"
               >
                 <option value="en">English (EN)</option>
                 <option value="ar">العربية (AR)</option>
                 <option value="fa">فارسی (FA)</option>
               </select>
             </div>
-          </div>
 
-          <div>
-            <label className="block text-xs font-semibold text-[#101114] dark:text-[#F5F5F7] mb-2">
-              {copy.accentColorLabel}
-            </label>
-            <div className="flex items-center gap-3">
-              {accentOptions.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setAccentColor(opt.id)}
-                  aria-label={opt.label}
-                  className={`h-9 w-9 rounded-xl ${opt.bgClass} ring-2 transition-all cursor-pointer flex items-center justify-center ${
-                    accentColor === opt.id ? 'ring-[#9D9FA8] dark:ring-[#70E000] scale-110 shadow-md' : 'ring-[#9D9FA8]/30'
-                  }`}
-                >
-                  {accentColor === opt.id && (
-                    <AppIcon name="ui.check" size="xs" className={opt.darkCheck ? 'text-[#101114]' : 'text-[#141815] dark:text-[#F5F5F7]'} />
-                  )}
-                </button>
-              ))}
+            <div>
+              <label className="block text-xs font-medium text-[#A0AAA2] mb-1.5">
+                {copy.pinProtected}
+              </label>
+              <input
+                type="password"
+                inputMode="numeric"
+                maxLength={6}
+                value={pinCode}
+                onChange={(e) => setPinCode(e.target.value)}
+                placeholder="••••"
+                className="w-full h-11 px-4 rounded-xl bg-[#080B09] text-sm font-mono tracking-widest text-[#F5F7F4] placeholder-[#A0AAA2]/50 border border-white/12 focus:outline-none focus:border-[#70E000]"
+              />
             </div>
           </div>
 
-          <div>
-            <label className="block text-xs font-semibold text-[#101114] dark:text-[#F5F5F7] mb-1.5">
-              Profile PIN (Optional)
-            </label>
-            <input
-              type="password"
-              inputMode="numeric"
-              maxLength={6}
-              value={pinCode}
-              onChange={(e) => setPinCode(e.target.value)}
-              placeholder="4-digit PIN code"
-              className="fenzo-input w-full h-11 px-4 rounded-xl text-sm font-mono tracking-widest"
-            />
-          </div>
+          {error && <p className="text-xs font-medium text-[#70E000]">{error}</p>}
 
-          {error && <p className="text-xs font-semibold text-[#3E414A] dark:text-[#70E000]">{error}</p>}
-
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#9D9FA8]/25 dark:border-[#9D9FA8]/20">
-            <MagneticButton
-              variant="custom"
-              magneticStrength="medium"
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+            <button
+              type="button"
               onClick={onClose}
-              className="fenzo-btn fenzo-btn-secondary min-h-[42px] px-5 text-xs"
+              className="min-h-[42px] px-5 rounded-lg border border-white/12 bg-transparent text-xs font-medium text-[#A0AAA2] hover:text-[#F5F7F4] transition-colors cursor-pointer"
             >
               {copy.cancel}
-            </MagneticButton>
-            <MagneticButton
+            </button>
+            <button
               type="submit"
-              variant="custom"
-              magneticStrength="strong"
-              className="fenzo-btn fenzo-btn-primary min-h-[42px] px-6 text-xs"
+              className="min-h-[42px] px-6 rounded-lg bg-[#70E000] text-[#080B09] text-xs font-semibold hover:bg-[#82F014] transition-colors cursor-pointer"
             >
               {copy.save}
-            </MagneticButton>
+            </button>
           </div>
         </form>
       </div>

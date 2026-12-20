@@ -4,8 +4,17 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
 import { AppIcon } from './components/icons';
+import { CinematicPageTransition, NavigationDirection } from './components/transitions';
+import {
+  FenzoConnectionStatus,
+  FenzoOfflineError,
+  FenzoRouteErrorBoundary,
+} from './components/errors';
+import {
+  NetworkStatusProvider,
+  useNetworkStatus,
+} from './hooks/useNetworkStatus';
 import {
   Episode,
   GenreId,
@@ -80,7 +89,8 @@ import { useProfiles } from './features/profiles/hooks/useProfiles';
 import { ProfileSelectorScreen } from './features/profiles/components/ProfileSelectorScreen';
 import { ManageProfilesModal } from './features/profiles/components/ManageProfilesModal';
 import { ProfileEditModal } from './features/profiles/components/ProfileEditModal';
-import { profileService } from './features/profiles/services/profileService';
+import { ProfileUpgradeDialog } from './features/profiles/components/ProfileUpgradeDialog';
+import { ProfileLimitError, profileService } from './features/profiles/services/profileService';
 import { Profile } from './features/profiles/models/profileModel';
 import { WatchPartyProvider } from './features/watch-party/context/WatchPartyContext';
 import { WatchPartyEntryModal } from './features/watch-party/components/WatchPartyEntryModal';
@@ -196,7 +206,7 @@ function readStorage<T>(key: string, fallback: T): T {
   }
 }
 
-export default function App() {
+function FenzoAppShell() {
   const [initialRoute] = useState(() =>
     typeof window !== 'undefined'
       ? parseFenzoRoute(window.location.pathname)
@@ -217,6 +227,8 @@ export default function App() {
   const [showSplash, setShowSplash] = useState(false);
   const [activeScreen, setActiveScreen] = useState<ScreenView>(initialRoute.screen);
   const [previousScreen, setPreviousScreen] = useState<ScreenView>('home');
+  const [navDirection, setNavDirection] = useState<NavigationDirection>('forward');
+  const transitionFromRef = useRef<ScreenView>(initialRoute.screen);
   const [selectedCategorySlug, setSelectedCategorySlug] = useState<string | null>(
     initialRoute.categorySlug ?? null
   );
@@ -270,6 +282,12 @@ export default function App() {
     profiles,
     activeProfile,
     activeProfileId,
+    limitSnapshot,
+    upgradeDialogOpen,
+    setUpgradeDialogOpen,
+    profileError,
+    clearProfileError,
+    canCreateProfile,
     selectProfile,
     createProfile,
     updateProfile,
@@ -386,6 +404,7 @@ export default function App() {
     onShowToast: showToast,
   });
 
+  const network = useNetworkStatus();
   const offlineStatus = useOfflineStatus();
   const downloads = useDownloads(account, preferences.language, showToast);
   const offlineBlobRevokeRef = useRef<(() => void) | null>(null);
@@ -407,7 +426,11 @@ export default function App() {
   useEffect(() => {
     const onPopState = () => {
       const parsed = parseFenzoRoute(window.location.pathname);
-      setActiveScreen(parsed.screen);
+      setNavDirection('back');
+      setActiveScreen((current) => {
+        transitionFromRef.current = current;
+        return parsed.screen;
+      });
       if (parsed.screen === 'details' && parsed.movieSlug) {
         setSelectedMovieSlug(parsed.movieSlug);
         const match = CATALOG.find(
@@ -421,7 +444,6 @@ export default function App() {
       } else {
         setSelectedCategorySlug(null);
       }
-      window.scrollTo({ top: 0, behavior: 'auto' });
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -628,13 +650,15 @@ export default function App() {
   );
 
   const navigateTo = useCallback(
-    (screen: ScreenView) => {
+    (screen: ScreenView, direction: NavigationDirection = 'forward') => {
       if (screen !== 'details' && screen !== 'settings' && screen !== 'cast-profile') {
         setPreviousScreen(screen);
       }
       if (screen !== 'search') {
         setQuickSearchQuery('');
       }
+      transitionFromRef.current = activeScreen;
+      setNavDirection(direction);
       setSelectedCategorySlug(null);
       setActiveScreen(screen);
       pushRouteUrl(
@@ -643,18 +667,18 @@ export default function App() {
         null,
         screen === 'cast-profile' ? selectedPersonId : null
       );
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     },
-    [pushRouteUrl, selectedMovieSlug, selectedPersonId]
+    [activeScreen, pushRouteUrl, selectedMovieSlug, selectedPersonId]
   );
 
   const handleOpenCastExplorer = useCallback(() => {
     if (activeScreen !== 'cast-explorer' && activeScreen !== 'cast-profile') {
       setPreviousScreen(activeScreen);
     }
+    transitionFromRef.current = activeScreen;
+    setNavDirection('forward');
     setActiveScreen('cast-explorer');
     pushRouteUrl('cast-explorer');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [activeScreen, pushRouteUrl]);
 
   const handleOpenPersonProfile = useCallback(
@@ -662,10 +686,11 @@ export default function App() {
       if (activeScreen !== 'cast-profile') {
         setPreviousScreen(activeScreen);
       }
+      transitionFromRef.current = activeScreen;
+      setNavDirection('forward');
       setSelectedPersonId(personId);
       setActiveScreen('cast-profile');
       pushRouteUrl('cast-profile', null, null, personId);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     },
     [activeScreen, pushRouteUrl]
   );
@@ -690,12 +715,13 @@ export default function App() {
     (genre: GenreId) => {
       const routeSlug = toCategoryRouteSlug(genre);
       setPreviousScreen('home');
+      transitionFromRef.current = activeScreen;
+      setNavDirection('forward');
       setSelectedCategorySlug(routeSlug);
       setActiveScreen('categories');
       pushRouteUrl('categories', null, routeSlug);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     },
-    [pushRouteUrl]
+    [activeScreen, pushRouteUrl]
   );
 
   const handleOpenDetails = useCallback(
@@ -703,12 +729,13 @@ export default function App() {
       if (activeScreen !== 'details') {
         setPreviousScreen(activeScreen);
       }
+      transitionFromRef.current = activeScreen;
+      setNavDirection('forward');
       if (isRestrictedMinor && isMediaRestrictedForMinor(item)) {
         setBlockedDetailSlug(item.id);
         setSelectedMovieSlug(item.id);
         setActiveScreen('details');
         pushRouteUrl('details', item.id);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
       setBlockedDetailSlug(null);
@@ -724,7 +751,6 @@ export default function App() {
       setSelectedMovieSlug(item.id);
       setActiveScreen('details');
       pushRouteUrl('details', item.id);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     },
     [activeScreen, account.isSignedIn, account.id, account.email, isRestrictedMinor, pushRouteUrl]
   );
@@ -1227,20 +1253,51 @@ export default function App() {
       />
 
       <main className="flex-1">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={`${activeScreen}-${
-              activeScreen === 'details'
-                ? selectedMovieSlug
-                : activeScreen === 'cast-profile'
-                ? selectedPersonId
-                : 'view'
-            }`}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-          >
+        <FenzoRouteErrorBoundary
+          language={preferences.language}
+          routeKey={`${activeScreen}-${selectedMovieSlug}-${selectedCategorySlug || 'all'}`}
+          onBackToHome={() => navigateTo('home')}
+          onOpenSearch={() => navigateTo('search')}
+        >
+        {network.isOffline && !playerSession && activeScreen !== 'downloads' && (
+          <FenzoOfflineError
+            language={preferences.language}
+            variant="page"
+            fullHeight
+            isChecking={network.isChecking}
+            onReconnect={network.checkConnection}
+            onBackToHome={() => navigateTo('home')}
+          />
+        )}
+        <div
+          className={
+            network.isOffline && !playerSession && activeScreen !== 'downloads'
+              ? 'hidden'
+              : undefined
+          }
+          aria-hidden={
+            network.isOffline && !playerSession && activeScreen !== 'downloads'
+              ? true
+              : undefined
+          }
+        >
+        <CinematicPageTransition
+          routeKey={`${activeScreen}-${
+            activeScreen === 'details'
+              ? selectedMovieSlug
+              : activeScreen === 'cast-profile'
+              ? selectedPersonId
+              : activeScreen === 'categories'
+              ? selectedCategorySlug || 'all'
+              : activeScreen === 'soundtrack-detail'
+              ? currentSoundtrackAlbum?.id || 'album'
+              : 'view'
+          }`}
+          activeScreen={activeScreen}
+          fromScreen={transitionFromRef.current}
+          direction={navDirection}
+          isRtl={isRtlLanguage(preferences.language)}
+        >
             {activeScreen === 'home' && (
               <HomeScreen
                 catalog={visibleCatalog}
@@ -1255,6 +1312,7 @@ export default function App() {
                 followedSeriesMap={followedSeriesMap}
                 recommendationsLoading={recommendations.loading}
                 recommendationsError={recommendations.error}
+                recommendationsErrorStatus={recommendations.errorStatus}
                 onRetryRecommendations={() => void recommendations.refresh()}
                 onOpenDetails={handleOpenDetails}
                 onPlay={(item) => handleOpenDetails(item)}
@@ -1329,6 +1387,7 @@ export default function App() {
                 account={account}
                 onApplyPlan={handleActivatePlan}
                 onNavigateToMembership={() => navigateTo('membership')}
+                onBackToHome={() => navigateTo('home')}
               />
             )}
 
@@ -1338,6 +1397,7 @@ export default function App() {
                 account={account}
                 onApplyPlan={handleActivatePlan}
                 onNavigateToPlans={() => navigateTo('subscription')}
+                onBackToHome={() => navigateTo('home')}
                 showToast={showToast}
               />
             )}
@@ -1378,7 +1438,7 @@ export default function App() {
                 onToggleFavoriteMovie={handleToggleFavoriteMovie}
                 onExcludeMovie={handleExcludeMovie}
                 onRatingChanged={handleRatingChanged}
-                onBack={() => navigateTo(previousScreen)}
+                onBack={() => navigateTo(previousScreen, 'back')}
                 onGoHome={() => navigateTo('home')}
                 onOpenSearch={() => navigateTo('search')}
                 onPlay={handlePlay}
@@ -1433,7 +1493,8 @@ export default function App() {
                 followedPersonIds={castExplorer.followedPersonIds}
                 onBack={() =>
                   navigateTo(
-                    previousScreen === 'cast-profile' ? 'cast-explorer' : previousScreen
+                    previousScreen === 'cast-profile' ? 'cast-explorer' : previousScreen,
+                    'back'
                   )
                 }
                 onOpenCastExplorer={handleOpenCastExplorer}
@@ -1467,6 +1528,7 @@ export default function App() {
                   pushRouteUrl('categories', null, routeSlug);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
+                onBackToHome={() => navigateTo('home')}
                 onOpenDetails={handleOpenDetails}
                 onPlay={(item) => handleOpenDetails(item)}
                 onToggleWatchlist={handleToggleWatchlist}
@@ -1490,6 +1552,7 @@ export default function App() {
                   pushRouteUrl('categories', null, slug);
                 }}
                 onClearInitialGenre={() => setSelectedCategorySlug(null)}
+                onBackToHome={() => navigateTo('home')}
                 onOpenDetails={handleOpenDetails}
                 onPlay={(item) => handleOpenDetails(item)}
                 onToggleWatchlist={handleToggleWatchlist}
@@ -1503,7 +1566,11 @@ export default function App() {
                 account={account}
                 watchlist={watchlist}
                 isSuspended={Boolean(
-                  playerSession || pendingWarningSession || authModalMode || infoModalTopic
+                  playerSession ||
+                    pendingWarningSession ||
+                    authModalMode ||
+                    infoModalTopic ||
+                    network.isOffline
                 )}
                 onToggleWatchlist={handleToggleWatchlist}
                 onOpenDetails={handleOpenDetails}
@@ -1605,7 +1672,9 @@ export default function App() {
                 explicitFavoriteGenres={recommendations.explicitPrefs?.favoriteGenres ?? []}
                 isLoading={recommendations.loading && !recommendations.profile}
                 error={recommendations.error}
+                errorStatus={recommendations.errorStatus}
                 onRetry={() => void recommendations.refresh()}
+                onBackToHome={() => navigateTo('home')}
                 onToggleFavoriteGenre={handleToggleFavoriteGenre}
                 onToggleFavoriteMovie={handleToggleFavoriteMovie}
                 onRemoveMovieExclusion={handleRemoveMovieExclusion}
@@ -1624,6 +1693,50 @@ export default function App() {
                 onUpdateAccount={handleUpdateAccount}
                 onShowToast={showToast}
                 onNavigateToMembership={() => navigateTo('membership')}
+                onOpenProfiles={() => setShowProfileSelector(true)}
+                profiles={profiles}
+                activeProfileId={activeProfileId}
+                limitSnapshot={limitSnapshot}
+                onSelectProfile={(id, pin) => selectProfile(id, pin)}
+                onOpenCreateProfile={() => {
+                  const check = canCreateProfile();
+                  if (!check.allowed && check.snapshot.shouldPromptUpgrade) {
+                    setUpgradeDialogOpen(true);
+                    return;
+                  }
+                  if (!check.allowed) {
+                    const msg = check.message;
+                    if (msg) {
+                      showToast(
+                        preferences.language === 'fa'
+                          ? msg.fa
+                          : preferences.language === 'ar'
+                          ? msg.ar
+                          : msg.en
+                      );
+                    }
+                    return;
+                  }
+                  clearProfileError();
+                  setEditingProfileTarget('create');
+                }}
+                onLimitReached={(snap) => {
+                  if (snap.shouldPromptUpgrade) {
+                    setUpgradeDialogOpen(true);
+                  } else {
+                    showToast(
+                      preferences.language === 'fa'
+                        ? 'به حداکثر ۱۰ پروفایل مجاز در پلن Premium رسیده‌اید.'
+                        : preferences.language === 'ar'
+                        ? 'وصلت إلى الحد الأقصى للملفات الشخصية (10/10) في خطة Premium.'
+                        : 'You have reached the maximum of 10 profiles on the Premium plan.'
+                    );
+                  }
+                }}
+                onOpenEditProfile={(p) => {
+                  clearProfileError();
+                  setEditingProfileTarget(p);
+                }}
               />
             )}
 
@@ -1639,7 +1752,7 @@ export default function App() {
                 onReplaySplash={() => setShowSplash(true)}
                 onClearHistory={handleClearHistory}
                 onOpenReleaseCalendar={() => navigateTo('release-calendar')}
-                onBack={() => navigateTo('profile')}
+                onBack={() => navigateTo('profile', 'back')}
               />
             )}
 
@@ -1680,8 +1793,9 @@ export default function App() {
                 onExploreCatalog={() => navigateTo('home')}
               />
             )}
-          </motion.div>
-        </AnimatePresence>
+        </CinematicPageTransition>
+        </div>
+        </FenzoRouteErrorBoundary>
       </main>
 
       <SoundtrackPlayer
@@ -1936,22 +2050,83 @@ export default function App() {
         />
       )}
 
-      {showProfileSelector && (
+      {(showProfileSelector || activeScreen === 'profiles') && (
         <ProfileSelectorScreen
           profiles={profiles}
+          activeProfileId={activeProfileId}
           language={preferences.language}
+          limitSnapshot={limitSnapshot}
+          error={profileError}
+          onBackToHome={() => {
+            setShowProfileSelector(false);
+            navigateTo('home');
+          }}
           onSelectProfile={(id, pin) => {
             const ok = selectProfile(id, pin);
-            if (ok) setShowProfileSelector(false);
+            if (ok) {
+              setShowProfileSelector(false);
+              if (activeScreen === 'profiles') {
+                navigateTo('profile');
+              }
+            }
             return ok;
           }}
           onOpenManageProfiles={() => {
             setShowProfileSelector(false);
+            if (activeScreen === 'profiles') navigateTo('profile');
             setManageProfilesOpen(true);
           }}
           onOpenCreateProfile={() => {
+            const check = canCreateProfile();
+            if (!check.allowed && check.snapshot.shouldPromptUpgrade) {
+              setShowProfileSelector(false);
+              if (activeScreen === 'profiles') navigateTo('profile');
+              setUpgradeDialogOpen(true);
+              return;
+            }
+            if (!check.allowed) {
+              const msg = check.message;
+              if (msg) {
+                showToast(
+                  preferences.language === 'fa'
+                    ? msg.fa
+                    : preferences.language === 'ar'
+                    ? msg.ar
+                    : msg.en
+                );
+              }
+              return;
+            }
+            clearProfileError();
             setShowProfileSelector(false);
+            if (activeScreen === 'profiles') navigateTo('profile');
             setEditingProfileTarget('create');
+          }}
+          onLimitReached={(snap) => {
+            if (snap.shouldPromptUpgrade) {
+              setShowProfileSelector(false);
+              if (activeScreen === 'profiles') navigateTo('profile');
+              setUpgradeDialogOpen(true);
+            } else {
+              showToast(
+                preferences.language === 'fa'
+                  ? 'به حداکثر ۱۰ پروفایل مجاز در پلن Premium رسیده‌اید.'
+                  : preferences.language === 'ar'
+                  ? 'وصلت إلى الحد الأقصى للملفات الشخصية (10/10) في خطة Premium.'
+                  : 'You have reached the maximum of 10 profiles on the Premium plan.'
+              );
+            }
+          }}
+          onOpenEditProfile={(p) => {
+            clearProfileError();
+            setShowProfileSelector(false);
+            if (activeScreen === 'profiles') navigateTo('profile');
+            setEditingProfileTarget(p);
+          }}
+          onClose={() => {
+            clearProfileError();
+            setShowProfileSelector(false);
+            if (activeScreen === 'profiles') navigateTo('home', 'back');
           }}
         />
       )}
@@ -1960,10 +2135,68 @@ export default function App() {
         <ManageProfilesModal
           profiles={profiles}
           language={preferences.language}
+          limitSnapshot={limitSnapshot}
           onClose={() => setManageProfilesOpen(false)}
-          onOpenCreate={() => setEditingProfileTarget('create')}
-          onOpenEdit={(p) => setEditingProfileTarget(p)}
-          onDeleteProfile={deleteProfile}
+          onOpenCreate={() => {
+            const check = canCreateProfile();
+            if (!check.allowed && check.snapshot.shouldPromptUpgrade) {
+              setUpgradeDialogOpen(true);
+              return;
+            }
+            if (!check.allowed) {
+              const msg = check.message;
+              if (msg) {
+                showToast(
+                  preferences.language === 'fa'
+                    ? msg.fa
+                    : preferences.language === 'ar'
+                    ? msg.ar
+                    : msg.en
+                );
+              }
+              return;
+            }
+            clearProfileError();
+            setEditingProfileTarget('create');
+          }}
+          onLimitReached={(snap) => {
+            if (snap.shouldPromptUpgrade) {
+              setUpgradeDialogOpen(true);
+            } else {
+              showToast(
+                preferences.language === 'fa'
+                  ? 'به حداکثر ۱۰ پروفایل مجاز در پلن Premium رسیده‌اید.'
+                  : preferences.language === 'ar'
+                  ? 'وصلت إلى الحد الأقصى للملفات الشخصية (10/10) في خطة Premium.'
+                  : 'You have reached the maximum of 10 profiles on the Premium plan.'
+              );
+            }
+          }}
+          onOpenEdit={(p) => {
+            clearProfileError();
+            setEditingProfileTarget(p);
+          }}
+          onDeleteProfile={(profileId) => {
+            const ok = deleteProfile(profileId);
+            if (!ok) {
+              showToast(
+                preferences.language === 'fa'
+                  ? 'پروفایل مالک اصلی حساب قابل حذف نیست.'
+                  : preferences.language === 'ar'
+                  ? 'لا يمكن حذف الملف الشخصي الأساسي لمالك الحساب.'
+                  : 'The primary account-owner profile cannot be deleted.'
+              );
+            } else {
+              showToast(
+                preferences.language === 'fa'
+                  ? 'پروفایل حذف شد و ظرفیت به‌روزرسانی شد'
+                  : preferences.language === 'ar'
+                  ? 'تم حذف الملف الشخصي وتحديث السعة المتاحة'
+                  : 'Profile deleted and capacity updated'
+              );
+            }
+            return ok;
+          }}
           onSetDefault={setDefaultProfile}
         />
       )}
@@ -1972,22 +2205,119 @@ export default function App() {
         <ProfileEditModal
           language={preferences.language}
           editingProfile={typeof editingProfileTarget === 'object' ? editingProfileTarget : null}
-          onClose={() => setEditingProfileTarget(null)}
-          onSave={(input) => {
+          onClose={() => {
+            clearProfileError();
+            setEditingProfileTarget(null);
+          }}
+          onValidateName={(candidate) => {
             if (editingProfileTarget === 'create') {
-              createProfile(input);
-              showToast(preferences.language === 'fa' ? 'پروفایل جدید ساخته شد' : 'Profile created successfully');
-            } else if (editingProfileTarget) {
-              updateProfile({ id: editingProfileTarget.id, ...input });
-              showToast(preferences.language === 'fa' ? 'پروفایل به‌روزرسانی شد' : 'Profile updated successfully');
+              const check = canCreateProfile(candidate);
+              if (!check.allowed) {
+                const msg = check.message;
+                if (!msg) return null;
+                return preferences.language === 'fa'
+                  ? msg.fa
+                  : preferences.language === 'ar'
+                  ? msg.ar
+                  : msg.en;
+              }
+              return null;
+            }
+            const normalized = candidate.trim().toLowerCase();
+            const isDuplicate = profiles.some(
+              (p) =>
+                p.id !== editingProfileTarget.id &&
+                p.name.trim().toLowerCase() === normalized
+            );
+            if (isDuplicate) {
+              return preferences.language === 'fa'
+                ? 'پروفایلی با این نام قبلاً وجود دارد.'
+                : preferences.language === 'ar'
+                ? 'يوجد ملف شخصي بهذا الاسم بالفعل.'
+                : 'A profile with this name already exists.';
+            }
+            return null;
+          }}
+          onSave={(input) => {
+            try {
+              if (editingProfileTarget === 'create') {
+                createProfile(input);
+                showToast(
+                  preferences.language === 'fa'
+                    ? 'پروفایل جدید ساخته شد'
+                    : preferences.language === 'ar'
+                    ? 'تم إنشاء الملف الشخصي بنجاح'
+                    : 'Profile created successfully'
+                );
+              } else if (editingProfileTarget) {
+                updateProfile({ id: editingProfileTarget.id, ...input });
+                showToast(
+                  preferences.language === 'fa'
+                    ? 'پروفایل به‌روزرسانی شد'
+                    : preferences.language === 'ar'
+                    ? 'تم تحديث الملف الشخصي بنجاح'
+                    : 'Profile updated successfully'
+                );
+              }
+              return true;
+            } catch (err) {
+              if (err instanceof ProfileLimitError) {
+                showToast(
+                  preferences.language === 'fa'
+                    ? err.localizedMessage.fa
+                    : preferences.language === 'ar'
+                    ? err.localizedMessage.ar
+                    : err.localizedMessage.en
+                );
+                if (err.code === 'limit_reached' && limitSnapshot.isFreePlan) {
+                  setEditingProfileTarget(null);
+                  setUpgradeDialogOpen(true);
+                }
+                return false;
+              }
+              throw err;
             }
           }}
         />
       )}
 
+      <ProfileUpgradeDialog
+        open={upgradeDialogOpen}
+        snapshot={limitSnapshot}
+        language={preferences.language}
+        onClose={() => setUpgradeDialogOpen(false)}
+        onUpgrade={() => {
+          setUpgradeDialogOpen(false);
+          navigateTo('subscription');
+        }}
+        onManageProfiles={() => {
+          setUpgradeDialogOpen(false);
+          setManageProfilesOpen(true);
+        }}
+      />
+
+      <FenzoConnectionStatus
+        language={preferences.language}
+        visible={
+          network.isChecking ||
+          network.justRestored ||
+          (network.isOffline &&
+            (activeScreen === 'downloads' || Boolean(playerSession?.offlineBundle)))
+        }
+        onReconnect={network.checkConnection}
+      />
+
       <WatchPartyEntryModal language={preferences.language} />
       </div>
       </div>
     </WatchPartyProvider>
+  );
+}
+
+export default function App() {
+  return (
+    <NetworkStatusProvider>
+      <FenzoAppShell />
+    </NetworkStatusProvider>
   );
 }

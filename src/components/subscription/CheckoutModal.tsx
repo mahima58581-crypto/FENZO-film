@@ -13,6 +13,7 @@ import { UI_COPY } from '../../i18n/translations';
 import { FenzoWordmark } from '../FenzoWordmark';
 import { PaymentSummary } from './PaymentSummary';
 import { MagneticButton } from '../ui/MagneticButton';
+import { FenzoInlineServerError } from '../errors';
 
 interface CheckoutModalProps {
   plan: SubscriptionPlanConfig | null;
@@ -40,6 +41,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [acceptedTerms, setAcceptedTerms] = useState(true);
   const [status, setStatus] = useState<CheckoutStatus>('idle');
   const [statusMessage, setStatusMessage] = useState<string>('');
+  const [checkoutHttpStatus, setCheckoutHttpStatus] = useState<number | null>(null);
+  const [checkoutIsServerError, setCheckoutIsServerError] = useState(false);
 
   useEffect(() => {
     if (!plan) return;
@@ -49,6 +52,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     setAcceptedTerms(true);
     setStatus('idle');
     setStatusMessage('');
+    setCheckoutHttpStatus(null);
+    setCheckoutIsServerError(false);
   }, [plan, account.email]);
 
   useEffect(() => {
@@ -64,10 +69,11 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
   if (!plan) return null;
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const submitCheckoutRequest = async () => {
     setStatus('processing');
     setStatusMessage('');
+    setCheckoutHttpStatus(null);
+    setCheckoutIsServerError(false);
 
     const result = await submitSubscriptionCheckout({
       plan,
@@ -97,6 +103,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
     setStatus('error');
     setStatusMessage(tText(result.message, language));
+    setCheckoutHttpStatus(result.httpStatus ?? null);
+    setCheckoutIsServerError(Boolean(result.isServerError));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await submitCheckoutRequest();
   };
 
   const handleApplyPreview = () => {
@@ -305,13 +318,22 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
                 {/* Error Feedback */}
                 {status === 'error' && statusMessage && (
-                  <div
-                    role="alert"
-                    className="flex items-start gap-2.5 rounded-xl bg-[#F4F6F5] dark:bg-[#101114] p-3.5 text-xs text-[#141815] dark:text-[#F5F5F7] ring-1 ring-[#9D9FA8]/65"
-                  >
-                    <AppIcon name="ui.error" size="xs" className="mt-0.5 shrink-0 text-[#2D6200] dark:text-[#70E000]" />
-                    <span>{statusMessage}</span>
-                  </div>
+                  checkoutIsServerError ? (
+                    <FenzoInlineServerError
+                      language={language}
+                      error={statusMessage}
+                      statusCode={checkoutHttpStatus}
+                      onRetry={submitCheckoutRequest}
+                    />
+                  ) : (
+                    <div
+                      role="alert"
+                      className="flex items-start gap-2.5 rounded-xl bg-[#F4F6F5] dark:bg-[#101114] p-3.5 text-xs text-[#141815] dark:text-[#F5F5F7] ring-1 ring-[#9D9FA8]/65"
+                    >
+                      <AppIcon name="ui.error" size="xs" className="mt-0.5 shrink-0 text-[#2D6200] dark:text-[#70E000]" />
+                      <span>{statusMessage}</span>
+                    </div>
+                  )
                 )}
 
                 {/* Honest Provider Configuration Status */}
@@ -350,19 +372,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <div className="space-y-2.5">
                   <MagneticButton
                     type="submit"
-                    variant="custom"
-                    magneticStrength="strong"
+                    variant="subscribe"
+                    size="lg"
+                    loading={status === 'processing'}
                     disabled={status === 'processing'}
-                    className={`fenzo-btn fenzo-btn-primary w-full min-h-[48px] px-5 py-3 text-sm ${
-                      status === 'processing' ? 'is-loading' : ''
-                    }`}
+                    className="w-full"
                   >
-                    {status === 'processing' && (
-                      <AppIcon name="ui.loading" size="xs" className="animate-spin" />
-                    )}
-                    <span>
-                      {status === 'processing' ? checkoutCopy.processingCta : checkoutCopy.submitCta}
-                    </span>
+                    {status === 'processing' ? checkoutCopy.processingCta : checkoutCopy.submitCta}
                   </MagneticButton>
 
                   <MagneticButton

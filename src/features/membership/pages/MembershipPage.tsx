@@ -7,6 +7,8 @@ import {
 } from '../../../data/subscription';
 import { Language, UserAccount } from '../../../types/streaming';
 import { SubscriptionSkeleton, useDelayedLoading } from '../../../components/Skeleton';
+import { FenzoShieldLoader } from '../../../components/loading';
+import { FenzoServerErrorPage } from '../../../components/errors';
 import { CheckoutModal } from '../../../components/subscription/CheckoutModal';
 import { useMembership } from '../hooks/useMembership';
 import { MembershipHero } from '../components/MembershipHero';
@@ -27,6 +29,7 @@ interface MembershipPageProps {
   account: UserAccount;
   onApplyPlan: (planId: AccountPlanId, planTitle?: string) => void;
   onNavigateToPlans: () => void;
+  onBackToHome?: () => void;
   showToast?: (message: string) => void;
 }
 
@@ -35,6 +38,7 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
   account,
   onApplyPlan,
   onNavigateToPlans,
+  onBackToHome,
   showToast,
 }) => {
   const copy = MEMBERSHIP_COPY[language];
@@ -45,6 +49,7 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
     timing,
     loading,
     error,
+    errorStatus,
     reload,
     toggleAutoRenew,
     cancelSubscription,
@@ -113,28 +118,24 @@ export const MembershipPage: React.FC<MembershipPageProps> = ({
         <SubscriptionSkeleton />
       </div>
     ) : (
-      <div aria-busy="true" className="fenzo-membership-canvas min-h-screen" />
+      <div
+        aria-busy="true"
+        className="fenzo-membership-canvas min-h-screen flex items-center justify-center bg-[#080B09]"
+      >
+        <FenzoShieldLoader size="lg" language={language} showLabel showDots />
+      </div>
     );
   }
 
   if (error) {
     return (
-      <div className="fenzo-membership-canvas min-h-[75vh] flex items-center justify-center px-4 py-16">
-        <div className="fenzo-mc-surface-elevated max-w-md w-full rounded-3xl p-8 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F4F6F5] dark:bg-[#0B0D0E] text-[#2D6200] dark:text-[#70E000] border border-[#70E000]/35">
-            <AppIcon name="ui.error" size="xl" />
-          </div>
-          <p className="mt-4 text-sm text-[#555E58] dark:text-[#92999A]">{error}</p>
-          <button
-            type="button"
-            onClick={() => void reload()}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#70E000] px-5 py-2.5 text-xs font-bold text-[#0B0D0E] hover:brightness-105 cursor-pointer"
-          >
-            <AppIcon name="ui.reset" size="xs" />
-            <span>{language === 'fa' ? 'تلاش مجدد' : language === 'ar' ? 'إعادة المحاولة' : 'Retry'}</span>
-          </button>
-        </div>
-      </div>
+      <FenzoServerErrorPage
+        language={language}
+        error={error}
+        statusCode={errorStatus}
+        onRetry={reload}
+        onBackToHome={onBackToHome}
+      />
     );
   }
 

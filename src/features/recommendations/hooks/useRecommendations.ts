@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { GenreId, MediaItem, WatchProgress } from '../../../types/streaming';
 import { RatingScore } from '../../ratings-reviews/models/ratingReviewModel';
 import {
@@ -8,6 +8,11 @@ import {
   UserTasteProfileModel,
 } from '../models/recommendationModel';
 import { recommendationService } from '../services/recommendationService';
+import {
+  extractErrorStatusCode,
+  isOfflineConnectionError,
+} from '../../../utils/serverError';
+import { useNetworkStatus } from '../../../hooks/useNetworkStatus';
 
 interface UseRecommendationsParams {
   userId: string;
@@ -39,10 +44,14 @@ export function useRecommendations({
   const [sections, setSections] = useState<RecommendationSectionsBundle | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [errorStatus, setErrorStatus] = useState<number | null>(null);
+  const network = useNetworkStatus();
+  const prevRecoveryCountRef = useRef(network.recoveryCount);
 
   const refresh = useCallback(async () => {
     setLoading(true);
     setError(null);
+    setErrorStatus(null);
     try {
       const [prefs, bundle] = await Promise.all([
         service.getExplicitPreferences(userId),
@@ -62,7 +71,11 @@ export function useRecommendations({
       setProfile(bundle.profile);
       setSections(bundle.sections);
     } catch (err) {
+      if (isOfflineConnectionError(err)) {
+        void network.reportNetworkFailure(err);
+      }
       setError(err instanceof Error ? err.message : 'Unable to compute recommendations.');
+      setErrorStatus(extractErrorStatusCode(err));
     } finally {
       setLoading(false);
     }
@@ -81,6 +94,15 @@ export function useRecommendations({
   useEffect(() => {
     void refresh();
   }, [refresh]);
+
+  useEffect(() => {
+    if (network.recoveryCount > prevRecoveryCountRef.current) {
+      prevRecoveryCountRef.current = network.recoveryCount;
+      if (error && network.isOnline) {
+        void refresh();
+      }
+    }
+  }, [error, network.isOnline, network.recoveryCount, refresh]);
 
   const toggleFavoriteGenre = useCallback(
     async (genreId: GenreId) => {
@@ -151,6 +173,7 @@ export function useRecommendations({
     sections,
     loading,
     error,
+    errorStatus,
     refresh,
     toggleFavoriteGenre,
     toggleFavoriteMovie,

@@ -1,26 +1,18 @@
 import { useCallback, useEffect, useState } from 'react';
 import { serviceWorkerService } from '../services/serviceWorkerService';
+import { useNetworkStatus } from '../../../hooks/useNetworkStatus';
 
 export function useOfflineStatus() {
-  const [isOnline, setIsOnline] = useState<boolean>(() =>
-    typeof navigator !== 'undefined' ? navigator.onLine : true
-  );
+  const network = useNetworkStatus();
   const [canInstallPwa, setCanInstallPwa] = useState<boolean>(() =>
     serviceWorkerService.canInstall()
   );
 
   useEffect(() => {
-    const onOnline = () => setIsOnline(true);
-    const onOffline = () => setIsOnline(false);
-
-    window.addEventListener('online', onOnline);
-    window.addEventListener('offline', onOffline);
-
-    const unsubscribeInstall = serviceWorkerService.subscribeInstallAvailability(setCanInstallPwa);
+    const unsubscribeInstall =
+      serviceWorkerService.subscribeInstallAvailability(setCanInstallPwa);
 
     return () => {
-      window.removeEventListener('online', onOnline);
-      window.removeEventListener('offline', onOffline);
       unsubscribeInstall();
     };
   }, []);
@@ -30,8 +22,10 @@ export function useOfflineStatus() {
   }, []);
 
   return {
-    isOnline,
-    isOffline: !isOnline,
+    isOnline: network.isOnline,
+    isOffline: network.isOffline,
+    isChecking: network.isChecking,
+    checkConnection: network.checkConnection,
     canInstallPwa,
     promptInstall,
   };

@@ -95,7 +95,7 @@ export const PremiumHero: React.FC<PremiumHeroProps> = ({
                 variant="custom"
                 magneticStrength="strong"
                 onClick={onExplorePlans}
-                className="fenzo-btn fenzo-btn-primary min-h-[52px] px-6 py-3 gap-2.5 text-sm sm:text-base rounded-[12px]"
+                className="fenzo-btn fenzo-btn-subscribe fenzo-btn-lg"
               >
                 <AppIcon name="sub.premium" size="xs" className="shrink-0" />
                 <span>{copy.explorePlansCta}</span>

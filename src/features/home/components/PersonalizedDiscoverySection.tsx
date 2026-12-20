@@ -2,6 +2,8 @@ import React from 'react';
 import { AppIcon } from '../../../components/icons';
 import { Language, MediaItem, tText } from '../../../types/streaming';
 import { ExpandableMovieCard } from '../../../components/MovieCard';
+import { FenzoDoubleLayerLoader } from '../../../components/loading';
+import { FenzoInlineServerError } from '../../../components/errors';
 import { CarouselRowSkeleton, useDelayedLoading } from '../../../components/Skeleton';
 import { RatingSystemId } from '../../content-rating/models/contentRatingModel';
 import { RecommendedMovieItem } from '../../recommendations/models/recommendationModel';
@@ -17,6 +19,7 @@ interface PersonalizedDiscoverySectionProps {
   watchlist: string[];
   isLoading: boolean;
   error: string | null;
+  errorStatus?: number | null;
   indexLabel?: string;
   totalSectionsLabel?: string;
   showChapterDivider?: boolean;
@@ -36,6 +39,7 @@ export const PersonalizedDiscoverySection: React.FC<PersonalizedDiscoverySection
   watchlist,
   isLoading,
   error,
+  errorStatus = null,
   indexLabel = '02',
   totalSectionsLabel,
   showChapterDivider = true,
@@ -70,7 +74,13 @@ export const PersonalizedDiscoverySection: React.FC<PersonalizedDiscoverySection
 
   if (showSkeleton) {
     return (
-      <section className="fenzo-shell">
+      <section className="fenzo-shell space-y-4">
+        <div className="inline-flex items-center gap-2.5 rounded-xl border border-[#70E000]/20 bg-[#080B09] px-3 py-1.5">
+          <FenzoDoubleLayerLoader size="xs" showLabel={false} showDots={false} />
+          <span className="text-[11px] font-medium tracking-wider text-[#A0AAA2]">
+            {sectionTitle}
+          </span>
+        </div>
         <CarouselRowSkeleton count={4} variant="standard" showSubtitle />
       </section>
     );
@@ -102,21 +112,12 @@ export const PersonalizedDiscoverySection: React.FC<PersonalizedDiscoverySection
             </p>
           </div>
 
-          <div className="fenzo-home-surface flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5 text-sm">
-            <span className="text-[#52555E] dark:text-[#92999A]">{error}</span>
-            {onRetry && (
-              <button
-                type="button"
-                onClick={onRetry}
-                className="inline-flex min-h-[38px] items-center gap-2 rounded-xl border border-black/10 dark:border-white/15 px-4 text-xs font-bold text-[#101114] dark:text-[#F5F7F5] hover:border-[#70E000] cursor-pointer"
-              >
-                <AppIcon name="ui.reset" size={14} />
-                <span>
-                  {language === 'fa' ? 'تلاش مجدد' : language === 'ar' ? 'إعادة المحاولة' : 'Retry'}
-                </span>
-              </button>
-            )}
-          </div>
+          <FenzoInlineServerError
+            language={language}
+            error={error}
+            statusCode={errorStatus}
+            onRetry={onRetry}
+          />
         </div>
       </section>
     );

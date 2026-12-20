@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AppIcon } from '../../../components/icons';
+import { FenzoHexagonLoader } from '../../../components/loading';
 import {
   hasImageFailed,
   isImageCached,
@@ -89,8 +90,15 @@ export const PersonPortrait: React.FC<PersonPortraitProps> = ({
       {!loaded && (
         <div
           aria-hidden="true"
-          className="fenzo-skeleton fenzo-skeleton-on-dark absolute inset-0"
-        />
+          className="fenzo-skeleton fenzo-skeleton-on-dark absolute inset-0 flex items-center justify-center"
+        >
+          <FenzoHexagonLoader
+            size="sm"
+            showLabel={false}
+            showDots={false}
+            className="opacity-70"
+          />
+        </div>
       )}
       <img
         ref={imgRef}

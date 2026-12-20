@@ -1,5 +1,6 @@
 import React from 'react';
 import { AppIcon } from '../../../../components/icons';
+import { FenzoHexagonLoader } from '../../../../components/loading';
 import { Language } from '../../../../types/streaming';
 import { HostControlMode, RoomPrivacy } from '../../types/watchParty';
 import { WATCH_PARTY_COPY } from '../../utils/watchPartyCopy';
@@ -264,7 +265,7 @@ export const WatchPartyRoomConfig: React.FC<WatchPartyRoomConfigProps> = ({
           className="fenzo-wp-launch-btn group flex w-full items-center justify-center gap-3 rounded-[14px] px-6 py-4 text-sm sm:text-base font-black cursor-pointer"
         >
           {submitting ? (
-            <AppIcon name="ui.loading" size="xs" className="animate-spin" />
+            <FenzoHexagonLoader size="xs" showLabel={false} showDots={false} />
           ) : (
             <AppIcon
               name="media.play"

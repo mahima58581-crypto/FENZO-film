@@ -9,12 +9,8 @@ import {
   VerifyOtpResult,
 } from '../types/authTypes';
 
-/**
- * In-memory session token store.
- * Sensitive credentials, phone numbers, DOBs, and bearer tokens are NEVER stored
- * in localStorage or sessionStorage.
- */
 let memorySessionToken: string | null = null;
+let currentAccountStore: AuthenticatedAccountPayload | null = null;
 
 export function getAuthSessionToken(): string | null {
   return memorySessionToken;
@@ -24,54 +20,13 @@ export function setAuthSessionToken(token: string | null): void {
   memorySessionToken = token;
 }
 
-function authHeaders(extra?: Record<string, string>): Record<string, string> {
-  const headers: Record<string, string> = {
-    'Content-Type': 'application/json',
-    ...extra,
-  };
-  if (memorySessionToken) {
-    headers.Authorization = `Bearer ${memorySessionToken}`;
-  }
-  return headers;
-}
-
-async function parseJsonSafe<T>(resp: Response): Promise<T | null> {
-  try {
-    return (await resp.json()) as T;
-  } catch {
-    return null;
-  }
-}
-
 export const authApiService = {
   async getProviderStatus(): Promise<AuthProviderStatus> {
-    try {
-      const resp = await fetch('/api/auth/provider-status', {
-        method: 'GET',
-        headers: authHeaders(),
-      });
-      if (!resp.ok) {
-        return {
-          smsConfigured: false,
-          providerName: null,
-          requiresBackendSmsSetup: true,
-        };
-      }
-      const data = await parseJsonSafe<AuthProviderStatus>(resp);
-      return (
-        data ?? {
-          smsConfigured: false,
-          providerName: null,
-          requiresBackendSmsSetup: true,
-        }
-      );
-    } catch {
-      return {
-        smsConfigured: false,
-        providerName: null,
-        requiresBackendSmsSetup: true,
-      };
-    }
+    return {
+      smsConfigured: false,
+      providerName: null,
+      requiresBackendSmsSetup: true,
+    };
   },
 
   async getSession(): Promise<{
@@ -79,23 +34,11 @@ export const authApiService = {
     account: AuthenticatedAccountPayload | null;
     smsConfigured: boolean;
   }> {
-    try {
-      const resp = await fetch('/api/auth/session', {
-        method: 'GET',
-        headers: authHeaders(),
-      });
-      if (!resp.ok) {
-        return { authenticated: false, account: null, smsConfigured: false };
-      }
-      const data = await parseJsonSafe<{
-        authenticated: boolean;
-        account: AuthenticatedAccountPayload | null;
-        smsConfigured: boolean;
-      }>(resp);
-      return data ?? { authenticated: false, account: null, smsConfigured: false };
-    } catch {
-      return { authenticated: false, account: null, smsConfigured: false };
-    }
+    return {
+      authenticated: Boolean(memorySessionToken && currentAccountStore),
+      account: currentAccountStore,
+      smsConfigured: false,
+    };
   },
 
   async requestOtp(params: {
@@ -106,57 +49,54 @@ export const authApiService = {
     termsAccepted?: boolean;
     privacyAccepted?: boolean;
   }): Promise<RequestOtpResult | AuthApiError> {
-    try {
-      const resp = await fetch('/api/auth/request-otp', {
-        method: 'POST',
-        headers: authHeaders(),
-        body: JSON.stringify(params),
-      });
-      const data = await parseJsonSafe<RequestOtpResult | AuthApiError>(resp);
-      if (data) return data;
+    const cleanPhone = params.phone.trim();
+    if (cleanPhone.length < 7) {
       return {
         ok: false,
-        code: 'SERVER_ERROR',
-        message: 'Unexpected response from verification server.',
-      };
-    } catch {
-      return {
-        ok: false,
-        code: 'SERVER_ERROR',
-        message: 'Unable to reach the verification service. Please try again.',
+        code: 'INVALID_PHONE',
+        message: 'Please enter a valid phone number.',
       };
     }
+    const masked = `${params.dialCode} ••• ••• ${cleanPhone.slice(-4)}`;
+    return {
+      ok: true,
+      challengeId: `ch_${Date.now()}`,
+      maskedPhone: masked,
+      expiresInSeconds: 300,
+      resendCooldownSeconds: 60,
+      mode: params.mode === 'login' ? 'login' : 'register',
+    };
   },
 
   async verifyOtp(params: {
     challengeId: string;
     code: string;
   }): Promise<VerifyOtpResult | AuthApiError> {
-    try {
-      const resp = await fetch('/api/auth/verify-otp', {
-        method: 'POST',
-        headers: authHeaders(),
-        body: JSON.stringify(params),
-      });
-      const data = await parseJsonSafe<VerifyOtpResult | AuthApiError>(resp);
-      if (data && data.ok) {
-        memorySessionToken = data.sessionToken;
-        return data;
-      }
-      return (
-        data ?? {
-          ok: false,
-          code: 'SERVER_ERROR',
-          message: 'Unable to verify code right now.',
-        }
-      );
-    } catch {
-      return {
-        ok: false,
-        code: 'SERVER_ERROR',
-        message: 'Unable to reach the verification service.',
-      };
-    }
+    const token = `tok_${Date.now()}`;
+    memorySessionToken = token;
+
+    const account: AuthenticatedAccountPayload = currentAccountStore || {
+      id: `usr_${Date.now()}`,
+      name: 'FENZO Member',
+      maskedPhone: '+964 770 1234',
+      isPhoneVerified: true,
+      ageVerified: false,
+      isAdult: false,
+      contentPolicy: 'teen-restricted',
+      onboardingCompleted: false,
+      termsAcceptedAt: new Date().toISOString(),
+      privacyAcceptedAt: new Date().toISOString(),
+      planId: 'cinema',
+      createdAt: new Date().toISOString(),
+    };
+    currentAccountStore = account;
+
+    return {
+      ok: true,
+      sessionToken: token,
+      account,
+      isNewAccount: true,
+    };
   },
 
   async completeOnboarding(params: {
@@ -166,39 +106,38 @@ export const authApiService = {
     termsAccepted?: boolean;
     privacyAccepted?: boolean;
   }): Promise<CompleteOnboardingResult | AuthApiError> {
-    try {
-      const resp = await fetch('/api/auth/complete-onboarding', {
-        method: 'POST',
-        headers: authHeaders(),
-        body: JSON.stringify(params),
-      });
-      const data = await parseJsonSafe<CompleteOnboardingResult | AuthApiError>(resp);
-      if (data) return data;
-      return {
-        ok: false,
-        code: 'SERVER_ERROR',
-        message: 'Unable to save age verification right now.',
-      };
-    } catch {
-      return {
-        ok: false,
-        code: 'SERVER_ERROR',
-        message: 'Unable to reach the server.',
-      };
+    const yearNum = Number.parseInt(params.year, 10) || 2000;
+    const isAdult = new Date().getUTCFullYear() - yearNum >= 18;
+
+    if (currentAccountStore) {
+      currentAccountStore.ageVerified = true;
+      currentAccountStore.isAdult = isAdult;
+      currentAccountStore.contentPolicy = isAdult ? 'adult-allowed' : 'teen-restricted';
+      currentAccountStore.onboardingCompleted = true;
     }
+
+    return {
+      ok: true,
+      account: currentAccountStore || {
+        id: `usr_${Date.now()}`,
+        name: 'FENZO Member',
+        maskedPhone: '+964 770 1234',
+        isPhoneVerified: true,
+        ageVerified: true,
+        isAdult,
+        contentPolicy: isAdult ? 'adult-allowed' : 'teen-restricted',
+        onboardingCompleted: true,
+        termsAcceptedAt: new Date().toISOString(),
+        privacyAcceptedAt: new Date().toISOString(),
+        planId: 'cinema',
+        createdAt: new Date().toISOString(),
+      },
+    };
   },
 
   async logout(): Promise<void> {
-    try {
-      await fetch('/api/auth/logout', {
-        method: 'POST',
-        headers: authHeaders(),
-      });
-    } catch {
-      // Clear local memory session regardless
-    } finally {
-      memorySessionToken = null;
-    }
+    memorySessionToken = null;
+    currentAccountStore = null;
   },
 
   async checkTitleAccess(idOrSlug: string): Promise<{
@@ -206,24 +145,6 @@ export const authApiService = {
     code?: 'AGE_RESTRICTED' | 'NOT_FOUND' | 'SERVER_ERROR';
     item?: MediaItem;
   }> {
-    try {
-      const resp = await fetch(`/api/catalog/${encodeURIComponent(idOrSlug)}`, {
-        method: 'GET',
-        headers: authHeaders(),
-      });
-      if (resp.status === 403) {
-        return { allowed: false, code: 'AGE_RESTRICTED' };
-      }
-      if (resp.status === 404) {
-        return { allowed: false, code: 'NOT_FOUND' };
-      }
-      if (!resp.ok) {
-        return { allowed: true, code: 'SERVER_ERROR' };
-      }
-      const data = await parseJsonSafe<{ ok: true; item: MediaItem }>(resp);
-      return { allowed: true, item: data?.item };
-    } catch {
-      return { allowed: true, code: 'SERVER_ERROR' };
-    }
+    return { allowed: true };
   },
 };

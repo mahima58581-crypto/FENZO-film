@@ -3,10 +3,12 @@ import { Language } from '../../../types/streaming';
 export interface PlayerCopy {
   back: string;
   close: string;
+  info: string;
   testPreviewLabel: string;
   trailerLabel: string;
   play: string;
   pause: string;
+  replay: string;
   rewind10: string;
   forward10: string;
   mute: string;
@@ -21,16 +23,35 @@ export interface PlayerCopy {
   standardMode: string;
   theaterMode: string;
   exitTheaterMode: string;
+  immersiveMode: string;
+  exitImmersiveMode: string;
   fullscreen: string;
   exitFullscreen: string;
+  pip: string;
+  exitPip: string;
+  ambientLight: string;
+  on: string;
+  off: string;
+  previousEpisode: string;
   nextEpisode: string;
+  upNext: string;
+  playingIn: string;
+  playNow: string;
+  cancelAutoplay: string;
+  skipIntro: string;
+  skipRecap: string;
   loadingStream: string;
   bufferingStream: string;
   resumedNotice: string;
+  noSubtitlesNote: string;
   subtitleSizeLabel: string;
   subtitleSizeSmall: string;
   subtitleSizeMedium: string;
   subtitleSizeLarge: string;
+  subtitlePositionLabel: string;
+  subtitlePosBottom: string;
+  subtitlePosRaised: string;
+  subtitlePosHigh: string;
   subtitleBgLabel: string;
   subtitleBgTransparent: string;
   subtitleBgSoft: string;
@@ -38,6 +59,13 @@ export interface PlayerCopy {
   singleQualityNote: string;
   singleAudioNote: string;
   unavailableOption: string;
+  infoTitle: string;
+  infoDirector: string;
+  infoYear: string;
+  infoRating: string;
+  infoQuality: string;
+  infoRuntime: string;
+  minutesUnit: string;
   shortcutsHintTitle: string;
   shortcuts: { key: string; label: string }[];
   errors: {
@@ -45,9 +73,16 @@ export interface PlayerCopy {
     unsupported_format: string;
     network_error: string;
     playback_failed: string;
+    access_denied: string;
+    subscription_expired: string;
     fullscreen_error: string;
     retry: string;
     returnToPage: string;
+    offlineTitle: string;
+    accessDeniedTitle: string;
+    expiredTitle: string;
+    sourceMissingTitle: string;
+    errorTitle: string;
   };
 }
 
@@ -55,11 +90,13 @@ export const PLAYER_COPY: Record<Language, PlayerCopy> = {
   en: {
     back: 'Back',
     close: 'Close player',
-    testPreviewLabel: 'Test Cinema Stream',
-    trailerLabel: 'Official Preview',
+    info: 'Title details',
+    testPreviewLabel: 'Preview Stream',
+    trailerLabel: 'Official Trailer',
     play: 'Play',
     pause: 'Pause',
-    rewind10: 'Rewind 10s',
+    replay: 'Replay',
+    rewind10: 'Back 10s',
     forward10: 'Forward 10s',
     mute: 'Mute',
     unmute: 'Unmute',
@@ -69,27 +106,53 @@ export const PLAYER_COPY: Record<Language, PlayerCopy> = {
     audio: 'Audio',
     settings: 'Settings',
     speed: 'Playback Speed',
-    quality: 'Video Quality',
+    quality: 'Quality',
     standardMode: 'Standard',
     theaterMode: 'Theater Mode',
     exitTheaterMode: 'Exit Theater',
+    immersiveMode: 'Immersive Mode',
+    exitImmersiveMode: 'Exit Immersive',
     fullscreen: 'Fullscreen',
     exitFullscreen: 'Exit Fullscreen',
+    pip: 'Picture in Picture',
+    exitPip: 'Exit Picture in Picture',
+    ambientLight: 'Ambient Glow',
+    on: 'On',
+    off: 'Off',
+    previousEpisode: 'Previous Episode',
     nextEpisode: 'Next Episode',
+    upNext: 'Up Next',
+    playingIn: 'Starting in',
+    playNow: 'Play Now',
+    cancelAutoplay: 'Stay Here',
+    skipIntro: 'Skip Intro',
+    skipRecap: 'Skip Recap',
     loadingStream: 'Preparing cinema stream...',
     bufferingStream: 'Buffering...',
     resumedNotice: 'Resumed from',
+    noSubtitlesNote: 'No subtitle tracks are available for this source.',
     subtitleSizeLabel: 'Text size',
     subtitleSizeSmall: 'Small',
     subtitleSizeMedium: 'Medium',
     subtitleSizeLarge: 'Large',
-    subtitleBgLabel: 'Backdrop',
+    subtitlePositionLabel: 'Vertical position',
+    subtitlePosBottom: 'Low',
+    subtitlePosRaised: 'Mid',
+    subtitlePosHigh: 'High',
+    subtitleBgLabel: 'Background opacity',
     subtitleBgTransparent: 'Clear',
     subtitleBgSoft: 'Soft',
-    subtitleBgCinema: 'Cinema',
-    singleQualityNote: 'Only 720p HD is available on this test source.',
-    singleAudioNote: 'Single audio track provided by this video source.',
+    subtitleBgCinema: 'Solid',
+    singleQualityNote: 'Only resolutions provided by the current stream are listed.',
+    singleAudioNote: 'Only audio tracks embedded in the current stream are listed.',
     unavailableOption: 'Unavailable',
+    infoTitle: 'About this title',
+    infoDirector: 'Director',
+    infoYear: 'Year',
+    infoRating: 'Rating',
+    infoQuality: 'Format',
+    infoRuntime: 'Runtime',
+    minutesUnit: 'min',
     shortcutsHintTitle: 'Keyboard shortcuts',
     shortcuts: [
       { key: 'Space', label: 'Play / Pause' },
@@ -100,22 +163,31 @@ export const PLAYER_COPY: Record<Language, PlayerCopy> = {
       { key: 'F', label: 'Fullscreen' },
     ],
     errors: {
-      missing_source: 'No video source is configured for this playback session.',
-      unsupported_format: 'This video format is not supported by your browser.',
-      network_error: 'Unable to load the video stream due to a network interruption.',
-      playback_failed: 'Playback could not start right now. Please try again.',
-      fullscreen_error: 'Fullscreen mode was blocked by the browser. Expanded view remains active.',
-      retry: 'Retry Playback',
-      returnToPage: 'Return',
+      missing_source: 'A playback source is not currently available for this title.',
+      unsupported_format: 'This video format cannot be played in your current browser.',
+      network_error: 'Your connection was interrupted while loading this stream.',
+      playback_failed: 'We could not start playback right now. Please try again.',
+      access_denied: 'You do not currently have access to play this title.',
+      subscription_expired: 'Your subscription has expired. Renew your plan to continue watching.',
+      fullscreen_error: 'Fullscreen was unavailable in this browser. Theater view is active.',
+      retry: 'Try Again',
+      returnToPage: 'Go Back',
+      offlineTitle: 'Connection Lost',
+      accessDeniedTitle: 'Access Restricted',
+      expiredTitle: 'Subscription Expired',
+      sourceMissingTitle: 'Source Unavailable',
+      errorTitle: 'Playback Interrupted',
     },
   },
   ar: {
     back: 'رجوع',
     close: 'إغلاق المشغّل',
-    testPreviewLabel: 'بث سينمائي تجريبي',
-    trailerLabel: 'العرض التشويقي',
+    info: 'معلومات العمل',
+    testPreviewLabel: 'بث تجريبي',
+    trailerLabel: 'العرض الرسمي',
     play: 'تشغيل',
     pause: 'إيقاف مؤقت',
+    replay: 'إعادة التشغيل',
     rewind10: 'ترجيع ١٠ ثوانٍ',
     forward10: 'تقديم ١٠ ثوانٍ',
     mute: 'كتم الصوت',
@@ -126,27 +198,53 @@ export const PLAYER_COPY: Record<Language, PlayerCopy> = {
     audio: 'الصوت',
     settings: 'الإعدادات',
     speed: 'سرعة التشغيل',
-    quality: 'جودة الفيديو',
-    standardMode: 'الوضع القياسي',
+    quality: 'الجودة',
+    standardMode: 'قياسي',
     theaterMode: 'وضع المسرح',
     exitTheaterMode: 'الخروج من وضع المسرح',
+    immersiveMode: 'الوضع الغامر',
+    exitImmersiveMode: 'الخروج من الوضع الغامر',
     fullscreen: 'ملء الشاشة',
-    exitFullscreen: 'تصغير الشاشة',
+    exitFullscreen: 'الخروج من ملء الشاشة',
+    pip: 'صورة داخل صورة',
+    exitPip: 'إغلاق صورة داخل صورة',
+    ambientLight: 'الإضاءة المحيطية',
+    on: 'مفعّل',
+    off: 'متوقف',
+    previousEpisode: 'الحلقة السابقة',
     nextEpisode: 'الحلقة التالية',
+    upNext: 'الحلقة القادمة',
+    playingIn: 'يبدأ خلال',
+    playNow: 'شغّل الآن',
+    cancelAutoplay: 'إلغاء',
+    skipIntro: 'تخطي المقدمة',
+    skipRecap: 'تخطي الملخص',
     loadingStream: 'جارٍ تجهيز البث السينمائي...',
     bufferingStream: 'جارٍ التحميل المؤقت...',
     resumedNotice: 'تمت المتابعة من',
+    noSubtitlesNote: 'لا تتوفر ملفات ترجمة لهذا المصدر.',
     subtitleSizeLabel: 'حجم النص',
     subtitleSizeSmall: 'صغير',
     subtitleSizeMedium: 'متوسط',
     subtitleSizeLarge: 'كبير',
-    subtitleBgLabel: 'الخلفية',
+    subtitlePositionLabel: 'موضع الترجمة',
+    subtitlePosBottom: 'أسفل',
+    subtitlePosRaised: 'أوسط',
+    subtitlePosHigh: 'أعلى',
+    subtitleBgLabel: 'شفافية الخلفية',
     subtitleBgTransparent: 'شفافة',
     subtitleBgSoft: 'ناعمة',
-    subtitleBgCinema: 'سينمائية',
-    singleQualityNote: 'تتوفر دقة 720p HD فقط في هذا المصدر التجريبي.',
-    singleAudioNote: 'يتوفر مسار صوتي واحد فقط في مصدر الفيديو الحالي.',
+    subtitleBgCinema: 'معتمة',
+    singleQualityNote: 'تُعرض فقط الدقات المدعومة من المصدر الحالي.',
+    singleAudioNote: 'تُعرض فقط المسارات الصوتية المتوفرة في المصدر الحالي.',
     unavailableOption: 'غير متاح',
+    infoTitle: 'حول هذا العمل',
+    infoDirector: 'الإخراج',
+    infoYear: 'السنة',
+    infoRating: 'التصنيف',
+    infoQuality: 'الصيغة',
+    infoRuntime: 'المدة',
+    minutesUnit: 'دقيقة',
     shortcutsHintTitle: 'اختصارات لوحة المفاتيح',
     shortcuts: [
       { key: 'Space', label: 'تشغيل / إيقاف' },
@@ -157,22 +255,31 @@ export const PLAYER_COPY: Record<Language, PlayerCopy> = {
       { key: 'F', label: 'ملء الشاشة' },
     ],
     errors: {
-      missing_source: 'لا يوجد مصدر فيديو متاح لجلسة التشغيل الحالية.',
+      missing_source: 'لا يتوفر مصدر تشغيل لهذا العمل حالياً.',
       unsupported_format: 'صيغة الفيديو غير مدعومة في هذا المتصفح.',
-      network_error: 'تعذّر تحميل بث الفيديو بسبب انقطاع الاتصال.',
-      playback_failed: 'تعذّر بدء التشغيل حالياً. يرجى المحاولة مجدداً.',
-      fullscreen_error: 'حظر المتصفح وضع ملء الشاشة؛ تم تفعيل العرض الموسّع.',
+      network_error: 'انقطع الاتصال بالإنترنت أثناء تحميل البث.',
+      playback_failed: 'تعذّر بدء التشغيل حالياً. يرجى المحاولة مرة أخرى.',
+      access_denied: 'ليست لديك صلاحية مشاهدة هذا العمل حالياً.',
+      subscription_expired: 'انتهت صلاحية اشتراكك. جدّد باقتك لمتابعة المشاهدة.',
+      fullscreen_error: 'وضع ملء الشاشة غير متاح؛ تم تفعيل وضع المسرح.',
       retry: 'إعادة المحاولة',
       returnToPage: 'العودة',
+      offlineTitle: 'انقطع الاتصال',
+      accessDeniedTitle: 'الوصول مقيّد',
+      expiredTitle: 'انتهى الاشتراك',
+      sourceMissingTitle: 'المصدر غير متاح',
+      errorTitle: 'تعذّر التشغيل',
     },
   },
   fa: {
     back: 'بازگشت',
     close: 'بستن پخش‌کننده',
-    testPreviewLabel: 'پخش آزمایشی سینمایی',
-    trailerLabel: 'پیش‌نمایش رسمی',
+    info: 'درباره عنوان',
+    testPreviewLabel: 'پخش آزمایشی',
+    trailerLabel: 'تریلر رسمی',
     play: 'پخش',
     pause: 'توقف',
+    replay: 'پخش مجدد',
     rewind10: '۱۰ ثانیه عقب',
     forward10: '۱۰ ثانیه جلو',
     mute: 'بی‌صدا',
@@ -183,27 +290,53 @@ export const PLAYER_COPY: Record<Language, PlayerCopy> = {
     audio: 'صدا',
     settings: 'تنظیمات',
     speed: 'سرعت پخش',
-    quality: 'کیفیت تصویر',
-    standardMode: 'نمای استاندارد',
+    quality: 'کیفیت',
+    standardMode: 'استاندارد',
     theaterMode: 'حالت تئاتر',
     exitTheaterMode: 'خروج از حالت تئاتر',
+    immersiveMode: 'حالت غوطه‌ور',
+    exitImmersiveMode: 'خروج از حالت غوطه‌ور',
     fullscreen: 'تمام‌صفحه',
     exitFullscreen: 'خروج از تمام‌صفحه',
+    pip: 'تصویر در تصویر',
+    exitPip: 'خروج از تصویر در تصویر',
+    ambientLight: 'نورپردازی محیطی',
+    on: 'روشن',
+    off: 'خاموش',
+    previousEpisode: 'قسمت قبلی',
     nextEpisode: 'قسمت بعدی',
+    upNext: 'قسمت بعدی',
+    playingIn: 'شروع در',
+    playNow: 'پخش الآن',
+    cancelAutoplay: 'انصراف',
+    skipIntro: 'رد کردن تیتراژ',
+    skipRecap: 'رد کردن خلاصه',
     loadingStream: 'در حال آماده‌سازی پخش سینمایی...',
-    bufferingStream: 'در حال بافر...',
+    bufferingStream: 'در حال بارگذاری...',
     resumedNotice: 'ادامه از زمان',
+    noSubtitlesNote: 'برای این منبع زیرنویسی در دسترس نیست.',
     subtitleSizeLabel: 'اندازه زیرنویس',
     subtitleSizeSmall: 'کوچک',
     subtitleSizeMedium: 'متوسط',
     subtitleSizeLarge: 'بزرگ',
-    subtitleBgLabel: 'پس‌زمینه',
+    subtitlePositionLabel: 'موقعیت عمودی',
+    subtitlePosBottom: 'پایین',
+    subtitlePosRaised: 'میانی',
+    subtitlePosHigh: 'بالا',
+    subtitleBgLabel: 'شفافیت پس‌زمینه',
     subtitleBgTransparent: 'شفاف',
     subtitleBgSoft: 'ملایم',
-    subtitleBgCinema: 'سینمایی',
-    singleQualityNote: 'در این فایل آزمایشی تنها کیفیت 720p HD موجود است.',
-    singleAudioNote: 'این فایل ویدئویی تنها یک کانال صوتی دارد.',
+    subtitleBgCinema: 'تیره',
+    singleQualityNote: 'تنها کیفیت‌های واقعی پشتیبانی‌شده توسط منبع فعلی نمایش داده می‌شوند.',
+    singleAudioNote: 'تنها ترک‌های صوتی موجود در منبع فعلی نمایش داده می‌شوند.',
     unavailableOption: 'در دسترس نیست',
+    infoTitle: 'درباره این عنوان',
+    infoDirector: 'کارگردان',
+    infoYear: 'سال',
+    infoRating: 'امتیاز',
+    infoQuality: 'فرمت',
+    infoRuntime: 'مدت',
+    minutesUnit: 'دقیقه',
     shortcutsHintTitle: 'میانبرهای صفحه‌کلید',
     shortcuts: [
       { key: 'Space', label: 'پخش / توقف' },
@@ -214,13 +347,20 @@ export const PLAYER_COPY: Record<Language, PlayerCopy> = {
       { key: 'F', label: 'تمام‌صفحه' },
     ],
     errors: {
-      missing_source: 'منبع ویدئویی معتبری برای این عنوان تنظیم نشده است.',
-      unsupported_format: 'فرمت این ویدئو توسط مرورگر پشتیبانی نمی‌شود.',
-      network_error: 'بارگذاری ویدئو به دلیل خطای شبکه متوقف شد.',
+      missing_source: 'در حال حاضر منبع ویدیویی برای این عنوان موجود نیست.',
+      unsupported_format: 'فرمت این ویدیو توسط مرورگر شما پشتیبانی نمی‌شود.',
+      network_error: 'ارتباط اینترنت هنگام بارگذاری پخش قطع شد.',
       playback_failed: 'در حال حاضر امکان شروع پخش وجود ندارد. دوباره تلاش کنید.',
-      fullscreen_error: 'مرورگر اجازه تمام‌صفحه نداد؛ نمای گسترده فعال است.',
+      access_denied: 'در حال حاضر دسترسی به پخش این عنوان برای شما فعال نیست.',
+      subscription_expired: 'اشتراک شما به پایان رسیده است. برای ادامه تماشا اشتراک خود را تمدید کنید.',
+      fullscreen_error: 'حالت تمام‌صفحه در این مرورگر در دسترس نبود؛ حالت تئاتر فعال است.',
       retry: 'تلاش مجدد',
       returnToPage: 'بازگشت',
+      offlineTitle: 'قطع اتصال اینترنت',
+      accessDeniedTitle: 'دسترسی محدود',
+      expiredTitle: 'پایان اشتراک',
+      sourceMissingTitle: 'منبع ناموجود',
+      errorTitle: 'اختلال در پخش',
     },
   },
 };

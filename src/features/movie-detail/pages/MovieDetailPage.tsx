@@ -9,6 +9,12 @@ import {
   WatchProgress,
 } from '../../../types/streaming';
 import { MediaImage } from '../../../components/MediaImage';
+import { FenzoDoubleLayerLoader } from '../../../components/loading';
+import {
+  FenzoInvalidContentPage,
+  FenzoServerErrorPage,
+  FenzoUnavailableContent,
+} from '../../../components/errors';
 import { ScrollReveal } from '../../../components/ScrollReveal';
 import { MovieDetailsSkeleton, useDelayedLoading } from '../../../components/Skeleton';
 import { CastCarousel } from '../../cast/components/CastCarousel';
@@ -147,7 +153,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({
     seasonNumber?: number;
   } | null>(null);
 
-  const { movie, loading, notFound, error, reload } = useMovieDetail({
+  const { movie, loading, notFound, error, errorStatus, reload } = useMovieDetail({
     movieIdOrSlug,
     language,
     ratingSystem,
@@ -168,6 +174,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({
     explicitPrefs,
     loading: recsLoading,
     error: recsError,
+    errorStatus: recsErrorStatus,
     refresh: refreshRecs,
     toggleFavoriteMovie: localToggleFavorite,
     excludeMovie: localExcludeMovie,
@@ -217,87 +224,40 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({
   // 1. Loading State (avoid skeleton flash on ultra-fast local reads)
   if (loading && !movie) {
     if (!showDetailSkeleton) {
-      return <div aria-busy="true" className="min-h-[85vh] bg-[#F5F5F7] dark:bg-[#17191D]" />;
+      return (
+        <div
+          aria-busy="true"
+          className="min-h-[85vh] flex items-center justify-center bg-[#080B09]"
+        >
+          <FenzoDoubleLayerLoader size="lg" language={language} showLabel showDots />
+        </div>
+      );
     }
     return <MovieDetailsSkeleton />;
   }
 
-  // 2. Error State
+  // 2. Server / Request Error State (keeps 404 notFound distinct below)
   if (error) {
     return (
-      <div className="min-h-[75vh] bg-[#F5F5F7] dark:bg-[#101114] flex items-center justify-center px-4 py-16">
-        <div className="fenzo-surface max-w-md w-full rounded-2xl p-7 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#3E414A]/12 dark:bg-[#101114] text-[#3E414A] dark:text-[#70E000] border border-[#9D9FA8]/30 dark:border-[#9D9FA8]/25">
-            <AppIcon name="ui.error" size="xl" />
-          </div>
-          <h1 className="mt-4 text-xl font-bold text-[#101114] dark:text-[#F5F5F7]">
-            {copy.states.errorTitle}
-          </h1>
-          <p className="mt-2 text-sm text-[#191A1F]/75 dark:text-[#9D9FA8] leading-relaxed">
-            {error || copy.states.errorDesc}
-          </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => void reload()}
-              className="fenzo-btn fenzo-btn-primary min-h-[44px] px-5 py-2 text-sm"
-            >
-              <AppIcon name="ui.reset" size="xs" />
-              <span>{copy.states.retry}</span>
-            </button>
-            <button
-              type="button"
-              onClick={onGoHome}
-              className="fenzo-btn fenzo-btn-secondary min-h-[44px] px-5 py-2 text-sm"
-            >
-              <AppIcon name="nav.home" size="xs" />
-              <span>{copy.states.backToHome}</span>
-            </button>
-          </div>
-        </div>
-      </div>
+      <FenzoServerErrorPage
+        language={language}
+        error={error}
+        statusCode={errorStatus}
+        onRetry={reload}
+        onBackToHome={onGoHome}
+      />
     );
   }
 
-  // 3. Unknown Movie State (/movie/non-existent-slug)
+  // 3. Unknown / Removed Movie State (/movie/non-existent-slug)
   if (notFound || !movie) {
     return (
-      <div className="min-h-[75vh] bg-[#F5F5F7] dark:bg-[#101114] flex items-center justify-center px-4 py-16">
-        <div className="fenzo-surface max-w-lg w-full rounded-2xl p-8 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#3E414A]/12 dark:bg-[#101114] text-[#3E414A] dark:text-[#70E000] border border-[#9D9FA8]/30 dark:border-[#9D9FA8]/25">
-            <AppIcon name="nav.movies" size="xl" />
-          </div>
-          <h1 className="mt-5 text-2xl font-bold text-[#101114] dark:text-[#F5F5F7]">
-            {copy.states.notFoundTitle}
-          </h1>
-          <p className="mt-2.5 text-sm text-[#191A1F]/75 dark:text-[#9D9FA8] leading-relaxed">
-            {copy.states.notFoundDesc}
-          </p>
-          <p className="mt-3 text-xs font-mono-tabular text-[#191A1F]/70 dark:text-[#9D9FA8]">
-            /movie/{movieIdOrSlug}
-          </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={onGoHome}
-              className="fenzo-btn fenzo-btn-primary min-h-[44px] px-5 py-2.5 text-sm"
-            >
-              <AppIcon name="nav.home" size="xs" />
-              <span>{copy.states.backToHome}</span>
-            </button>
-            {onOpenSearch && (
-              <button
-                type="button"
-                onClick={onOpenSearch}
-                className="fenzo-btn fenzo-btn-secondary min-h-[44px] px-5 py-2.5 text-sm"
-              >
-                <AppIcon name="nav.search" size="xs" stateMotion="search" />
-                <span>{copy.states.searchCatalog}</span>
-              </button>
-            )}
-          </div>
-        </div>
-      </div>
+      <FenzoInvalidContentPage
+        language={language}
+        requestedSlug={movieIdOrSlug}
+        onBackToSearch={onOpenSearch}
+        onBackToHome={onGoHome}
+      />
     );
   }
 
@@ -309,6 +269,23 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({
   const activeSeason = seasons[selectedSeasonIdx];
   const similarItems = recSections?.similarMovies ?? [];
   const localizedTitle = tText(movie.title, language);
+
+  // 4. Existing Catalog Item Currently Unavailable for Viewing
+  if (movie.availability?.streamable === false) {
+    const verifiedSimilarMedia = !recsError
+      ? similarItems.map((entry) => entry.movie)
+      : [];
+    return (
+      <FenzoUnavailableContent
+        language={language}
+        variant="page"
+        similarMovies={verifiedSimilarMedia}
+        onOpenSimilarMovie={onOpenDetails}
+        onBackToSearch={onOpenSearch}
+        onBackToHome={onGoHome}
+      />
+    );
+  }
 
   const heroDownloadRecord =
     movie.type === 'series' && seasons[0]?.episodes?.[0]
@@ -591,6 +568,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({
             emptyMessage={recsCopy.sections.emptySimilar}
             isLoading={recsLoading && !recSections}
             error={recsError}
+            errorStatus={recsErrorStatus}
             onRetry={() => void refreshRecs()}
             onOpenDetails={onOpenDetails}
             onPlay={(m) => onOpenDetails(m)}

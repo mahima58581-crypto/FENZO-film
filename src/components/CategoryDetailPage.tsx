@@ -9,6 +9,7 @@ import { CarouselRow } from './CarouselRow';
 import { CategoryPageSkeleton, useDelayedLoading } from './Skeleton';
 import { RatingSystemId } from '../features/content-rating/models/contentRatingModel';
 import { MagneticButton } from './ui/MagneticButton';
+import { FenzoServerErrorPage } from './errors';
 
 export type CategorySortOption = 'trending' | 'newest' | 'rating';
 export type CategoryTypeFilter = 'all' | 'movie' | 'series';
@@ -24,7 +25,9 @@ interface CategoryDetailPageProps {
   ratingSystem?: RatingSystemId;
   isLoading?: boolean;
   error?: string | null;
+  errorStatus?: number | null;
   onRetry?: () => void;
+  onBackToHome?: () => void;
   onBack: () => void;
   onOpenDetails: (item: MediaItem) => void;
   onPlay: (item: MediaItem) => void;
@@ -44,7 +47,9 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
   ratingSystem = 'US',
   isLoading = false,
   error = null,
+  errorStatus = null,
   onRetry,
+  onBackToHome,
   onBack,
   onOpenDetails,
   onPlay,
@@ -94,48 +99,14 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
   }
 
   if (error && items.length === 0) {
-    const errorTitle =
-      language === 'fa'
-        ? 'خطا در بارگذاری این دسته‌بندی'
-        : language === 'ar'
-        ? 'تعذر تحميل هذا التصنيف'
-        : 'Unable to load category';
-    const retryLabel =
-      language === 'fa' ? 'تلاش مجدد' : language === 'ar' ? 'إعادة المحاولة' : 'Try Again';
-
     return (
-      <div className="fenzo-shell py-20">
-        <div className="fenzo-surface mx-auto max-w-lg rounded-3xl p-8 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3E414A]/15 dark:bg-[#202329] text-[#2D6200] dark:text-[#70E000] ring-1 ring-[#111412]/10 dark:ring-white/10">
-            <AppIcon name="ui.error" size="xl" />
-          </div>
-          <h2 className="mt-4 text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">{errorTitle}</h2>
-          <p className="mt-2 text-sm text-[#191A1F]/75 dark:text-[#9D9FA8]">{error}</p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <MagneticButton
-              type="button"
-              variant="custom"
-              magneticStrength="medium"
-              onClick={onBack}
-              className="fenzo-btn fenzo-btn-secondary min-h-[42px] px-4 text-xs sm:text-sm"
-            >
-              {copy.backToCategories}
-            </MagneticButton>
-            {onRetry && (
-              <MagneticButton
-                type="button"
-                variant="custom"
-                magneticStrength="strong"
-                onClick={onRetry}
-                className="fenzo-btn fenzo-btn-primary min-h-[42px] px-5 text-xs sm:text-sm"
-              >
-                <AppIcon name="ui.reset" size="xs" />
-                <span>{retryLabel}</span>
-              </MagneticButton>
-            )}
-          </div>
-        </div>
-      </div>
+      <FenzoServerErrorPage
+        language={language}
+        error={error}
+        statusCode={errorStatus}
+        onRetry={onRetry}
+        onBackToHome={onBackToHome || onBack}
+      />
     );
   }
 

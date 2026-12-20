@@ -1,0 +1,506 @@
+/* ==========================================================================
+   FENZO — SIGNATURE CINEMATIC PLAYER
+   Visual Identity: Luxury Futuristic Minimalism · Private Screening Instrument
+   Palette: #70E000 (Accent) · #080B09 (Obsidian) · #111713 (Surface)
+            #F5F7F4 (Primary Text) · #A0AAA2 (Muted Text)
+   ========================================================================== */
+
+:root {
+  --fp-accent: #70E000;
+  --fp-accent-dim: rgba(112, 224, 0, 0.42);
+  --fp-accent-whisper: rgba(112, 224, 0, 0.12);
+  --fp-bg: #080B09;
+  --fp-panel: #0C110E;
+  --fp-surface: #111713;
+  --fp-text: #F5F7F4;
+  --fp-text-muted: #A0AAA2;
+  --fp-metal-hairline: rgba(245, 247, 244, 0.12);
+  --fp-metal-strong: rgba(245, 247, 244, 0.24);
+  --fp-ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+  --fp-ease-swift: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Stage Container & Mode Transitions */
+.fenzo-sig-backdrop {
+  background-color: var(--fp-bg);
+  transition: background-color 420ms var(--fp-ease-cinema);
+}
+
+.fenzo-sig-stage {
+  background-color: var(--fp-bg);
+  border: 1px solid rgba(245, 247, 244, 0.09);
+  box-shadow:
+    0 40px 120px -30px rgba(0, 0, 0, 0.96),
+    inset 0 1px 0 rgba(245, 247, 244, 0.08);
+  transition:
+    transform 420ms var(--fp-ease-cinema),
+    border-color 320ms var(--fp-ease-cinema),
+    border-radius 320ms var(--fp-ease-cinema),
+    box-shadow 420ms var(--fp-ease-cinema);
+}
+
+.fenzo-sig-stage-theater {
+  border-color: rgba(245, 247, 244, 0.06);
+  box-shadow: 0 32px 100px -24px rgba(0, 0, 0, 0.98);
+}
+
+.fenzo-sig-stage-immersive {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.fenzo-sig-stage-fullscreen {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Subtle Architectural Registration Brackets (Signature Frame Motif) */
+.fenzo-sig-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  z-index: 18;
+  opacity: 0.42;
+  transition: opacity 320ms var(--fp-ease-cinema);
+}
+
+.fenzo-sig-corner::before,
+.fenzo-sig-corner::after {
+  content: '';
+  position: absolute;
+  background: rgba(245, 247, 244, 0.38);
+}
+
+.fenzo-sig-corner-tl { top: 14px; left: 14px; }
+.fenzo-sig-corner-tl::before { top: 0; left: 0; width: 12px; height: 1px; }
+.fenzo-sig-corner-tl::after  { top: 0; left: 0; width: 1px; height: 12px; }
+
+.fenzo-sig-corner-tr { top: 14px; right: 14px; }
+.fenzo-sig-corner-tr::before { top: 0; right: 0; width: 12px; height: 1px; }
+.fenzo-sig-corner-tr::after  { top: 0; right: 0; width: 1px; height: 12px; }
+
+.fenzo-sig-corner-bl { bottom: 14px; left: 14px; }
+.fenzo-sig-corner-bl::before { bottom: 0; left: 0; width: 12px; height: 1px; }
+.fenzo-sig-corner-bl::after  { bottom: 0; left: 0; width: 1px; height: 12px; }
+
+.fenzo-sig-corner-br { bottom: 14px; right: 14px; }
+.fenzo-sig-corner-br::before { bottom: 0; right: 0; width: 12px; height: 1px; }
+.fenzo-sig-corner-br::after  { bottom: 0; right: 0; width: 1px; height: 12px; }
+
+/* Signature Concentric Aperture Play/Pause Dial */
+.fenzo-sig-aperture {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: var(--fp-text);
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(245, 247, 244, 0.1) 0%,
+    rgba(17, 23, 19, 0.72) 52%,
+    rgba(8, 11, 9, 0.9) 100%
+  );
+  border: 1px solid rgba(245, 247, 244, 0.24);
+  box-shadow:
+    0 20px 44px -16px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(245, 247, 244, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    transform 240ms var(--fp-ease-cinema),
+    border-color 220ms var(--fp-ease-cinema),
+    color 220ms var(--fp-ease-cinema),
+    box-shadow 260ms var(--fp-ease-cinema);
+}
+
+/* Inner concentric metallic ring */
+.fenzo-sig-aperture::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 247, 244, 0.1);
+  pointer-events: none;
+  transition: border-color 220ms var(--fp-ease-cinema), transform 260ms var(--fp-ease-cinema);
+}
+
+/* Restrained diagonal light sweep on hover */
+.fenzo-sig-aperture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(112, 224, 0, 0.18) 50%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.fenzo-sig-aperture:hover {
+  color: var(--fp-accent);
+  border-color: rgba(112, 224, 0, 0.58);
+  transform: scale(1.045);
+  box-shadow:
+    0 24px 52px -18px rgba(0, 0, 0, 0.92),
+    0 0 28px -10px rgba(112, 224, 0, 0.42),
+    inset 0 1px 0 rgba(245, 247, 244, 0.28);
+}
+
+.fenzo-sig-aperture:hover::before {
+  border-color: rgba(112, 224, 0, 0.34);
+  transform: scale(0.95);
+}
+
+.fenzo-sig-aperture:hover::after {
+  animation: fenzo-sig-sweep 620ms var(--fp-ease-cinema) forwards;
+}
+
+.fenzo-sig-aperture:active {
+  transform: scale(0.96);
+}
+
+.fenzo-sig-aperture:focus-visible {
+  outline: 2px solid var(--fp-accent);
+  outline-offset: 4px;
+}
+
+/* Unboxed Architectural Instrument Action Buttons */
+.fenzo-sig-action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fp-text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    color 180ms var(--fp-ease-swift),
+    background-color 180ms var(--fp-ease-swift),
+    border-color 180ms var(--fp-ease-swift),
+    transform 180ms var(--fp-ease-swift);
+}
+
+.fenzo-sig-action:hover {
+  color: var(--fp-text);
+  background: rgba(245, 247, 244, 0.06);
+}
+
+.fenzo-sig-action:active {
+  transform: scale(0.93);
+}
+
+.fenzo-sig-action:focus-visible {
+  outline: 1.5px solid var(--fp-accent);
+  outline-offset: 2px;
+}
+
+.fenzo-sig-action.is-active {
+  color: var(--fp-accent);
+}
+
+/* Active hairline indicator under text/icon controls */
+.fenzo-sig-action.is-active::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 14px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: var(--fp-accent);
+  transform: translateX(-50%);
+}
+
+/* Center Minimal Hairline Skip Controls */
+.fenzo-sig-skip {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: rgba(245, 247, 244, 0.82);
+  background: rgba(8, 11, 9, 0.36);
+  border: 1px solid rgba(245, 247, 244, 0.14);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition:
+    color 200ms var(--fp-ease-swift),
+    border-color 200ms var(--fp-ease-swift),
+    background-color 200ms var(--fp-ease-swift),
+    transform 200ms var(--fp-ease-swift);
+}
+
+.fenzo-sig-skip:hover {
+  color: var(--fp-accent);
+  border-color: rgba(112, 224, 0, 0.45);
+  background: rgba(17, 23, 19, 0.72);
+  transform: scale(1.06);
+}
+
+.fenzo-sig-skip:active {
+  transform: scale(0.94);
+}
+
+.fenzo-sig-skip:focus-visible {
+  outline: 2px solid var(--fp-accent);
+  outline-offset: 3px;
+}
+
+/* Back Circle Hairline */
+.fenzo-sig-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: var(--fp-text);
+  background: rgba(8, 11, 9, 0.32);
+  border: 1px solid rgba(245, 247, 244, 0.16);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition:
+    color 180ms var(--fp-ease-swift),
+    border-color 180ms var(--fp-ease-swift),
+    background-color 180ms var(--fp-ease-swift),
+    transform 180ms var(--fp-ease-swift);
+}
+
+.fenzo-sig-back:hover {
+  color: var(--fp-accent);
+  border-color: rgba(112, 224, 0, 0.48);
+  background: rgba(17, 23, 19, 0.7);
+}
+
+.fenzo-sig-back:focus-visible {
+  outline: 2px solid var(--fp-accent);
+  outline-offset: 2px;
+}
+
+/* Layered Obsidian Floating Sheets (Panels) */
+.fenzo-sig-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(17, 23, 19, 0.96) 0%,
+    rgba(10, 14, 12, 0.98) 100%
+  );
+  border: 1px solid var(--fp-metal-hairline);
+  box-shadow:
+    0 28px 64px -18px rgba(0, 0, 0, 0.92),
+    inset 0 1px 0 rgba(245, 247, 244, 0.08);
+  animation: fenzo-sig-panel-in 240ms var(--fp-ease-cinema) forwards;
+}
+
+/* Clean Hairline Underline Tabs */
+.fenzo-sig-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.25rem;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--fp-text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 180ms var(--fp-ease-swift);
+  white-space: nowrap;
+}
+
+.fenzo-sig-tab:hover {
+  color: var(--fp-text);
+}
+
+.fenzo-sig-tab.is-active {
+  color: var(--fp-text);
+}
+
+.fenzo-sig-tab.is-active::after {
+  content: '';
+  position: absolute;
+  inset-inline: 12%;
+  bottom: -1px;
+  height: 1.5px;
+  background: var(--fp-accent);
+}
+
+.fenzo-sig-tab:focus-visible {
+  outline: 1.5px solid var(--fp-accent);
+  outline-offset: -2px;
+}
+
+/* Clean Minimal Row Option (inside Settings / Audio / Quality / Subtitles) */
+.fenzo-sig-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--fp-text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    color 160ms var(--fp-ease-swift),
+    background-color 160ms var(--fp-ease-swift),
+    border-color 160ms var(--fp-ease-swift);
+}
+
+.fenzo-sig-option:hover:not(:disabled) {
+  color: var(--fp-text);
+  background: rgba(245, 247, 244, 0.045);
+}
+
+.fenzo-sig-option.is-selected {
+  color: var(--fp-text);
+  background: rgba(112, 224, 0, 0.08);
+  border-color: rgba(112, 224, 0, 0.28);
+}
+
+.fenzo-sig-option:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+/* Hairline Razor Volume Input */
+.fenzo-sig-volume {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(245, 247, 244, 0.2);
+  outline: none;
+  cursor: pointer;
+}
+
+.fenzo-sig-volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--fp-accent);
+  box-shadow: 0 0 8px rgba(112, 224, 0, 0.55);
+  transition: transform 150ms var(--fp-ease-swift);
+}
+
+.fenzo-sig-volume::-webkit-slider-thumb:hover {
+  transform: scaleY(1.3);
+}
+
+.fenzo-sig-volume::-moz-range-thumb {
+  height: 10px;
+  width: 3px;
+  border: none;
+  border-radius: 2px;
+  background: var(--fp-accent);
+}
+
+/* Vertical Hairline Separator */
+.fenzo-sig-divider {
+  width: 1px;
+  height: 14px;
+  background: rgba(245, 247, 244, 0.14);
+  flex-shrink: 0;
+}
+
+/* Keyframes */
+@keyframes fenzo-sig-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fenzo-sig-sweep {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes fenzo-sig-aperture-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fenzo-sig-seek-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.88);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50%) scale(1.06);
+  }
+}
+
+.fenzo-sig-spin {
+  animation: fenzo-sig-aperture-spin 1.1s linear infinite;
+}
+
+.fenzo-sig-spin-reverse {
+  animation: fenzo-sig-aperture-spin 1.8s linear infinite reverse;
+}
+
+.fenzo-sig-seek-badge {
+  animation: fenzo-sig-seek-pop 720ms var(--fp-ease-cinema) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fenzo-sig-panel,
+  .fenzo-sig-seek-badge {
+    animation: none !important;
+  }
+  .fenzo-sig-spin,
+  .fenzo-sig-spin-reverse {
+    animation-duration: 2.8s;
+  }
+  .fenzo-sig-aperture,
+  .fenzo-sig-action,
+  .fenzo-sig-skip,
+  .fenzo-sig-back,
+  .fenzo-sig-stage {
+    transition-duration: 0.01ms !important;
+  }
+  .fenzo-sig-aperture:hover::after {
+    animation: none !important;
+  }
+}
+
+@media (pointer: coarse) {
+  .fenzo-sig-action,
+  .fenzo-sig-back {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

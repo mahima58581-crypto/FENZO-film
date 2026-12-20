@@ -13,7 +13,7 @@ export function useAutoHideControls({
   isMenuOpen,
   isSeeking,
   hasError,
-  hideDelayMs = 2800,
+  hideDelayMs = 3000,
 }: UseAutoHideControlsOptions) {
   const [controlsVisible, setControlsVisible] = useState(true);
   const timerRef = useRef<number | null>(null);
@@ -48,7 +48,7 @@ export function useAutoHideControls({
       timerRef.current = window.setTimeout(() => {
         setControlsVisible(false);
         timerRef.current = null;
-      }, 600);
+      }, 650);
     }
   }, [clearHideTimer, hasError, isMenuOpen, isPlaying, isSeeking]);
 

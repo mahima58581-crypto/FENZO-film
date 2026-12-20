@@ -11,6 +11,7 @@ interface UsePlayerKeyboardShortcutsOptions {
   onToggleMute: () => void;
   onToggleFullscreen: () => void;
   onToggleTheater: () => void;
+  onToggleImmersive?: () => void;
   onToggleSubtitles?: () => void;
   onClosePopover: () => void;
   onExitFullscreen: () => void;
@@ -40,6 +41,7 @@ export function usePlayerKeyboardShortcuts({
   onToggleMute,
   onToggleFullscreen,
   onToggleTheater,
+  onToggleImmersive,
   onToggleSubtitles,
   onClosePopover,
   onExitFullscreen,
@@ -60,6 +62,10 @@ export function usePlayerKeyboardShortcuts({
         }
         if (playerMode === 'fullscreen' || document.fullscreenElement) {
           onExitFullscreen();
+          return;
+        }
+        if (playerMode === 'immersive' && onToggleImmersive) {
+          onToggleImmersive();
           return;
         }
         onClosePlayer();
@@ -102,6 +108,10 @@ export function usePlayerKeyboardShortcuts({
         e.preventDefault();
         onToggleTheater();
         onRevealControls();
+      } else if (key === 'i' && onToggleImmersive) {
+        e.preventDefault();
+        onToggleImmersive();
+        onRevealControls();
       } else if (key === 'c' && onToggleSubtitles) {
         e.preventDefault();
         onToggleSubtitles();
@@ -121,6 +131,7 @@ export function usePlayerKeyboardShortcuts({
     onToggleMute,
     onToggleFullscreen,
     onToggleTheater,
+    onToggleImmersive,
     onToggleSubtitles,
     onClosePopover,
     onExitFullscreen,

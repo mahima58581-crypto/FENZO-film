@@ -10,6 +10,7 @@ import {
 } from '../models/ratingReviewModel';
 import { createEmptyDistribution } from '../utils/ratingReviewValidation';
 import { ratingsReviewsService } from '../services/ratingsReviewsService';
+import { extractErrorStatusCode } from '../../../utils/serverError';
 
 interface UseRatingsReviewsOptions {
   movieId: string;
@@ -39,12 +40,14 @@ export function useRatingsReviews({
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [errorStatus, setErrorStatus] = useState<number | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
 
   const loadData = useCallback(async () => {
     if (!movieId) return;
     setLoading(true);
     setError(null);
+    setErrorStatus(null);
     try {
       const [nextSummary, nextUserRating, nextReviews, nextUserReview] = await Promise.all([
         service.getRatingSummary(movieId),
@@ -58,6 +61,7 @@ export function useRatingsReviews({
       setUserReview(nextUserReview);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to load ratings and reviews.');
+      setErrorStatus(extractErrorStatusCode(err));
     } finally {
       setLoading(false);
     }
@@ -198,6 +202,7 @@ export function useRatingsReviews({
     loading,
     submitting,
     error,
+    errorStatus,
     actionError,
     clearActionError: () => setActionError(null),
     reload: loadData,

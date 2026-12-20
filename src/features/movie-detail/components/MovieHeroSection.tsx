@@ -330,7 +330,7 @@ export const MovieHeroSection: React.FC<MovieHeroSectionProps> = ({
                       )
                     : onPlayNow()
                 }
-                className="fenzo-btn fenzo-btn-primary min-h-[50px] px-5 py-2.5 text-sm rounded-[12px]"
+                className="fenzo-btn fenzo-btn-play fenzo-btn-lg"
               >
                 <AppIcon name="media.play" size="xs" filled stateMotion="play" className="shrink-0" />
                 <span>

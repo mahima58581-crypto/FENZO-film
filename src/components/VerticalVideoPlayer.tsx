@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AppIcon } from './icons';
 import { useReducedMotion } from 'motion/react';
+import { FenzoHexagonLoader, FenzoNeonLoader } from './loading';
 import { FenzoClip, Language } from '../types/streaming';
 import { UI_COPY } from '../i18n/translations';
 
@@ -281,17 +282,24 @@ export const VerticalVideoPlayer: React.FC<VerticalVideoPlayerProps> = ({
         />
       )}
 
-      {/* Cinematic Skeleton Placeholder while poster/video initializes */}
+      {/* Cinematic Skeleton + Hexagonal HUD Placeholder while poster/video initializes */}
       {showSkeletonOverlay && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[3] flex flex-col justify-between bg-[#F4F6F5]/92 dark:bg-[#0B0D0E]/92 p-5"
+          className="pointer-events-none absolute inset-0 z-[3] flex flex-col justify-between bg-[#080B09]/92 p-5"
         >
           <div className="pt-4 flex items-center gap-2">
             <div className="fenzo-discover-skeleton h-4 w-24 rounded-md" />
-            <span className="text-[11px] font-medium text-[#555E58] dark:text-[#92999A]">{copy.loadingClip}</span>
           </div>
-          <div className="fenzo-discover-skeleton flex-1 my-5 w-full rounded-2xl" />
+          <div className="flex flex-1 items-center justify-center my-5">
+            <FenzoNeonLoader
+              size="md"
+              language={language}
+              label={copy.loadingClip}
+              showLabel
+              showDots
+            />
+          </div>
           <div className="space-y-2.5 pb-16 md:pb-4">
             <div className="fenzo-discover-skeleton h-5 w-3/5 rounded-md" />
             <div className="fenzo-discover-skeleton h-3.5 w-4/5 rounded-md" />
@@ -308,9 +316,14 @@ export const VerticalVideoPlayer: React.FC<VerticalVideoPlayerProps> = ({
 
       {/* Buffering indicator for real video streams */}
       {hasVideoStream && isBuffering && shouldPlay && (
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[3px] overflow-hidden bg-white dark:bg-[#181C1E]">
-          <div className="fenzo-splash-loader-beam h-full w-1/2 bg-gradient-to-r from-transparent via-[#92999A] to-[#70E000]" />
-        </div>
+        <>
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[3px] overflow-hidden bg-[#111713]">
+            <div className="fenzo-splash-loader-beam h-full w-1/2 bg-gradient-to-r from-transparent via-[#92999A] to-[#70E000]" />
+          </div>
+          <div className="pointer-events-none absolute top-14 end-4 z-20 rounded-xl border border-[#70E000]/25 bg-[#080B09]/85 p-1.5 backdrop-blur-sm">
+            <FenzoHexagonLoader size="xs" showLabel={false} showDots={false} />
+          </div>
+        </>
       )}
 
       {/* Video Stream Error Banner with Retry */}

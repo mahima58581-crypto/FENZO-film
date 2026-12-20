@@ -3,6 +3,8 @@ import { AppIcon } from './icons';
 import { Language, MediaItem } from '../types/streaming';
 import { UI_COPY } from '../i18n/translations';
 import { PosterCard } from './PosterCard';
+import { FenzoDoubleLayerLoader } from './loading';
+import { FenzoServerErrorPage } from './errors';
 import { useDelayedLoading, WatchlistSkeleton } from './Skeleton';
 import { RatingSystemId } from '../features/content-rating/models/contentRatingModel';
 import { MagneticButton } from './ui/MagneticButton';
@@ -14,6 +16,7 @@ interface WatchlistScreenProps {
   ratingSystem?: RatingSystemId;
   isLoading?: boolean;
   error?: string | null;
+  errorStatus?: number | null;
   onRetry?: () => void;
   onOpenDetails: (item: MediaItem) => void;
   onPlay: (item: MediaItem) => void;
@@ -28,6 +31,7 @@ export const WatchlistScreen: React.FC<WatchlistScreenProps> = ({
   ratingSystem = 'US',
   isLoading = false,
   error = null,
+  errorStatus = null,
   onRetry,
   onOpenDetails,
   onPlay,
@@ -43,41 +47,24 @@ export const WatchlistScreen: React.FC<WatchlistScreenProps> = ({
   }
 
   if (isLoading && savedItems.length === 0) {
-    return <div className="min-h-[60vh]" aria-busy="true" />;
+    return (
+      <div className="min-h-[60vh] flex items-center justify-center" aria-busy="true">
+        <div className="rounded-2xl border border-[#70E000]/20 bg-[#080B09] px-8 py-6">
+          <FenzoDoubleLayerLoader size="md" language={language} showLabel showDots />
+        </div>
+      </div>
+    );
   }
 
   if (error && savedItems.length === 0) {
-    const errorTitle =
-      language === 'fa'
-        ? 'خطا در بارگذاری لیست تماشا'
-        : language === 'ar'
-        ? 'تعذر تحميل قائمة المشاهدة'
-        : 'Unable to load watchlist';
-    const retryLabel =
-      language === 'fa' ? 'تلاش مجدد' : language === 'ar' ? 'إعادة المحاولة' : 'Try Again';
-
     return (
-      <div className="fenzo-shell py-20">
-        <div className="fenzo-surface mx-auto max-w-lg rounded-3xl p-8 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3E414A]/15 dark:bg-[#202329] text-[#2D6200] dark:text-[#70E000] ring-1 ring-[#111412]/10 dark:ring-white/10">
-            <AppIcon name="ui.error" size="xl" />
-          </div>
-          <h2 className="mt-4 text-lg font-bold text-[#101114] dark:text-[#F5F5F7]">{errorTitle}</h2>
-          <p className="mt-2 text-sm text-[#191A1F]/75 dark:text-[#9D9FA8]">{error}</p>
-          {onRetry && (
-            <MagneticButton
-              type="button"
-              variant="custom"
-              magneticStrength="strong"
-              onClick={onRetry}
-              className="fenzo-btn fenzo-btn-primary mt-6 min-h-[42px] px-5 text-xs sm:text-sm"
-            >
-              <AppIcon name="ui.reset" size="xs" />
-              <span>{retryLabel}</span>
-            </MagneticButton>
-          )}
-        </div>
-      </div>
+      <FenzoServerErrorPage
+        language={language}
+        error={error}
+        statusCode={errorStatus}
+        onRetry={onRetry}
+        onBackToHome={onExploreHome}
+      />
     );
   }
 

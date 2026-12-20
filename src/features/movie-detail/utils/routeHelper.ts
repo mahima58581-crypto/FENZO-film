@@ -46,6 +46,10 @@ function safeDecodeSegment(raw: string): string {
 export function parseFenzoRoute(pathname: string): ParsedFenzoRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
 
+  if (clean === '/movie') {
+    return { screen: 'details', movieSlug: '', categorySlug: null };
+  }
+
   if (clean.startsWith('/movie/')) {
     const rawSlug = clean.slice('/movie/'.length).split('/')[0] ?? '';
     const decoded = safeDecodeSegment(rawSlug);
