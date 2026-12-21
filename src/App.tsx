@@ -1839,7 +1839,7 @@ function FenzoAppShell() {
 
       {/* SECTION 16 — COMPACT FOOTER BAR (hidden on full-screen vertical clips feed) */}
       {activeScreen !== 'clips' && (
-        <footer className="border-t border-[#111412]/10 dark:border-[#9D9FA8]/25 bg-white/90 dark:bg-[#101114]/82 backdrop-blur-md pb-20 md:pb-0">
+        <footer className="border-t border-[#111412]/10 dark:border-[#9D9FA8]/25 bg-white/90 dark:bg-[#101114]/82 backdrop-blur-md pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-0">
           <div className="fenzo-shell py-6">
             <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-[#555E58] dark:text-[#9D9FA8]">
               <div className="flex items-center gap-3">
@@ -1928,7 +1928,7 @@ function FenzoAppShell() {
         <div
           role="status"
           aria-live="polite"
-          className="fenzo-glass fixed bottom-20 md:bottom-6 end-4 sm:end-6 z-50 rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold text-[#141815] dark:text-[#F5F5F7] shadow-[0_14px_34px_-10px_rgba(17,20,18,0.18)] dark:shadow-2xl ring-1 ring-[#111412]/10 dark:ring-[#9D9FA8]/55"
+          className="fenzo-glass fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] md:bottom-6 end-4 sm:end-6 z-50 rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold text-[#141815] dark:text-[#F5F5F7] shadow-[0_14px_34px_-10px_rgba(17,20,18,0.18)] dark:shadow-2xl ring-1 ring-[#111412]/10 dark:ring-[#9D9FA8]/55"
         >
           {toastMessage}
         </div>

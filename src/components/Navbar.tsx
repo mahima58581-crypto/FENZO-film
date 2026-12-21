@@ -191,7 +191,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     iconName: FenzoIconName;
   }[] = [
     { id: 'home', label: navCopy.home, iconName: 'nav.home' },
-    { id: 'fenzo-ai', label: 'FENZO AI', iconName: 'ui.ai' },
+    { id: 'search', label: copy.searchLabel, iconName: 'nav.search' },
     { id: 'clips', label: navCopy.clips, iconName: 'nav.clips' },
     { id: 'watchlist', label: navCopy.watchlist, iconName: 'nav.watchlist' },
     { id: 'profile', label: navCopy.profile, iconName: 'nav.profile' },
@@ -361,7 +361,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
 
             <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-              <div className="relative flex items-center">
+              <div className="hidden md:flex relative items-center">
                 <button
                   type="button"
                   onClick={() => handleScreenRoute('search')}
@@ -394,13 +394,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                     ? 'page'
                     : undefined
                 }
-                className={`fenzo-btn fenzo-btn-primary hidden sm:inline-flex h-10 px-3.5 gap-2 text-xs lg:text-sm font-bold ${
+                className={`fenzo-btn fenzo-btn-primary hidden sm:inline-flex h-8 px-2.5 gap-1.5 text-[11px] md:h-10 md:px-3.5 md:gap-2 md:text-xs lg:text-sm font-bold ${
                   activeScreen === 'subscription' || activeScreen === 'membership'
                     ? 'ring-2 ring-[#101114]/35 dark:ring-[#70E000]/65'
                     : ''
                 }`}
               >
-                <AppIcon name="sub.premium" size="sm" className="shrink-0" />
+                <AppIcon name="sub.premium" size={14} className="shrink-0 md:w-4 md:h-4" />
                 <span>
                   {hasActiveSubscription
                     ? language === 'fa'
@@ -413,7 +413,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <AppIcon
                   name="ui.chevronRight"
                   size="xs"
-                  className="fenzo-btn-arrow rtl:rotate-180"
+                  className="hidden md:inline-flex fenzo-btn-arrow rtl:rotate-180"
                 />
               </button>
 
@@ -462,54 +462,64 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </header>
 
-      {/* Mobile Fixed Bottom Navigation Dock */}
+      {/* Mobile Floating Expanding Capsule Dock */}
       <nav
         aria-label="Mobile Navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 h-16 bg-white/95 dark:bg-[#101114]/96 backdrop-blur-2xl border-t border-[#111412]/10 dark:border-[#9D9FA8]/25 pb-safe shadow-[0_-10px_30px_rgba(17,20,18,0.10)] dark:shadow-[0_-12px_36px_rgba(16,17,20,0.94)]"
+        className="md:hidden fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] inset-x-3 z-40 flex justify-center pointer-events-none"
       >
-        <div className="grid h-full grid-cols-5 items-center px-1.5">
+        <div className="pointer-events-auto flex w-full max-w-[420px] items-center justify-between gap-1.5 rounded-full bg-white/94 dark:bg-[#0B0E0C]/92 backdrop-blur-2xl border border-[#111412]/10 dark:border-white/[0.09] p-1.5 shadow-[0_14px_38px_rgba(17,20,18,0.16)] dark:shadow-[0_18px_48px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,255,255,0.06)]">
           {mobileTabs.map((tab) => {
             const isActive =
-              activeScreen === tab.id || (tab.id === 'profile' && activeScreen === 'settings');
+              activeScreen === tab.id ||
+              (tab.id === 'profile' &&
+                (activeScreen === 'settings' ||
+                  activeScreen === 'membership' ||
+                  activeScreen === 'subscription' ||
+                  activeScreen === 'downloads'));
             return (
-              <button
+              <motion.button
                 key={tab.id}
                 type="button"
+                layout={!prefersReducedMotion}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0.01 }
+                    : { type: 'spring', stiffness: 460, damping: 34 }
+                }
                 onClick={() => handleScreenRoute(tab.id)}
-                className={`relative flex flex-col items-center justify-center min-h-[46px] py-1 rounded-[10px] transition-colors cursor-pointer ${
+                aria-label={tab.label}
+                aria-current={isActive ? 'page' : undefined}
+                className={`relative flex items-center justify-center rounded-full cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000] transition-colors ${
                   isActive
-                    ? 'text-[#2D6200] dark:text-[#F5F5F7]'
-                    : 'text-[#555E58] dark:text-[#9D9FA8] hover:text-[#141815] dark:hover:text-[#F5F5F7]'
+                    ? 'h-[48px] flex-1 min-w-0 max-w-[152px] bg-[#111412]/[0.06] dark:bg-white/[0.07] border border-[#111412]/10 dark:border-white/[0.1] p-1 pe-3.5 gap-2.5'
+                    : 'h-[48px] w-[48px] shrink-0 bg-[#111412]/[0.04] dark:bg-white/[0.05] text-[#4C554F] dark:text-[#9D9FA8] hover:text-[#111412] dark:hover:text-[#F5F5F7] hover:bg-[#111412]/[0.08] dark:hover:bg-white/[0.1]'
                 }`}
               >
-                {isActive && (
-                  <motion.span
-                    layoutId="fenzo-mobile-tab-indicator"
-                    transition={
-                      prefersReducedMotion
-                        ? { duration: 0.01 }
-                        : { type: 'spring', stiffness: 420, damping: 32 }
-                    }
-                    className="absolute inset-x-1.5 inset-y-1 rounded-[10px] bg-[#70E000]/14 dark:bg-[#191A1F] ring-1 ring-[#4FAD00]/45 dark:ring-[#70E000]/65"
-                  />
-                )}
-                <AppIcon
-                  name={tab.iconName}
-                  size="md"
-                  active={isActive}
-                  interactive
-                  className={`relative z-10 transition-transform ${
-                    isActive ? 'scale-105' : ''
-                  }`}
-                />
                 <span
-                  className={`relative z-10 mt-1 text-[10px] font-semibold tracking-tight whitespace-nowrap truncate max-w-[64px] ${
-                    isActive ? 'text-[#2D6200] dark:text-[#F5F5F7]' : ''
+                  className={`flex items-center justify-center rounded-full shrink-0 transition-colors ${
+                    isActive
+                      ? 'h-[40px] w-[40px] bg-[#70E000] text-[#080B09] shadow-[0_0_16px_rgba(112,224,0,0.42)]'
+                      : 'h-full w-full'
                   }`}
                 >
-                  {tab.label}
+                  <AppIcon
+                    name={tab.iconName}
+                    size={isActive ? 20 : 21}
+                    filled={isActive}
+                    className={isActive ? '!text-[#080B09]' : ''}
+                  />
                 </span>
-              </button>
+                {isActive && (
+                  <motion.span
+                    initial={prefersReducedMotion ? false : { opacity: 0, x: -4 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.18 }}
+                    className="text-[12.5px] font-bold tracking-tight text-[#111412] dark:text-[#F5F7F4] whitespace-nowrap truncate"
+                  >
+                    {tab.label}
+                  </motion.span>
+                )}
+              </motion.button>
             );
           })}
         </div>

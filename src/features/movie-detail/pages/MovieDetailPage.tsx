@@ -295,7 +295,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({
       : downloadRecords.find((r) => r.mediaId === movie.id && !r.episodeId);
 
   return (
-    <article className="w-full pb-24 md:pb-16 bg-[#F5F5F7] dark:bg-[#101114] transition-colors">
+    <article className="w-full pb-28 md:pb-16 bg-[#F5F5F7] dark:bg-[#101114] transition-colors">
       {/* 1. Immersive Full-Width Cinematic Hero */}
       <MovieHeroSection
         movie={movie}
@@ -348,7 +348,7 @@ export const MovieDetailPage: React.FC<MovieDetailPageProps> = ({
       />
 
       {/* Main Content Flow */}
-      <div className="w-full max-w-none min-h-screen space-y-14 pt-10 sm:pt-12">
+      <div className="w-full max-w-none min-h-screen space-y-10 sm:space-y-14 pt-6 sm:pt-12">
         {/* 2. Editorial Film Information & Content Advisories */}
         <ScrollReveal distance="sm">
           <MovieInformationSection

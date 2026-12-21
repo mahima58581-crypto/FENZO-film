@@ -83,11 +83,11 @@ export const BottomControls: React.FC<BottomControlsProps> = React.memo(({
   return (
     <div
       onClick={(e) => e.stopPropagation()}
-      className={`relative z-30 bg-gradient-to-t from-[#080B09]/95 via-[#080B09]/62 to-transparent px-5 sm:px-8 pb-4 sm:pb-6 pt-12 transition-opacity duration-300 ${
+      className={`relative z-30 bg-gradient-to-t from-[#080B09]/96 via-[#080B09]/70 to-transparent px-4 sm:px-8 pb-[max(1rem,env(safe-area-inset-bottom))] md:pb-6 pt-10 md:pt-12 transition-opacity duration-300 ${
         visible ? 'opacity-100' : 'opacity-0 pointer-events-none'
       }`}
     >
-      {/* Signature Razor Timeline */}
+      {/* Signature Razor Timeline (circular thumb on touch mobile) */}
       <PlayerTimeline
         language={language}
         currentTime={currentTime}
@@ -98,8 +98,153 @@ export const BottomControls: React.FC<BottomControlsProps> = React.memo(({
         onSeekingChange={onSeekingChange}
       />
 
-      {/* Instrument Deck Row */}
-      <div className="mt-2.5 flex items-center justify-between gap-3">
+      {/* Dedicated Mobile Playback Controls + Scrollable Utility Strip (< md) */}
+      <div className="md:hidden mt-1.5 space-y-2">
+        {/* Primary Row: Play/Pause · Timecode · Mute · Fullscreen */}
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <button
+              type="button"
+              onClick={onTogglePlay}
+              aria-label={isPlaying ? copy.pause : copy.play}
+              className="fenzo-sig-action h-11 w-11 shrink-0 text-[#F5F7F4]"
+            >
+              {isPlaying ? (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="4.5" width="3.5" height="15" rx="1" />
+                  <rect x="14.5" y="4.5" width="3.5" height="15" rx="1" />
+                </svg>
+              ) : (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="ms-0.5">
+                  <path d="M7 4.8a.9.9 0 0 1 1.36-.77l10.6 6.2a.9.9 0 0 1 0 1.54l-10.6 6.2A.9.9 0 0 1 7 17.2V4.8Z" />
+                </svg>
+              )}
+            </button>
+
+            <div dir="ltr" className="flex items-center gap-1.5 text-[12px] tabular-nums tracking-wider whitespace-nowrap">
+              <span className="text-[#F5F7F4] font-semibold">{formatPlaybackTime(currentTime)}</span>
+              <span className="text-[#A0AAA2]/45">/</span>
+              <span className="text-[#A0AAA2]">{formatPlaybackTime(duration)}</span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={onToggleMute}
+              aria-label={isMuted ? copy.unmute : copy.mute}
+              className="fenzo-sig-action h-11 w-11"
+            >
+              <AppIcon name={volumeIconName} size={18} />
+            </button>
+            <button
+              type="button"
+              onClick={onToggleFullscreen}
+              aria-label={playerMode === 'fullscreen' ? copy.exitFullscreen : copy.fullscreen}
+              className="fenzo-sig-action h-11 w-11"
+            >
+              <AppIcon
+                name={playerMode === 'fullscreen' ? 'player.fullscreenExit' : 'player.fullscreenEnter'}
+                size={18}
+              />
+            </button>
+          </div>
+        </div>
+
+        {/* Scrollable Mobile Action Strip — Matches Reference Panel 4 (Zero Hidden Controls) */}
+        <div className="flex items-center gap-1 overflow-x-auto no-scrollbar -mx-4 px-4 pb-0.5">
+          <button
+            type="button"
+            onClick={() => onOpenPopoverTab('subtitles', 'subtitles')}
+            className={`shrink-0 inline-flex items-center gap-1.5 h-10 px-3 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
+              activePopover === 'subtitles' || subtitleLang !== 'off'
+                ? 'bg-[#70E000]/18 text-[#70E000] border border-[#70E000]/40'
+                : 'bg-white/[0.06] text-[#E5EAE6] border border-white/[0.08]'
+            }`}
+          >
+            <AppIcon name="player.subtitles" size={15} />
+            <span className="whitespace-nowrap">{copy.subtitles}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onOpenPopoverTab('audio', 'audio')}
+            className={`shrink-0 inline-flex items-center gap-1.5 h-10 px-3 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
+              activePopover === 'audio'
+                ? 'bg-[#70E000]/18 text-[#70E000] border border-[#70E000]/40'
+                : 'bg-white/[0.06] text-[#E5EAE6] border border-white/[0.08]'
+            }`}
+          >
+            <AppIcon name="player.audioGlobe" size={15} />
+            <span className="whitespace-nowrap">{copy.audio}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onOpenPopoverTab('quality', 'quality')}
+            className={`shrink-0 inline-flex items-center gap-1.5 h-10 px-3 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
+              activePopover === 'quality'
+                ? 'bg-[#70E000]/18 text-[#70E000] border border-[#70E000]/40'
+                : 'bg-white/[0.06] text-[#E5EAE6] border border-white/[0.08]'
+            }`}
+          >
+            <AppIcon name="player.settings" size={15} />
+            <span className="whitespace-nowrap">{copy.quality}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onOpenPopoverTab('settings', 'speed')}
+            className={`shrink-0 inline-flex items-center gap-1.5 h-10 px-3 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
+              activePopover === 'settings'
+                ? 'bg-[#70E000]/18 text-[#70E000] border border-[#70E000]/40'
+                : 'bg-white/[0.06] text-[#E5EAE6] border border-white/[0.08]'
+            }`}
+          >
+            <AppIcon name="player.speed" size={15} />
+            <span className="whitespace-nowrap">{copy.speed.split(' ')[0]}</span>
+          </button>
+
+          {hasNextEpisode && onNextEpisode && (
+            <button
+              type="button"
+              onClick={onNextEpisode}
+              className="shrink-0 inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full bg-[#70E000] text-[#080B09] text-[12px] font-bold cursor-pointer"
+            >
+              <AppIcon name="player.nextEpisode" size={15} className="rtl:rotate-180 !text-[#080B09]" />
+              <span className="whitespace-nowrap">{copy.nextEpisode}</span>
+            </button>
+          )}
+
+          {hasPreviousEpisode && onPreviousEpisode && (
+            <button
+              type="button"
+              onClick={onPreviousEpisode}
+              className="shrink-0 inline-flex items-center gap-1.5 h-10 px-3 rounded-full bg-white/[0.06] text-[#E5EAE6] border border-white/[0.08] text-[12px] font-medium cursor-pointer"
+            >
+              <AppIcon name="player.skipBackward" size={15} className="rtl:rotate-180" />
+              <span className="whitespace-nowrap">{copy.previousEpisode}</span>
+            </button>
+          )}
+
+          {isPipSupported && (
+            <button
+              type="button"
+              onClick={onTogglePip}
+              className={`shrink-0 inline-flex items-center gap-1.5 h-10 px-3 rounded-full text-[12px] font-medium cursor-pointer ${
+                isPipActive
+                  ? 'bg-[#70E000]/18 text-[#70E000] border border-[#70E000]/40'
+                  : 'bg-white/[0.06] text-[#E5EAE6] border border-white/[0.08]'
+              }`}
+            >
+              <span className="whitespace-nowrap">{copy.pip}</span>
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Desktop Instrument Deck Row — Preserved Pixel-for-Pixel (md+) */}
+      <div className="hidden md:flex mt-2.5 items-center justify-between gap-3">
         {/* Start Cluster: Play · Timecode · Hairline · Volume · Series Nav */}
         <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
           <button

@@ -154,9 +154,9 @@ export const FenzoPlayer: React.FC<FenzoPlayerProps> = ({
       return 'relative h-full w-full flex flex-col justify-between fenzo-sig-stage-immersive';
     }
     if (player.playerMode === 'theater') {
-      return 'relative w-full max-w-[1720px] aspect-video max-h-[calc(100vh-24px)] rounded-lg overflow-hidden fenzo-sig-stage fenzo-sig-stage-theater flex flex-col justify-between';
+      return 'relative h-full w-full md:h-auto md:max-w-[1720px] md:aspect-video md:max-h-[calc(100vh-24px)] md:rounded-lg overflow-hidden fenzo-sig-stage fenzo-sig-stage-theater max-md:border-0 max-md:rounded-none flex flex-col justify-between';
     }
-    return 'relative w-full max-w-[1280px] aspect-video max-h-[calc(100vh-116px)] rounded-lg overflow-hidden fenzo-sig-stage flex flex-col justify-between';
+    return 'relative h-full w-full md:h-auto md:max-w-[1280px] md:aspect-video md:max-h-[calc(100vh-116px)] md:rounded-lg overflow-hidden fenzo-sig-stage max-md:border-0 max-md:rounded-none flex flex-col justify-between';
   })();
 
   const isSeriesPlayback =
@@ -170,7 +170,7 @@ export const FenzoPlayer: React.FC<FenzoPlayerProps> = ({
       onMouseMove={revealControls}
       onTouchStart={revealControls}
       className={`fenzo-sig-backdrop fixed inset-0 z-50 flex flex-col items-center justify-center select-none ${
-        player.playerMode === 'fullscreen' || isImmersive ? 'p-0' : 'p-2 sm:p-5 lg:p-7'
+        player.playerMode === 'fullscreen' || isImmersive ? 'p-0' : 'p-0 md:p-5 lg:p-7'
       }`}
     >
       {/* Subtle Ambient Light Halo (auto-disabled in fullscreen/immersive/low-perf) */}

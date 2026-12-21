@@ -183,6 +183,32 @@ html:not(.dark) .fenzo-brand-root.fenzo-brand-on-hero {
   }
 }
 
+@media (max-width: 767px) {
+  .fenzo-brand-root {
+    gap: 0.4rem;
+  }
+
+  .fenzo-brand-root.is-size-md .fenzo-brand-emblem-wrap {
+    width: 1.95rem;
+    height: 1.95rem;
+  }
+
+  .fenzo-brand-root.is-size-sm .fenzo-brand-emblem-wrap {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+
+  .fenzo-brand-root.is-size-md .fenzo-brand-wordmark-wrap {
+    font-size: 0.92rem;
+    letter-spacing: 0.14em;
+  }
+
+  .fenzo-brand-root.is-size-sm .fenzo-brand-wordmark-wrap {
+    font-size: 0.84rem;
+    letter-spacing: 0.12em;
+  }
+}
+
 .fenzo-brand-wordmark-text {
   grid-area: 1 / 1;
   display: block;

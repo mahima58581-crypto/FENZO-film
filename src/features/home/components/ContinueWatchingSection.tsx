@@ -48,6 +48,7 @@ export const ContinueWatchingSection: React.FC<ContinueWatchingSectionProps> = (
       loop={false}
       visibleCards={{ base: 1, sm: 2, md: 2, lg: 3, xl: 4, xxl: 4, xxxl: 5 }}
       speed={1}
+      mobileSplitLayout
       className="pt-5 sm:pt-6"
       getItemKey={(entry) => `cw-${entry.item.id}`}
       getItemImageUrl={(entry) => entry.item.backdrop || entry.item.poster}
@@ -90,20 +91,20 @@ export const ContinueWatchingSection: React.FC<ContinueWatchingSectionProps> = (
                 </div>
 
                 {/* Bottom Lower-Third HUD + Progress Bar */}
-                <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 space-y-2.5">
-                  <div className="flex items-end justify-between gap-2.5">
+                <div className="absolute inset-x-0 bottom-0 p-2.5 sm:p-4 space-y-1.5 sm:space-y-2.5">
+                  <div className="flex items-end justify-between gap-2">
                     <div className="min-w-0">
-                      <h3 className="text-sm sm:text-base font-extrabold text-[#141815] dark:text-[#F5F7F5] group-hover:text-[#2D6200] dark:group-hover:text-[#70E000] transition-colors truncate">
+                      <h3 className="text-[12px] sm:text-base font-extrabold text-[#F5F7F5] group-hover:text-[#70E000] transition-colors truncate">
                         {title}
                       </h3>
                     </div>
-                    <span className="inline-flex items-center gap-1 rounded-[8px] bg-[#70E000]/16 border border-[#70E000]/40 px-2.5 py-1 text-[11px] font-bold text-[#2D6200] dark:text-[#70E000] shrink-0 group-hover:bg-[#70E000] group-hover:text-[#0B0D0E] transition-colors">
-                      <AppIcon name="media.play" size={12} filled stateMotion="play" />
+                    <span className="inline-flex items-center gap-1 rounded-[7px] bg-[#70E000]/18 border border-[#70E000]/45 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-bold text-[#70E000] shrink-0 group-hover:bg-[#70E000] group-hover:text-[#0B0D0E] transition-colors">
+                      <AppIcon name="media.play" size={10} filled stateMotion="play" className="sm:w-3 sm:h-3" />
                       <span>{copy.continueAction}</span>
                     </span>
                   </div>
 
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#111412]/15 dark:bg-white/15">
+                  <div className="h-1 sm:h-1.5 w-full overflow-hidden rounded-full bg-white/18">
                     <motion.div
                       initial={prefersReducedMotion ? false : { scaleX: 0 }}
                       whileInView={{ scaleX: 1 }}
@@ -117,7 +118,7 @@ export const ContinueWatchingSection: React.FC<ContinueWatchingSectionProps> = (
               </button>
 
               {/* Top Corner Controls: Details & Optional Remove */}
-              <div className="absolute top-2.5 end-2.5 z-10 flex items-center gap-1.5">
+              <div className="absolute top-2 end-2 sm:top-2.5 sm:end-2.5 z-10 flex items-center gap-1 sm:gap-1.5">
                 <button
                   type="button"
                   onClick={(e) => {
@@ -126,9 +127,9 @@ export const ContinueWatchingSection: React.FC<ContinueWatchingSectionProps> = (
                   }}
                   aria-label={`${copy.detailsAction} — ${title}`}
                   title={copy.detailsAction}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#111412]/18 dark:border-white/18 bg-[#F4F6F5]/80 dark:bg-[#0B0D0E]/80 text-[#141815] dark:text-[#F5F7F5] backdrop-blur-md hover:border-[#70E000] hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
+                  className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg border border-white/18 bg-[#0B0D0E]/78 text-[#F5F7F5] backdrop-blur-md hover:border-[#70E000] hover:text-[#70E000] transition-colors cursor-pointer"
                 >
-                  <AppIcon name="media.info" size={14} />
+                  <AppIcon name="media.info" size={13} />
                 </button>
 
                 {onRemoveFromProgress && (
@@ -140,9 +141,9 @@ export const ContinueWatchingSection: React.FC<ContinueWatchingSectionProps> = (
                     }}
                     aria-label={`${copy.removeHistoryLabel} — ${title}`}
                     title={copy.removeHistoryLabel}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#111412]/18 dark:border-white/18 bg-[#F4F6F5]/80 dark:bg-[#0B0D0E]/80 text-[#B6BCBE] backdrop-blur-md hover:border-red-400/75 hover:text-red-300 transition-colors cursor-pointer"
+                    className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg border border-white/18 bg-[#0B0D0E]/78 text-[#B6BCBE] backdrop-blur-md hover:border-red-400/75 hover:text-red-300 transition-colors cursor-pointer"
                   >
-                    <AppIcon name="ui.close" size={14} />
+                    <AppIcon name="ui.close" size={13} />
                   </button>
                 )}
               </div>

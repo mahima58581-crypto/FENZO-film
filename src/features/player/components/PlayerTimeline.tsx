@@ -131,12 +131,12 @@ export const PlayerTimeline: React.FC<PlayerTimelineProps> = React.memo(({
           if (!isDragging) setHoverState(null);
         }}
         onKeyDown={handleKeyDown}
-        className="group relative flex h-6 w-full touch-none items-center cursor-pointer focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#70E000] rounded-sm"
+        className="group relative flex h-10 md:h-6 w-full touch-none items-center cursor-pointer focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#70E000] rounded-sm"
       >
         {/* Floating Timecode Tooltip & Optional Real Storyboard Preview */}
         {hoverState && safeDuration > 0 && (
           <div
-            className="pointer-events-none absolute bottom-7 -translate-x-1/2 flex flex-col items-center gap-1.5 z-30"
+            className="pointer-events-none absolute bottom-10 md:bottom-7 -translate-x-1/2 flex flex-col items-center gap-1.5 z-30"
             style={{ left: `${Math.min(95, Math.max(5, hoverState.percent))}%` }}
           >
             {hoveredThumbnail && (
@@ -154,11 +154,11 @@ export const PlayerTimeline: React.FC<PlayerTimelineProps> = React.memo(({
           </div>
         )}
 
-        {/* Razor 2px Graphite Track */}
-        <div className="relative h-[2px] group-hover:h-[3px] transition-[height] duration-150 w-full overflow-hidden bg-white/16">
+        {/* Razor Graphite Track (slightly thicker on touch mobile) */}
+        <div className="relative h-[3px] md:h-[2px] md:group-hover:h-[3px] rounded-full transition-[height] duration-150 w-full overflow-hidden bg-white/20">
           {/* Buffered Range */}
           <div
-            className="absolute inset-y-0 left-0 bg-white/26 transition-[width] duration-200"
+            className="absolute inset-y-0 left-0 bg-white/28 transition-[width] duration-200"
             style={{ width: `${Math.min(100, Math.max(progressPercent, bufferedPercent))}%` }}
           />
 
@@ -177,12 +177,12 @@ export const PlayerTimeline: React.FC<PlayerTimelineProps> = React.memo(({
           />
         </div>
 
-        {/* Distinctive Vertical Cinema-Needle Playhead */}
+        {/* Circular Touch Thumb on Mobile · Vertical Cinema-Needle Playhead on Desktop */}
         <div
-          className={`pointer-events-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-[2.5px] rounded-full bg-[#70E000] shadow-[0_0_10px_rgba(112,224,0,0.75)] transition-all duration-150 ${
+          className={`pointer-events-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#70E000] shadow-[0_0_12px_rgba(112,224,0,0.85)] transition-all duration-150 max-md:h-3.5 max-md:w-3.5 max-md:opacity-100 max-md:ring-2 max-md:ring-[#080B09] md:w-[2.5px] ${
             isDragging
-              ? 'h-[16px] opacity-100'
-              : 'h-[10px] opacity-85 group-hover:h-[14px] group-hover:opacity-100 group-focus-visible:h-[14px]'
+              ? 'max-md:scale-125 md:h-[16px] md:opacity-100'
+              : 'md:h-[10px] md:opacity-85 md:group-hover:h-[14px] md:group-hover:opacity-100 md:group-focus-visible:h-[14px]'
           }`}
           style={{ left: `${progressPercent}%` }}
         />

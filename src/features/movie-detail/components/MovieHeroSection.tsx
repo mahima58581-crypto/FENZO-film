@@ -154,12 +154,278 @@ export const MovieHeroSection: React.FC<MovieHeroSectionProps> = ({
       ? `${movie.rating.averageRating.toFixed(1)}/10`
       : null;
 
+  const primaryPlayAction = () =>
+    movie.type === 'series' && primaryEpisodeToResume
+      ? onPlayNow(
+          primaryEpisodeToResume.episode,
+          primaryEpisodeToResume.seasonNumber
+        )
+      : onPlayNow();
+
+  const primaryPlayLabel =
+    movie.type === 'series'
+      ? itemProgress?.episodeId && primaryEpisodeToResume
+        ? `${copy.resumeEpisode} ${copy.episodeShort}${primaryEpisodeToResume.episode.number}`
+        : copy.watchEpisode
+      : copy.watchNow;
+
+  const mobileScoreValue =
+    userAvg || (movie.imdbScore ? `${movie.imdbScore}/10` : null);
+
   return (
-    <section className="relative -mt-14 md:-mt-[74px] w-full min-h-[100dvh] flex flex-col justify-end overflow-hidden bg-[#F4F6F5] dark:bg-[#101114]">
-      {/* Cinematic Backdrop with GPU Fade-In & Subtle Parallax */}
+    <section className="relative -mt-14 md:-mt-[74px] w-full md:min-h-[100dvh] flex flex-col md:justify-end overflow-hidden bg-[#101114]">
+      {/* Dedicated Mobile Cinematic Details Hero (< md) */}
+      <div className="md:hidden relative w-full bg-[#0C0E0D] text-[#F5F7F4] pt-[max(4.1rem,calc(env(safe-area-inset-top)+3.6rem))] pb-6 px-4 overflow-hidden">
+        {/* Atmospheric Blurred Artwork Backdrop */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          {(movie.backdrop || movie.poster) && (
+            <div className="absolute inset-0 scale-115 blur-[42px] opacity-52">
+              <MediaImage
+                src={movie.poster ?? movie.backdrop ?? ''}
+                alt=""
+                contentId={movie.id}
+                titleFallback={localizedTitle}
+                loading="eager"
+                fetchPriority="high"
+                sizes="100vw"
+                className="h-full w-full"
+              />
+            </div>
+          )}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0C0E0D]/42 via-[#0C0E0D]/68 to-[#101114]" />
+        </div>
+
+        <div className="relative z-10 w-full">
+          {/* Compact Top Action Bar: Back + Favorite + Share */}
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <button
+              type="button"
+              onClick={onBack}
+              aria-label={copy.back}
+              className="inline-flex items-center gap-1.5 h-10 px-3 rounded-full bg-white/[0.1] backdrop-blur-xl border border-white/[0.14] text-[#F5F7F4] text-xs font-semibold active:scale-95 transition-transform cursor-pointer"
+            >
+              <AppIcon name={isRtl ? 'ui.forward' : 'ui.back'} size={16} />
+              <span>{copy.back}</span>
+            </button>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={onToggleFavorite}
+                aria-pressed={isFavorite}
+                aria-label={isFavorite ? copy.favorited : copy.favorite}
+                className={`flex h-10 w-10 items-center justify-center rounded-full backdrop-blur-xl border transition-colors active:scale-95 cursor-pointer ${
+                  isFavorite
+                    ? 'bg-[#70E000] border-[#70E000] text-[#080B09]'
+                    : 'bg-white/[0.1] border-white/[0.14] text-[#F5F7F4]'
+                }`}
+              >
+                <AppIcon
+                  name="media.like"
+                  size={17}
+                  filled={isFavorite}
+                  className={isFavorite ? '!text-[#080B09]' : ''}
+                />
+              </button>
+              <button
+                type="button"
+                onClick={onShare}
+                aria-label={copy.share}
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.1] backdrop-blur-xl border border-white/[0.14] text-[#F5F7F4] active:scale-95 transition-transform cursor-pointer"
+              >
+                <AppIcon name="media.share" size={17} />
+              </button>
+            </div>
+          </div>
+
+          {/* Crisp Title & Subtitle */}
+          <div>
+            {movie.logo ? (
+              <img
+                src={movie.logo}
+                alt={localizedTitle}
+                referrerPolicy="no-referrer"
+                className="max-h-14 w-auto object-contain drop-shadow-[0_6px_18px_rgba(0,0,0,0.65)]"
+              />
+            ) : (
+              <h1 className="text-[clamp(1.65rem,7vw,2.2rem)] font-extrabold tracking-tight text-[#F5F7F4] leading-[1.12]">
+                {localizedTitle}
+              </h1>
+            )}
+            {localizedTagline && (
+              <p className="mt-1 text-[13.5px] font-medium text-[#D6DDD8]/82 line-clamp-1">
+                {localizedTagline}
+              </p>
+            )}
+          </div>
+
+          {/* Clean Compact Metadata Row */}
+          <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11.5px] font-medium text-[#E5EAE6]">
+            {(movie.runtime || (movie.type === 'series' && movie.seasons.length > 0)) && (
+              <span className="rounded-full bg-white/[0.11] backdrop-blur-md px-2.5 py-1 tabular-nums">
+                {movie.type === 'series'
+                  ? `${movie.seasons.length} ${copy.seasonsLabel}`
+                  : formatRuntime(movie.runtime!)}
+              </span>
+            )}
+            {movie.genres.slice(0, 2).map((g) => (
+              <span
+                key={g}
+                className="rounded-full bg-white/[0.11] backdrop-blur-md px-2.5 py-1"
+              >
+                {GENRE_LABELS[g]?.[language] ?? g}
+              </span>
+            ))}
+            {movie.languages[0] && (
+              <span className="rounded-full bg-white/[0.11] backdrop-blur-md px-2.5 py-1 uppercase">
+                {movie.languages[0]}
+              </span>
+            )}
+            {movie.rawAgeRating && (
+              <AgeRatingBadge
+                rawRating={movie.rawAgeRating}
+                systemId={ratingSystem}
+                language={language}
+                variant="card"
+              />
+            )}
+          </div>
+
+          {/* Rating + Watch Trailer Row */}
+          <div className="mt-3.5 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2 min-w-0">
+              {mobileScoreValue && (
+                <span className="inline-flex items-center gap-1.5 text-[15px] font-extrabold text-[#F5F7F4] tabular-nums">
+                  <AppIcon name="media.rating" size={16} filled className="text-[#70E000]" />
+                  <span>{mobileScoreValue}</span>
+                </span>
+              )}
+              <span className="text-[11.5px] text-[#B8C1BB] truncate">
+                {movie.year}
+                {localizedCountries ? ` · ${localizedCountries}` : ''}
+              </span>
+            </div>
+
+            {movie.trailerUrl && (
+              <button
+                type="button"
+                onClick={onOpenTrailer}
+                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-white/[0.08] border border-white/[0.14] text-[12px] font-semibold text-[#F5F7F4] shrink-0 active:scale-95 transition-transform cursor-pointer"
+              >
+                <AppIcon name="media.play" size={12} filled className="text-[#70E000]" />
+                <span>{copy.watchTrailer}</span>
+              </button>
+            )}
+          </div>
+
+          {/* Commanding Vertical Rounded-3xl Poster Showcase */}
+          {(movie.poster || movie.backdrop) && (
+            <div
+              role="button"
+              tabIndex={0}
+              onClick={primaryPlayAction}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  primaryPlayAction();
+                }
+              }}
+              className="relative mt-4 mx-auto w-full max-w-[330px] aspect-[2/3] overflow-hidden rounded-[28px] border border-white/[0.14] bg-[#141816] shadow-[0_28px_60px_-14px_rgba(0,0,0,0.88)] cursor-pointer active:scale-[0.985] transition-transform"
+            >
+              <MediaImage
+                src={movie.poster ?? movie.backdrop ?? ''}
+                alt={localizedTitle}
+                contentId={movie.id}
+                titleFallback={localizedTitle}
+                loading="eager"
+                fetchPriority="high"
+                sizes="(max-width: 768px) 88vw, 330px"
+                className="h-full w-full"
+              />
+            </div>
+          )}
+
+          {/* Primary Electric Neon Green CTA */}
+          <button
+            type="button"
+            onClick={primaryPlayAction}
+            className="mt-5 w-full h-[52px] inline-flex items-center justify-center gap-2 rounded-full bg-[#70E000] text-[#080B09] text-[14.5px] font-extrabold tracking-wide shadow-[0_12px_32px_-8px_rgba(112,224,0,0.5)] active:scale-[0.98] transition-transform cursor-pointer"
+          >
+            <AppIcon name="media.play" size={16} filled className="!text-[#080B09]" />
+            <span>{primaryPlayLabel}</span>
+          </button>
+
+          {/* Secondary Touch-Friendly Action Strip */}
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2.5">
+            <button
+              type="button"
+              onClick={onToggleWatchlist}
+              aria-pressed={isInWatchlist}
+              className={`flex-1 min-w-[110px] h-[46px] inline-flex items-center justify-center gap-1.5 rounded-2xl border px-3 text-[12.5px] font-semibold transition-colors active:scale-95 cursor-pointer ${
+                isInWatchlist
+                  ? 'bg-[#70E000]/16 border-[#70E000]/55 text-[#70E000]'
+                  : 'bg-white/[0.06] border-white/[0.12] text-[#F5F7F4]'
+              }`}
+            >
+              <AppIcon
+                name={isInWatchlist ? 'media.watchlistAdded' : 'media.watchlist'}
+                size={16}
+                filled={isInWatchlist}
+              />
+              <span className="truncate">{isInWatchlist ? copy.inWatchlist : copy.addWatchlist}</span>
+            </button>
+
+            {onWatchTogether && movie.availability?.streamable !== false && (
+              <button
+                type="button"
+                onClick={() =>
+                  onWatchTogether(
+                    primaryEpisodeToResume?.episode?.id,
+                    primaryEpisodeToResume?.seasonNumber
+                  )
+                }
+                className="flex-1 min-w-[120px] h-[46px] inline-flex items-center justify-center gap-1.5 rounded-2xl bg-white/[0.06] border border-white/[0.12] px-3 text-[12.5px] font-semibold text-[#F5F7F4] active:scale-95 transition-transform cursor-pointer"
+              >
+                <AppIcon name="nav.watchParty" size={16} className="text-[#70E000]" />
+                <span className="truncate">{copy.watchTogether}</span>
+              </button>
+            )}
+
+            {onRequestDownloadModal &&
+              onPlayOffline &&
+              onPauseDownload &&
+              onResumeDownload &&
+              onRetryDownload &&
+              onOpenDownloadsPage && (
+                <div className="shrink-0">
+                  <DownloadActionButton
+                    media={movie.sourceMedia}
+                    language={language}
+                    account={account}
+                    existingRecord={downloadRecord}
+                    onRequestDownloadModal={onRequestDownloadModal}
+                    onPlayOffline={onPlayOffline}
+                    onPauseDownload={onPauseDownload}
+                    onResumeDownload={onResumeDownload}
+                    onRetryDownload={onRetryDownload}
+                    onOpenDownloadsPage={onOpenDownloadsPage}
+                  />
+                </div>
+              )}
+          </div>
+
+          {localizedSynopsis && (
+            <p className="mt-4 text-[13.5px] leading-relaxed text-[#D0D6D2]/88 line-clamp-3">
+              {localizedSynopsis}
+            </p>
+          )}
+        </div>
+      </div>
+
+      {/* Desktop Cinematic Backdrop — Preserved Pixel-for-Pixel (md+) */}
       <div
         ref={backdropParallaxRef}
-        className={`absolute inset-0 will-change-transform transition-opacity duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`hidden md:block absolute inset-0 will-change-transform transition-opacity duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           heroMounted ? 'opacity-100' : 'opacity-0'
         }`}
       >
@@ -179,22 +445,22 @@ export const MovieHeroSection: React.FC<MovieHeroSectionProps> = ({
         )}
       </div>
 
-      {/* Multi-layered Electric Noir Scrims */}
+      {/* Multi-layered Electric Noir Scrims (md+) */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#101114] via-[#191A1F]/78 to-[#101114]/25"
+        className="hidden md:block absolute inset-0 bg-gradient-to-t from-[#101114] via-[#191A1F]/78 to-[#101114]/25"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#101114]/95 via-[#101114]/55 to-transparent rtl:bg-gradient-to-l"
+        className="hidden md:block absolute inset-0 bg-gradient-to-r from-[#101114]/95 via-[#101114]/55 to-transparent rtl:bg-gradient-to-l"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#101114] to-transparent"
+        className="hidden md:block pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#101114] to-transparent"
       />
 
-      {/* Top Back Navigation */}
-      <div className="absolute top-[68px] sm:top-[84px] md:top-[92px] inset-x-0 z-20 w-full max-w-none px-4 sm:px-6 lg:px-8">
+      {/* Top Back Navigation (md+) */}
+      <div className="hidden md:block absolute top-[92px] inset-x-0 z-20 w-full max-w-none px-6 lg:px-8">
         <MagneticButton
           variant="custom"
           magneticStrength="subtle"
@@ -206,10 +472,10 @@ export const MovieHeroSection: React.FC<MovieHeroSectionProps> = ({
         </MagneticButton>
       </div>
 
-      {/* Foreground Content */}
-      <div className="relative z-10 w-full max-w-none flex-1 flex flex-col justify-end px-4 sm:px-6 lg:px-8 pt-36 pb-10 sm:pb-14 lg:pb-16">
+      {/* Desktop Foreground Content — Preserved Pixel-for-Pixel (md+) */}
+      <div className="hidden md:flex relative z-10 w-full max-w-none flex-1 flex-col justify-end px-6 lg:px-8 pt-36 pb-14 lg:pb-16">
         <div
-          className={`flex flex-col md:flex-row md:items-end justify-between gap-8 lg:gap-12 w-full transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          className={`flex flex-row items-end justify-between gap-8 lg:gap-12 w-full transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             heroMounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
           }`}
         >

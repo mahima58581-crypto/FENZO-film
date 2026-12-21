@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { useReducedMotion } from 'motion/react';
 import { AppIcon } from './icons';
 import {
   ClipFeedCategory,
@@ -386,50 +386,6 @@ export const FENZOClipsPage: React.FC<FENZOClipsPageProps> = ({
         >
           <AppIcon name="ui.chevronUp" size="md" />
         </button>
-
-        {/* Animated Numeric Position Indicator */}
-        <div className="fenzo-discover-glass pointer-events-auto flex flex-col items-center gap-2 rounded-[16px] px-3 py-3 select-none">
-          <div className="flex items-center gap-1 text-xs font-mono-tabular font-bold">
-            <div className="relative h-4 w-5 overflow-hidden text-center text-[#70E000]">
-              <AnimatePresence mode="popLayout" initial={false}>
-                <motion.span
-                  key={activeIndex}
-                  initial={prefersReducedMotion ? false : { y: 10, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={prefersReducedMotion ? { opacity: 0 } : { y: -10, opacity: 0 }}
-                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                  className="block"
-                >
-                  {String(activeIndex + 1).padStart(2, '0')}
-                </motion.span>
-              </AnimatePresence>
-            </div>
-            <span className="text-[#92999A]">/</span>
-            <span className="text-[#92999A]">
-              {String(Math.max(1, feedClips.length)).padStart(2, '0')}
-            </span>
-          </div>
-
-          {/* Subtle Vertical Segment Indicator */}
-          <div className="flex flex-col items-center gap-1" aria-hidden="true">
-            {feedClips.map((c, idx) => {
-              const isCurrent = idx === activeIndex;
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  tabIndex={-1}
-                  onClick={() => scrollToSlide(idx)}
-                  className={`w-1 rounded-full transition-all duration-200 cursor-pointer ${
-                    isCurrent
-                      ? 'h-4 bg-[#70E000] shadow-[0_0_8px_rgba(112,224,0,0.75)]'
-                      : 'h-1.5 bg-white/20 hover:bg-white/45'
-                  }`}
-                />
-              );
-            })}
-          </div>
-        </div>
 
         <button
           type="button"

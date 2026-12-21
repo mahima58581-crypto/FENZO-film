@@ -145,7 +145,7 @@ export const SoundtrackPlayer: React.FC<SoundtrackPlayerProps> = ({
     <aside
       role="region"
       aria-label="FENZO Audio Player"
-      className="fixed bottom-16 md:bottom-0 inset-x-0 z-40 border-t border-[#111412]/[0.12] dark:border-white/[0.12] bg-[#F4F6F5]/96 dark:bg-[#111416]/96 backdrop-blur-2xl text-[#141815] dark:text-[#F5F7F5] shadow-[0_-18px_50px_rgba(0,0,0,0.92)]"
+      className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] inset-x-3 rounded-2xl border md:bottom-0 md:inset-x-0 md:rounded-none md:border-x-0 md:border-b-0 z-40 border-[#111412]/[0.12] dark:border-white/[0.12] bg-[#F4F6F5]/96 dark:bg-[#111416]/96 backdrop-blur-2xl text-[#141815] dark:text-[#F5F7F5] shadow-[0_14px_40px_rgba(0,0,0,0.45)] md:shadow-[0_-18px_50px_rgba(0,0,0,0.92)] overflow-hidden"
     >
       <div aria-hidden="true" className="h-[1.5px] w-full fenzo-st-hairline opacity-80" />
 

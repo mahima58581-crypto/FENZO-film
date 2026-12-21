@@ -217,18 +217,18 @@ export const SearchResults: React.FC<SearchResultsProps> = ({
     return (
       <article
         key={item.id}
-        className="group flex flex-col sm:flex-row sm:items-center gap-4 rounded-xl border border-[#111412]/10 dark:border-white/[0.08] bg-white dark:bg-[#111713] p-3.5 transition-colors hover:border-[#70E000]/45"
+        className="group relative flex flex-col sm:flex-row sm:items-center gap-4 overflow-hidden rounded-2xl border border-[#111412]/10 dark:border-white/[0.09] bg-white/90 dark:bg-[#0E1410]/90 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#70E000]/50 hover:shadow-[0_20px_44px_-22px_rgba(0,0,0,0.48)]"
       >
         <button
           type="button"
           onClick={() => onOpenDetails(item)}
-          className="relative h-28 sm:h-24 w-full sm:w-40 shrink-0 overflow-hidden rounded-lg bg-[#F4F6F5] dark:bg-[#080B09] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000]"
+          className="relative h-32 sm:h-24 w-full sm:w-44 shrink-0 overflow-hidden rounded-xl bg-[#F4F6F5] dark:bg-[#080B09] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000]"
         >
           <MediaImage
             src={item.backdrop || item.poster}
             alt={title}
             titleFallback={title}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-108"
           />
         </button>
 
@@ -436,7 +436,7 @@ export const SearchResults: React.FC<SearchResultsProps> = ({
       ) : (
         <div className="space-y-6">
           {layoutMode === 'grid' ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-5">
               {effectiveResults.map((entry) => (
                 <div key={entry.item.id} className="space-y-1.5 min-w-0">
                   <PosterCard
@@ -466,11 +466,11 @@ export const SearchResults: React.FC<SearchResultsProps> = ({
           )}
 
           {!isAiMode && hasMoreResults && (
-            <div className="flex justify-center pt-2">
+            <div className="flex justify-center pt-4">
               <button
                 type="button"
                 onClick={onLoadMore}
-                className="inline-flex h-10 items-center justify-center rounded-lg border border-[#111412]/12 dark:border-white/[0.08] bg-white dark:bg-[#111713] px-6 text-xs sm:text-sm font-medium text-[#141815] dark:text-[#F5F7F4] hover:border-[#70E000]/45 hover:text-[#2D6200] dark:hover:text-[#70E000] transition-colors cursor-pointer"
+                className="inline-flex h-11 items-center justify-center rounded-xl border border-[#111412]/12 dark:border-white/[0.12] bg-white/90 dark:bg-[#0E1410] px-7 text-xs sm:text-sm font-bold text-[#101114] dark:text-[#F5F7F4] hover:border-[#70E000]/55 hover:text-[#2D6200] dark:hover:text-[#70E000] hover:-translate-y-0.5 transition-all cursor-pointer"
               >
                 {copy.loadMore}
               </button>

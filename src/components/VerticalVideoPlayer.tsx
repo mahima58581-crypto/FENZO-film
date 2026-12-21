@@ -300,7 +300,7 @@ export const VerticalVideoPlayer: React.FC<VerticalVideoPlayerProps> = ({
               showDots
             />
           </div>
-          <div className="space-y-2.5 pb-16 md:pb-4">
+          <div className="space-y-2.5 pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-4">
             <div className="fenzo-discover-skeleton h-5 w-3/5 rounded-md" />
             <div className="fenzo-discover-skeleton h-3.5 w-4/5 rounded-md" />
             <div className="fenzo-discover-skeleton h-3.5 w-2/5 rounded-md" />

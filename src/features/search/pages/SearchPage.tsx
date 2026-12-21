@@ -104,9 +104,10 @@ export const SearchPage: React.FC<SearchPageProps> = ({
 
   return (
     <div className="min-h-[65vh] pb-24 md:pb-16">
-      {/* 1. Compact Signature Search Hero */}
+      {/* 1. Cinematic Search Hero Stage */}
       <SearchHero
         language={language}
+        catalog={catalog}
         query={state.queryInput}
         searchMode={state.searchMode}
         isLoading={isLoadingActive}
@@ -172,23 +173,18 @@ export const SearchPage: React.FC<SearchPageProps> = ({
           </div>
         )}
 
-        {/* Compact Pre-Search Discovery (when no search/filter is active) */}
+        {/* Editorial Pre-Search Discovery Hub (when no search/filter is active) */}
         {!showResultsSection && !state.isEmptyCatalog && (
           <SearchHistory
             language={language}
             searchHistory={searchHistory}
             hasCatalogItems={!state.isEmptyCatalog}
-            genreCategories={state.genreCategories}
             onSelectTerm={(term) => {
               state.setSearchMode('catalog');
               state.submitSearchTerm(term);
             }}
             onRemoveTerm={(term) => onRemoveSearchHistory?.(term)}
             onClearHistory={onClearSearchHistory}
-            onSelectGenre={(genreId) => {
-              state.setSearchMode('catalog');
-              state.setAppliedFilter('genres', [genreId]);
-            }}
           />
         )}
 

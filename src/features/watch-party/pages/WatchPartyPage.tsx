@@ -130,7 +130,7 @@ export const WatchPartyPage: React.FC<WatchPartyPageProps> = ({
   const pendingInvites = invitations.filter((inv) => inv.inviteStatus !== 'declined');
 
   return (
-    <div className="min-h-[calc(100vh-64px)] bg-[#F4F6F5] dark:bg-[#080A09] text-[#141815] dark:text-[#F5F5F5] pb-16">
+    <div className="min-h-[calc(100vh-64px)] bg-[#F4F6F5] dark:bg-[#080A09] text-[#141815] dark:text-[#F5F5F5] pb-28 md:pb-16">
       {/* Slim Minimal Header */}
       <header className="w-full h-14 px-4 sm:px-6 border-b border-[#111412]/10 dark:border-white/10 bg-[#F4F6F5] dark:bg-[#080A09] flex items-center justify-between gap-4">
         <div className="flex items-center gap-3 min-w-0">

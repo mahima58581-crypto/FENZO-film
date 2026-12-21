@@ -78,15 +78,15 @@ export const SearchInput: React.FC<SearchInputProps> = ({
       className="relative"
     >
       <div
-        className={`relative flex items-center gap-1.5 rounded-xl bg-white dark:bg-[#111713] border transition-all duration-200 px-2 sm:px-2.5 ${
+        className={`relative flex items-center gap-2 rounded-2xl bg-white/95 dark:bg-[#0E1410]/92 backdrop-blur-2xl border transition-all duration-200 px-2.5 sm:px-3 before:pointer-events-none before:absolute before:inset-x-10 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-[#70E000]/55 before:to-transparent ${
           isFocused
-            ? 'border-[#70E000]/70 shadow-[0_0_0_3px_rgba(112,224,0,0.12),0_18px_40px_-16px_rgba(0,0,0,0.65)]'
-            : 'border-[#111412]/12 dark:border-white/[0.08] hover:border-[#111412]/25 dark:hover:border-white/[0.16] shadow-[0_12px_30px_-16px_rgba(0,0,0,0.5)]'
+            ? 'border-[#70E000]/75 shadow-[0_0_0_4px_rgba(112,224,0,0.14),0_26px_60px_-18px_rgba(0,0,0,0.72)]'
+            : 'border-[#111412]/12 dark:border-white/[0.12] hover:border-[#70E000]/45 shadow-[0_18px_46px_-20px_rgba(0,0,0,0.28)] dark:shadow-[0_22px_54px_-20px_rgba(0,0,0,0.82)]'
         }`}
       >
         <span
           aria-hidden="true"
-          className="pointer-events-none flex items-center ps-2 text-[#555E58] dark:text-[#A0AAA2] shrink-0"
+          className="pointer-events-none flex items-center ps-2 text-[#52555E] dark:text-[#9CA69E] shrink-0"
         >
           {isLoading ? (
             <FenzoNeonLoader size="xs" showLabel={false} showDots={false} />
@@ -112,16 +112,16 @@ export const SearchInput: React.FC<SearchInputProps> = ({
           aria-autocomplete={searchMode === 'catalog' ? 'list' : 'none'}
           aria-expanded={searchMode === 'catalog' && isFocused && suggestionsCount > 0}
           aria-controls="fenzo-search-suggestions-list"
-          className="h-12 sm:h-14 min-w-0 flex-1 bg-transparent px-2 text-sm sm:text-[15px] text-[#141815] dark:text-[#F5F7F4] placeholder:text-[#555E58] dark:placeholder:text-[#A0AAA2] focus:outline-none"
+          className="h-14 sm:h-16 min-w-0 flex-1 bg-transparent px-2 text-sm sm:text-base font-medium text-[#101114] dark:text-[#F5F7F4] placeholder:font-normal placeholder:text-[#666C70] dark:placeholder:text-[#8E9890] focus:outline-none"
         />
 
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {value && (
             <button
               type="button"
               onClick={onClear}
               aria-label={copy.clearAria}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#555E58] dark:text-[#A0AAA2] hover:bg-[#111412]/5 dark:hover:bg-white/[0.06] hover:text-[#141815] dark:hover:text-[#F5F7F4] transition-colors cursor-pointer"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-[#52555E] dark:text-[#9CA69E] hover:bg-[#111412]/6 dark:hover:bg-white/[0.08] hover:text-[#101114] dark:hover:text-[#F5F7F4] transition-colors cursor-pointer"
             >
               <AppIcon name="ui.close" size="xs" />
             </button>
@@ -132,10 +132,10 @@ export const SearchInput: React.FC<SearchInputProps> = ({
             onClick={onToggleMode}
             aria-pressed={searchMode === 'ai'}
             title={searchMode === 'ai' ? copy.catalogModeToggle : copy.aiModeToggle}
-            className={`inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 sm:px-3 text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`inline-flex h-10 items-center gap-1.5 rounded-xl px-3 sm:px-3.5 text-xs font-semibold border transition-all whitespace-nowrap shrink-0 cursor-pointer ${
               searchMode === 'ai'
-                ? 'bg-[#70E000]/14 border-[#70E000]/45 text-[#2D6200] dark:text-[#70E000]'
-                : 'bg-transparent border-[#111412]/10 dark:border-white/[0.08] text-[#555E58] dark:text-[#A0AAA2] hover:text-[#141815] dark:hover:text-[#F5F7F4] hover:border-white/[0.16]'
+                ? 'bg-[#70E000]/16 border-[#70E000]/55 text-[#2D6200] dark:text-[#70E000] shadow-[0_0_16px_-6px_rgba(112,224,0,0.45)]'
+                : 'bg-[#F4F6F5]/80 dark:bg-white/[0.04] border-[#111412]/10 dark:border-white/[0.1] text-[#3E4348] dark:text-[#C5CFC7] hover:border-[#70E000]/45 hover:text-[#101114] dark:hover:text-[#F5F7F4]'
             }`}
           >
             <AppIcon name="ui.ai" size={14} />
@@ -144,9 +144,9 @@ export const SearchInput: React.FC<SearchInputProps> = ({
 
           <button
             type="submit"
-            className="inline-flex h-9 sm:h-10 items-center justify-center rounded-lg bg-[#70E000] px-4 sm:px-5 text-xs sm:text-sm font-semibold text-[#080B09] hover:bg-[#82EB14] active:scale-[0.98] transition-all whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-xl bg-[#70E000] px-5 sm:px-6 text-xs sm:text-sm font-bold text-[#080B09] shadow-[0_12px_28px_-10px_rgba(112,224,0,0.55)] hover:bg-[#82EB14] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all whitespace-nowrap shrink-0 cursor-pointer"
           >
-            {copy.searchButton}
+            <span>{copy.searchButton}</span>
           </button>
         </div>
       </div>

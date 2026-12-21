@@ -205,14 +205,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   const nextChapter = () => String(++chapterCounter).padStart(2, '0');
 
   return (
-    <div className="pb-24 md:pb-16 bg-[#F5F5F7] dark:bg-transparent fenzo-loaded-reveal">
-      {/* EXISTING HERO SECTION — PRESERVED PIXEL-FOR-PIXEL */}
+    <div className="pb-28 md:pb-16 bg-[#F5F5F7] dark:bg-transparent fenzo-loaded-reveal">
+      {/* EXISTING HERO SECTION — DESKTOP PRESERVED, MOBILE COVERFLOW ADDED */}
       <HeroSection
         catalog={catalog}
         language={language}
         ratingSystem={ratingSystem}
+        watchlist={watchlist}
         onPlay={onPlay}
         onOpenDetails={onOpenDetails}
+        onToggleWatchlist={onToggleWatchlist}
       />
 
       {/* REDESIGNED HOMEPAGE CONTENT BELOW HERO */}

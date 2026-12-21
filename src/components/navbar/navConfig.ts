@@ -39,7 +39,7 @@ export const PRIMARY_NAV_LINKS: PrimaryNavLinkConfig[] = [
   },
   {
     id: 'soundtracks',
-    label: { en: 'Soundtracks', ar: 'الموسيقى التصويرية', fa: 'موسیقی متن' },
+    label: { en: 'Soundtracks', ar: 'الموسيقى التصويرية', fa: 'موسیقی فیلم ها' },
     screen: 'soundtracks',
   },
   {

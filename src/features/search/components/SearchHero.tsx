@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Language, MediaItem, tText } from '../../../types/streaming';
+import { isRtlLanguage, Language, MediaItem, tText } from '../../../types/streaming';
+import { AppIcon } from '../../../components/icons';
+import { MediaImage } from '../../../components/MediaImage';
 import { SearchSuggestionItem } from '../models/searchModel';
 import { SEARCH_DISCOVERY_COPY } from '../utils/searchCopy';
 import { SearchInput } from './SearchInput';
@@ -8,6 +10,7 @@ import { SearchSuggestions } from './SearchSuggestions';
 
 interface SearchHeroProps {
   language: Language;
+  catalog?: MediaItem[];
   query: string;
   searchMode: 'catalog' | 'ai';
   isLoading: boolean;
@@ -28,6 +31,7 @@ interface SearchHeroProps {
 
 export const SearchHero: React.FC<SearchHeroProps> = ({
   language,
+  catalog = [],
   query,
   searchMode,
   isLoading,
@@ -47,7 +51,22 @@ export const SearchHero: React.FC<SearchHeroProps> = ({
 }) => {
   const heroCopy = SEARCH_DISCOVERY_COPY[language].hero;
   const aiCopy = SEARCH_DISCOVERY_COPY[language].ai;
+  const isRtl = isRtlLanguage(language);
   const prefersReducedMotion = useReducedMotion();
+
+  const ambientArtworks = useMemo(() => {
+    const seen = new Set<string>();
+    const picked: MediaItem[] = [];
+    for (const item of catalog) {
+      const src = item.backdrop || item.poster;
+      if (src && !seen.has(src)) {
+        seen.add(src);
+        picked.push(item);
+      }
+      if (picked.length >= 6) break;
+    }
+    return picked;
+  }, [catalog]);
 
   const handleSelectHighlighted = () => {
     const target = suggestions[highlightedIndex];
@@ -59,30 +78,52 @@ export const SearchHero: React.FC<SearchHeroProps> = ({
   const showPromptExamples = searchMode === 'ai' || !query.trim();
 
   return (
-    <section className="relative border-b border-[#111412]/10 dark:border-white/[0.08] bg-[#F4F6F5] dark:bg-[#080B09]">
-      {/* Subtle controlled ambient green cinema illumination */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_65%_at_50%_0%,rgba(112,224,0,0.065),transparent_72%)]"
-      />
+    <section className="relative overflow-hidden border-b border-[#111412]/10 dark:border-white/[0.08] bg-[#F4F6F5] dark:bg-[#080B09]">
+      {/* Atmospheric Cinema Mosaic Backdrop + Layered Radial Vignette */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        {ambientArtworks.length > 0 && (
+          <div className="absolute -inset-x-8 -inset-y-6 grid grid-cols-3 md:grid-cols-6 gap-2 opacity-[0.18] dark:opacity-[0.26] saturate-[0.75] scale-[1.03]">
+            {ambientArtworks.map((item) => (
+              <div key={item.id} className="relative h-full w-full overflow-hidden">
+                <MediaImage
+                  src={item.poster || item.backdrop}
+                  alt=""
+                  loading="eager"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            ))}
+          </div>
+        )}
 
-      <div className="relative z-10 fenzo-shell pt-7 pb-6 sm:pt-9 sm:pb-8">
+        {/* Dual-Theme Legibility Scrims */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#F4F6F5]/82 via-[#F4F6F5]/90 to-[#F4F6F5] dark:from-[#080B09]/76 dark:via-[#080B09]/88 dark:to-[#080B09]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_62%_78%_at_50%_18%,rgba(112,224,0,0.10),transparent_68%)] dark:bg-[radial-gradient(ellipse_62%_78%_at_50%_18%,rgba(112,224,0,0.14),transparent_68%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#70E000]/45 to-transparent" />
+      </div>
+
+      <div className="relative z-10 fenzo-shell pt-10 pb-9 sm:pt-14 sm:pb-12 lg:pt-16 lg:pb-14">
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto max-w-3xl text-center space-y-3"
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="mx-auto max-w-4xl text-center space-y-4 sm:space-y-5"
         >
-          <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#141815] dark:text-[#F5F7F4]">
+          {/* Quiet Typographic Kicker */}
+          <p className="inline-flex items-center justify-center gap-2 text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[#2D6200] dark:text-[#70E000]">
+            <span>{heroCopy.kicker}</span>
+          </p>
+
+          <h1 className="text-3xl sm:text-4xl lg:text-[3.1rem] font-black tracking-tight leading-[1.12] text-[#101114] dark:text-[#F5F7F4] text-balance">
             {heroCopy.title}
           </h1>
 
-          <p className="mx-auto max-w-xl text-sm sm:text-[15px] text-[#555E58] dark:text-[#A0AAA2] leading-relaxed">
+          <p className="mx-auto max-w-2xl text-sm sm:text-base text-[#52555E] dark:text-[#A8B2AA] leading-relaxed text-balance">
             {heroCopy.subtitle}
           </p>
 
-          {/* Unified Search Bar + Live Catalog Suggestions */}
-          <div className="relative pt-2 text-start">
+          {/* Elevated Command Search Bar + Live Catalog Suggestions */}
+          <div className="relative mx-auto max-w-3xl pt-2 text-start">
             <SearchInput
               language={language}
               value={query}
@@ -119,10 +160,10 @@ export const SearchHero: React.FC<SearchHeroProps> = ({
             )}
           </div>
 
-          {/* Unobtrusive Natural-Language Discovery Prompts Integrated Directly Below Search Bar */}
+          {/* Sleek Quick-Search Story Prompts */}
           {showPromptExamples && (
-            <div className="pt-1 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-              <span className="text-[11px] font-medium text-[#555E58] dark:text-[#A0AAA2] whitespace-nowrap">
+            <div className="pt-1.5 flex flex-wrap items-center justify-center gap-2">
+              <span className="text-[11px] sm:text-xs font-medium text-[#52555E] dark:text-[#9CA69E] whitespace-nowrap">
                 {heroCopy.examplesLabel}
               </span>
               {aiCopy.examples.slice(0, 3).map((example) => {
@@ -132,13 +173,22 @@ export const SearchHero: React.FC<SearchHeroProps> = ({
                     key={example}
                     type="button"
                     onClick={() => onSubmitAiPrompt(example)}
-                    className={`rounded-lg px-2.5 py-1 text-[11px] sm:text-xs border transition-colors cursor-pointer ${
+                    className={`group inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] sm:text-xs font-medium border backdrop-blur-md transition-all duration-200 cursor-pointer ${
                       isActivePrompt
-                        ? 'bg-[#70E000]/14 border-[#70E000]/45 text-[#2D6200] dark:text-[#70E000]'
-                        : 'bg-white/75 dark:bg-[#111713] border-[#111412]/10 dark:border-white/[0.08] text-[#555E58] dark:text-[#A0AAA2] hover:text-[#141815] dark:hover:text-[#F5F7F4] hover:border-white/[0.16]'
+                        ? 'bg-[#70E000]/16 border-[#70E000]/55 text-[#2D6200] dark:text-[#70E000] shadow-[0_0_20px_-8px_rgba(112,224,0,0.45)]'
+                        : 'bg-white/80 dark:bg-[#101612]/80 border-[#111412]/10 dark:border-white/[0.1] text-[#3E4348] dark:text-[#C5CFC7] hover:border-[#70E000]/50 hover:text-[#101114] dark:hover:text-[#F5F7F4] hover:-translate-y-0.5'
                     }`}
                   >
-                    {example}
+                    <span>{example}</span>
+                    <AppIcon
+                      name={isRtl ? 'ui.upLeft' : 'ui.upRight'}
+                      size={12}
+                      className={`transition-transform duration-200 ${
+                        isActivePrompt
+                          ? 'text-[#2D6200] dark:text-[#70E000]'
+                          : 'text-[#70E000]/70 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 group-hover:-translate-y-0.5'
+                      }`}
+                    />
                   </button>
                 );
               })}

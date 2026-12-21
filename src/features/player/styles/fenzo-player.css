@@ -497,6 +497,31 @@
   }
 }
 
+@keyframes fenzo-sig-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 767px) {
+  .fenzo-sig-panel {
+    animation: fenzo-sig-sheet-in 260ms var(--fp-ease-cinema) forwards;
+    border-bottom: none;
+    border-inline: none;
+  }
+  .fenzo-sig-option {
+    min-height: 46px;
+    padding: 0.7rem 0.9rem;
+    font-size: 13.5px;
+    border-radius: 10px;
+  }
+}
+
 @media (pointer: coarse) {
   .fenzo-sig-action,
   .fenzo-sig-back {

@@ -5,7 +5,16 @@
 
 .fenzo-home-body {
   position: relative;
+  width: 100%;
+  max-width: 100%;
   overflow-x: clip;
+}
+
+.fenzo-home-body .fenzo-shell {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: 0;
+  padding-inline: clamp(0.5rem, 1vw, 1rem);
 }
 
 /* Editorial Chapter Divider between Homepage Sections */

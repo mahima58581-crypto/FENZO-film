@@ -69,6 +69,7 @@ export interface EditorialCarouselSectionProps<T> {
   onActionClick?: () => void;
   identityExtraSlot?: React.ReactNode;
   emptySlot?: React.ReactNode;
+  mobileSplitLayout?: boolean;
   className?: string;
 }
 
@@ -151,6 +152,7 @@ export function EditorialCarouselSection<T>({
   onActionClick,
   identityExtraSlot,
   emptySlot,
+  mobileSplitLayout = true,
   className = '',
 }: EditorialCarouselSectionProps<T>) {
   const isRtl = isRtlLanguage(language);
@@ -340,7 +342,13 @@ export function EditorialCarouselSection<T>({
         </motion.div>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-[216px_minmax(0,1fr)] lg:grid-cols-[252px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)] 2xl:grid-cols-[312px_minmax(0,1fr)] gap-5 md:gap-7 lg:gap-9 2xl:gap-11 items-stretch">
+      <div
+        className={`grid ${
+          mobileSplitLayout
+            ? 'grid-cols-[106px_minmax(0,1fr)] sm:grid-cols-[152px_minmax(0,1fr)] md:grid-cols-[216px_minmax(0,1fr)] lg:grid-cols-[252px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)] 2xl:grid-cols-[312px_minmax(0,1fr)] gap-2.5 sm:gap-4 md:gap-7 lg:gap-9 2xl:gap-11'
+            : 'grid-cols-1 md:grid-cols-[216px_minmax(0,1fr)] lg:grid-cols-[252px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)] 2xl:grid-cols-[312px_minmax(0,1fr)] gap-5 md:gap-7 lg:gap-9 2xl:gap-11'
+        } items-stretch`}
+      >
         {/* COLUMN A — CLEAN TRANSLUCENT FLOATING DIRECTIONAL TITLE BLOCK */}
         <motion.div
           ref={identityRef}
@@ -352,7 +360,11 @@ export function EditorialCarouselSection<T>({
           whileInView={{ opacity: 1, x: 0, y: 0 }}
           viewport={{ once: true, amount: 0.22 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="fenzo-trending-identity group/identity relative flex flex-col items-center justify-center px-5 py-5 sm:px-6 sm:py-6 text-center"
+          className={`fenzo-trending-identity group/identity relative flex flex-col items-center justify-center text-center ${
+            mobileSplitLayout
+              ? 'px-2 py-2.5 sm:px-4 sm:py-4 md:px-6 md:py-6 rounded-2xl md:rounded-[20px]'
+              : 'px-5 py-5 sm:px-6 sm:py-6'
+          }`}
         >
           {/* Floating Content Stack Drifting Gently Toward Cards on Scroll */}
           <motion.div
@@ -361,7 +373,9 @@ export function EditorialCarouselSection<T>({
                 ? undefined
                 : { y: spotlightContentY, x: spotlightDriftX }
             }
-            className="relative z-10 flex w-full flex-col items-center justify-center gap-3 text-center"
+            className={`relative z-10 flex w-full flex-col items-center justify-center text-center ${
+              mobileSplitLayout ? 'gap-1.5 sm:gap-2.5 md:gap-3' : 'gap-3'
+            }`}
           >
             {/* 1. Complete, Crystal-Clear Sculpted Numeral with Scroll & Hover Kinetic Animation */}
             {indexLabel && (
@@ -374,7 +388,7 @@ export function EditorialCarouselSection<T>({
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.58, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-col items-center justify-center gap-1 select-none"
+                className="flex flex-col items-center justify-center gap-0.5 md:gap-1 select-none"
               >
                 <motion.span
                   style={
@@ -382,12 +396,22 @@ export function EditorialCarouselSection<T>({
                       ? undefined
                       : { y: spotlightWatermarkY }
                   }
-                  className="fenzo-trending-watermark block text-[52px] sm:text-[60px] lg:text-[68px] font-black transition-transform duration-500 group-hover/identity:scale-110 group-hover/identity:translate-x-1.5 rtl:group-hover/identity:-translate-x-1.5"
+                  className={`fenzo-trending-watermark block font-black transition-transform duration-500 group-hover/identity:scale-110 group-hover/identity:translate-x-1.5 rtl:group-hover/identity:-translate-x-1.5 ${
+                    mobileSplitLayout
+                      ? 'text-[30px] sm:text-[42px] md:text-[60px] lg:text-[68px] leading-none'
+                      : 'text-[52px] sm:text-[60px] lg:text-[68px]'
+                  }`}
                 >
                   {indexLabel}
                 </motion.span>
                 {totalSectionsLabel && (
-                  <span className="font-mono-tabular text-[11px] font-bold tracking-[0.2em] text-[#4FAD00] dark:text-[#70E000]">
+                  <span
+                    className={`font-mono-tabular font-bold text-[#4FAD00] dark:text-[#70E000] ${
+                      mobileSplitLayout
+                        ? 'text-[9px] sm:text-[10px] md:text-[11px] tracking-[0.12em] md:tracking-[0.2em]'
+                        : 'text-[11px] tracking-[0.2em]'
+                    }`}
+                  >
                     {indexLabel}
                     <span className="text-[#52555E] dark:text-[#92999A]/80 font-semibold">
                       {' '}
@@ -402,7 +426,11 @@ export function EditorialCarouselSection<T>({
             <h2
               id={headingId}
               className={`font-black leading-[1.2] tracking-tight text-center text-[#101114] dark:text-[#F5F7F5] text-balance transition-transform duration-300 group-hover/identity:translate-x-1.5 rtl:group-hover/identity:-translate-x-1.5 ${
-                isBoldTone
+                mobileSplitLayout
+                  ? isBoldTone
+                    ? 'text-[13px] sm:text-[17px] md:text-[26px] lg:text-[31px] xl:text-[34px]'
+                    : 'text-[12.5px] sm:text-[16px] md:text-[24px] lg:text-[28px] xl:text-[31px]'
+                  : isBoldTone
                   ? 'text-2xl sm:text-[26px] md:text-[26px] lg:text-[31px] xl:text-[34px]'
                   : 'text-xl sm:text-2xl md:text-[24px] lg:text-[28px] xl:text-[31px]'
               }`}
@@ -412,19 +440,31 @@ export function EditorialCarouselSection<T>({
 
             {/* 3. Optional Supporting Copy & Count (Only if provided) */}
             {(subtitle || (showCount && resolvedCount > 0) || showSignature) && (
-              <div className="space-y-1 text-center">
+              <div className={mobileSplitLayout ? 'space-y-0.5 sm:space-y-1 text-center' : 'space-y-1 text-center'}>
                 {showSignature && (
-                  <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#52555E] dark:text-[#92999A]">
+                  <p
+                    className={`${
+                      mobileSplitLayout ? 'hidden sm:block ' : ''
+                    }text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#52555E] dark:text-[#92999A]`}
+                  >
                     {signatureText}
                   </p>
                 )}
                 {subtitle && (
-                  <p className="mx-auto text-xs text-[#52555E] dark:text-[#9CA3A5] leading-relaxed max-w-[26ch]">
+                  <p
+                    className={`${
+                      mobileSplitLayout ? 'hidden sm:block ' : ''
+                    }mx-auto text-xs text-[#52555E] dark:text-[#9CA3A5] leading-relaxed max-w-[26ch]`}
+                  >
                     {subtitle}
                   </p>
                 )}
                 {showCount && resolvedCount > 0 && (
-                  <p className="text-[11px] font-mono-tabular font-semibold text-[#52555E] dark:text-[#92999A]">
+                  <p
+                    className={`font-mono-tabular font-semibold text-[#52555E] dark:text-[#92999A] ${
+                      mobileSplitLayout ? 'text-[9.5px] sm:text-[11px]' : 'text-[11px]'
+                    }`}
+                  >
                     {resolvedCount} {countUnit ?? homeCopy.titlesUnit}
                   </p>
                 )}
@@ -434,29 +474,37 @@ export function EditorialCarouselSection<T>({
             {identityExtraSlot && <div className="pt-0.5">{identityExtraSlot}</div>}
 
             {/* 4. Sleek Laser Directional Connector Pointing Straight to the Cards */}
-            <div className="mt-1 flex items-center justify-center gap-2.5">
+            <div
+              className={`flex items-center justify-center ${
+                mobileSplitLayout ? 'mt-0.5 gap-1.5 md:mt-1 md:gap-2.5' : 'mt-1 gap-2.5'
+              }`}
+            >
               {hasMultiple && (
                 <span
                   aria-live="polite"
-                  className="text-[11px] font-mono-tabular font-semibold text-[#52555E] dark:text-[#A0A4AB]"
+                  className={`font-mono-tabular font-semibold text-[#52555E] dark:text-[#A0A4AB] ${
+                    mobileSplitLayout ? 'text-[9.5px] sm:text-[10.5px] md:text-[11px]' : 'text-[11px]'
+                  }`}
                 >
                   <span className="text-[#4FAD00] dark:text-[#70E000] font-bold">
                     {String(activeIndex + 1).padStart(2, '0')}
                   </span>
-                  <span className="mx-1 opacity-40">/</span>
+                  <span className="mx-0.5 md:mx-1 opacity-40">/</span>
                   <span>{String(items.length).padStart(2, '0')}</span>
                 </span>
               )}
 
               <span
                 aria-hidden="true"
-                className="fenzo-card-connector-line h-[1.5px] w-7 rounded-full transition-all duration-400 group-hover/identity:w-12"
+                className={`fenzo-card-connector-line h-[1.5px] rounded-full transition-all duration-400 group-hover/identity:w-12 ${
+                  mobileSplitLayout ? 'w-3.5 sm:w-5 md:w-7' : 'w-7'
+                }`}
               />
 
               <AppIcon
                 name={directionalArrowName}
-                size={14}
-                className="text-[#4FAD00] dark:text-[#70E000] transition-transform duration-300 group-hover/identity:translate-x-1.5 rtl:group-hover/identity:-translate-x-1.5"
+                size={mobileSplitLayout ? 12 : 14}
+                className="text-[#4FAD00] dark:text-[#70E000] transition-transform duration-300 group-hover/identity:translate-x-1.5 rtl:group-hover/identity:-translate-x-1.5 md:w-[14px] md:h-[14px]"
               />
             </div>
 
@@ -464,14 +512,18 @@ export function EditorialCarouselSection<T>({
               <button
                 type="button"
                 onClick={onActionClick}
-                className="group/explore mt-0.5 inline-flex items-center justify-center gap-1.5 py-1 text-xs font-extrabold text-[#101114] dark:text-[#F5F7F5] hover:text-[#4FAD00] dark:hover:text-[#70E000] transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000] rounded-sm"
+                className={`group/explore mt-0.5 inline-flex items-center justify-center font-extrabold text-[#101114] dark:text-[#F5F7F5] hover:text-[#4FAD00] dark:hover:text-[#70E000] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70E000] rounded-sm ${
+                  mobileSplitLayout
+                    ? 'gap-1 sm:gap-1.5 py-0.5 sm:py-1 text-[10px] sm:text-xs leading-tight max-w-full text-center whitespace-normal sm:whitespace-nowrap'
+                    : 'gap-1.5 py-1 text-xs whitespace-nowrap'
+                }`}
               >
                 {actionIcon}
                 <span>{actionLabel}</span>
                 <AppIcon
                   name={directionalArrowName}
-                  size={14}
-                  className="text-[#4FAD00] dark:text-[#70E000] transition-transform duration-200 group-hover/explore:translate-x-1 rtl:group-hover/explore:-translate-x-1"
+                  size={mobileSplitLayout ? 11 : 14}
+                  className="shrink-0 text-[#4FAD00] dark:text-[#70E000] transition-transform duration-200 group-hover/explore:translate-x-1 rtl:group-hover/explore:-translate-x-1 sm:w-[14px] sm:h-[14px]"
                 />
               </button>
             )}
@@ -505,7 +557,11 @@ export function EditorialCarouselSection<T>({
                 {hasMultiple && (
                   <>
                     <div
-                      className={`absolute top-[44%] -translate-y-1/2 start-2 sm:start-3 z-30 transition-all duration-200 ${
+                      className={`absolute top-[44%] -translate-y-1/2 z-30 transition-all duration-200 ${
+                        mobileSplitLayout
+                          ? '-start-3 md:-start-[19px]'
+                          : 'start-0 md:-start-[19px]'
+                      } ${
                         canStepPrev
                           ? 'opacity-100 scale-100'
                           : 'opacity-0 scale-90 pointer-events-none'
@@ -519,7 +575,9 @@ export function EditorialCarouselSection<T>({
                         disabled={!canStepPrev}
                         onClick={() => stepBy(-1)}
                         aria-label={`${copy.previous} — ${title}`}
-                        className="fenzo-editorial-nav-btn group/nav backdrop-blur-md shadow-[0_12px_28px_-6px_rgba(0,0,0,0.85)]"
+                        className={`fenzo-editorial-nav-btn group/nav backdrop-blur-md shadow-[0_12px_28px_-6px_rgba(0,0,0,0.85)] ${
+                          mobileSplitLayout ? 'max-md:!h-[30px] max-md:!w-[30px]' : ''
+                        }`}
                       >
                         {isRtl ? (
                           <AppIcon
@@ -538,7 +596,11 @@ export function EditorialCarouselSection<T>({
                     </div>
 
                     <div
-                      className={`absolute top-[44%] -translate-y-1/2 end-2 sm:end-3 z-30 transition-all duration-200 ${
+                      className={`absolute top-[44%] -translate-y-1/2 z-30 transition-all duration-200 ${
+                        mobileSplitLayout
+                          ? '-end-1.5 md:-end-2.5 lg:-end-3.5'
+                          : 'end-0 md:-end-2.5 lg:-end-3.5'
+                      } ${
                         canStepNext
                           ? 'opacity-100 scale-100'
                           : 'opacity-0 scale-90 pointer-events-none'
@@ -552,7 +614,9 @@ export function EditorialCarouselSection<T>({
                         disabled={!canStepNext}
                         onClick={() => stepBy(1)}
                         aria-label={`${copy.next} — ${title}`}
-                        className="fenzo-editorial-nav-btn group/nav backdrop-blur-md shadow-[0_12px_28px_-6px_rgba(0,0,0,0.85)]"
+                        className={`fenzo-editorial-nav-btn group/nav backdrop-blur-md shadow-[0_12px_28px_-6px_rgba(0,0,0,0.85)] ${
+                          mobileSplitLayout ? 'max-md:!h-[30px] max-md:!w-[30px]' : ''
+                        }`}
                       >
                         {isRtl ? (
                           <AppIcon

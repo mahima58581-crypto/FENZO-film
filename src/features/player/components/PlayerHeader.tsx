@@ -46,18 +46,18 @@ export const PlayerHeader: React.FC<PlayerHeaderProps> = React.memo(({
   return (
     <header
       onClick={(e) => e.stopPropagation()}
-      className={`relative z-30 flex items-start justify-between gap-4 bg-gradient-to-b from-[#080B09]/88 via-[#080B09]/38 to-transparent px-5 sm:px-8 pt-5 sm:pt-7 pb-12 transition-opacity duration-300 ${
+      className={`relative z-30 flex items-start justify-between gap-4 bg-gradient-to-b from-[#080B09]/92 via-[#080B09]/45 to-transparent px-4 sm:px-8 pt-[max(0.9rem,env(safe-area-inset-top))] sm:pt-7 pb-10 sm:pb-12 transition-opacity duration-300 ${
         visible ? 'opacity-100' : 'opacity-0 pointer-events-none'
       }`}
     >
       {/* Start: Hairline Back Circle + Unboxed Editorial Title */}
-      <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+      <div className="flex items-center gap-3 sm:gap-4 min-w-0">
         <button
           type="button"
           onClick={onBack}
           aria-label={copy.back}
           title={copy.back}
-          className="fenzo-sig-back h-9 w-9 sm:h-10 sm:w-10 shrink-0"
+          className="fenzo-sig-back h-11 w-11 sm:h-10 sm:w-10 shrink-0"
         >
           <AppIcon name="ui.back" size="sm" className="rtl:rotate-180" />
         </button>
@@ -118,7 +118,7 @@ export const PlayerHeader: React.FC<PlayerHeaderProps> = React.memo(({
           aria-label={copy.info}
           aria-expanded={infoOpen}
           title={copy.info}
-          className={`fenzo-sig-back h-9 w-9 sm:h-10 sm:w-10 ${
+          className={`fenzo-sig-back h-11 w-11 sm:h-10 sm:w-10 ${
             infoOpen ? 'border-[#70E000]/55 text-[#70E000]' : ''
           }`}
         >
@@ -129,8 +129,9 @@ export const PlayerHeader: React.FC<PlayerHeaderProps> = React.memo(({
           <div
             role="dialog"
             aria-label={copy.infoTitle}
-            className="fenzo-sig-panel absolute top-12 end-0 z-40 w-[min(320px,calc(100vw-32px))] rounded-lg p-5 text-start"
+            className="fenzo-sig-panel fixed inset-x-0 bottom-0 z-50 w-full rounded-t-3xl rounded-b-none px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:absolute md:inset-x-auto md:bottom-auto md:top-12 md:end-0 md:z-40 md:w-[min(320px,calc(100vw-32px))] md:rounded-lg md:p-5 text-start"
           >
+            <div aria-hidden="true" className="md:hidden mx-auto mb-3.5 h-1 w-10 rounded-full bg-white/20" />
             <p className="text-[11px] font-medium tracking-wide text-[#70E000]">
               {copy.infoTitle}
             </p>

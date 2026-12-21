@@ -83,41 +83,55 @@ export const PlayerSettings: React.FC<PlayerSettingsProps> = React.memo(({
   ];
 
   return (
-    <div
-      role="dialog"
-      aria-label={copy.settings}
-      onClick={(e) => e.stopPropagation()}
-      className="fenzo-sig-panel absolute bottom-[78px] end-5 sm:end-8 z-40 w-[calc(100vw-40px)] max-w-[320px] rounded-lg overflow-hidden max-h-[62vh] flex flex-col"
-    >
-      {/* Minimal Underline Tab Navigation */}
-      <div className="flex items-center justify-between gap-2 px-4 pt-2 border-b border-white/10">
-        <div className="grid grid-cols-4 flex-1 gap-1">
-          {tabs.map((tab) => {
-            const active = resolvedTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => onSelectTab(tab.id)}
-                className={`fenzo-sig-tab ${active ? 'is-active' : ''}`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label={copy.close}
-          className="fenzo-sig-action h-7 w-7 -me-1 shrink-0"
-        >
-          <AppIcon name="ui.close" size="xs" />
-        </button>
-      </div>
+    <>
+      {/* Mobile Bottom Sheet Backdrop Scrim */}
+      <div
+        aria-hidden="true"
+        onClick={(e) => {
+          e.stopPropagation();
+          onClose();
+        }}
+        className="md:hidden fixed inset-0 z-40 bg-black/55 backdrop-blur-[2px]"
+      />
 
-      {/* Scrollable Panel Body */}
-      <div className="p-4 overflow-y-auto no-scrollbar">
+      <div
+        role="dialog"
+        aria-label={copy.settings}
+        onClick={(e) => e.stopPropagation()}
+        className="fenzo-sig-panel fixed inset-x-0 bottom-0 z-50 w-full rounded-t-3xl rounded-b-none max-h-[72dvh] md:absolute md:inset-x-auto md:bottom-[78px] md:end-8 md:z-40 md:w-[calc(100vw-40px)] md:max-w-[320px] md:rounded-lg md:max-h-[62vh] overflow-hidden flex flex-col pb-[env(safe-area-inset-bottom)] md:pb-0"
+      >
+        {/* Mobile Grab Handle */}
+        <div aria-hidden="true" className="md:hidden mx-auto mt-2.5 mb-1 h-1 w-10 rounded-full bg-white/22 shrink-0" />
+
+        {/* Minimal Underline Tab Navigation */}
+        <div className="flex items-center justify-between gap-2 px-4 pt-1.5 md:pt-2 border-b border-white/10">
+          <div className="grid grid-cols-4 flex-1 gap-1">
+            {tabs.map((tab) => {
+              const active = resolvedTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => onSelectTab(tab.id)}
+                  className={`fenzo-sig-tab min-h-[42px] md:min-h-0 ${active ? 'is-active' : ''}`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={copy.close}
+            className="fenzo-sig-action h-9 w-9 md:h-7 md:w-7 -me-1 shrink-0"
+          >
+            <AppIcon name="ui.close" size="xs" />
+          </button>
+        </div>
+
+        {/* Scrollable Panel Body */}
+        <div className="p-4 overflow-y-auto no-scrollbar">
         {resolvedTab === 'speed' && (
           <div className="space-y-4">
             <div className="space-y-1">
@@ -186,6 +200,7 @@ export const PlayerSettings: React.FC<PlayerSettingsProps> = React.memo(({
         )}
       </div>
     </div>
+    </>
   );
 });
 

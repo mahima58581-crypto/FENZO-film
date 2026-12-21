@@ -81,7 +81,7 @@ export const SubscriptionPage: React.FC<SubscriptionPageProps> = ({
   };
 
   return (
-    <div className="bg-[#F4F6F5] dark:bg-[#101114] pb-16 md:pb-0 fenzo-loaded-reveal">
+    <div className="bg-[#F4F6F5] dark:bg-[#101114] pb-28 md:pb-0 fenzo-loaded-reveal">
       {account.isSignedIn && account.planId && onNavigateToMembership && (
         <div className="bg-gradient-to-r from-[#3E414A]/22 to-[#191A1F] border-b border-[#9D9FA8]/25 py-2.5 px-4 text-center text-xs sm:text-sm">
           <div className="w-full mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-3">

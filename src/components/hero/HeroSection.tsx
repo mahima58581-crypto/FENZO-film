@@ -8,6 +8,7 @@ import { HeroActionButtons } from './HeroActionButtons';
 import { HeroNavigation } from './HeroNavigation';
 import { SingleCardHeroSlot } from './SingleCardHeroSlot';
 import { FenzoLightPass } from './FenzoLightPass';
+import { MobileHeroCoverflow } from './MobileHeroCoverflow';
 import {
   HeroEntry,
   buildHeroScheduleEntries,
@@ -19,16 +20,20 @@ export interface HeroSectionProps {
   catalog: MediaItem[];
   language: Language;
   ratingSystem?: RatingSystemId;
+  watchlist?: string[];
   onPlay: (item: MediaItem) => void;
   onOpenDetails: (item: MediaItem) => void;
+  onToggleWatchlist?: (id: string) => void;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   catalog,
   language,
   ratingSystem = 'US',
+  watchlist = [],
   onPlay,
   onOpenDetails,
+  onToggleWatchlist,
 }) => {
   const prefersReducedMotion = useReducedMotion();
   const isRtl = isRtlLanguage(language);
@@ -146,9 +151,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       onTouchEnd={handleTouchEnd}
       className="relative -mt-14 md:-mt-[74px] w-full min-h-[100dvh] md:h-[100dvh] md:min-h-[680px] overflow-hidden bg-[#101114] focus:outline-none"
     >
+      {/* Dedicated Mobile Cinematic Coverflow Hero (< md) */}
+      <MobileHeroCoverflow
+        entries={allEntries}
+        activeIndex={safeIndex}
+        catalog={catalog}
+        language={language}
+        watchlist={watchlist}
+        prefersReducedMotion={prefersReducedMotion}
+        onSelectIndex={setActiveIndex}
+        onPrev={goPrev}
+        onNext={goNext}
+        onPlay={onPlay}
+        onOpenDetails={onOpenDetails}
+        onToggleWatchlist={onToggleWatchlist}
+      />
+
+      {/* Existing Desktop Hero — Preserved Pixel-for-Pixel (md+) */}
       <div
         onClick={handleHeroCanvasClick}
-        className="relative w-full h-full min-h-[100dvh] md:min-h-[680px] flex flex-col justify-end cursor-pointer"
+        className="hidden md:flex relative w-full h-full md:min-h-[680px] flex-col justify-end cursor-pointer"
       >
         <HeroBackground
           activeMedia={activeEntry.media}
@@ -163,9 +185,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
-          className="relative z-10 w-full px-3 sm:px-5 lg:px-6 pt-32 sm:pt-40 lg:pt-48 pb-8 sm:pb-12 lg:pb-14"
+          className="relative z-10 w-full px-3 sm:px-5 lg:px-6 pt-24 sm:pt-28 pb-8 sm:pb-12 lg:pb-14"
         >
-          <div className="w-full grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] items-end justify-between gap-8 lg:gap-12">
+          <div className="w-full grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] items-end justify-between gap-8 lg:gap-12 pt-12 sm:pt-16 lg:pt-20">
             <div className="space-y-5 sm:space-y-6 max-w-2xl">
               <FeaturedMovieInfo
                 media={activeEntry.media}
